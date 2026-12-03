@@ -3,6 +3,8 @@ import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { treningi } from "@/lib/treningi";
 import { prioritete } from "@/lib/prioritete";
+import { DRIVE_MAPA } from "@/lib/dokumenti";
+import PdfGumb from "../components/PdfGumb";
 
 export const metadata: Metadata = {
   title: "Treningi – Soccer Coach Academy",
@@ -15,6 +17,7 @@ export default function TreningiPage() {
       <main className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="text-4xl font-bold">Treningi</h1>
         <p className="mt-2 text-slate-400">Faza DESIGN – treningi, izpeljani iz razvojnih prioritet.</p>
+        <PdfGumb href={DRIVE_MAPA} oznaka="Vsi PDF-ji (mapa)" />
         {[...new Set(treningi.map((t) => t.sklop ?? "Ostalo"))].map((sklop) => (
           <section key={sklop} className="mt-10">
             <h2 className="text-xl font-semibold text-blue-300">{sklop}</h2>

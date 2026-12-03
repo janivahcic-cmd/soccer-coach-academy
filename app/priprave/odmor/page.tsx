@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import { krogMoci, odmor, odmorPravila } from "@/lib/priprave";
+import { PDF_ODMOR } from "@/lib/dokumenti";
+import PdfGumb from "../../components/PdfGumb";
 
 export const metadata: Metadata = {
   title: "Program med odmorom – NK Ljubljana U-15",
@@ -19,6 +21,7 @@ export default function OdmorPage() {
         <p className="mt-2 text-lg text-slate-300">
           NK Ljubljana U-15 · 19. 12. 2026 – 10. 1. 2027 · priprave se začnejo 11. 1., prva tekma 16./17. 1.
         </p>
+        <PdfGumb href={PDF_ODMOR} oznaka="Program v PDF (za tisk)" />
         <p className="mt-4 rounded-xl border border-blue-800 bg-blue-950/40 p-5">
           Prvi teden počivaj. V drugem in tretjem tednu opravi 3 kratke treninge na teden. Tako boš 11. 1. pripravljen
           in se izogneš poškodbam ob začetku priprav.

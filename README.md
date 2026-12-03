@@ -6,6 +6,9 @@ Trenerski sistem: MASTER PROMPT 4.1, Game Model, analiza tekme, treningi in zims
 
 Stran je objavljena kot zasebni artifakt: https://claude.ai/artifact/TcXJkwNydtq4HWeAMTsmT5
 (slug `d783505e-d858-4d60-ab56-bc76d1385dc8`).
+- Stran za igralce (program med odmorom): https://claude.ai/artifact/MXdSH3U36SfEwHUZosmGJe (slug `a63d8a68-c970-4227-bb4d-bce07cb5bb5b`) – `npm run build:igralci`
+- PDF-ji v Google Drive: povezave v `lib/dokumenti.ts` (mapa https://drive.google.com/drive/folders/1ghZMsJ5efmM7fDyQLKSW-0j-k-ujRsU3). Po ponovnem generiranju PDF-ja ga naloži znova in posodobi povezavo.
+
 
 Po spremembah: `npm run build:artifact` (statični izvoz → `artifact/index.html`) in ponovna objava te datoteke.
 
@@ -13,6 +16,7 @@ Po spremembah: `npm run build:artifact` (statični izvoz → `artifact/index.htm
 
 - `npm run gen:game-model` → `prompts/game-model.md`
 - `npm run gen:odmor-pdf` → `dokumenti/program-odmor-u15.pdf`
+- `npm run gen:treningi-pdf` → `dokumenti/treningi/<id>.pdf` (najprej `STATIC_EXPORT=1 npx next build`)
 
 ---
 

@@ -6,6 +6,8 @@ import TakticniDiagram from "../../components/TakticniDiagram";
 import { najdiTrening, treningi, type Vaja } from "@/lib/treningi";
 import { principiPoKodi } from "@/lib/game-model";
 import { prioritete } from "@/lib/prioritete";
+import { PDF_TRENINGI } from "@/lib/dokumenti";
+import PdfGumb from "../../components/PdfGumb";
 
 export const dynamicParams = false;
 
@@ -96,6 +98,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         </p>
         <h1 className="mt-2 text-4xl font-bold">Trening – {t.datum}</h1>
         <p className="mt-2 text-lg text-slate-300">{t.tema}</p>
+        <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" />
 
         <dl className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {[
