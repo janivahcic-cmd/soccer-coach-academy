@@ -15,8 +15,10 @@ export default function Navbar() {
       style={{
         background: "#0f172a",
         color: "white",
-        padding: "20px 40px",
+        padding: "16px clamp(16px, 4vw, 40px)",
         display: "flex",
+        flexWrap: "wrap",
+        gap: "12px 30px",
         justifyContent: "space-between",
         alignItems: "center",
         borderBottom: "1px solid #1e293b",
@@ -29,7 +31,8 @@ export default function Navbar() {
       <div
         style={{
           display: "flex",
-          gap: "30px",
+          flexWrap: "wrap",
+          gap: "8px 24px",
           fontSize: "18px",
         }}
       >

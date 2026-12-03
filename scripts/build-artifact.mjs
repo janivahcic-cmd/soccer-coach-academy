@@ -1,0 +1,114 @@
+// Združi statični izvoz (out/) v eno samostojno stran za objavo kot artifakt.
+// Zagon: npm run build:artifact  →  artifact/index.html
+// Vsaka podstran postane <section>, navigacija poteka prek #oznak (npr. #priprave).
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const OUT = new URL("../out/", import.meta.url).pathname;
+const DEST = new URL("../artifact/", import.meta.url).pathname;
+
+function vseHtml(dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) return f.startsWith("_") ? [] : vseHtml(p);
+    return f.endsWith(".html") && !f.startsWith("_") && f !== "404.html" ? [p] : [];
+  });
+}
+
+// Pot → oznaka (le črke, števke, vezaji – zahteva artifakta).
+function oznaka(pot) {
+  if (pot === "/" || pot === "") return "domov";
+  if (pot.startsWith("/treningi/")) return "trening-" + pot.slice("/treningi/".length);
+  if (pot === "/priprave/odmor") return "odmor";
+  return pot.replace(/^\//, "").replace(/\//g, "-");
+}
+
+function potIzDatoteke(f) {
+  let r = "/" + relative(OUT, f).replace(/\\/g, "/").replace(/\.html$/, "");
+  if (r === "/index") r = "/";
+  return r.replace(/\/index$/, "");
+}
+
+function prepisiPovezave(html) {
+  return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
+    if (sidro && (!pot || pot === "/game-model")) return `href="${sidro}"`;
+    if (pot === undefined) return m;
+    return `href="#${oznaka(pot)}"`;
+  });
+}
+
+const datoteke = vseHtml(OUT);
+let css = "";
+let navbar = "";
+const sekcije = [];
+
+for (const f of datoteke) {
+  const pot = potIzDatoteke(f);
+  const id = oznaka(pot);
+  const html = readFileSync(f, "utf8");
+
+  if (!css) {
+    for (const m of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) {
+      css += readFileSync(join(OUT, m[1]), "utf8") + "\n";
+    }
+  }
+  if (!navbar) navbar = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
+
+  // Vsebina strani brez glavne navigacije; edinstvena id-ja markerjev v diagramih.
+  let main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+  main = main
+    .replace(/id="(d\d+-[pt])"/g, `id="${id}-$1"`)
+    .replace(/url\(#(d\d+-[pt])\)/g, `url(#${id}-$1)`);
+  const naslov = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? id;
+  sekcije.push({ id, naslov, main: prepisiPovezave(main) });
+}
+
+navbar = prepisiPovezave(navbar);
+sekcije.sort((a, b) => (a.id === "domov" ? -1 : b.id === "domov" ? 1 : a.id.localeCompare(b.id)));
+
+const strani = sekcije
+  .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${s.main}</section>`)
+  .join("\n");
+
+const html = `<!DOCTYPE html>
+<html lang="sl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trenerski sistem U-15</title>
+<style>
+/* VOICE: delovni priročnik trenerja – jasen, strokoven, brez okraskov.
+   IDEA: trenerjeva mapa z zavihki (sistem, model igre, analiza, treningi, priprave).
+   PICTURE: taktični diagrami igrišča v treningih.
+   COLOUR and TYPE: temno modra podlaga, klubsko modri poudarki; sistemska pisava.
+   LAYOUT: ena stran naenkrat, navigacija zgoraj, vsebina do 1150 px. */
+${css}
+html{scroll-padding-top:16px}
+body{overflow-x:clip}
+.pg[hidden]{display:none}
+</style>
+</head><body>
+${navbar}
+${strani}
+<script>
+{
+  const strani = [...document.querySelectorAll(".pg")];
+  function pokazi() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let cilj = h ? document.getElementById(h) : null;
+    let stran = cilj ? (cilj.classList.contains("pg") ? cilj : cilj.closest(".pg")) : null;
+    if (!stran) { stran = document.getElementById("domov"); cilj = null; }
+    for (const s of strani) s.hidden = s !== stran;
+    document.title = stran.dataset.naslov || "Trenerski sistem U-15";
+    if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", pokazi);
+  pokazi();
+}
+</script>
+</body></html>`;
+
+mkdirSync(DEST, { recursive: true });
+writeFileSync(join(DEST, "index.html"), html);
+console.log(`Zapisano: artifact/index.html · ${sekcije.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
+console.log(sekcije.map((s) => "#" + s.id).join("  "));

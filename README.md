@@ -1,3 +1,21 @@
+# Soccer Coach Academy – NK Ljubljana U-15
+
+Trenerski sistem: MASTER PROMPT 4.1, Game Model, analiza tekme, treningi in zimske priprave.
+
+## Objava kot artifakt (claude.ai)
+
+Stran je objavljena kot zasebni artifakt: https://claude.ai/artifact/TcXJkwNydtq4HWeAMTsmT5
+(slug `d783505e-d858-4d60-ab56-bc76d1385dc8`).
+
+Po spremembah: `npm run build:artifact` (statični izvoz → `artifact/index.html`) in ponovna objava te datoteke.
+
+## Generirani dokumenti
+
+- `npm run gen:game-model` → `prompts/game-model.md`
+- `npm run gen:odmor-pdf` → `dokumenti/program-odmor-u15.pdf`
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
