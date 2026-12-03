@@ -4,17 +4,38 @@
 
 export const EKIPE = ["A", "B", "C"] as const;
 
-/** Položaji v 1-4-3-3 (vrstni red = razvrščanje in delitev v skupine). */
+/** Pozicije v 1-4-3-3 (vrstni red = razvrščanje). `linija` se uporablja za uravnoteženo delitev v skupine. */
 export const POLOZAJI = [
-  { koda: "GK", naziv: "Vratar" },
-  { koda: "CB", naziv: "Centralni branilec" },
-  { koda: "FB", naziv: "Bočni branilec" },
-  { koda: "6", naziv: "Zadnji vezni (6)" },
-  { koda: "8", naziv: "Vezni (8)" },
-  { koda: "10", naziv: "Ofenzivni vezni (10)" },
-  { koda: "W", naziv: "Krilo (7/11)" },
-  { koda: "9", naziv: "Napadalec (9)" },
+  { koda: "GK", naziv: "Vratar (1)", linija: "GK" },
+  { koda: "DB", naziv: "Desni bočni branilec (2)", linija: "FB" },
+  { koda: "LB", naziv: "Levi bočni branilec (3)", linija: "FB" },
+  { koda: "CB", naziv: "Centralni branilec (4/5)", linija: "CB" },
+  { koda: "6", naziv: "Zadnji vezni (6)", linija: "6" },
+  { koda: "8", naziv: "Notranji vezni (8)", linija: "8" },
+  { koda: "10", naziv: "Ofenzivni vezni (10)", linija: "8" },
+  { koda: "DK", naziv: "Desno krilo (7)", linija: "W" },
+  { koda: "LK", naziv: "Levo krilo (11)", linija: "W" },
+  { koda: "9", naziv: "Napadalec (9)", linija: "9" },
 ] as const;
+
+/** Lestvica ocen igralca na tekmi (1–10). */
+export const LESTVICA_OCEN = [
+  { ocena: "9–10", opis: "Izjemno – odločilen za igro ekipe." },
+  { ocena: "8", opis: "Zelo dobro – nadpovprečno v več fazah igre." },
+  { ocena: "7", opis: "Dobro – v celoti izpolnil vlogo." },
+  { ocena: "6", opis: "Zadostno – vlogo izpolnil z napakami." },
+  { ocena: "5", opis: "Pod pričakovanji." },
+  { ocena: "1–4", opis: "Slabo – vloga ni bila izpolnjena." },
+];
+
+export const kriterijiOcene = [
+  "Ocenjuj glede na vlogo in pozicijo na tekmi, ne glede na rezultat ali gol.",
+  "Posest: odločanje (racionalnost – prioriteta 1), sprejem in podaja pod pritiskom (prioriteta 3).",
+  "Brez žoge: postavljanje, kompaktnost, pritisk in kritje (prioriteta 2).",
+  "Prehodi: odziv v 5 sekundah po izgubi in osvojitvi žoge.",
+  "Odnos: komunikacija, trud, odziv na napako.",
+  "Ocene so delovno orodje trenerja, ne za objavo. Igralcu daj raje konkretno povratno informacijo (1 dobra stvar + 1 izboljšava).",
+];
 
 export const BARVE_SKUPIN = [
   { ime: "Modri", razred: "border-blue-500 bg-blue-950/40" },
@@ -24,7 +45,8 @@ export const BARVE_SKUPIN = [
 ];
 
 export const navodilaEkipe = [
-  "Začetek: seznam je že naložen (A ekipa, 18 igralcev). Za vsakega izberi položaj; ime popraviš s klikom nanj.",
+  "Seznam je že naložen (A, B, C). Za vsakega igralca izberi pozicijo v ekipi (in po želji 2. pozicijo); ime popraviš s klikom nanj.",
+  "Ocene na tekmi: dodaj tekmo (datum, nasprotnik, ekipa), nato vsakemu igralcu vpiši pozicijo, minute, oceno 1–10 in opombo. Povprečje se pokaže pri igralcu.",
   "Igralca lahko dodaš tudi posamezno ali prilepiš seznam (ena vrstica na igralca: Ime Priimek; položaj; ekipa A/B/C).",
   "Pred treningom označi odsotne in poškodovane – delitev v skupine upošteva samo prisotne.",
   "Delitev »mešano« sestavi uravnotežene skupine po položajih (vratarji najprej, nato branilci, vezni, napadalci) in meša ekipe A, B, C.",

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { IME_STRANI } from "@/lib/sistem";
-import { BARVE_SKUPIN, EKIPE, POLOZAJI, navodilaEkipe } from "@/lib/ekipe";
+import { BARVE_SKUPIN, EKIPE, LESTVICA_OCEN, POLOZAJI, kriterijiOcene, navodilaEkipe } from "@/lib/ekipe";
 import { skriptaEkip } from "./skripta";
 
 export const metadata: Metadata = {
@@ -57,7 +57,7 @@ export default function EkipePage() {
               <summary className="cursor-pointer text-sm text-blue-300">Prilepi cel seznam naenkrat</summary>
               <p className="mt-2 text-xs text-slate-400">
                 Ena vrstica na igralca: <code>Ime Priimek; položaj</code>. Naslov <code>A ekipa</code> / <code>B ekipa</code> /{" "}
-                <code>C ekipa</code> določi ekipo za vrstice pod njim. Položaji: GK, CB, FB, 6, 8, 10, W (krilo), 9.
+                <code>C ekipa</code> določi ekipo za vrstice pod njim. Pozicije: GK, DB, LB, CB, 6, 8, 10, DK, LK, 9 (ali številke 1–11).
               </p>
               <textarea
                 id="ek-prilepi"
@@ -87,6 +87,68 @@ export default function EkipePage() {
               svojo ekipo.
             </p>
             <div id="ek-seznam" className="mt-3 grid gap-4 lg:grid-cols-3" />
+          </section>
+
+          <section className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5">
+            <h2 className="text-2xl font-semibold">Ocene na tekmi</h2>
+            <p className="mt-1 text-sm text-slate-400">
+              Za vsako tekmo: pozicija, minute, ocena 1–10 in kratka opomba. Povprečje se pokaže pri igralcu v seznamu.
+            </p>
+            <form id="ek-nova-tekma" className="mt-4 flex flex-wrap items-end gap-2">
+              <label className="text-xs text-slate-400">
+                Datum
+                <input name="datum" type="date" className={`${polje} mt-1 block`} />
+              </label>
+              <label className="text-xs text-slate-400">
+                Nasprotnik
+                <input name="nasprotnik" className={`${polje} mt-1 block`} />
+              </label>
+              <label className="text-xs text-slate-400">
+                Ekipa
+                <select name="ekipa" className={`${polje} mt-1 block`}>
+                  {EKIPE.map((e) => (
+                    <option key={e} value={e}>{e} ekipa</option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-xs text-slate-400">
+                Rezultat
+                <input name="rezultat" placeholder="2:1" className={`${polje} mt-1 block w-20`} />
+              </label>
+              <button type="submit" className={`${gumb} bg-blue-600 text-white hover:bg-blue-500`}>➕ Nova tekma</button>
+            </form>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <select id="ek-tekma" aria-label="Izbrana tekma" className={`${polje} min-w-64`} />
+              <label className="flex items-center gap-2 text-sm text-slate-300">
+                <input id="ek-ocene-vsi" type="checkbox" /> pokaži igralce vseh ekip
+              </label>
+              <button type="button" id="ek-kopiraj-ocene" className={`${gumb} bg-slate-700 hover:bg-slate-600`}>📋 Kopiraj ocene</button>
+              <button type="button" id="ek-brisi-tekmo" className="text-sm text-red-400 hover:underline">Izbriši tekmo</button>
+            </div>
+            <textarea id="ek-ocene-izpis" hidden readOnly rows={6} className={`${polje} mt-3 w-full font-mono text-xs`} />
+            <div id="ek-ocene" className="mt-4" />
+
+            <details className="mt-4">
+              <summary className="cursor-pointer text-sm text-blue-300">Lestvica in merila ocenjevanja</summary>
+              <div className="mt-2 grid gap-4 md:grid-cols-2">
+                <ul className="space-y-1 text-sm">
+                  {LESTVICA_OCEN.map((l) => (
+                    <li key={l.ocena}>
+                      <strong className="inline-block w-12">{l.ocena}</strong>
+                      <span className="text-slate-300">{l.opis}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300">
+                  {kriterijiOcene.map((k) => (
+                    <li key={k}>{k}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+
+            <h3 className="mt-8 text-lg font-semibold">Pregled po igralcih</h3>
+            <div id="ek-pregled" className="mt-2" />
           </section>
 
           <section className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5">
