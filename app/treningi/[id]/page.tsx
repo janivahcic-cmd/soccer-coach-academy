@@ -1,0 +1,169 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Navbar from "../../components/Navbar";
+import TakticniDiagram from "../../components/TakticniDiagram";
+import { najdiTrening, treningi, type Vaja } from "@/lib/treningi";
+import { principiPoKodi } from "@/lib/game-model";
+import { prioritete } from "@/lib/prioritete";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return treningi.map((t) => ({ id: t.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/treningi/[id]">): Promise<Metadata> {
+  const t = najdiTrening((await params).id);
+  return { title: t ? `Trening ${t.datum} – Soccer Coach Academy` : "Trening" };
+}
+
+function Seznam({ naslov, items }: { naslov: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div>
+      <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">{naslov}</h4>
+      <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-200">
+        {items.map((i) => (
+          <li key={i}>{i}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function VajaKartica({ v }: { v: Vaja }) {
+  return (
+    <section className="mt-10 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-950/60 p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-2xl font-bold">
+          <span className="mr-2 text-blue-400">{v.st}.</span>
+          {v.naslov}
+        </h3>
+        <span className="rounded-full bg-slate-800 px-3 py-1 text-sm">
+          {v.zacetek}–{v.konec}
+        </span>
+      </div>
+      <p className="mt-3 text-slate-200">
+        <strong>1. Cilj:</strong> {v.cilj}
+      </p>
+
+      <div className="mt-5 grid gap-6 lg:grid-cols-2">
+        <div className="space-y-4">
+          <p className="text-sm"><strong>2. Prostor:</strong> {v.prostor}</p>
+          <p className="text-sm"><strong>3. Igralci:</strong> {v.igralci}</p>
+          <p className="text-sm"><strong>4. Oprema:</strong> {v.oprema.join(", ")}</p>
+          <Seznam naslov="5. Potek" items={v.potek} />
+          <Seznam naslov="6. Pravila in omejitve" items={v.pravila} />
+          <Seznam naslov="7. Trenerski poudarki" items={v.poudarki} />
+          {v.principi.length > 0 && (
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">8. Taktični principi</h4>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {v.principi.map((k) => (
+                  <Link
+                    key={k}
+                    href={`/game-model#${k}`}
+                    className="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900"
+                  >
+                    {k} – {principiPoKodi[k]?.naslov}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+          <Seznam naslov="9a. Progresija" items={v.progresija} />
+          <Seznam naslov="9b. Regresija" items={v.regresija} />
+          <p className="text-sm"><strong>10. Povezava s tekmo:</strong> {v.povezavaSTekmo}</p>
+        </div>
+        {v.diagram && <TakticniDiagram d={v.diagram} id={`d${v.st}`} />}
+      </div>
+    </section>
+  );
+}
+
+export default async function TreningPage({ params }: PageProps<"/treningi/[id]">) {
+  const t = najdiTrening((await params).id);
+  if (!t) notFound();
+  const prio = prioritete.find((p) => p.rang === t.prioriteta);
+
+  return (
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-6 py-12">
+        <p className="text-sm text-slate-400">
+          <Link href="/treningi" className="text-blue-400 hover:underline">Treningi</Link> / {t.id}
+        </p>
+        <h1 className="mt-2 text-4xl font-bold">Trening – {t.datum}</h1>
+        <p className="mt-2 text-lg text-slate-300">{t.tema}</p>
+
+        <dl className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            ["Ura", t.ura],
+            ["Trajanje", `${t.trajanje} min`],
+            ["Lokacija", t.lokacija],
+            ["Vreme", t.vreme],
+            ["Igralci", t.igralci],
+            ["Prioriteta", `${t.prioriteta} – ${prio?.naslov ?? ""}`],
+          ].map(([o, v]) => (
+            <div key={o} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2">
+              <dt className="text-xs uppercase text-slate-400">{o}</dt>
+              <dd className="text-sm font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-6 rounded-xl border border-blue-800 bg-blue-950/40 p-5">
+          🎯 <strong>Cilj treninga:</strong> {t.ciljTreninga}
+        </p>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
+            <Seznam naslov="Predpostavke (preveri)" items={t.predpostavke} />
+          </div>
+          <div className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+            <Seznam naslov="Organizacija in hladno vreme" items={t.posebnosti} />
+          </div>
+        </div>
+
+        <section className="mt-10">
+          <h2 className="text-2xl font-semibold">Časovnica</h2>
+          <ol className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-700">
+            {t.vaje.map((v) => (
+              <li key={v.st} className="flex gap-4 px-4 py-2 text-sm">
+                <span className="w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
+                <span>{v.naslov}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {t.vaje.map((v) => (
+          <VajaKartica key={v.st} v={v} />
+        ))}
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Training Quality Control – po treningu</h2>
+          <table className="mt-4 w-full text-left text-sm">
+            <thead className="text-slate-400">
+              <tr>
+                <th className="py-2 pr-4">Kriterij</th>
+                <th className="py-2 pr-4">Cilj</th>
+                <th className="py-2">Ocena 1–5</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.kontrolaKakovosti.map((k) => (
+                <tr key={k.kriterij} className="border-t border-slate-800 align-top">
+                  <td className="py-2 pr-4 font-medium">{k.kriterij}</td>
+                  <td className="py-2 pr-4 text-slate-300">{k.cilj}</td>
+                  <td className="py-2 text-slate-500">☐ ☐ ☐ ☐ ☐</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </>
+  );
+}
