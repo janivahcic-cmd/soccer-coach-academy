@@ -98,7 +98,7 @@ export default function PripravePage() {
           className="mt-4 block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
         >
           <span className="text-sm uppercase tracking-wide text-blue-300">Podrobni treningi</span>
-          <span className="mt-1 block text-lg font-semibold">T1 (11. – 15. 1.): testiranje, vzdržljivost, moč, aktivacija →</span>
+          <span className="mt-1 block text-lg font-semibold">T1 (11.–15. 1.) testiranje in vstop · T2 (18.–23. 1.) teden brez tekme z interno igro →</span>
         </Link>
 
         <section className="mt-12">
