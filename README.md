@@ -16,7 +16,7 @@ Po spremembah: `npm run build:artifact` (statični izvoz → `artifact/index.htm
 
 - `npm run gen:game-model` → `prompts/game-model.md`
 - `npm run gen:odmor-pdf` → `dokumenti/program-odmor-u15.pdf`
-- `npm run gen:treningi-pdf` → `dokumenti/treningi/<id>.pdf` (najprej `STATIC_EXPORT=1 npx next build`)
+- `npm run gen:treningi-pdf [-- id ...]` → `dokumenti/treningi/<id>.pdf` (črno-bela predloga za tisk, A4, 2–3 strani; gradi neposredno iz `lib/treningi.ts`)
 
 ---
 
