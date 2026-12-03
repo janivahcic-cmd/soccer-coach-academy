@@ -10,6 +10,9 @@ export const skriptaTekme = String.raw`
   var POL = JSON.parse(koren.dataset.polozaji);
   var Z = JSON.parse(koren.dataset.zacetni || "{}");
   var OM = JSON.parse(koren.dataset.omejitve || "[]");
+  var NAZ = JSON.parse(koren.dataset.ekipe || "{}");
+  function naziv(e) { return NAZ[e] || (e ? e + " ekipa" : "–"); }
+  function vEkipi(x, t) { return t.ekipa === "BC" ? x.ekipa === "B" || x.ekipa === "C" : x.ekipa === t.ekipa; }
   function omejitev(t) { return OM.find(function (o) { return t.datum >= o.od && t.datum <= o.do; }) || null; }
   var T = null, E = null; // tekme, ekipe
   var $ = function (id) { return document.getElementById(id); };
@@ -26,7 +29,7 @@ export const skriptaTekme = String.raw`
   function barvaOcene(x) { return x === null ? "text-slate-500" : x >= 8 ? "text-green-400" : x >= 7 ? "text-lime-300" : x >= 6 ? "text-amber-300" : "text-red-400"; }
   var inp = "rounded-md border border-slate-600 bg-slate-950 px-1.5 py-1 text-sm text-slate-100";
   function izbrana() { return T.seznam.find(function (t) { return t.id === T.izbrana; }) || null; }
-  function opis(t) { return (t.datum || "?") + " · " + (t.ekipa ? t.ekipa + " ekipa" : "–") + " · " + (t.nasprotnik || "?") + (t.rezultat ? " " + t.rezultat : ""); }
+  function opis(t) { return (t.datum || "?") + " · " + naziv(t.ekipa) + " · " + (t.nasprotnik || "?") + (t.rezultat ? " " + t.rezultat : ""); }
   function uredi() { T.seznam.sort(function (a, b) { return String(a.datum).localeCompare(String(b.datum)); }); }
   function shrani() { S.nastavi("tekme", T); }
 
@@ -75,14 +78,14 @@ export const skriptaTekme = String.raw`
   var elVsi = $("tk-vsi");
   function izrisiOcene() {
     var t = izbrana(), el = $("tk-ocene"); if (!t) { el.innerHTML = ""; return; }
-    var ig = E.igralci.filter(function (x) { return elVsi.checked || !t.ekipa || x.ekipa === t.ekipa || t.ocene[x.id]; })
-      .sort(function (a, b) { return (a.ekipa === t.ekipa ? "" : a.ekipa || "Z").localeCompare(b.ekipa === t.ekipa ? "" : b.ekipa || "Z") || poPol(a, b); });
+    var ig = E.igralci.filter(function (x) { return elVsi.checked || !t.ekipa || vEkipi(x, t) || t.ocene[x.id]; })
+      .sort(function (a, b) { return (vEkipi(a, t) ? "" : a.ekipa || "Z").localeCompare(vEkipi(b, t) ? "" : b.ekipa || "Z") || poPol(a, b); });
     var ocOpt = function (v) { var o = '<option value="">–</option>'; for (var i = 10; i >= 1; i -= 0.5) o += "<option" + (Number(v) === i ? " selected" : "") + ">" + i + "</option>"; return o; };
     var om = omejitev(t);
     var h = (om ? '<p class="mb-2 rounded-lg border border-amber-700 bg-amber-950/30 px-3 py-2 text-sm text-amber-200">Teden ' + om.teden + ": največ " + om.max + " min na igralca.</p>" : "") + '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-xs text-slate-400"><tr><th class="py-2 pr-2">Igralec</th><th class="py-2 pr-2">Pozicija</th><th class="py-2 pr-2">Minute</th><th class="py-2 pr-2">Ocena</th><th class="py-2">Opomba (1 dobra stvar + 1 izboljšava)</th></tr></thead><tbody>';
     ig.forEach(function (x) {
       var z = t.ocene[x.id] || {};
-      h += '<tr class="border-t border-slate-800" data-pid="' + x.id + '"><td class="py-1.5 pr-2 font-medium">' + esc(x.ime) + (x.ekipa !== t.ekipa ? ' <span class="text-xs text-slate-500">(' + (x.ekipa || "–") + ")</span>" : "") + "</td>" +
+      h += '<tr class="border-t border-slate-800" data-pid="' + x.id + '"><td class="py-1.5 pr-2 font-medium">' + esc(x.ime) + (!vEkipi(x, t) || t.ekipa === "BC" ? ' <span class="text-xs text-slate-500">(' + (x.ekipa || "–") + ")</span>" : "") + "</td>" +
         '<td class="py-1.5 pr-2"><select data-o="pol" class="' + inp + '">' + selPol(z.pol !== undefined ? z.pol : x.pol, "–") + "</select></td>" +
         '<td class="py-1.5 pr-2"><input data-o="min" type="number" min="0" max="100" inputmode="numeric" value="' + esc(z.min || "") + '" class="' + inp + ' w-16' + (om && Number(z.min) > om.max ? " border-red-500 text-red-300" : "") + '"' + (om && Number(z.min) > om.max ? ' title="Preseženo: največ ' + om.max + ' min"' : "") + "></td>" +
         '<td class="py-1.5 pr-2"><select data-o="ocena" class="' + inp + " font-semibold " + barvaOcene(z.ocena ? Number(z.ocena) : null) + '">' + ocOpt(z.ocena) + "</select></td>" +
@@ -142,7 +145,7 @@ export const skriptaTekme = String.raw`
       for (var q = zi - 1; q >= 0; q--) { if ((z[q].ekipa || "") === (m.ekipa || "")) { prej = z[q]; break; } }
       var oc = Object.keys(m.ocene || {}).map(function (k) { return Number(m.ocene[k].ocena); }).filter(Boolean);
       var akt = m.id === T.izbrana ? " bg-blue-950/40" : "";
-      h += '<tr class="cursor-pointer border-t border-slate-800 align-top hover:bg-slate-800/50' + akt + '" data-odpri="' + m.id + '"><td class="py-2 pr-3"><strong>' + (m.ekipa ? esc(m.ekipa) + " · " : "") + esc(m.datum) + "</strong><br>" + esc(m.nasprotnik) + " " + esc(m.rezultat) + '<br><span class="text-xs text-slate-400">' + esc(m.moc) + "</span></td>";
+      h += '<tr class="cursor-pointer border-t border-slate-800 align-top hover:bg-slate-800/50' + akt + '" data-odpri="' + m.id + '"><td class="py-2 pr-3"><strong>' + (m.ekipa ? esc(naziv(m.ekipa)) + " · " : "") + esc(m.datum) + "</strong><br>" + esc(m.nasprotnik) + " " + esc(m.rezultat) + '<br><span class="text-xs text-slate-400">' + esc(m.moc) + "</span></td>";
       K.forEach(function (k) {
         var x = sestej(m.v, k.id, k.vrsta), p = prej ? sestej(prej.v, k.id, k.vrsta) : null, puscica = "";
         if (x !== null && p !== null && x !== p) {
@@ -181,7 +184,7 @@ export const skriptaTekme = String.raw`
   // --- Povzetek ---
   $("tk-kopiraj").addEventListener("click", function () {
     var t = izbrana(); if (!t) return;
-    var v = ["Tekma U-15" + (t.ekipa ? " – " + t.ekipa + " ekipa" : "") + ": " + (t.datum || "") + " " + (t.nasprotnik || "") + " " + (t.rezultat || ""), "Nasprotnik: " + (t.moc || "–"), "", "Kazalniki prioritet:"];
+    var v = ["Tekma U-15" + (t.ekipa ? " – " + naziv(t.ekipa) : "") + ": " + (t.datum || "") + " " + (t.nasprotnik || "") + " " + (t.rezultat || ""), "Nasprotnik: " + (t.moc || "–"), "", "Kazalniki prioritet:"];
     K.forEach(function (k) { v.push("P" + k.prioriteta + " " + k.naslov + ": " + fmt(k, sestej(t.v, k.id, k.vrsta))); });
     var vrst = E.igralci.filter(function (x) { return t.ocene[x.id]; }).sort(poPol);
     if (vrst.length) {

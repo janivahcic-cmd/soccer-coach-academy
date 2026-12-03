@@ -4,6 +4,17 @@
 
 export const EKIPE = ["A", "B", "C"] as const;
 
+/** Zimska liga: A ekipa nastopa kot »Modri«, B in C skupaj kot »Beli« (vsaka ekipa svojo tekmo). */
+export const EKIPE_TEKME = [
+  { koda: "A", naziv: "Modri (A ekipa)" },
+  { koda: "BC", naziv: "Beli (B + C)" },
+  { koda: "B", naziv: "B ekipa" },
+  { koda: "C", naziv: "C ekipa" },
+] as const;
+
+/** Ime ekipe v zimski ligi. */
+export const IME_V_LIGI: Record<string, string> = { A: "Modri", B: "Beli", C: "Beli" };
+
 /** Pozicije v 1-4-3-3 (vrstni red = razvrščanje). `linija` se uporablja za uravnoteženo delitev v skupine. */
 export const POLOZAJI = [
   { koda: "GK", naziv: "Vratar (1)", linija: "GK" },

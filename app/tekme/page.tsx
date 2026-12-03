@@ -8,7 +8,7 @@ import { prioritete } from "@/lib/prioritete";
 import { principiPoKodi } from "@/lib/game-model";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { EKIPE, LESTVICA_OCEN, POLOZAJI, kriterijiOcene } from "@/lib/ekipe";
+import { EKIPE_TEKME, LESTVICA_OCEN, POLOZAJI, kriterijiOcene } from "@/lib/ekipe";
 import { skriptaShramba } from "@/app/components/shramba";
 import { OMEJITVE_MINUT } from "@/lib/obremenitev";
 import { skriptaTekme } from "./skripta";
@@ -102,6 +102,7 @@ export default function TekmePage() {
           data-kazalniki={JSON.stringify(kazalniki.map(({ id, prioriteta, naslov, smer, vrsta }) => ({ id, prioriteta, naslov, smer, vrsta })))}
           data-polozaji={JSON.stringify(POLOZAJI)}
           data-omejitve={JSON.stringify(OMEJITVE_MINUT)}
+          data-ekipe={JSON.stringify(Object.fromEntries(EKIPE_TEKME.map((e) => [e.koda, e.naziv])))}
           data-zacetni={zacetniSeznam()}
         >
           <section className="mt-10 rounded-xl border border-blue-800 bg-slate-900 p-5 print:hidden">
@@ -110,8 +111,8 @@ export default function TekmePage() {
               <label className="text-xs text-slate-400">
                 Ekipa
                 <select name="ekipa" className={polje}>
-                  {EKIPE.map((e) => (
-                    <option key={e} value={e}>{e} ekipa</option>
+                  {EKIPE_TEKME.map((e) => (
+                    <option key={e.koda} value={e.koda}>{e.naziv}</option>
                   ))}
                 </select>
               </label>
@@ -134,8 +135,8 @@ export default function TekmePage() {
                 Ekipa
                 <select data-meta="ekipa" className={polje}>
                   <option value="">–</option>
-                  {EKIPE.map((e) => (
-                    <option key={e} value={e}>{e} ekipa</option>
+                  {EKIPE_TEKME.map((e) => (
+                    <option key={e.koda} value={e.koda}>{e.naziv}</option>
                   ))}
                 </select>
               </label>
@@ -237,8 +238,8 @@ export default function TekmePage() {
                 Prikaži{" "}
                 <select id="tk-filter" className="ml-1 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sm text-slate-100">
                   <option value="">vse ekipe</option>
-                  {EKIPE.map((e) => (
-                    <option key={e} value={e}>{e} ekipa</option>
+                  {EKIPE_TEKME.map((e) => (
+                    <option key={e.koda} value={e.koda}>{e.naziv}</option>
                   ))}
                 </select>
               </label>

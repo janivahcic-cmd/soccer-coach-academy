@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
-import { BARVE_SKUPIN, EKIPE, POLOZAJI, navodilaEkipe } from "@/lib/ekipe";
+import { BARVE_SKUPIN, EKIPE, IME_V_LIGI, POLOZAJI, navodilaEkipe } from "@/lib/ekipe";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaEkip } from "./skripta";
 
@@ -38,6 +38,7 @@ export default function EkipePage() {
           id="ek-orodje"
           data-polozaji={JSON.stringify(POLOZAJI)}
           data-barve={JSON.stringify(BARVE_SKUPIN)}
+          data-liga={JSON.stringify(IME_V_LIGI)}
           data-zacetni={zacetniSeznam()}
         >
           <section className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-5">

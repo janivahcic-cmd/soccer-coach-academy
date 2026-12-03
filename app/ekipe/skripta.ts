@@ -6,6 +6,7 @@ export const skriptaEkip = String.raw`
   koren.dataset.zagnano = "1";
   var POL = JSON.parse(koren.dataset.polozaji);
   var BARVE = JSON.parse(koren.dataset.barve);
+  var LIGA = JSON.parse(koren.dataset.liga || "{}");
   var EKIPE = ["A", "B", "C"];
   var S = window.U15Shramba;
   var d;
@@ -62,7 +63,7 @@ export const skriptaEkip = String.raw`
       var ig = d.igralci.filter(function (x) { return (x.ekipa || "") === e; }).sort(e ? poPol : function () { return 0; });
       var pris = ig.filter(function (x) { return x.status === "ok"; }).length;
       var okvir = e ? "border-slate-700 bg-slate-900" : "border-amber-600 bg-amber-950/20 lg:col-span-3";
-      var naslov = e ? e + " ekipa" : "Nerazporejeni – vpiši ime, izberi ekipo in položaj";
+      var naslov = e ? e + " ekipa" + (LIGA[e] ? ' <span class="text-sm font-normal text-blue-300">· v ligi ' + LIGA[e] + "</span>" : "") : "Nerazporejeni – vpiši ime, izberi ekipo in položaj";
       h += '<div class="rounded-xl border p-4 ' + okvir + '"><h3 class="text-lg font-semibold">' + naslov + ' <span class="text-sm font-normal text-slate-400">' + pris + " / " + ig.length + " prisotnih</span></h3>";
       if (!ig.length) h += '<p class="mt-2 text-sm text-slate-500">Še ni igralcev.</p>';
       h += '<ul class="mt-2 ' + (e ? "space-y-2" : "grid gap-2 lg:grid-cols-2") + '">';

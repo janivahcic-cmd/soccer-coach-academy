@@ -1968,7 +1968,8 @@ export const treningi: Trening[] = [
     tema: "Aktivacija pred tekmo, osnovna organizacija standardnih situacij, plan minut",
     ciljTreninga: "Svežina za tekmo 16. 1., jasna organizacija ekipe in razdelitev minut (največ 45 min na igralca).",
     predpostavke: [
-      "Tekma traja 2 × 40 min. Če je na tekmo prijavljenih manj igralcev, razdeli preostale na naslednjo tekmo zimske lige (30./31. 1.).",
+      "Zimska liga: Modri (A ekipa, 18 igralcev) in Beli (B + C, 21 igralcev) igrata vsak svojo tekmo 2 × 40 min.",
+      "Preveri, ali pravila lige dovoljujejo neomejene (leteče) menjave – plan minut spodaj to predpostavlja.",
     ],
     posebnosti: [
       "Nizek volumen – nobena vaja ne sme biti utrujajoča.",
@@ -2004,7 +2005,7 @@ export const treningi: Trening[] = [
         konec: "35'",
         cilj: "Ponoviti strukturo 1-4-3-3 pri gradnji v igri brez visoke obremenitve.",
         prostor: "MU, 2 igrišči ali eno igrišče z menjavo.",
-        igralci: "3 skupine po 12 (kot bodo igrale na tekmi), 6v6 na 3 igriščih ali z menjavo.",
+        igralci: "Modri (A) in Beli (B + C) ločeno, v postavah za tekmo; 6v6 na 3 igriščih ali z menjavo.",
         oprema: ["Mali ali veliki goli", "Majice"],
         potek: ["2 × 6 min, med njima 2 min; na pol hitrosti pritiska nasprotnika."],
         pravila: ["Nasprotnik pritiska s 50 % – cilj je struktura, ne boj."],
@@ -2045,8 +2046,10 @@ export const treningi: Trening[] = [
         igralci: "Vsi.",
         oprema: ["Seznam ekip"],
         potek: [
-          "Če ima vsaka ekipa (A, B, C) svojo tekmo: največ 45 min na igralca, vsak vsaj 25 min. Če igra ena tekma za celoten kader: 3 skupine po 12, vsaka ~27 min.",
-          "Vratarji: 2 vratarja po en polčas, tretji začne naslednjo tekmo.",
+          "Na igrišču je 10 igralcev × 80 min = 800 minut. Pri omejitvi 45 min potrebuje ekipa vsaj 18 igralcev v polju.",
+          "Modri (A, 18 z vratarji): premalo za 45 min na igralca – posodi 2–3 igralce iz B (pri Belih ta vikend ne igrajo) ali pa najboljši pripravljeni igrajo do 50 min (zapiši izjemo).",
+          "Beli (B + C, 21 z vratarji): ~19 igralcev v polju → povprečno ~42 min, vsak 35–45 min; menjave v 20., 40. in 60. minuti.",
+          "Vratarji: Modri 1 vratar (cela tekma), Beli 2 vratarja po en polčas; v T3 zamenjava vlog.",
           "Igralci, ki ne igrajo ali igrajo manj kot 20 min: dopolnilni trening na prvem treningu T2.",
         ],
         pravila: ["Omejitev 45 min velja brez izjem (tudi ob rezultatu)."],
@@ -3057,7 +3060,7 @@ export const treningi: Trening[] = [
     tema: "Aktivacija pred tekmo, standardne situacije (2. različica), plan minut (največ 60 min)",
     ciljTreninga: "Svežina za tekmo 30./31. 1., utrjene standardne situacije in jasen plan minut (največ 60 min na igralca).",
     predpostavke: [
-      "Preveri, ali v zimski ligi igra ena tekma za celoten kader ali ima vsaka ekipa (A, B, C) svojo – plan minut v vaji 4 ima obe možnosti.",
+      "Zimska liga: Modri (A ekipa) in Beli (B + C) igrata vsak svojo tekmo 2 × 40 min z letečimi menjavami.",
     ],
     posebnosti: [
       "Nizek volumen – nobena vaja ne sme biti utrujajoča.",
@@ -3089,7 +3092,7 @@ export const treningi: Trening[] = [
         konec: "32'",
         cilj: "Ponoviti tretjega igralca pri gradnji v strukturi ekipe, ki začne tekmo, brez visoke obremenitve.",
         prostor: "3 igrišča 40 × 30 m z malimi goli (MU) ali eno igrišče z menjavo.",
-        igralci: "3 igrišča, na vsakem 12 igralcev: 6v6 po ekipah, kot bodo igrali na tekmi.",
+        igralci: "3 igrišča, na vsakem 12 igralcev: 6v6 v postavah za tekmo (1 igrišče Modri, 2 igrišči Beli).",
         oprema: ["Mali goli", "Majice"],
         potek: ["2 × 5 min, med njima 2 min; nasprotnik pritiska s 50 %."],
         pravila: ["Nasprotnik pritiska s 50 % – cilj je struktura, ne boj."],
@@ -3131,9 +3134,10 @@ export const treningi: Trening[] = [
         igralci: "Vsi.",
         oprema: ["Seznam ekip"],
         potek: [
-          "Če ima vsaka ekipa (A, B, C) svojo tekmo: največ 60 min na igralca, vsak igralec vsaj 30 min; menjave po 25. in 50. minuti.",
-          "Če igra ena tekma za celoten kader: 3 skupine po 12 igrajo vsaka ~27 min (tretjine), igralci, ki so v T1 igrali manj, začnejo.",
-          "Vratarji: kdor je v T1 začel, tokrat drugi; tretji vratar dobi vsaj 30 min.",
+          "Modri (A, ~16 igralcev v polju): povprečno ~50 min; 6 igralcev do 60 min, ostali 40–50 min. Menjave v 25., 40. in 55. minuti.",
+          "Beli (B + C, ~19 igralcev v polju): povprečno ~42 min; vsak 35–50 min. Kdor je v T1 igral manj, začne.",
+          "Igralci, posojeni Modrim v T1, tokrat igrajo pri Belih.",
+          "Vratarji: rotacija – vratar, ki je v T1 branil celo tekmo za Modre, tokrat brani polčas za Bele; eden od vratarjev Belih brani celo tekmo za Modre.",
           "Minute vpiši na strani Tekme – Obremenitev opozori, če kdo preseže 60 min.",
         ],
         pravila: ["Omejitev 60 min velja brez izjem (tudi ob rezultatu)."],
