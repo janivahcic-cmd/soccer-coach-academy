@@ -26,4 +26,8 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2027-01-20": drive("1DLc44ZlvPPTR7IgybCHEgAU7tuFecHZJ"),
   "2027-01-22": drive("1yxBde0HDVH6By5M9U2hQSfdk7Tl1Sc5V"),
   "2027-01-23": drive("1R6xWhr7qYfeOFQoHTyx9uKCFMGb4TfyV"),
+  "2027-02-01": drive("1pOpFyTKs0ZZAjLbgcvpb9hgW5sy1BamK"),
+  "2027-02-03": drive("1YVWe0u9kylUGnrwSVSE3-Pe0crjcujwd"),
+  "2027-02-05": drive("10wYYPe76IlJpwbqbolkgkmE80teT97VS"),
+  "2027-02-06": drive("1y5G65xi1yAPRbMOGm8Amr5B4DFZDNMWs"),
 };
