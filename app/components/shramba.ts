@@ -99,7 +99,7 @@ window.U15Shramba = window.U15Shramba || (function () {
 
   // Seznam igralcev: privzeti/začetni seznam in dodajanje novih iz začetnega seznama (Z).
   function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function izZacetnih(Z) { return (Z.igralci || []).map(function (x) { return { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; }); }
+  function izZacetnih(Z) { return (Z.igralci || []).map(function (x) { var o = { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; if (x.liga) o.liga = x.liga; return o; }); }
   function ekipe(Z) {
     if (obljube["ekipe+"]) return obljube["ekipe+"];
     Z = Z || {};
@@ -110,8 +110,13 @@ window.U15Shramba = window.U15Shramba || (function () {
         d.igralci = (d.igralci || []).filter(function (x) { return !(/^(Igralec|Vratar) \d+$/.test(x.ime) && !x.ekipa); });
         var pre = Z.preimenovanja || {};
         d.igralci.forEach(function (x) { if (pre[x.ime]) x.ime = pre[x.ime]; });
-        var imena = {}; d.igralci.forEach(function (x) { imena[x.ime.toLowerCase()] = 1; });
-        izZacetnih(Z).forEach(function (x) { if (!imena[x.ime.toLowerCase()]) d.igralci.push(x); });
+        var poImenu = {}; d.igralci.forEach(function (x) { poImenu[x.ime.toLowerCase()] = x; });
+        izZacetnih(Z).forEach(function (x) {
+          var obst = poImenu[x.ime.toLowerCase()];
+          if (!obst) { d.igralci.push(x); return; }
+          if (x.pol && !obst.pol) obst.pol = x.pol; // dopolni prazen položaj (npr. vratarji)
+          if (x.liga && !obst.liga) obst.liga = x.liga; // za katero ligaško ekipo igra
+        });
         d.verzija = Z.verzija; spremenjeno = true;
       }
       d.igralci = d.igralci || [];

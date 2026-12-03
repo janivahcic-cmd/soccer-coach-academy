@@ -20,7 +20,10 @@ export const skriptaEkip = String.raw`
   var Z = JSON.parse(koren.dataset.zacetni || "{}");
   Z.igralci = Z.igralci || [];
   function izZacetnih() {
-    return Z.igralci.map(function (x) { return { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; });
+    return Z.igralci.map(function (x) { var o = { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; if (x.liga) o.liga = x.liga; return o; });
+  }
+  function selLiga(v) {
+    return [["", "po ekipi"], ["A", "Modri"], ["BC", "Beli"]].map(function (o) { return '<option value="' + o[0] + '"' + ((v || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
   }
   function zacetni() { return Z.igralci.length ? izZacetnih() : predloga(); }
   function shrani() { S.nastavi("ekipe", d); }
@@ -79,6 +82,7 @@ export const skriptaEkip = String.raw`
           '<label>Pozicija <select data-f="pol" class="' + inp + '">' + selPol(x.pol, "?", true) + "</select></label>" +
           '<label>2. <select data-f="pol2" class="' + inp + '">' + selPol(x.pol2, "–") + "</select></label>" +
           '<label>Ekipa <select data-f="ekipa" class="' + inp + '">' + selEk(x.ekipa) + "</select></label>" +
+          (x.pol === "GK" || x.liga ? '<label title="Za katero ekipo v zimski ligi igra (npr. vratar iz B brani za Modre)">Liga <select data-f="liga" class="' + inp + '">' + selLiga(x.liga) + "</select></label>" : "") +
           '<select data-f="status" class="' + inp + '" aria-label="Status">' + selSt(x.status) + "</select>" +
           "</div></li>";
       });
