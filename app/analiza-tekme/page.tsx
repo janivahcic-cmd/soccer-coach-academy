@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { EKIPA, VERZIJA, korakiAnalize } from "@/lib/sistem";
+import { principiPoKodi } from "@/lib/game-model";
 
 export const metadata: Metadata = {
   title: `Match Analysis ${VERZIJA} – Soccer Coach Academy`,
@@ -51,6 +52,20 @@ export default function AnalizaTekmePage() {
                         <li key={v}>{v}</li>
                       ))}
                     </ul>
+                    {k.principi && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {k.principi.map((koda) => (
+                          <Link
+                            key={koda}
+                            href={`/game-model#${koda}`}
+                            title={principiPoKodi[koda]?.naslov}
+                            className="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900"
+                          >
+                            {koda}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </article>
                 ))}
             </div>

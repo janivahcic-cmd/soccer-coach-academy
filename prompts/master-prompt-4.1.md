@@ -51,6 +51,8 @@ Analiziraj:
 - pressing in protinapad;
 - medsebojno povezanost igralnih linij.
 
+**Veljavni model igre:** [GAME MODEL NK Ljubljana U-15](./game-model.md) – principi s kodami (N, O, PN, PO), vedenja in kazalniki.
+
 ## 2. MATCH ANALYSIS
 
 Vsako tekmo analiziraj skozi štiri faze igre.

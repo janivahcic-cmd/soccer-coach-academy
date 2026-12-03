@@ -3,6 +3,7 @@ import Link from "next/link";
 const povezave = [
   { href: "/", naslov: "Domov" },
   { href: "/sistem", naslov: "Sistem 4.1" },
+  { href: "/game-model", naslov: "Game Model" },
   { href: "/analiza-tekme", naslov: "Analiza tekme" },
 ];
 

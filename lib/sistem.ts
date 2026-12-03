@@ -52,6 +52,8 @@ export type KorakAnalize = {
   st: number;
   naslov: string;
   kljucnaVprasanja: string[];
+  /** Kode principov Game Modela, po katerih korak ocenjuje igro. */
+  principi?: string[];
 };
 
 /** Koraki modula MATCH ANALYSIS 4.1 (analiza in diagnoza igre). */
@@ -59,6 +61,7 @@ export const korakiAnalize: KorakAnalize[] = [
   {
     st: 1,
     naslov: "Igra v posesti",
+    principi: ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8"],
     kljucnaVprasanja: [
       "Kako gradimo napad iz prve tretjine in ali premagamo prvo linijo pritiska?",
       "Ali ustvarjamo širino, globino in igralce med linijami?",
@@ -68,6 +71,7 @@ export const korakiAnalize: KorakAnalize[] = [
   {
     st: 2,
     naslov: "Igra brez posesti",
+    principi: ["O1", "O2", "O3", "O4", "O5", "O6"],
     kljucnaVprasanja: [
       "Kje in kdaj sprožimo pritisk ter ali je ekipa pri tem povezana?",
       "Kako zapiramo sredino, prostor za obrambno linijo in strani?",
@@ -77,6 +81,7 @@ export const korakiAnalize: KorakAnalize[] = [
   {
     st: 3,
     naslov: "Prehod iz obrambe v napad",
+    principi: ["PN1", "PN2", "PN3", "PN4"],
     kljucnaVprasanja: [
       "Ali po osvojeni žogi prvi pogled usmerimo naprej?",
       "Kdaj izberemo hiter protinapad in kdaj zavarovanje posesti?",
@@ -86,6 +91,7 @@ export const korakiAnalize: KorakAnalize[] = [
   {
     st: 4,
     naslov: "Prehod iz napada v obrambo",
+    principi: ["PO1", "PO2", "PO3"],
     kljucnaVprasanja: [
       "Kako hitro reagiramo po izgubi žoge (protipritisk ali umik)?",
       "Ali imamo pred izgubo žoge pripravljeno zavarovanje?",
@@ -96,7 +102,7 @@ export const korakiAnalize: KorakAnalize[] = [
     st: 5,
     naslov: "Identifikacija ključnih problemov",
     kljucnaVprasanja: [
-      "Kateri 2–3 problemi so najbolj vplivali na igro?",
+      "Kateri 2–3 problemi so najbolj vplivali na igro in katere principe Game Modela kršijo (koda)?",
       "V kateri fazi in v katerem prostoru se ponavljajo?",
       "Ali gre za vzorec ali za posamezen dogodek?",
     ],
@@ -114,7 +120,7 @@ export const korakiAnalize: KorakAnalize[] = [
     st: 7,
     naslov: "Prepoznavanje pozitivnih elementov",
     kljucnaVprasanja: [
-      "Kaj je delovalo v skladu z Game Modelom?",
+      "Kateri principi Game Modela so delovali (koda)?",
       "Kateri igralci so pokazali napredek glede na svoj IDP?",
       "Kaj želimo ohraniti in okrepiti?",
     ],
@@ -124,7 +130,7 @@ export const korakiAnalize: KorakAnalize[] = [
     naslov: "Določitev razvojnih prioritet",
     kljucnaVprasanja: [
       "Katera 1–2 prioriteti obdelamo v naslednjem mikrociklu?",
-      "Kako sta povezani s principi Game Modela?",
+      "Na kateri princip Game Modela se nanašata in kateri kazalnik principa uporabimo?",
       "Kateri kazalnik bo pokazal, da smo napredovali?",
     ],
   },
