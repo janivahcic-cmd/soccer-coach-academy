@@ -62,9 +62,18 @@ export default function EkipePage() {
               <h2 className="text-2xl font-semibold">Seznam in prisotnost</h2>
               <span id="ek-povzetek" className="text-sm text-slate-400" />
             </div>
-            <button type="button" id="ek-vsi-prisotni" className="mt-2 text-sm text-blue-400 hover:underline">
-              Vsi odsotni → prisotni (nov trening)
-            </button>
+            <div className="mt-2 flex flex-wrap gap-4">
+              <button type="button" id="ek-vsi-prisotni" className="text-sm text-blue-400 hover:underline">
+                Vsi odsotni → prisotni (nov trening)
+              </button>
+              <button type="button" id="ek-predloga" className="text-sm text-slate-400 hover:underline">
+                Začni znova s praznimi mesti (3 vratarji + 28 igralcev)
+              </button>
+            </div>
+            <p className="mt-2 text-sm text-slate-400">
+              Klikni na ime in ga prepiši (shrani se, ko klikneš drugam), nato izberi položaj in ekipo – igralec se premakne v
+              svojo ekipo.
+            </p>
             <div id="ek-seznam" className="mt-3 grid gap-4 lg:grid-cols-3" />
           </section>
 
