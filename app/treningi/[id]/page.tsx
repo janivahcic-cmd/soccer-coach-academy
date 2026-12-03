@@ -92,7 +92,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-12">
         <p className="text-sm text-slate-400">
-          <Link href="/treningi" className="text-blue-400 hover:underline">Treningi</Link> / {t.id}
+          <Link href="/treningi" className="text-blue-400 hover:underline">Treningi</Link>{t.sklop ? ` / ${t.sklop}` : ""} / {t.id}
         </p>
         <h1 className="mt-2 text-4xl font-bold">Trening – {t.datum}</h1>
         <p className="mt-2 text-lg text-slate-300">{t.tema}</p>

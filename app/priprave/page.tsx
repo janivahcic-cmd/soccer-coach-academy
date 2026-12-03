@@ -93,6 +93,14 @@ export default function PripravePage() {
           </Link>
         </div>
 
+        <Link
+          href="/treningi"
+          className="mt-4 block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
+        >
+          <span className="text-sm uppercase tracking-wide text-blue-300">Podrobni treningi</span>
+          <span className="mt-1 block text-lg font-semibold">T1 (11. – 15. 1.): testiranje, vzdržljivost, moč, aktivacija →</span>
+        </Link>
+
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Periodizacija – 3 mezocikli</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">

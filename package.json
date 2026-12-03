@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "gen:game-model": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-game-model.mjs"
+    "gen:game-model": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-game-model.mjs",
+    "gen:odmor-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-odmor-pdf.mjs"
   },
   "dependencies": {
     "next": "16.2.10",
