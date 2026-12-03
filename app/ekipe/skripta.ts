@@ -18,7 +18,20 @@ export const skriptaEkip = String.raw`
     for (var j = 1; j <= 28; j++) ig.push({ id: nid(), ime: "Igralec " + j, pol: "", ekipa: "", status: "ok" });
     return ig;
   }
-  d = d || { igralci: predloga(), skupin: 3, nacin: "mesano" };
+  var Z = JSON.parse(koren.dataset.zacetni || "{}");
+  Z.igralci = Z.igralci || [];
+  function izZacetnih() {
+    return Z.igralci.map(function (x) { return { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; });
+  }
+  function zacetni() { return Z.igralci.length ? izZacetnih() : predloga(); }
+  if (!d) d = { igralci: zacetni(), skupin: 3, nacin: "mesano", verzija: Z.verzija };
+  else if (Z.verzija && d.verzija !== Z.verzija) {
+    // Nov začetni seznam: odstrani nedotaknjena prazna mesta in dodaj manjkajoče igralce (obstoječih ne spreminja).
+    d.igralci = d.igralci.filter(function (x) { return !(/^(Igralec|Vratar) \d+$/.test(x.ime) && !x.ekipa); });
+    var imena = {}; d.igralci.forEach(function (x) { imena[x.ime.toLowerCase()] = 1; });
+    izZacetnih().forEach(function (x) { if (!imena[x.ime.toLowerCase()]) d.igralci.push(x); });
+    d.verzija = Z.verzija;
+  }
   function shrani() { if (!trajno) return; try { localStorage.setItem(KLJUC, JSON.stringify(d)); } catch (e) { trajno = false; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -99,8 +112,8 @@ export const skriptaEkip = String.raw`
     document.getElementById("ek-sporocilo").textContent = "Dodanih " + n + " igralcev.";
   });
   document.getElementById("ek-predloga").addEventListener("click", function () {
-    if (d.igralci.length && !confirm("Zamenjam trenutni seznam (" + d.igralci.length + " igralcev) s praznimi mesti 3 + 28?")) return;
-    d.igralci = predloga(); shrani(); izrisiSeznam();
+    if (d.igralci.length && !confirm("Zamenjam trenutni seznam (" + d.igralci.length + " igralcev) z začetnim seznamom? Vnesene spremembe se izgubijo.")) return;
+    d.igralci = zacetni(); shrani(); izrisiSeznam();
   });
   document.getElementById("ek-vsi-prisotni").addEventListener("click", function () {
     d.igralci.forEach(function (x) { if (x.status === "odsoten") x.status = "ok"; }); shrani(); izrisiSeznam();

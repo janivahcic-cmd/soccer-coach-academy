@@ -24,7 +24,7 @@ export const BARVE_SKUPIN = [
 ];
 
 export const navodilaEkipe = [
-  "Začetek: na seznamu so prazna mesta (3 vratarji + 28 igralcev). Prepiši imena, izberi položaj in ekipo A, B ali C.",
+  "Začetek: seznam je že naložen (A ekipa, 18 igralcev). Za vsakega izberi položaj; ime popraviš s klikom nanj.",
   "Igralca lahko dodaš tudi posamezno ali prilepiš seznam (ena vrstica na igralca: Ime Priimek; položaj; ekipa A/B/C).",
   "Pred treningom označi odsotne in poškodovane – delitev v skupine upošteva samo prisotne.",
   "Delitev »mešano« sestavi uravnotežene skupine po položajih (vratarji najprej, nato branilci, vezni, napadalci) in meša ekipe A, B, C.",

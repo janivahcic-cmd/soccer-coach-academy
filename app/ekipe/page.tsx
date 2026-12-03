@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { IME_STRANI } from "@/lib/sistem";
@@ -8,6 +10,15 @@ import { skriptaEkip } from "./skripta";
 export const metadata: Metadata = {
   title: `Ekipe A, B, C – ${IME_STRANI}`,
 };
+
+/**
+ * Začetni seznam igralcev iz podatki/ekipe.json (datoteka je v .gitignore – imena
+ * mladoletnih igralcev ne gredo v javni repozitorij, samo v zasebni artifakt).
+ */
+function zacetniSeznam(): string {
+  const pot = join(process.cwd(), "podatki", "ekipe.json");
+  return existsSync(pot) ? JSON.stringify(JSON.parse(readFileSync(pot, "utf8"))) : '{"verzija":"","igralci":[]}';
+}
 
 const polje = "rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100";
 const gumb = "rounded-lg px-4 py-2 font-semibold";
@@ -24,6 +35,7 @@ export default function EkipePage() {
           id="ek-orodje"
           data-polozaji={JSON.stringify(POLOZAJI)}
           data-barve={JSON.stringify(BARVE_SKUPIN)}
+          data-zacetni={zacetniSeznam()}
         >
           <section className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-5">
             <h2 className="text-xl font-semibold">Dodaj igralce</h2>
@@ -67,7 +79,7 @@ export default function EkipePage() {
                 Vsi odsotni → prisotni (nov trening)
               </button>
               <button type="button" id="ek-predloga" className="text-sm text-slate-400 hover:underline">
-                Začni znova s praznimi mesti (3 vratarji + 28 igralcev)
+                Ponastavi na začetni seznam
               </button>
             </div>
             <p className="mt-2 text-sm text-slate-400">
