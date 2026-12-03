@@ -53,8 +53,8 @@ export default function PrioritetePage() {
                       <li key={k}>{k}</li>
                     ))}
                   </ul>
-                  <Link href="/vrednotenje" className="mt-2 inline-block text-sm text-blue-400 hover:underline">
-                    Obrazec za vrednotenje →
+                  <Link href="/tekme" className="mt-2 inline-block text-sm text-blue-400 hover:underline">
+                    Obrazec za tekmo →
                   </Link>
                 </div>
               </div>

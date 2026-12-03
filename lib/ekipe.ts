@@ -46,10 +46,10 @@ export const BARVE_SKUPIN = [
 
 export const navodilaEkipe = [
   "Seznam je že naložen (A, B, C). Za vsakega igralca izberi pozicijo v ekipi (in po želji 2. pozicijo); ime popraviš s klikom nanj.",
-  "Ocene na tekmi: dodaj tekmo (datum, nasprotnik, ekipa), nato vsakemu igralcu vpiši pozicijo, minute, oceno 1–10 in opombo. Povprečje se pokaže pri igralcu.",
+  "Ocene na tekmi vpisuješ na strani Tekme (skupaj s kazalniki prioritet). Povprečje se pokaže pri igralcu tukaj.",
   "Igralca lahko dodaš tudi posamezno ali prilepiš seznam (ena vrstica na igralca: Ime Priimek; položaj; ekipa A/B/C).",
   "Pred treningom označi odsotne in poškodovane – delitev v skupine upošteva samo prisotne.",
   "Delitev »mešano« sestavi uravnotežene skupine po položajih (vratarji najprej, nato branilci, vezni, napadalci) in meša ekipe A, B, C.",
   "Delitev »po ekipah« ohrani ekipe A, B, C – za tekmovalne igre med ekipami.",
-  "Podatki ostanejo samo v tej napravi in brskalniku. Z »Varnostna kopija« jih preneseš na drug telefon ali računalnik.",
+  "V artifaktu na claude.ai se podatki shranijo v tvojo zasebno shrambo (vidiš jih samo ti, enaki na telefonu in računalniku). Varnostno kopijo vseeno naredi po vsakem večjem vnosu.",
 ];

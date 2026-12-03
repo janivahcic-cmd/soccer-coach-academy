@@ -7,10 +7,8 @@ export const skriptaEkip = String.raw`
   var POL = JSON.parse(koren.dataset.polozaji);
   var BARVE = JSON.parse(koren.dataset.barve);
   var EKIPE = ["A", "B", "C"];
-  var KLJUC = "u15-ekipe-v1";
-  var trajno = true;
+  var S = window.U15Shramba;
   var d;
-  try { d = JSON.parse(localStorage.getItem(KLJUC) || "null"); } catch (e) { trajno = false; }
   function predloga() {
     // Prazna mesta: 3 vratarji + 28 igralcev; trener vpiše imena, ekipo in položaj.
     var ig = [];
@@ -24,22 +22,14 @@ export const skriptaEkip = String.raw`
     return Z.igralci.map(function (x) { return { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; });
   }
   function zacetni() { return Z.igralci.length ? izZacetnih() : predloga(); }
-  if (!d) d = { igralci: zacetni(), skupin: 3, nacin: "mesano", verzija: Z.verzija };
-  else if (Z.verzija && d.verzija !== Z.verzija) {
-    // Nov začetni seznam: odstrani nedotaknjena prazna mesta in dodaj manjkajoče igralce (obstoječih ne spreminja).
-    d.igralci = d.igralci.filter(function (x) { return !(/^(Igralec|Vratar) \d+$/.test(x.ime) && !x.ekipa); });
-    var imena = {}; d.igralci.forEach(function (x) { imena[x.ime.toLowerCase()] = 1; });
-    izZacetnih().forEach(function (x) { if (!imena[x.ime.toLowerCase()]) d.igralci.push(x); });
-    d.verzija = Z.verzija;
-  }
-  function shrani() { if (!trajno) return; try { localStorage.setItem(KLJUC, JSON.stringify(d)); } catch (e) { trajno = false; } }
+  function shrani() { S.nastavi("ekipe", d); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  var nid = S.nid;
   var redPol = {}, linija = {}; POL.forEach(function (p, i) { redPol[p.koda] = i; linija[p.koda] = p.linija; }); redPol[""] = POL.length;
   // Starejše splošne oznake (FB, W) ostanejo veljavne.
   redPol.FB = redPol.DB + 0.5; linija.FB = "FB"; redPol.W = redPol.DK + 0.5; linija.W = "W";
   function lin(x) { return linija[x.pol || ""] || ""; }
-  d.tekme = d.tekme || [];
+  function tekme() { var t = S.dobi("tekme"); return (t && t.seznam) || []; }
   function normPol(x) {
     x = String(x || "").trim().toUpperCase();
     var alias = { VRATAR: "GK", V: "GK", "1": "GK", GOLMAN: "GK", STOPER: "CB", BRANILEC: "CB", "4": "CB", "5": "CB", RB: "DB", "2": "DB", "3": "LB", BOK: "FB", "7": "DK", "11": "LK", KRILO: "W", LW: "LK", RW: "DK", NAPADALEC: "9", ST: "9", CF: "9", CM: "8", DM: "6", AM: "10" };
@@ -56,7 +46,7 @@ export const skriptaEkip = String.raw`
   };
   function povprecje(pid) {
     var o = [], m = 0;
-    d.tekme.forEach(function (t) { var z = t.ocene[pid]; if (!z) return; if (z.ocena) o.push(Number(z.ocena)); m += Number(z.min) || 0; });
+    tekme().forEach(function (t) { var z = (t.ocene || {})[pid]; if (!z) return; if (z.ocena) o.push(Number(z.ocena)); m += Number(z.min) || 0; });
     return { n: o.length, avg: o.length ? o.reduce(function (a, b) { return a + b; }, 0) / o.length : null, min: m, zadnja: o.length ? o[o.length - 1] : null };
   }
   function barvaOcene(x) { return x === null ? "text-slate-500" : x >= 8 ? "text-green-400" : x >= 7 ? "text-lime-300" : x >= 6 ? "text-amber-300" : "text-red-400"; }
@@ -175,7 +165,6 @@ export const skriptaEkip = String.raw`
     document.getElementById("ek-skupine").innerHTML = h || '<p class="text-sm text-slate-400">Ni prisotnih igralcev.</p>';
   }
   var selN = document.getElementById("ek-st-skupin"), selN2 = document.getElementById("ek-nacin");
-  selN.value = String(d.skupin); selN2.value = d.nacin;
   selN.addEventListener("change", function () { d.skupin = Number(selN.value); shrani(); });
   selN2.addEventListener("change", function () { d.nacin = selN2.value; shrani(); });
   document.getElementById("ek-razdeli").addEventListener("click", razdeli);
@@ -188,92 +177,31 @@ export const skriptaEkip = String.raw`
 
   // --- Varnostna kopija ---
   document.getElementById("ek-izvozi").addEventListener("click", function () {
-    var ta = document.getElementById("ek-kopija"); ta.hidden = false; ta.value = JSON.stringify(d); ta.select();
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(function () {});
-    document.getElementById("ek-sporocilo").textContent = "Kopija je v polju spodaj (in v odložišču). Shrani jo ali pošlji sebi.";
+    S.izvozi().then(function (o) {
+      var ta = document.getElementById("ek-kopija"); ta.hidden = false; ta.value = JSON.stringify(o); ta.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(function () {});
+      document.getElementById("ek-sporocilo").textContent = "Kopija (igralci + tekme) je v polju spodaj in v odložišču. Shrani jo ali pošlji sebi.";
+    });
   });
   document.getElementById("ek-obnovi").addEventListener("click", function () {
     var ta = document.getElementById("ek-kopija");
     if (ta.hidden || !ta.value.trim()) { ta.hidden = false; ta.value = ""; ta.focus(); document.getElementById("ek-sporocilo").textContent = "Prilepi kopijo v polje in znova pritisni »Obnovi«."; return; }
     try {
-      var n = JSON.parse(ta.value); if (!n || !Array.isArray(n.igralci)) throw 0;
-      if (!confirm("Zamenjam trenutni seznam (" + d.igralci.length + " igralcev) s kopijo (" + n.igralci.length + ")?")) return;
-      d = n; d.tekme = d.tekme || []; shrani(); izrisiSeznam(); izrisiTekme(); document.getElementById("ek-sporocilo").textContent = "Obnovljeno ✔";
+      var n = JSON.parse(ta.value), ek = n && (Array.isArray(n.igralci) ? n : n.ekipe);
+      if (!ek || !Array.isArray(ek.igralci)) throw 0;
+      if (Array.isArray(n.igralci) && n.tekme) n = { ekipe: n, tekme: { seznam: n.tekme.map(function (t) { t.v = t.v || {}; return t; }), izbrana: n.izbranaTekma || null } };
+      if (!confirm("Zamenjam trenutne podatke (" + d.igralci.length + " igralcev) s kopijo (" + ek.igralci.length + " igralcev)?")) return;
+      S.uvozi(n); d = S.dobi("ekipe"); izrisiSeznam(); document.getElementById("ek-sporocilo").textContent = "Obnovljeno ✔";
     } catch (e) { document.getElementById("ek-sporocilo").textContent = "Kopija ni veljavna."; }
   });
 
-  // --- Ocene na tekmi ---
-  var elTekma = document.getElementById("ek-tekma"), elVsi = document.getElementById("ek-ocene-vsi");
-  function izbrana() { return d.tekme.find(function (t) { return t.id === d.izbranaTekma; }) || null; }
-  function opisTekme(t) { return (t.datum || "?") + " · " + (t.ekipa ? t.ekipa + " ekipa" : "–") + " · " + (t.nasprotnik || "?") + (t.rezultat ? " " + t.rezultat : ""); }
-  function izrisiTekme() {
-    var sez = d.tekme.slice().sort(function (a, b) { return String(b.datum).localeCompare(String(a.datum)); });
-    elTekma.innerHTML = sez.length ? sez.map(function (t) { return '<option value="' + t.id + '"' + (t.id === d.izbranaTekma ? " selected" : "") + ">" + esc(opisTekme(t)) + "</option>"; }).join("") : '<option value="">– še ni tekem –</option>';
-    if (!izbrana() && sez.length) { d.izbranaTekma = sez[0].id; elTekma.value = d.izbranaTekma; }
-    izrisiOcene(); izrisiPregled();
-  }
-  function izrisiOcene() {
-    var t = izbrana(), el = document.getElementById("ek-ocene");
-    if (!t) { el.innerHTML = '<p class="text-sm text-slate-400">Dodaj tekmo zgoraj, nato oceni igralce.</p>'; return; }
-    var ig = d.igralci.filter(function (x) { return elVsi.checked || !t.ekipa || x.ekipa === t.ekipa || t.ocene[x.id]; }).sort(function (a, b) { return (a.ekipa || "Z").localeCompare(b.ekipa || "Z") || poPol(a, b); });
-    var ocOpt = function (v) { var o = '<option value="">–</option>'; for (var i = 10; i >= 1; i -= 0.5) o += '<option' + (Number(v) === i ? " selected" : "") + ">" + i + "</option>"; return o; };
-    var h = '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-xs text-slate-400"><tr><th class="py-2 pr-2">Igralec</th><th class="py-2 pr-2">Pozicija na tekmi</th><th class="py-2 pr-2">Minute</th><th class="py-2 pr-2">Ocena</th><th class="py-2">Opomba (1 dobra stvar + 1 izboljšava)</th></tr></thead><tbody>';
-    ig.forEach(function (x) {
-      var z = t.ocene[x.id] || {};
-      h += '<tr class="border-t border-slate-800" data-pid="' + x.id + '"><td class="py-1.5 pr-2 font-medium">' + esc(x.ime) + (x.ekipa !== t.ekipa ? ' <span class="text-xs text-slate-500">(' + (x.ekipa || "–") + ")</span>" : "") + "</td>" +
-        '<td class="py-1.5 pr-2"><select data-o="pol" class="' + inp + '">' + selPol(z.pol !== undefined ? z.pol : x.pol, "–") + "</select></td>" +
-        '<td class="py-1.5 pr-2"><input data-o="min" type="number" min="0" max="100" inputmode="numeric" value="' + esc(z.min || "") + '" class="' + inp + ' w-16"></td>' +
-        '<td class="py-1.5 pr-2"><select data-o="ocena" class="' + inp + " font-semibold " + barvaOcene(z.ocena ? Number(z.ocena) : null) + '">' + ocOpt(z.ocena) + "</select></td>" +
-        '<td class="py-1.5"><input data-o="opomba" value="' + esc(z.opomba || "") + '" class="' + inp + ' w-full min-w-[12rem]"></td></tr>';
-    });
-    h += "</tbody></table></div>";
-    var oc = Object.keys(t.ocene).map(function (k) { return Number(t.ocene[k].ocena); }).filter(Boolean);
-    h += '<p class="mt-2 text-sm text-slate-400">Ocenjenih: ' + oc.length + (oc.length ? " · povprečje ekipe " + (oc.reduce(function (a, b) { return a + b; }, 0) / oc.length).toFixed(1) : "") + "</p>";
-    el.innerHTML = h;
-  }
-  function izrisiPregled() {
-    var el = document.getElementById("ek-pregled");
-    if (!d.tekme.length) { el.innerHTML = ""; return; }
-    var vrst = d.igralci.map(function (x) { return { x: x, p: povprecje(x.id) }; }).filter(function (o) { return o.p.n || o.p.min; })
-      .sort(function (a, b) { return (a.x.ekipa || "Z").localeCompare(b.x.ekipa || "Z") || ((b.p.avg || 0) - (a.p.avg || 0)); });
-    var h = '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-xs text-slate-400"><tr><th class="py-2 pr-3">Igralec</th><th class="py-2 pr-3">Ekipa</th><th class="py-2 pr-3">Pozicija</th><th class="py-2 pr-3">Tekem z oceno</th><th class="py-2 pr-3">Minute skupaj</th><th class="py-2 pr-3">Ø ocena</th><th class="py-2">Zadnja</th></tr></thead><tbody>';
-    vrst.forEach(function (o) {
-      h += '<tr class="border-t border-slate-800"><td class="py-1.5 pr-3 font-medium">' + esc(o.x.ime) + '</td><td class="py-1.5 pr-3">' + (o.x.ekipa || "–") + '</td><td class="py-1.5 pr-3">' + esc(o.x.pol || "?") + (o.x.pol2 ? " / " + esc(o.x.pol2) : "") + '</td><td class="py-1.5 pr-3">' + o.p.n + '</td><td class="py-1.5 pr-3">' + o.p.min + '</td><td class="py-1.5 pr-3 font-semibold ' + barvaOcene(o.p.avg) + '">' + (o.p.avg === null ? "–" : o.p.avg.toFixed(1)) + '</td><td class="py-1.5 ' + barvaOcene(o.p.zadnja) + '">' + (o.p.zadnja === null ? "–" : o.p.zadnja) + "</td></tr>";
-    });
-    el.innerHTML = vrst.length ? h + "</tbody></table></div>" : '<p class="text-sm text-slate-400">Še ni ocen.</p>';
-  }
-  document.getElementById("ek-nova-tekma").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var f = ev.target;
-    if (!f.datum.value) { f.datum.focus(); return; }
-    var t = { id: nid(), datum: f.datum.value, nasprotnik: f.nasprotnik.value.trim(), ekipa: f.ekipa.value, rezultat: f.rezultat.value.trim(), ocene: {} };
-    d.tekme.push(t); d.izbranaTekma = t.id; f.reset(); shrani(); izrisiTekme();
-  });
-  elTekma.addEventListener("change", function () { d.izbranaTekma = elTekma.value; shrani(); izrisiOcene(); });
-  elVsi.addEventListener("change", izrisiOcene);
-  document.getElementById("ek-brisi-tekmo").addEventListener("click", function () {
-    var t = izbrana(); if (!t || !confirm("Izbrišem tekmo " + opisTekme(t) + " z vsemi ocenami?")) return;
-    d.tekme = d.tekme.filter(function (y) { return y !== t; }); d.izbranaTekma = null; shrani(); izrisiTekme(); izrisiSeznam();
-  });
-  document.getElementById("ek-ocene").addEventListener("change", function (ev) {
-    var tr = ev.target.closest("[data-pid]"), t = izbrana(); if (!tr || !t) return;
-    var z = t.ocene[tr.dataset.pid] || (t.ocene[tr.dataset.pid] = {});
-    z[ev.target.dataset.o] = ev.target.value.trim();
-    if (!z.ocena && !z.min && !z.opomba) delete t.ocene[tr.dataset.pid];
-    shrani();
-    if (ev.target.dataset.o === "ocena") izrisiOcene();
-    izrisiPregled(); izrisiSeznam();
-  });
-  document.getElementById("ek-kopiraj-ocene").addEventListener("click", function () {
-    var t = izbrana(); if (!t) return;
-    var vr = ["Ocene – " + opisTekme(t)];
-    d.igralci.forEach(function (x) { var z = t.ocene[x.id]; if (z) vr.push(x.ime + " | " + (z.pol || x.pol || "?") + " | " + (z.min || "?") + " min | ocena " + (z.ocena || "–") + (z.opomba ? " | " + z.opomba : "")); });
-    var ta = document.getElementById("ek-ocene-izpis"); ta.value = vr.join("\n"); ta.hidden = false;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(function () { ta.select(); }); else ta.select();
-  });
-  izrisiTekme();
 
-  if (!trajno) document.getElementById("ek-sporocilo").textContent = "Ta brskalnik ne dovoli shranjevanja – seznam se ob zaprtju strani izgubi. Uporabi varnostno kopijo.";
-  izrisiSeznam();
+  S.osvezi();
+  Promise.all([S.ekipe(Z), S.nalozi("tekme")]).then(function (r) {
+    d = r[0];
+    selN.value = String(d.skupin || 3); selN2.value = d.nacin || "mesano";
+    izrisiSeznam();
+    S.naSpremembo("tekme", izrisiSeznam);
+  });
 })();
 `;

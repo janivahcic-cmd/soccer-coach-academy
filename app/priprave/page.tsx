@@ -111,11 +111,11 @@ export default function PripravePage() {
             <span className="mt-1 block text-lg font-semibold">Kalkulator: osebne razdalje VIFT in ocena PHV →</span>
           </Link>
           <Link
-            href="/vrednotenje"
+            href="/tekme"
             className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
           >
             <span className="text-sm uppercase tracking-wide text-blue-300">Vsaka tekma zimske lige</span>
-            <span className="mt-1 block text-lg font-semibold">Vrednotenje tekme: kazalniki prioritet in trend →</span>
+            <span className="mt-1 block text-lg font-semibold">Tekma: kazalniki prioritet, ocene igralcev in trend →</span>
           </Link>
         </div>
 
