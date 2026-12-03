@@ -11,6 +11,7 @@
     "gen:odmor-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-odmor-pdf.mjs",
     "build:artifact": "STATIC_EXPORT=1 next build && node scripts/build-artifact.mjs",
     "gen:treningi-pdf": "node scripts/gen-treningi-pdf.mjs",
+    "gen:thumb": "node scripts/gen-thumb.mjs",
     "build:igralci": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-igralci.mjs"
   },
   "dependencies": {

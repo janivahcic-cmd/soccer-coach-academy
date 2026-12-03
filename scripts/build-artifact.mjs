@@ -77,6 +77,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>U-15 Jani Vahčič</title>
+<link rel="artifact-thumbnail" href="thumb.png">
 <style>
 /* VOICE: delovni priročnik trenerja – jasen, strokoven, brez okraskov.
    IDEA: trenerjeva mapa z zavihki (sistem, model igre, analiza, treningi, priprave).
