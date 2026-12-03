@@ -6,6 +6,7 @@ const povezave = [
   { href: "/game-model", naslov: "Game Model" },
   { href: "/analiza-tekme", naslov: "Analiza tekme" },
   { href: "/treningi", naslov: "Treningi" },
+  { href: "/priprave", naslov: "Priprave" },
 ];
 
 export default function Navbar() {
