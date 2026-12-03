@@ -5,9 +5,10 @@ import {
   CILJ_EKIPE,
   EKIPA,
   VERZIJA,
+  kontekst,
   masterPodrocja,
-  nacela,
   razvojniProces,
+  temeljnoNacelo,
 } from "@/lib/sistem";
 
 export const metadata: Metadata = {
@@ -28,12 +29,33 @@ export default function SistemPage() {
           razvojni proces.
         </p>
 
+        <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {kontekst.map((k) => (
+            <div key={k.oznaka} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3">
+              <dt className="text-xs uppercase tracking-wide text-slate-400">{k.oznaka}</dt>
+              <dd className="mt-1 font-medium">{k.vrednost}</dd>
+            </div>
+          ))}
+        </dl>
+
         <p className="mt-6 rounded-xl border border-blue-800 bg-blue-950/40 p-5 text-lg font-medium">
           🎯 {CILJ_EKIPE}
         </p>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Osrednji razvojni proces</h2>
+          <h2 className="text-2xl font-semibold">Temeljno načelo</h2>
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            {temeljnoNacelo.map((k, i) => (
+              <span key={k} className="flex items-center gap-2">
+                <span className="rounded-full border border-slate-600 px-3 py-1">{k}</span>
+                {i < temeljnoNacelo.length - 1 && <span className="text-blue-400">→</span>}
+              </span>
+            ))}
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Razvojni cikel</h2>
           <p className="mt-2 text-slate-400">
             Od razumevanja igre do izboljšanja igralca in ekipe.
           </p>
@@ -51,32 +73,14 @@ export default function SistemPage() {
             ))}
           </ol>
           <p className="mt-4 text-sm text-slate-400">
-            ↻ ADAPT zapre krog: ugotovitve se vrnejo v MASTER PROMPT {VERZIJA} in začne se
+            MASTER PROMPT {VERZIJA} ni predloga za mehansko kopiranje, ampak strokovni sistem
+            odločanja. ↻ ADAPT zapre krog: ugotovitve se vrnejo v MASTER PROMPT {VERZIJA} in začne se
             novo opazovanje.
           </p>
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Načela dela</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {nacela.map((n) => (
-              <article
-                key={n.id}
-                className="rounded-xl border border-slate-700 bg-slate-900 p-5"
-              >
-                <h3 className="font-semibold">{n.naslov}</h3>
-                <p className="mt-2 text-sm text-slate-400">{n.opis}</p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-4 text-sm text-slate-400">
-            MASTER PROMPT {VERZIJA} ni predloga za mehansko kopiranje, ampak strokovni sistem
-            odločanja – obseg analize, treninga in dokumentacije se prilagodi nalogi.
-          </p>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – področja</h2>
+          <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – 10 poglavij</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {masterPodrocja.map((p) => (
               <article

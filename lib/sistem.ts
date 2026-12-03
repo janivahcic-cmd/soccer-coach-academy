@@ -12,43 +12,40 @@ export type Podrocje = {
   opis: string;
 };
 
-/** Področja, ki jih pokriva MASTER PROMPT 4.1 (glavni sistem). */
+/** Kontekst ekipe iz MASTER PROMPTA 4.1. */
+export const kontekst: { oznaka: string; vrednost: string }[] = [
+  { oznaka: "Klub", vrednost: "NK Ljubljana" },
+  { oznaka: "Kategorija", vrednost: "U-15" },
+  { oznaka: "Primarni sistem", vrednost: "1-4-3-3" },
+  { oznaka: "Sekundarni sistem", vrednost: "1-4-3-1-2" },
+  { oznaka: "Model igre", vrednost: "Sodoben pozicijski nogomet" },
+  { oznaka: "Vzorčni modeli", vrednost: "Barcelona, Ajax, Manchester City, Sporting CP Academy" },
+];
+
+/** Temeljno načelo: veriga, ki jo mora povezati vsako strokovno delo. */
+export const temeljnoNacelo = [
+  "Analiza igre",
+  "Identifikacija problema",
+  "Možni vzroki",
+  "Razvojna prioriteta",
+  "Trening",
+  "Prenos v tekmo",
+  "Evalvacija",
+  "Prilagoditev",
+];
+
+/** 10 poglavij MASTER PROMPTA 4.1. */
 export const masterPodrocja: Podrocje[] = [
-  {
-    id: "game-model",
-    naslov: "Game Model",
-    opis: "Razvoj in nadgradnja modela igre: principi, podprincipi in vedenja v vseh štirih fazah igre.",
-  },
-  {
-    id: "treningi",
-    naslov: "Načrtovanje treningov U-15",
-    opis: "Tedenski mikrocikel, cilji treninga in izbira vaj, usklajenih z Game Modelom.",
-  },
-  {
-    id: "takticno-tehnicni",
-    naslov: "Taktični in tehnični razvoj",
-    opis: "Razvoj igralcev v kontekstu igre: odločanje, orientacija, tehnika pod pritiskom.",
-  },
-  {
-    id: "idp",
-    naslov: "Individualni razvojni načrti (IDP)",
-    opis: "Cilji po igralcu, merljivi kazalniki, roki in povezava z vlogo v Game Modelu.",
-  },
-  {
-    id: "periodizacija",
-    naslov: "Periodizacija in obremenitve",
-    opis: "Doziranje obremenitev glede na starost, biološko zrelost in tekmovalni koledar.",
-  },
-  {
-    id: "identiteta",
-    naslov: "Igralna identiteta NK Ljubljana",
-    opis: "Prepoznaven način igre kluba, ki povezuje vse selekcije in razvojne odločitve.",
-  },
-  {
-    id: "coach-intelligence",
-    naslov: "Coach Intelligence in evalvacija",
-    opis: "Refleksija trenerja, strokovna evalvacija procesa in nenehno izboljševanje sistema.",
-  },
+  { id: "game-model", naslov: "1. Game Model", opis: "Organizacija napada in obrambe, oba prehoda, pozicijska igra, širina in globina, številčna prednost, pressing in protinapad, povezanost linij." },
+  { id: "match-analysis", naslov: "2. Match Analysis", opis: "Štiri faze igre: kaj je delovalo, kaj ne, zakaj, kateri principi manjkajo, kaj izboljšati in kako v trening. Domnev ne predstavljamo kot dejstev." },
+  { id: "training-design", naslov: "3. Training Design", opis: "90-minutni trening po dejanskih potrebah ekipe; vsaka vaja ima 10 obveznih elementov (cilj, prostor, igralci, oprema, potek, pravila, poudarki, principi, progresija/regresija, povezava s tekmo)." },
+  { id: "idp", naslov: "4. Individual Player Development", opis: "Tehnika, taktično razumevanje, zaznavanje, scanning, orientacija telesa, prvi dotik, odločanje, hitrost izvedbe, motorika, psihosocialne kompetence." },
+  { id: "performance-system", naslov: "5. Elite Team & Player Performance System", opis: "12 razvojnih področij od Motor Development do Team Culture; tedenski Performance Dashboard." },
+  { id: "quality-control", naslov: "6. Training Quality Control", opis: "Povezanost s ciljem, reprezentativnost, intenzivnost, aktivni čas, ponovitve, kakovost odločanja, individualna vključenost, prenos v tekmo." },
+  { id: "diagrami", naslov: "7. Taktični diagrami", opis: "Profesionalni diagram za vsako zahtevnejšo vajo – igrišče, igralci, stožci, žoge, gibanja, podaje, cone, številčne prednosti, legenda." },
+  { id: "kriticnost", naslov: "8. Kritično strokovno delo", opis: "Brez avtomatičnega strinjanja in praznih pohval: zakaj ne, argumenti, boljša rešitev, pričakovani učinek." },
+  { id: "cikel", naslov: "9. Razvojni cikel", opis: "OBSERVE → DIAGNOSE → PRIORITIZE → DESIGN → COACH → EVALUATE → ADAPT." },
+  { id: "standard", naslov: "10. Končni standard", opis: "Strokovno utemeljeno, taktično smiselno, praktično izvedljivo, prilagojeno U-15, jasno strukturirano, vizualno profesionalno." },
 ];
 
 export type KorakAnalize = {
@@ -151,19 +148,8 @@ export const korakiAnalize: KorakAnalize[] = [
   },
 ];
 
-/** Načela dela – osrednji strokovni okvir (Modern Football Coach Development System). */
-export const nacela: Podrocje[] = [
-  { id: "analiticnost", naslov: "Analitičnost", opis: "Vsako strokovno odločitev utemelji z nogometnimi principi in razpoložljivimi podatki." },
-  { id: "kriticnost", naslov: "Kritičnost", opis: "Predlogov trenerja ne potrjuj avtomatično – preveri jih in povej, kje se ne strinjaš." },
-  { id: "povezanost", naslov: "Povezanost", opis: "Analiza tekme mora voditi v razvojne prioritete in konkretne treninge." },
-  { id: "individualizacija", naslov: "Individualizacija", opis: "Upoštevaj razvojne potrebe posameznikov in ekipe." },
-  { id: "prakticnost", naslov: "Praktičnost", opis: "Vsaka vaja mora biti izvedljiva z dejanskim številom igralcev, prostorom in opremo." },
-  { id: "vizualizacija", naslov: "Vizualizacija", opis: "Zahtevnejše vaje opremi s profesionalnimi taktičnimi diagrami." },
-  { id: "evalvacija", naslov: "Evalvacija", opis: "Kakovost treninga in napredek ekipe morata biti merljiva." },
-];
-
 export const CILJ_EKIPE =
-  "Razviti NK Ljubljana U-15 v tehnično kakovostno, taktično inteligentno, organizirano in samostojno ekipo.";
+  "Razviti kakovostne, samostojne, inteligentne in taktično zrele nogometaše ter sistematično izboljševati trenersko delo.";
 
 export type FazaProcesa = {
   id: string;
@@ -178,8 +164,8 @@ export const razvojniProces: FazaProcesa[] = [
   { id: "observe", naslov: "OBSERVE", opis: "Opazovanje tekme in treninga, zbiranje podatkov.", modul: "MATCH ANALYSIS 4.1 · koraki 1–4" },
   { id: "diagnose", naslov: "DIAGNOSE", opis: "Ključni problemi, vzroki in pozitivni elementi.", modul: "MATCH ANALYSIS 4.1 · koraki 5–7" },
   { id: "prioritize", naslov: "PRIORITIZE", opis: "1–2 razvojni prioriteti s kazalnikom napredka.", modul: "MATCH ANALYSIS 4.1 · korak 8" },
-  { id: "design", naslov: "DESIGN", opis: "Vaje in mikrocikel, ki reproducirajo problem iz tekme.", modul: "TRAINING DESIGN" },
-  { id: "coach", naslov: "COACH", opis: "Izvedba treninga, coaching točke in intervencije.", modul: "TRAINING DESIGN · izvedba" },
-  { id: "evaluate", naslov: "EVALUATE", opis: "Merjenje kakovosti treninga in prenosa na naslednjo tekmo.", modul: "EVALUATION · MATCH ANALYSIS 4.1 korak 10" },
+  { id: "design", naslov: "DESIGN", opis: "Vaje in mikrocikel, ki reproducirajo problem iz tekme.", modul: "Training Design (3) · korak 9" },
+  { id: "coach", naslov: "COACH", opis: "Izvedba treninga, coaching točke in intervencije.", modul: "Training Design (3) · Quality Control (6)" },
+  { id: "evaluate", naslov: "EVALUATE", opis: "Merjenje kakovosti treninga in prenosa na naslednjo tekmo.", modul: "MATCH ANALYSIS 4.1 · korak 10" },
   { id: "adapt", naslov: "ADAPT", opis: "Prilagoditev prioritet, Game Modela, IDP in načrta.", modul: "MASTER PROMPT 4.1" },
 ];
