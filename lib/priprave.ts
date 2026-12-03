@@ -17,7 +17,7 @@ export const predpostavke = [
   "4 treningi na teden (90, 75 in 60 min). Dnevi in igrišča so odvisni od urnika – vsebino razporedi po pravilih spodaj.",
   "Skoraj brez rekvizitov: stožci, žoge, majice, telefon. Moč z lastno težo in v paru; testi s telefonom.",
   "Prostori: VU (veliko UT), VU1/2, MU (malo UT), ODBOJ (zelo malo UT), tekaška steza Trikotnik.",
-  "Igralcev 27–28 + 3 vratarji – na tekmah zimske lige vsak igralec dobi minute.",
+  "Igralcev 36 + 3 vratarji (A, B, C trenirajo skupaj) – na tekmah zimske lige vsak igralec dobi minute.",
 ];
 
 // --- Zimski odmor -----------------------------------------------------------

@@ -73,7 +73,7 @@ export type Trening = {
 // --- Diagrami -------------------------------------------------------------
 
 const diagramRondo: Diagram = {
-  naslov: "Rondo 5v2 – ena od 4 mrež (12 × 12 m)",
+  naslov: "Rondo 5v2 – ena od 5 mrež (12 × 12 m)",
   sirina: 12,
   visina: 12,
   stozci: [
@@ -252,7 +252,7 @@ const diagramIntervali: Diagram = {
 };
 
 const diagramSSG3v3: Diagram = {
-  naslov: "3v3 + 1 joker z vodenjem čez črto – eno od 4 igrišč (22 × 16 m)",
+  naslov: "3v3 + 1 joker z vodenjem čez črto – eno od 5 igrišč (22 × 16 m)",
   sirina: 22,
   visina: 16,
   cone: [
@@ -313,7 +313,7 @@ const diagramTesti: Diagram = {
   legenda: [
     "Rumena cona: šprint 30 m + 5 m za ustavljanje. T na cilju šprinta snema s telefonom v počasnem posnetku (pravokotno na ciljno črto)",
     "T pri CMJ snema skok z aplikacijo; roke na bokih ali z nihanjem – vedno enako kot v T8",
-    "3 skupine po ~10, menjava postaj vsakih 7 min; nihče ne čaka pri miru",
+    "3 skupine po 12, menjava postaj vsakih 7 min; nihče ne čaka pri miru",
   ],
 };
 
@@ -618,7 +618,7 @@ function ohlajanje(st: number, zacetek: string, vprasanji: [string, string], pov
 
 const DEC_PREDPOSTAVKE = [
   "Datum, ura in igrišče so predpostavka (ritem kot 4. 12.: torek, četrtek, petek 18:00–19:00, VU 1/2). Prilagodi dejanskemu urniku – vsebina ostane enaka.",
-  "27–28 igralcev + 3 vratarji, 2 trenerja + trener vratarjev; oprema kot 4. 12. (30 žog, ~40 stožcev, majice v 3 barvah).",
+  "36 igralcev + 3 vratarji (A, B, C trenirajo skupaj), 3 trenerji + trener vratarjev; oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10).",
   "Če je tekma naslednji dan (MD-1): glavno igro skrajšaj za tretjino, brez dolgih šprintov.",
 ];
 
@@ -639,7 +639,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Racionalnost igre v posesti: povratna podaja, dvojna podaja, tretji igralec, širina in globina",
     ciljTreninga:
@@ -647,8 +647,8 @@ export const treningi: Trening[] = [
     predpostavke: [
       "Trajanje 60 min (standard je 90) – manj vaj, brez ločenega tehničnega bloka.",
       "Polovica igrišča ≈ 52 × 68 m, umetna trava; 1 fiksni velik gol + 1 prenosni velik gol na sredinski črti.",
-      "Trenerji: 2 trenerja + trener vratarjev (če ga ni, vratarji sledijo glavnemu delu kot jokerji).",
-      "Oprema: 30 žog, ~40 stožcev, majice v 3 barvah (po 10).",
+      "Trenerji: 3 trenerji (en na igrišče) + trener vratarjev. Če je trenerjev manj, tretje igrišče vodi kapetan ekipe po jasnih pravilih, trener kroži.",
+      "Oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10).",
       "Tekma ta vikend ni znana: obremenitev je zmerna. Če je tekma v soboto (MD-1), igro (vaja 4) skrajšaj na 2 × 4 min in brez sprinterskih tekov.",
     ],
     posebnosti: [
@@ -665,8 +665,8 @@ export const treningi: Trening[] = [
         zacetek: "18:00",
         konec: "18:08",
         cilj: "Dvig telesne temperature v mrazu in priprava sprejema/podaje z odprtim telesom.",
-        prostor: "Polovica igrišča, prosto gibanje v parih (14 parov).",
-        igralci: "28 igralcev v parih; vratarji s trenerjem vratarjev.",
+        prostor: "Polovica igrišča, prosto gibanje v parih (18 parov).",
+        igralci: "36 igralcev v parih (18 parov); vratarji s trenerjem vratarjev.",
         oprema: ["14 žog"],
         potek: [
           "2 min: lahek tek s podajami v paru (razdalja 8–10 m), vmes mobilnost bokov in gležnjev v gibanju.",
@@ -690,8 +690,8 @@ export const treningi: Trening[] = [
         zacetek: "18:08",
         konec: "18:18",
         cilj: "Hitra cirkulacija žoge in iskanje podaje med branilcema namesto duela.",
-        prostor: "4 mreže 12 × 12 m.",
-        igralci: "4 skupine po 7 (5v2). Pri 27 igralcih ena skupina 4v2.",
+        prostor: "5 mrež 12 × 12 m.",
+        igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
         oprema: ["16 stožcev", "8 žog (rezervne ob mrežah)", "Majice za branilce"],
         potek: [
           "5 napadalcev na robu, 2 branilca v sredini.",
@@ -720,9 +720,9 @@ export const treningi: Trening[] = [
         zacetek: "18:20",
         konec: "18:35",
         cilj: "Preigrati pritisk s povratno podajo in tretjim igralcem ter izkoristiti širino in globino.",
-        prostor: "2 igrišči 32 × 30 m vzporedno; srednja cona 10 m označena.",
+        prostor: "3 igrišča 32 × 30 m vzporedno (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m); srednja cona 10 m označena.",
         igralci:
-          "Na vsakem igrišču 6v6 + 2 stranska jokerja (širina) + 2 globinska jokerja. Globinski jokerji: 3 vratarji + 1 igralec (rotira).",
+          "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
         oprema: ["16 stožcev", "12 žog", "Majice v 2 barvah", "Majice za jokerje"],
         potek: [
           "Ekipa v posesti igra od enega globinskega jokerja do drugega.",
@@ -760,7 +760,7 @@ export const treningi: Trening[] = [
         konec: "18:53",
         cilj: "Prenos kombinacij (povratna, dvojna podaja, tretji igralec) v igro z jasno strukturo 1-4-3-3.",
         prostor: "Igralno polje 52 × 44 m z velikima goloma; ob strani cona 16 × 11 m za rondo čakajoče ekipe.",
-        igralci: "3 ekipe po 9–10 + vratar. 2 ekipi igrata, tretja igra rondo ob strani. Ekipa z 9 igra 1-4-3-3 brez 9.",
+        igralci: "3 ekipe po 12 + vratar. 2 ekipi igrata (10 + vratar na igrišču, 2 menjavi rotirata vsake 3 min), tretja ob strani igra 2 ronda 4v2.",
         oprema: ["2 velika gola (1 prenosni)", "Majice v 3 barvah", "10 žog za goloma", "4 stožci za cono ronda"],
         potek: [
           "4 tekme po 3,5 min, vmes 30 s za menjavo ekip.",
@@ -837,7 +837,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno (predvidoma)",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Povratna podaja: privabi in preigraj",
     ciljTreninga:
@@ -851,8 +851,8 @@ export const treningi: Trening[] = [
         zacetek: "18:00",
         konec: "18:12",
         cilj: "Ogrevanje z žogo in avtomatizacija povratne podaje v tek soigralca (tehnika – prioriteta 3).",
-        prostor: "4 kvadrati 16 × 16 m.",
-        igralci: "4 skupine po 7 (4 na stožcih, 1 pasivni branilec, 2 v vrsti za rotacijo).",
+        prostor: "6 kvadratov 16 × 16 m.",
+        igralci: "6 skupin po 6 (4 na stožcih, 1 pasivni branilec, 1 v vrsti) – 6 postaj namesto 4.",
         oprema: ["16 stožcev", "8 žog"],
         potek: [
           "3 min: lahek tek, mobilnost bokov in gležnjev v kvadratu, podaje v gibanju.",
@@ -877,8 +877,8 @@ export const treningi: Trening[] = [
         zacetek: "18:13",
         konec: "18:30",
         cilj: "Preigrati pritisk s povratno podajo na obrnjenega igralca in nato naprej.",
-        prostor: "2 igrišči 32 × 30 m vzporedno; srednja cona 10 m.",
-        igralci: "Na vsakem igrišču 6v6 + 2 stranska + 2 globinska jokerja (vratarji in 1 igralec rotira).",
+        prostor: "3 igrišča 32 × 30 m vzporedno (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m); srednja cona 10 m.",
+        igralci: "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
         oprema: ["16 stožcev", "12 žog", "Majice v 2 barvah", "Majice za jokerje"],
         potek: [
           "Ekipa v posesti igra od globinskega jokerja do drugega; ob izgubi takoj napad v isto smer.",
@@ -907,7 +907,7 @@ export const treningi: Trening[] = [
         konec: "18:54",
         cilj: "Prenos povratne podaje v gradnjo igre od vratarja proti organiziranemu pritisku.",
         prostor: "Igralno polje 52 × 44 m z velikima goloma; ob strani cona 16 × 11 m za rondo čakajoče ekipe.",
-        igralci: "3 ekipe po 9–10 + vratar. 2 ekipi igrata, tretja igra rondo ob strani.",
+        igralci: "3 ekipe po 12 + vratar. 2 ekipi igrata (10 + vratar na igrišču, 2 menjavi rotirata vsake 3 min), tretja ob strani igra 2 ronda 4v2.",
         oprema: ["2 velika gola (1 prenosni)", "Majice v 3 barvah", "10 žog za goloma", "4 stožci"],
         potek: [
           "5 tekem po 3,5 min, vmes 30 s za menjavo; zmagovalec ostane.",
@@ -957,7 +957,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno (predvidoma)",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Dvojna podaja (stena) in 2v1",
     ciljTreninga:
@@ -972,7 +972,7 @@ export const treningi: Trening[] = [
         konec: "18:10",
         cilj: "Ogrevanje in tehnika dvojne podaje: teža podaje, tek po podaji.",
         prostor: "Polovica igrišča, prosto gibanje.",
-        igralci: "9 trojk (1 trojka + vratarji s trenerjem vratarjev).",
+        igralci: "12 trojk; vratarji s trenerjem vratarjev.",
         oprema: ["9 žog"],
         potek: [
           "3 min: tek s podajami v trojki, mobilnost.",
@@ -995,8 +995,8 @@ export const treningi: Trening[] = [
         zacetek: "18:11",
         konec: "18:28",
         cilj: "Odločanje v številčni premoči: dvojna podaja ali vodenje mimo branilca.",
-        prostor: "4 kanali 24 × 14 m s končno cono 3 m.",
-        igralci: "4 skupine po 7: napadalci v vrsti na eni strani, branilci na drugi.",
+        prostor: "6 kanalov 24 × 14 m s končno cono 3 m.",
+        igralci: "6 skupin po 6 (6 postaj): napadalci v vrsti na eni strani, branilci na drugi.",
         oprema: ["24 stožcev", "16 žog", "Majice za branilce"],
         potek: [
           "6 min: 2v1 po diagramu; branilec začne na sredini.",
@@ -1026,8 +1026,8 @@ export const treningi: Trening[] = [
         zacetek: "18:30",
         konec: "18:54",
         cilj: "Prenos dvojne podaje v igro z več možnostmi in prehodi.",
-        prostor: "2 igrišči 45 × 35 m s končnima conama 5 m.",
-        igralci: "4 ekipe po 7 (vratarji kot globinski jokerji v končnih conah ali s trenerjem vratarjev).",
+        prostor: "3 igrišča 45 × 35 m (cela VU; na VU 1/2: 3 × 40 × 22 m) s končnima conama 5 m.",
+        igralci: "6 ekip po 6 na 3 igriščih (vratarji kot globinski jokerji v končnih conah ali s trenerjem vratarjev).",
         oprema: ["16 stožcev", "12 žog", "Majice v 4 barvah"],
         potek: ["4 serije po 4 min, 1,5 min aktivni odmor.", "Po 2 serijah menjava nasprotnika."],
         pravila: [
@@ -1074,7 +1074,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno (predvidoma)",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Tretji igralec: gradnja do igralca med linijami",
     ciljTreninga:
@@ -1088,8 +1088,8 @@ export const treningi: Trening[] = [
         zacetek: "18:00",
         konec: "18:12",
         cilj: "Ogrevanje in tehnika: navpična podaja, povratna podaja, podaja v tek tretjega igralca.",
-        prostor: "4 sektorji 20 × 20 m.",
-        igralci: "4 skupine po 7 (4 postaje + pasivni branilec + 2 v vrsti).",
+        prostor: "6 sektorjev 20 × 20 m.",
+        igralci: "6 skupin po 6 (6 postaj: 4 na postajah + pasivni branilec + 1 v vrsti).",
         oprema: ["16 stožcev", "8 žog"],
         potek: [
           "3 min: lahek tek, mobilnost in kratke podaje.",
@@ -1113,8 +1113,8 @@ export const treningi: Trening[] = [
         zacetek: "18:13",
         konec: "18:23",
         cilj: "Prepoznati prostega igralca, ki ni neposredno dosegljiv (N6).",
-        prostor: "4 mreže 12 × 12 m.",
-        igralci: "4 skupine po 7 (5v2).",
+        prostor: "5 mrež 12 × 12 m.",
+        igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
         oprema: ["16 stožcev", "8 žog", "Majice za branilce"],
         potek: ["Serije po 2 min, po vsaki menjava branilcev."],
         pravila: [
@@ -1136,7 +1136,7 @@ export const treningi: Trening[] = [
         konec: "18:47",
         cilj: "Gradnja 1-4-3 proti pritisku 6 igralcev do igralca med linijami prek tretjega igralca.",
         prostor: "Polovica VU; ciljna cona 6 m pri sredinski črti.",
-        igralci: "Modri: vratar + 4 branilci + 6 + 2 × 8; rdeči: 6 pritiska; joker 9 v ciljni coni. Rotacija ekip po 4 min (3 ekipe).",
+        igralci: "3 ekipe po 12. Modri: vratar + 4 branilci + 6 + 2 × 8; rdeči: 6 pritiska; joker 9 v ciljni coni. Rotacija ekip po 4 min; čakajoča ekipa igra 2 ronda 4v2 ob strani.",
         oprema: ["1 velik gol", "8 stožcev", "15 žog pri vratarju", "Majice v 3 barvah"],
         potek: [
           "Vsaka akcija od vratarja; 5 serij po 4 min, vmes 30 s.",
@@ -1165,7 +1165,7 @@ export const treningi: Trening[] = [
         konec: "18:55",
         cilj: "Igra brez prekinitev – prenos vsebin brez trenerjevih ustavljanj.",
         prostor: "52 × 44 m z velikima goloma.",
-        igralci: "3 ekipe – 2 igrata, tretja rondo; 2 × 3 min.",
+        igralci: "3 ekipe po 12 – 2 igrata, tretja 2 ronda 4v2; 2 × 3 min.",
         oprema: ["2 velika gola", "Majice v 3 barvah"],
         potek: ["2 × 3 min, menjava ekipe vmes."],
         pravila: ["Brez omejitev. Trener ne ustavlja igre."],
@@ -1202,7 +1202,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno (predvidoma)",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Širina in globina: 5 kanalov in menjava strani",
     ciljTreninga:
@@ -1217,7 +1217,7 @@ export const treningi: Trening[] = [
         konec: "18:10",
         cilj: "Ogrevanje in tehnika dolge podaje po tleh (25–30 m) in sprejem v gibanju (prioriteta 3).",
         prostor: "Širina polovice igrišča.",
-        igralci: "14 parov; vratarji s trenerjem vratarjev.",
+        igralci: "18 parov; vratarji s trenerjem vratarjev.",
         oprema: ["14 žog"],
         potek: [
           "3 min: tek, mobilnost, kratke podaje (10 m).",
@@ -1236,8 +1236,8 @@ export const treningi: Trening[] = [
         zacetek: "18:11",
         konec: "18:27",
         cilj: "Igrati na eni strani, privabiti nasprotnika in preigrati na drugo stran.",
-        prostor: "2 igrišči 32 × 30 m.",
-        igralci: "Na vsakem igrišču 6v6 + 4 jokerji.",
+        prostor: "3 igrišča 32 × 30 m (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m).",
+        igralci: "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
         oprema: ["16 stožcev", "12 žog", "Majice"],
         potek: ["3 serije po 4 min, 1 min aktivni odmor."],
         pravila: [
@@ -1262,7 +1262,7 @@ export const treningi: Trening[] = [
         konec: "18:54",
         cilj: "Zasedenost 5 kanalov v posesti in izkoriščanje širine za napad.",
         prostor: "60 × 44 m (VU 1/2) z velikima goloma; 5 kanalov označenih s stožci na stranskih črtah.",
-        igralci: "3 ekipe po 9 + vratar; 2 igrata, tretja rondo ob strani.",
+        igralci: "3 ekipe po 12 + vratar. 2 ekipi igrata (10 + vratar na igrišču, 2 menjavi rotirata vsake 3 min), tretja ob strani igra 2 ronda 4v2.",
         oprema: ["2 velika gola", "10 stožcev za kanale", "Majice v 3 barvah", "10 žog"],
         potek: ["5 tekem po 4 min, menjava 30 s; zmagovalec ostane."],
         pravila: [
@@ -1307,7 +1307,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno (predvidoma)",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Kontrolni trening: vse 4 vsebine v igri + merjenje napredka",
     ciljTreninga:
@@ -1325,8 +1325,8 @@ export const treningi: Trening[] = [
         zacetek: "18:00",
         konec: "18:14",
         cilj: "Ogrevanje in tekmovalnost; pregled tehnike pod pritiskom.",
-        prostor: "4 mreže 12 × 12 m.",
-        igralci: "4 skupine po 7.",
+        prostor: "5 mrež 12 × 12 m.",
+        igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
         oprema: ["16 stožcev", "8 žog", "Majice"],
         potek: ["4 min ogrevanje v mrežah (podaje, mobilnost).", "5 serij po 2 min: vsaka skupina šteje točke (razcepne podaje + 10 podaj)."],
         pravila: ["2 dotika.", "Zmagovalna skupina izbere glasbo v garderobi 😉"],
@@ -1343,8 +1343,8 @@ export const treningi: Trening[] = [
         zacetek: "18:15",
         konec: "18:30",
         cilj: "Kombinacije v igri z več možnostmi.",
-        prostor: "2 igrišči 45 × 35 m s končnima conama.",
-        igralci: "4 ekipe po 7.",
+        prostor: "3 igrišča 45 × 35 m (cela VU; na VU 1/2: 3 × 40 × 22 m) s končnima conama.",
+        igralci: "6 ekip po 6 na 3 igriščih.",
         oprema: ["16 stožcev", "12 žog", "Majice v 4 barvah"],
         potek: ["3 serije po 4 min, 1 min odmor."],
         pravila: ["Točka za vtek v cono; dvojna točka po dvojni podaji ali tretjem igralcu.", "3 dotiki."],
@@ -1362,7 +1362,7 @@ export const treningi: Trening[] = [
         konec: "18:54",
         cilj: "Igra brez navodil; merjenje kazalnikov prioritete 1.",
         prostor: "52 × 44 m z velikima goloma.",
-        igralci: "3 ekipe po 9–10 + vratar.",
+        igralci: "3 ekipe po 12 + vratar (2 menjavi na ekipo rotirata vsake 3 min).",
         oprema: ["2 velika gola", "Majice v 3 barvah", "Obrazec za štetje ali telefon"],
         potek: [
           "Vsaka ekipa odigra 2 tekmi po 5 min (3 tekme + 30 s menjave), čakajoča ekipa rondo.",
@@ -1402,7 +1402,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU, 1/2 igrišča",
     vreme: "Hladno (predvidoma)",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 3,
     tema: "Zaključni trening pred odmorom: tehnični izzivi in turnir",
     ciljTreninga:
@@ -1419,8 +1419,8 @@ export const treningi: Trening[] = [
         zacetek: "18:00",
         konec: "18:22",
         cilj: "Tehnična kakovost (prioriteta 3) v tekmovalni obliki.",
-        prostor: "4 postaje na polovici igrišča.",
-        igralci: "4 skupine po 7; rotacija vsakih 5 min.",
+        prostor: "6 postaj na polovici igrišča.",
+        igralci: "6 skupin po 6; rotacija vsakih 5 min (6 postaj).",
         oprema: ["Stožci", "Žoge", "2 mala gola ali stožca kot vrata"],
         potek: [
           "Postaja 1 – žongliranje: največ dotikov v 45 s (izmenično nogi).",
@@ -1442,7 +1442,7 @@ export const treningi: Trening[] = [
         konec: "18:52",
         cilj: "Igra z veseljem; igralci sami izberejo pravilo iz vsebin, ki smo jih trenirali.",
         prostor: "52 × 44 m z velikima goloma.",
-        igralci: "3 ekipe po 9–10 + vratar.",
+        igralci: "3 ekipe po 12 + vratar (2 menjavi na ekipo rotirata vsake 3 min).",
         oprema: ["2 velika gola", "Majice v 3 barvah"],
         potek: [
           "Pred vsako tekmo kapetan ekipe izbere eno pravilo: dvojna točka za dvojno podajo / za tretjega igralca / za gol po menjavi strani / max 3 dotiki.",
@@ -1482,7 +1482,7 @@ export const treningi: Trening[] = [
     trajanje: 90,
     lokacija: "VU",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Začetek priprav: meritve, standardizirano ogrevanje, 30-15 IFT, rondo",
     ciljTreninga:
@@ -1507,7 +1507,7 @@ export const treningi: Trening[] = [
         konec: "20'",
         cilj: "Izmeriti telesno višino, sedno višino in maso (ocena biološke zrelosti) brez stanja na mrazu.",
         prostor: "Ob igrišču (meritve) in tretjina VU (aktivacija).",
-        igralci: "3 skupine po ~10; vratarji s trenerjem vratarjev.",
+        igralci: "3 skupine po 12; vratarji s trenerjem vratarjev.",
         oprema: ["Tehtnica", "Merilni trak / višinomer", "Klop znane višine", "Seznam igralcev", "10 žog"],
         potek: [
           "Postaja 1 (trener 1): telesna in sedna višina.",
@@ -1550,7 +1550,7 @@ export const treningi: Trening[] = [
         konec: "57'",
         cilj: "Izmeriti VIFT – osnova za individualne razdalje pri intervalnem teku (T1-2, T2).",
         prostor: "2 vzporedni progi po 40 m na VU (glej diagram).",
-        igralci: "Proga A in B, vsaka 13–14 igralcev; na vsaki progi en trener beleži.",
+        igralci: "Proge A, B in C, vsaka 12 igralcev; na vsaki progi en trener beleži (potrebni 3 merilci).",
         oprema: ["Telefon + zvočnik", "~30 stožcev", "Merilni trak", "Seznam igralcev in pisalo"],
         potek: [
           "Igralci tečejo po zvočnih signalih: 30 s teka v ritmu signalov, 15 s pasivnega odmora (hoja do najbližje črte).",
@@ -1575,8 +1575,8 @@ export const treningi: Trening[] = [
         zacetek: "60'",
         konec: "78'",
         cilj: "Ponovni stik z žogo po testu, nizka intenzivnost, veliko dotikov.",
-        prostor: "4 mreže 12 × 12 m (kot 4. 12.).",
-        igralci: "4 skupine po 7 (5v2) + vratarji vključeni kot napadalci.",
+        prostor: "5 mrež 12 × 12 m (kot 4. 12.).",
+        igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo. Vratarji vključeni kot napadalci.",
         oprema: ["16 stožcev", "8 žog", "Majice"],
         potek: ["Serije po 2 min z menjavo branilcev, skupaj ~16 min."],
         pravila: ["2 dotika.", "Razcepna podaja = točka."],
@@ -1634,7 +1634,7 @@ export const treningi: Trening[] = [
     trajanje: 90,
     lokacija: "VU",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Vzdržljivost: intervalni tek po VIFT in igra v posesti (prioriteta 1)",
     ciljTreninga:
@@ -1654,8 +1654,8 @@ export const treningi: Trening[] = [
         zacetek: "0'",
         konec: "15'",
         cilj: "Ogrevanje s tehniko podaje in sprejema v vzorcu tretjega igralca.",
-        prostor: "4 trikotniki 12 m na polovici VU.",
-        igralci: "4 skupine po 7.",
+        prostor: "6 trikotnikov 12 m na polovici VU.",
+        igralci: "6 skupin po 6 (2 postaji več, enake mere).",
         oprema: ["12 stožcev", "8 žog"],
         potek: [
           "FIFA 11+ 1. del (6 min).",
@@ -1696,8 +1696,8 @@ export const treningi: Trening[] = [
         zacetek: "35'",
         konec: "55'",
         cilj: "Nadaljevati prioriteto 1: preigrati pritisk s povratno podajo in tretjim igralcem.",
-        prostor: "2 igrišči 32 × 30 m (kot 4. 12.).",
-        igralci: "Na vsakem igrišču 6v6 + 2 stranska + 2 globinska jokerja (vratarji kot globinski jokerji).",
+        prostor: "3 igrišča 32 × 30 m (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m) (kot 4. 12.).",
+        igralci: "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
         oprema: ["16 stožcev", "12 žog", "Majice v 2 barvah + jokerji"],
         potek: ["3 serije po 5 min, 1,5 min aktivnega odmora, menjava jokerjev."],
         pravila: [
@@ -1722,7 +1722,7 @@ export const treningi: Trening[] = [
         konec: "82'",
         cilj: "Prenos kombinacij v igro 1-4-3-3 ob zmerni obremenitvi.",
         prostor: "52 × 44 m z velikima goloma; rondo čakajoče ekipe ob strani.",
-        igralci: "3 ekipe po 9–10 + vratar.",
+        igralci: "3 ekipe po 12 + vratar (2 menjavi na ekipo rotirata vsake 3 min).",
         oprema: ["2 velika gola (1 prenosni)", "Majice v 3 barvah", "Žoge za goloma"],
         potek: ["6 tekem po 3,5 min, zmagovalec ostane; čakajoča ekipa rondo 6v3."],
         pravila: ["Gol po tretjem igralcu ali dvojni podaji = 2 točki.", "Začetek akcije pri vratarju."],
@@ -1775,7 +1775,7 @@ export const treningi: Trening[] = [
     trajanje: 75,
     lokacija: "VU1/2",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Testi CMJ in šprint 30 m, osnovni program moči, igra 3v3 + 1",
     ciljTreninga:
@@ -1813,7 +1813,7 @@ export const treningi: Trening[] = [
         konec: "38'",
         cilj: "Izhodiščne vrednosti hitrosti in eksplozivne moči.",
         prostor: "VU1/2: proga 35 m, prostor za CMJ, trikotniki za podaje (glej diagram).",
-        igralci: "3 skupine po ~10, menjava vsakih 7 min.",
+        igralci: "3 skupine po 12, menjava vsakih 7 min.",
         oprema: ["2 telefona", "6 stožcev", "10 žog", "Seznam igralcev"],
         potek: [
           "Šprint: 2 poskusa, start iz mirovanja 0,5 m za črto, vmes 2 min odmora (aktivna postaja).",
@@ -1835,7 +1835,7 @@ export const treningi: Trening[] = [
         konec: "55'",
         cilj: "Naučiti tehniko vaj moči in preventivnih vaj, ki jih bomo stopnjevali do T5.",
         prostor: "Polovica VU1/2, pari.",
-        igralci: "14 parov.",
+        igralci: "18 parov.",
         oprema: ["—"],
         potek: [
           "2 kroga: počep 8, razkoračni počep 8/nogo, dvig medenice 10, sklece 8, opora 30 s.",
@@ -1859,8 +1859,8 @@ export const treningi: Trening[] = [
         zacetek: "55'",
         konec: "70'",
         cilj: "Kratka visoko intenzivna igra: pospeševanja, zaviranja, dueli, hitri prehodi.",
-        prostor: "4 igrišča 22 × 16 m s končnima conama 2,5 m.",
-        igralci: "4 × (3v3 + 1 joker) = 28 igralcev.",
+        prostor: "5 igrišč 22 × 16 m s končnima conama 2,5 m.",
+        igralci: "5 × (3v3 + 1 joker) = 35 igralcev; 36. igralec je drugi joker na enem igrišču (rotacija).",
         oprema: ["32 stožcev", "12 žog", "Majice"],
         potek: ["3 serije × 2 min, odmor 2 min; po vsaki seriji drug joker."],
         pravila: ["Točka: vodenje žoge v nasprotnikovo končno cono.", "Joker igra z ekipo v posesti, 2 dotika."],
@@ -1917,7 +1917,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "MU ali ODBOJ",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Aktivacija pred tekmo, osnovna organizacija standardnih situacij, plan minut",
     ciljTreninga: "Svežina za tekmo 16. 1., jasna organizacija ekipe in razdelitev minut (največ 45 min na igralca).",
@@ -1935,8 +1935,8 @@ export const treningi: Trening[] = [
         zacetek: "0'",
         konec: "18'",
         cilj: "Aktivacija in hitrost reakcije.",
-        prostor: "4 mreže 12 × 12 m.",
-        igralci: "4 skupine po 7.",
+        prostor: "5 mrež 12 × 12 m.",
+        igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
         oprema: ["16 stožcev", "8 žog"],
         potek: [
           "FIFA 11+ 1. del skrajšano (5 min).",
@@ -2037,7 +2037,7 @@ export const treningi: Trening[] = [
     trajanje: 75,
     lokacija: "MU ali VU1/2",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Moč in napetost: sprejem pod pritiskom, program moči (stopnja 2), 3v3 + 1",
     ciljTreninga:
@@ -2102,7 +2102,7 @@ export const treningi: Trening[] = [
         konec: "45'",
         cilj: "Stopnjevati obseg moči in pliometrije iz T1.",
         prostor: "Polovica igrišča, pari.",
-        igralci: "14 parov.",
+        igralci: "18 parov.",
         oprema: ["—"],
         potek: [
           "2 kroga × 10: počep, razkoračni počep/nogo, dvig medenice (enonožno 6/nogo), sklece; opora 40 s.",
@@ -2123,8 +2123,8 @@ export const treningi: Trening[] = [
         zacetek: "47'",
         konec: "67'",
         cilj: "Visoko intenzivna igra z veliko pospeševanji, zaviranji in prehodi; uporaba jokerja namesto duela.",
-        prostor: "4 igrišča 22 × 16 m s končnima conama 2,5 m.",
-        igralci: "4 × (3v3 + 1 joker).",
+        prostor: "5 igrišč 22 × 16 m s končnima conama 2,5 m.",
+        igralci: "5 × (3v3 + 1 joker) = 35 igralcev; 36. igralec je drugi joker na enem igrišču (rotacija).",
         oprema: ["32 stožcev", "12 žog", "Majice"],
         potek: ["4 serije × 2,5 min, odmor 2 min (T1: 3 × 2 min)."],
         pravila: [
@@ -2182,7 +2182,7 @@ export const treningi: Trening[] = [
     trajanje: 90,
     lokacija: "VU",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Vzdržljivost: intervali 15/15 (90 % VIFT), 7v7 na končni coni, sektorska gradnja 1-4-3",
     ciljTreninga:
@@ -2203,8 +2203,8 @@ export const treningi: Trening[] = [
         zacetek: "0'",
         konec: "15'",
         cilj: "Ogrevanje s tehniko podaje, tretjim igralcem in menjavo strani (N6).",
-        prostor: "4 rombi (stranica 12 m) na polovici VU.",
-        igralci: "4 skupine po 7.",
+        prostor: "6 rombov (stranica 12 m) na polovici VU.",
+        igralci: "6 skupin po 6 (2 postaji več, enake mere).",
         oprema: ["16 stožcev", "8 žog"],
         potek: [
           "FIFA 11+ 1. del (6 min).",
@@ -2244,8 +2244,8 @@ export const treningi: Trening[] = [
         zacetek: "37'",
         konec: "60'",
         cilj: "Racionalna igra v posesti v večjem prostoru: širina, globina, pravočasen vtek za obrambno linijo.",
-        prostor: "2 igrišči 45 × 35 m s končnima conama 5 m.",
-        igralci: "2 × 7v7 = 28 igralcev (vratarji s trenerjem vratarjev).",
+        prostor: "3 igrišča 45 × 35 m (cela VU; na VU 1/2: 3 × 40 × 22 m) s končnima conama 5 m.",
+        igralci: "3 × 6v6 = 36 igralcev na 3 igriščih (vratarji s trenerjem vratarjev).",
         oprema: ["16 stožcev", "12 žog", "Majice"],
         potek: ["4 serije × 4 min, odmor 1,5 min."],
         pravila: [
@@ -2272,7 +2272,7 @@ export const treningi: Trening[] = [
         cilj: "Gradnja v strukturi 1-4-3-3 proti organiziranemu pritisku: številčna prednost, privabi in preigraj (N1, N2).",
         prostor: "Obe polovici VU (2 skupini hkrati), vsaka z velikim golom.",
         igralci:
-          "Na vsaki polovici: modri vratar + 4 branilci + 6 + dva 8 proti 6 rdečim (3 napadalci + 3 vezni) + joker 9 v ciljni coni.",
+          "Na vsaki polovici: modri vratar + 4 branilci + 6 + dva 8 proti 6 rdečim (3 napadalci + 3 vezni) + joker 9 v ciljni coni. Pri 36 igralcih na vsaki polovici 3 rezerve – zamenjajo rdeče po vsaki seriji.",
         oprema: ["2 velika gola", "Stožci za ciljno cono", "Majice", "Žoge pri vratarju"],
         potek: [
           "Vsaka akcija se začne pri vratarju.",
@@ -2336,7 +2336,7 @@ export const treningi: Trening[] = [
     trajanje: 60,
     lokacija: "VU1/2",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Hitrost: pospešek in reakcija, prehodi v valovih 3v2 na 2 gola",
     ciljTreninga:
@@ -2373,8 +2373,8 @@ export const treningi: Trening[] = [
         zacetek: "13'",
         konec: "25'",
         cilj: "Tehnika pospeška (T1–T2 faza) in hitrost reakcije na vizualni signal.",
-        prostor: "4 proge po 20 m.",
-        igralci: "4 skupine po 7.",
+        prostor: "6 prog po 20 m.",
+        igralci: "6 skupin po 6 (2 postaji več, enake mere).",
         oprema: ["16 stožcev"],
         potek: [
           "4 × 10 m iz različnih položajev (stoja, bočno, hrbet, iz sede).",
@@ -2459,7 +2459,7 @@ export const treningi: Trening[] = [
     trajanje: 90,
     lokacija: "VU",
     vreme: "Zima – predvidoma hladno",
-    igralci: "27–28 igralcev + 3 vratarji",
+    igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
     tema: "Interna igra – turnir 3 ekip v strukturi 1-4-3-3 (nadomesti tekmo)",
     ciljTreninga:
@@ -2470,7 +2470,7 @@ export const treningi: Trening[] = [
       "Regresija, če T2-3 ni bil mogoč: ogrevanju dodaj 4 × 20 m pospeška.",
     ],
     posebnosti: [
-      "3 ekipe po 9–10 + vratar; vsaka ekipa igra 2 × 20 min (A–B, B–C, A–C).",
+      "3 ekipe po 12 + vratar; vsaka ekipa igra 2 × 20 min (A–B, B–C, A–C), 2 menjavi na ekipo rotirata.",
       "Čakajoča ekipa: 10 min rondo, nato opazovalna naloga (oblečeni).",
       "Trenerja štejeta kazalnike prioritete 1 (glej vajo 2).",
     ],
@@ -2503,7 +2503,7 @@ export const treningi: Trening[] = [
         konec: "85'",
         cilj: "Igra v strukturi tekme; prenos prioritete 1 (racionalnost v posesti) v igro na celem igrišču.",
         prostor: "Celo VU z velikima goloma.",
-        igralci: "Ekipe A, B, C po 9–10 + vratar.",
+        igralci: "Ekipe A, B, C po 12 + vratar.",
         oprema: ["Majice v 3 barvah", "Žoge za goloma", "Seznam za štetje kazalnikov"],
         potek: [
           "17'–37': A – B (C rondo 10 min, nato opazovanje).",

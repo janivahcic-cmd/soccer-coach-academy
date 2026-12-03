@@ -53,3 +53,13 @@ export const navodilaEkipe = [
   "Delitev »po ekipah« ohrani ekipe A, B, C – za tekmovalne igre med ekipami.",
   "V artifaktu na claude.ai se podatki shranijo v tvojo zasebno shrambo (vidiš jih samo ti, enaki na telefonu in računalniku). Varnostno kopijo vseeno naredi po vsakem večjem vnosu.",
 ];
+
+/** Organizacija skupnega treninga A + B + C (36 igralcev + 3 vratarji). */
+export const organizacijaSkupaj = [
+  "A, B in C trenirajo skupaj: 36 igralcev + 3 vratarji. Vaje so preračunane: rondo 5v2 na 5 mrežah, postaje 6 skupin po 6, igre 3 ekipe po 12 na 3 igriščih.",
+  "Diagram prikazuje eno postajo/igrišče – pri 36 igralcih enako postavitev ponoviš (6 mrež, 3 igrišča …).",
+  "Trenerji: 3 (en na igrišče) + trener vratarjev. Če je trenerjev manj, tretje igrišče vodi kapetan po jasnih pravilih, trener kroži.",
+  "Skupine: v orodju Ekipe »Razdeli« – mešano (uravnoteženo po položajih) za učenje, po ekipah A, B, C za tekmovalne igre.",
+  "Oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10), 6 mini golov.",
+  "Ob manj prisotnih (pod 30) uporabi 4 skupine po 7 ali 3 ekipe po 9–10 in 2 igrišči.",
+];

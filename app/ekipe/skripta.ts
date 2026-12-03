@@ -10,7 +10,7 @@ export const skriptaEkip = String.raw`
   var S = window.U15Shramba;
   var d;
   function predloga() {
-    // Prazna mesta: 3 vratarji + 28 igralcev; trener vpiše imena, ekipo in položaj.
+    // Prazna mesta (samo brez začetnega seznama): 3 vratarji + 28 igralcev; trener vpiše imena, ekipo in položaj.
     var ig = [];
     for (var i = 1; i <= 3; i++) ig.push({ id: nid(), ime: "Vratar " + i, pol: "GK", ekipa: "", status: "ok" });
     for (var j = 1; j <= 28; j++) ig.push({ id: nid(), ime: "Igralec " + j, pol: "", ekipa: "", status: "ok" });

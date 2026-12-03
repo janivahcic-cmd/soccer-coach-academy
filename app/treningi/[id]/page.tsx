@@ -9,6 +9,7 @@ import { principiPoKodi } from "@/lib/game-model";
 import { prioritete } from "@/lib/prioritete";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
 import PdfGumb from "../../components/PdfGumb";
+import { organizacijaSkupaj } from "@/lib/ekipe";
 
 export const dynamicParams = false;
 
@@ -128,6 +129,10 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           <div className="rounded-xl border border-slate-700 bg-slate-900 p-5">
             <Seznam naslov="Organizacija in hladno vreme" items={t.posebnosti} />
           </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-blue-800 bg-slate-900 p-5">
+          <Seznam naslov="Skupni trening A + B + C (36 + 3)" items={organizacijaSkupaj} />
         </div>
 
         <section className="mt-10">
