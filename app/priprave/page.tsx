@@ -5,6 +5,8 @@ import {
   PRIPRAVE,
   mezocikli,
   mikrocikel,
+  mikrocikelBrezTekme,
+  pravilaRazporeda,
   nogometneVsebine,
   predpostavke,
   progresijaHitrosti,
@@ -63,7 +65,7 @@ export default function PripravePage() {
             ["Začetek priprav", PRIPRAVE.zacetek],
             ["Prva tekma zimske lige", PRIPRAVE.prvaTekmaZimskaLiga],
             ["Prva prvenstvena tekma", PRIPRAVE.prvaPrvenstvena],
-            ["Obseg", `${PRIPRAVE.tednov} tednov · ${PRIPRAVE.treningovNaTeden} treningi/teden`],
+            ["Obseg", `${PRIPRAVE.tednov} tednov · ${PRIPRAVE.treningovNaTeden} treningi/teden · tekma ${PRIPRAVE.ritemTekem}`],
           ].map(([o, v]) => (
             <div key={o} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3">
               <dt className="text-xs uppercase text-slate-400">{o}</dt>
@@ -147,7 +149,21 @@ export default function PripravePage() {
           <h2 className="text-2xl font-semibold">Tedenski mikrocikel</h2>
           <p className="mt-1 text-sm text-slate-400">
             Taktična periodizacija: vsak dan ima en prevladujoč telesni poudarek, ki ga dosežemo z nogometnimi vsebinami.
+            Tekma je vsakih 14 dni, zato se izmenjujeta dva tipa tedna.
           </p>
+
+          <div className="mt-4 rounded-xl border border-amber-700 bg-amber-950/30 p-5">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-300">
+              Pravila razporeda (dnevi in igrišča po urniku)
+            </h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+              {pravilaRazporeda.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+
+          <h3 className="mt-8 text-xl font-semibold">A · Teden s tekmo (T1, T3, T5, T7, T9)</h3>
           <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {mikrocikel.map((d) => (
               <article key={d.dan} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
@@ -168,8 +184,24 @@ export default function PripravePage() {
             ))}
             <article className="rounded-xl border border-blue-800 bg-blue-950/40 p-5">
               <h3 className="font-semibold">MD · tekma zimske lige</h3>
-              <p className="mt-2 text-sm text-slate-300">Rotacija igralcev – vsak igralec dobi minute; v T1–T2 omejitev minut.</p>
+              <p className="mt-2 text-sm text-slate-300">Rotacija igralcev – vsak igralec dobi minute; v T1 in T3 omejitev minut.</p>
             </article>
+          </div>
+          <h3 className="mt-10 text-xl font-semibold">B · Teden brez tekme (T2, T4, T8 · T6 razbremenitev)</h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {mikrocikelBrezTekme.map((d) => (
+              <article key={d.trening} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+                <h4 className="font-semibold text-blue-300">{d.trening}</h4>
+                <p className="text-xs text-slate-400">{d.trajanje} · {d.prostor}</p>
+                <p className="mt-2 text-sm">{d.telesno}</p>
+                <ul className="mt-2 list-disc pl-5 text-sm text-slate-300">
+                  {d.nogomet.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 border-t border-slate-800 pt-2 text-xs text-slate-400">{d.primer}</p>
+              </article>
+            ))}
           </div>
         </section>
 
