@@ -101,6 +101,13 @@ export default function EkipePage() {
               Tekme: pozicija, minute, ocena in kazalniki prioritet v enem vnosu →
             </span>
           </Link>
+          <Link
+            href="/obremenitev"
+            className="mt-4 block rounded-xl border border-blue-800 bg-slate-900 p-5 hover:border-blue-500 print:hidden"
+          >
+            <span className="text-sm uppercase tracking-wide text-blue-300">Po vsakem treningu</span>
+            <span className="mt-1 block text-lg font-semibold">Prisotnost in obremenitev (RPE): tedenski pregled in opozorila →</span>
+          </Link>
 
           <section className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5">
             <h2 className="text-2xl font-semibold">Delitev v skupine za trening</h2>

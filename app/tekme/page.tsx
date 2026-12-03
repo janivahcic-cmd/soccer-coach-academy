@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { EKIPE, LESTVICA_OCEN, POLOZAJI, kriterijiOcene } from "@/lib/ekipe";
 import { skriptaShramba } from "@/app/components/shramba";
+import { OMEJITVE_MINUT } from "@/lib/obremenitev";
 import { skriptaTekme } from "./skripta";
 
 export const metadata: Metadata = {
@@ -100,6 +101,7 @@ export default function TekmePage() {
           id="tk-orodje"
           data-kazalniki={JSON.stringify(kazalniki.map(({ id, prioriteta, naslov, smer, vrsta }) => ({ id, prioriteta, naslov, smer, vrsta })))}
           data-polozaji={JSON.stringify(POLOZAJI)}
+          data-omejitve={JSON.stringify(OMEJITVE_MINUT)}
           data-zacetni={zacetniSeznam()}
         >
           <section className="mt-10 rounded-xl border border-blue-800 bg-slate-900 p-5 print:hidden">

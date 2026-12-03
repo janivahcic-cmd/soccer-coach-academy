@@ -11,6 +11,7 @@ const povezave = [
   { href: "/priprave", naslov: "Priprave" },
   { href: "/analiza-tekme", naslov: "Analiza tekme" },
   { href: "/tekme", naslov: "Tekme" },
+  { href: "/obremenitev", naslov: "Obremenitev" },
 ];
 
 export default function Navbar() {

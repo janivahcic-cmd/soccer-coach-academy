@@ -63,3 +63,11 @@ Imena igralcev so v `podatki/ekipe.json` (v `.gitignore` – repozitorij je jave
 Ob `npm run build:artifact` se seznam vstavi samo v zasebni artifakt. Oblika:
 `{"verzija": "...", "igralci": [{"ime": "...", "ekipa": "A", "pol": ""}]}` – ob spremembi povečaj `verzija`,
 da se novi igralci dodajo k seznamu, ki ga ima trener že shranjenega v napravi.
+
+## Shranjevanje podatkov orodij
+
+Ekipe, Tekme in Obremenitev uporabljajo `app/components/shramba.ts` (`window.U15Shramba`).
+V artifaktu na claude.ai se podatki shranijo v zasebno shrambo uporabnika (`db`, dokumenti
+`data/users/<id>/ekipe|tekme|dnevnik`), drugje v `localStorage` (`u15:<ključ>`). Ob prvem nalaganju
+se prenesejo podatki iz starejših različic (`u15-ekipe-v1`, `u15-vrednotenje-v1`).
+Kalkulator individualizacije (višina, masa, PHV) ostane samo v napravi.

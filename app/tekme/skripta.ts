@@ -9,6 +9,8 @@ export const skriptaTekme = String.raw`
   var K = JSON.parse(koren.dataset.kazalniki);
   var POL = JSON.parse(koren.dataset.polozaji);
   var Z = JSON.parse(koren.dataset.zacetni || "{}");
+  var OM = JSON.parse(koren.dataset.omejitve || "[]");
+  function omejitev(t) { return OM.find(function (o) { return t.datum >= o.od && t.datum <= o.do; }) || null; }
   var T = null, E = null; // tekme, ekipe
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -76,12 +78,13 @@ export const skriptaTekme = String.raw`
     var ig = E.igralci.filter(function (x) { return elVsi.checked || !t.ekipa || x.ekipa === t.ekipa || t.ocene[x.id]; })
       .sort(function (a, b) { return (a.ekipa === t.ekipa ? "" : a.ekipa || "Z").localeCompare(b.ekipa === t.ekipa ? "" : b.ekipa || "Z") || poPol(a, b); });
     var ocOpt = function (v) { var o = '<option value="">–</option>'; for (var i = 10; i >= 1; i -= 0.5) o += "<option" + (Number(v) === i ? " selected" : "") + ">" + i + "</option>"; return o; };
-    var h = '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-xs text-slate-400"><tr><th class="py-2 pr-2">Igralec</th><th class="py-2 pr-2">Pozicija</th><th class="py-2 pr-2">Minute</th><th class="py-2 pr-2">Ocena</th><th class="py-2">Opomba (1 dobra stvar + 1 izboljšava)</th></tr></thead><tbody>';
+    var om = omejitev(t);
+    var h = (om ? '<p class="mb-2 rounded-lg border border-amber-700 bg-amber-950/30 px-3 py-2 text-sm text-amber-200">Teden ' + om.teden + ": največ " + om.max + " min na igralca.</p>" : "") + '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-xs text-slate-400"><tr><th class="py-2 pr-2">Igralec</th><th class="py-2 pr-2">Pozicija</th><th class="py-2 pr-2">Minute</th><th class="py-2 pr-2">Ocena</th><th class="py-2">Opomba (1 dobra stvar + 1 izboljšava)</th></tr></thead><tbody>';
     ig.forEach(function (x) {
       var z = t.ocene[x.id] || {};
       h += '<tr class="border-t border-slate-800" data-pid="' + x.id + '"><td class="py-1.5 pr-2 font-medium">' + esc(x.ime) + (x.ekipa !== t.ekipa ? ' <span class="text-xs text-slate-500">(' + (x.ekipa || "–") + ")</span>" : "") + "</td>" +
         '<td class="py-1.5 pr-2"><select data-o="pol" class="' + inp + '">' + selPol(z.pol !== undefined ? z.pol : x.pol, "–") + "</select></td>" +
-        '<td class="py-1.5 pr-2"><input data-o="min" type="number" min="0" max="100" inputmode="numeric" value="' + esc(z.min || "") + '" class="' + inp + ' w-16"></td>' +
+        '<td class="py-1.5 pr-2"><input data-o="min" type="number" min="0" max="100" inputmode="numeric" value="' + esc(z.min || "") + '" class="' + inp + ' w-16' + (om && Number(z.min) > om.max ? " border-red-500 text-red-300" : "") + '"' + (om && Number(z.min) > om.max ? ' title="Preseženo: največ ' + om.max + ' min"' : "") + "></td>" +
         '<td class="py-1.5 pr-2"><select data-o="ocena" class="' + inp + " font-semibold " + barvaOcene(z.ocena ? Number(z.ocena) : null) + '">' + ocOpt(z.ocena) + "</select></td>" +
         '<td class="py-1.5"><input data-o="opomba" value="' + esc(z.opomba || "") + '" class="' + inp + ' w-full min-w-[12rem]"></td></tr>';
     });
@@ -98,7 +101,7 @@ export const skriptaTekme = String.raw`
     z[ev.target.dataset.o] = ev.target.value.trim();
     if (!z.ocena && !z.min && !z.opomba) delete t.ocene[tr.dataset.pid];
     shrani();
-    if (ev.target.dataset.o === "ocena") izrisiOcene();
+    if (ev.target.dataset.o === "ocena" || ev.target.dataset.o === "min") izrisiOcene();
     izrisiPregled();
   });
   elVsi.addEventListener("change", izrisiOcene);
