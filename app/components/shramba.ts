@@ -108,6 +108,8 @@ window.U15Shramba = window.U15Shramba || (function () {
       if (!d) { d = { igralci: izZacetnih(Z), skupin: 3, nacin: "mesano", verzija: Z.verzija }; spremenjeno = true; }
       else if (Z.verzija && d.verzija !== Z.verzija) {
         d.igralci = (d.igralci || []).filter(function (x) { return !(/^(Igralec|Vratar) \d+$/.test(x.ime) && !x.ekipa); });
+        var pre = Z.preimenovanja || {};
+        d.igralci.forEach(function (x) { if (pre[x.ime]) x.ime = pre[x.ime]; });
         var imena = {}; d.igralci.forEach(function (x) { imena[x.ime.toLowerCase()] = 1; });
         izZacetnih(Z).forEach(function (x) { if (!imena[x.ime.toLowerCase()]) d.igralci.push(x); });
         d.verzija = Z.verzija; spremenjeno = true;
