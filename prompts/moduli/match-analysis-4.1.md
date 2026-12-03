@@ -53,5 +53,5 @@ TEKMA: NK Ljubljana U-15 – [nasprotnik]   [rezultat]   [datum]
 
 ## Povratna zanka
 
-Ugotovitve koraka 10 se vrnejo v MASTER PROMPT 4.1: po potrebi nadgradimo Game Model,
+Korak 10 ustreza fazi EVALUATE. Ugotovitve se v fazi ADAPT vrnejo v MASTER PROMPT 4.1: po potrebi nadgradimo Game Model,
 IDP igralcev in načrt periodizacije.

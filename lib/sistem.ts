@@ -151,37 +151,35 @@ export const korakiAnalize: KorakAnalize[] = [
   },
 ];
 
-export type FazaCikla = {
+/** Načela dela – osrednji strokovni okvir (Modern Football Coach Development System). */
+export const nacela: Podrocje[] = [
+  { id: "analiticnost", naslov: "Analitičnost", opis: "Vsako strokovno odločitev utemelji z nogometnimi principi in razpoložljivimi podatki." },
+  { id: "kriticnost", naslov: "Kritičnost", opis: "Predlogov trenerja ne potrjuj avtomatično – preveri jih in povej, kje se ne strinjaš." },
+  { id: "povezanost", naslov: "Povezanost", opis: "Analiza tekme mora voditi v razvojne prioritete in konkretne treninge." },
+  { id: "individualizacija", naslov: "Individualizacija", opis: "Upoštevaj razvojne potrebe posameznikov in ekipe." },
+  { id: "prakticnost", naslov: "Praktičnost", opis: "Vsaka vaja mora biti izvedljiva z dejanskim številom igralcev, prostorom in opremo." },
+  { id: "vizualizacija", naslov: "Vizualizacija", opis: "Zahtevnejše vaje opremi s profesionalnimi taktičnimi diagrami." },
+  { id: "evalvacija", naslov: "Evalvacija", opis: "Kakovost treninga in napredek ekipe morata biti merljiva." },
+];
+
+export const CILJ_EKIPE =
+  "Razviti NK Ljubljana U-15 v tehnično kakovostno, taktično inteligentno, organizirano in samostojno ekipo.";
+
+export type FazaProcesa = {
   id: string;
   naslov: string;
-  vloga: string;
-  izhod: string;
+  opis: string;
+  /** Modul ali korak sistema, ki fazo izvaja. */
+  modul: string;
 };
 
-/** Zaprt razvojni cikel: sistem → analiza → trening → evalvacija → sistem. */
-export const razvojniCikel: FazaCikla[] = [
-  {
-    id: "master",
-    naslov: "MASTER PROMPT 4.1",
-    vloga: "Celoten strokovni sistem",
-    izhod: "Game Model, identiteta, cilji sezone in kriteriji, po katerih ocenjujemo igro.",
-  },
-  {
-    id: "analiza",
-    naslov: "MATCH ANALYSIS 4.1",
-    vloga: "Analiza in diagnoza igre",
-    izhod: "Ključni problemi, vzroki, pozitivni elementi in 1–2 razvojni prioriteti.",
-  },
-  {
-    id: "trening",
-    naslov: "TRAINING DESIGN",
-    vloga: "Prenos problemov v trening",
-    izhod: "Mikrocikel in vaje s coaching točkami, usklajene z obremenitvijo.",
-  },
-  {
-    id: "evalvacija",
-    naslov: "EVALUATION",
-    vloga: "Preverjanje napredka na naslednji tekmi",
-    izhod: "Ocena kazalnikov; ugotovitve se vrnejo v MASTER PROMPT kot nadgradnja sistema.",
-  },
+/** Osrednji razvojni proces: od razumevanja igre do izboljšanja igralca in ekipe. */
+export const razvojniProces: FazaProcesa[] = [
+  { id: "observe", naslov: "OBSERVE", opis: "Opazovanje tekme in treninga, zbiranje podatkov.", modul: "MATCH ANALYSIS 4.1 · koraki 1–4" },
+  { id: "diagnose", naslov: "DIAGNOSE", opis: "Ključni problemi, vzroki in pozitivni elementi.", modul: "MATCH ANALYSIS 4.1 · koraki 5–7" },
+  { id: "prioritize", naslov: "PRIORITIZE", opis: "1–2 razvojni prioriteti s kazalnikom napredka.", modul: "MATCH ANALYSIS 4.1 · korak 8" },
+  { id: "design", naslov: "DESIGN", opis: "Vaje in mikrocikel, ki reproducirajo problem iz tekme.", modul: "TRAINING DESIGN" },
+  { id: "coach", naslov: "COACH", opis: "Izvedba treninga, coaching točke in intervencije.", modul: "TRAINING DESIGN · izvedba" },
+  { id: "evaluate", naslov: "EVALUATE", opis: "Merjenje kakovosti treninga in prenosa na naslednjo tekmo.", modul: "EVALUATION · MATCH ANALYSIS 4.1 korak 10" },
+  { id: "adapt", naslov: "ADAPT", opis: "Prilagoditev prioritet, Game Modela, IDP in načrta.", modul: "MASTER PROMPT 4.1" },
 ];

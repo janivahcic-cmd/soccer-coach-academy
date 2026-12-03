@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
-import { EKIPA, VERZIJA, masterPodrocja, razvojniCikel } from "@/lib/sistem";
+import {
+  CILJ_EKIPE,
+  EKIPA,
+  VERZIJA,
+  masterPodrocja,
+  nacela,
+  razvojniProces,
+} from "@/lib/sistem";
 
 export const metadata: Metadata = {
   title: `Sistem razvoja ${VERZIJA} – Soccer Coach Academy`,
@@ -21,24 +28,50 @@ export default function SistemPage() {
           razvojni proces.
         </p>
 
+        <p className="mt-6 rounded-xl border border-blue-800 bg-blue-950/40 p-5 text-lg font-medium">
+          🎯 {CILJ_EKIPE}
+        </p>
+
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Razvojni cikel</h2>
-          <ol className="mt-6 grid gap-4 md:grid-cols-4">
-            {razvojniCikel.map((faza, i) => (
+          <h2 className="text-2xl font-semibold">Osrednji razvojni proces</h2>
+          <p className="mt-2 text-slate-400">
+            Od razumevanja igre do izboljšanja igralca in ekipe.
+          </p>
+          <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {razvojniProces.map((faza, i) => (
               <li
                 key={faza.id}
-                className="relative rounded-xl border border-slate-700 bg-slate-900 p-5"
+                className="rounded-xl border border-slate-700 bg-slate-900 p-4"
               >
-                <span className="text-xs text-slate-400">Korak {i + 1}</span>
-                <h3 className="mt-1 font-bold text-blue-300">{faza.naslov}</h3>
-                <p className="mt-1 text-sm font-medium">{faza.vloga}</p>
-                <p className="mt-3 text-sm text-slate-400">{faza.izhod}</p>
+                <span className="text-xs text-slate-400">{i + 1}</span>
+                <h3 className="font-bold tracking-wide text-blue-300">{faza.naslov}</h3>
+                <p className="mt-2 text-sm">{faza.opis}</p>
+                <p className="mt-3 text-xs text-slate-400">{faza.modul}</p>
               </li>
             ))}
           </ol>
           <p className="mt-4 text-sm text-slate-400">
-            ↻ Ugotovitve evalvacije se vrnejo v MASTER PROMPT {VERZIJA} kot nadgradnja
-            Game Modela, IDP in načrta.
+            ↻ ADAPT zapre krog: ugotovitve se vrnejo v MASTER PROMPT {VERZIJA} in začne se
+            novo opazovanje.
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Načela dela</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {nacela.map((n) => (
+              <article
+                key={n.id}
+                className="rounded-xl border border-slate-700 bg-slate-900 p-5"
+              >
+                <h3 className="font-semibold">{n.naslov}</h3>
+                <p className="mt-2 text-sm text-slate-400">{n.opis}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            MASTER PROMPT {VERZIJA} ni predloga za mehansko kopiranje, ampak strokovni sistem
+            odločanja – obseg analize, treninga in dokumentacije se prilagodi nalogi.
           </p>
         </section>
 
