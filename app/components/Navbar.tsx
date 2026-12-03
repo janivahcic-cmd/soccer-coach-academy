@@ -6,6 +6,7 @@ const povezave = [
   { href: "/sistem", naslov: "Sistem 4.1" },
   { href: "/game-model", naslov: "Game Model" },
   { href: "/prioritete", naslov: "Prioritete" },
+  { href: "/ekipe", naslov: "Ekipe" },
   { href: "/treningi", naslov: "Treningi" },
   { href: "/priprave", naslov: "Priprave" },
   { href: "/analiza-tekme", naslov: "Analiza tekme" },

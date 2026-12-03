@@ -56,16 +56,21 @@ export const skriptaVrednotenja = String.raw`
 
   function zgodovina() {
     var t = document.getElementById("vr-zgodovina");
-    var z = shramba.zgodovina;
+    var filter = document.getElementById("vr-filter").value;
+    var z = shramba.zgodovina.map(function (m, i) { return { m: m, i: i }; }).filter(function (o) { return !filter || o.m.meta.ekipa === filter; });
     if (!z.length) { t.innerHTML = '<p class="text-sm text-slate-400">Še ni shranjenih tekem.</p>'; return; }
     var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var h = '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-slate-400"><tr><th class="py-2 pr-3">Tekma</th>';
     kazalniki.forEach(function (k) { h += '<th class="py-2 pr-3">P' + k.prioriteta + ': ' + esc(k.naslov) + '</th>'; });
     h += '<th></th></tr></thead><tbody>';
-    z.forEach(function (m, i) {
-      h += '<tr class="border-t border-slate-800 align-top"><td class="py-2 pr-3"><strong>' + esc(m.meta.datum) + '</strong><br>' + esc(m.meta.nasprotnik) + ' ' + esc(m.meta.rezultat) + '<br><span class="text-xs text-slate-400">' + esc(m.meta.moc) + '</span></td>';
+    z.forEach(function (o, zi) {
+      var m = o.m, i = o.i;
+      // Primerjava s prejšnjo tekmo iste ekipe.
+      var prej = null;
+      for (var q = zi - 1; q >= 0; q--) { if ((z[q].m.meta.ekipa || "") === (m.meta.ekipa || "")) { prej = z[q].m; break; } }
+      h += '<tr class="border-t border-slate-800 align-top"><td class="py-2 pr-3"><strong>' + (m.meta.ekipa ? esc(m.meta.ekipa) + " · " : "") + esc(m.meta.datum) + '</strong><br>' + esc(m.meta.nasprotnik) + ' ' + esc(m.meta.rezultat) + '<br><span class="text-xs text-slate-400">' + esc(m.meta.moc) + '</span></td>';
       kazalniki.forEach(function (k) {
-        var x = sestej(m.v, k.id, k.vrsta), p = i > 0 ? sestej(z[i - 1].v, k.id, k.vrsta) : null, puscica = "";
+        var x = sestej(m.v, k.id, k.vrsta), p = prej ? sestej(prej.v, k.id, k.vrsta) : null, puscica = "";
         if (x !== null && p !== null && x !== p) {
           var bolje = (x > p) === (k.smer === "vec");
           puscica = ' <span class="' + (bolje ? "text-green-400" : "text-red-400") + '">' + (x > p ? "▲" : "▼") + '</span>';
@@ -84,7 +89,7 @@ export const skriptaVrednotenja = String.raw`
   }
 
   function povzetek(m) {
-    var v = ["Vrednotenje tekme U-15: " + (m.meta.datum || "") + " " + (m.meta.nasprotnik || "") + " " + (m.meta.rezultat || ""), "Nasprotnik: " + (m.meta.moc || "–"), ""];
+    var v = ["Vrednotenje tekme U-15" + (m.meta.ekipa ? " – " + m.meta.ekipa + " ekipa" : "") + ": " + (m.meta.datum || "") + " " + (m.meta.nasprotnik || "") + " " + (m.meta.rezultat || ""), "Nasprotnik: " + (m.meta.moc || "–"), ""];
     kazalniki.forEach(function (k) { v.push("P" + k.prioriteta + " " + k.naslov + ": " + fmt(k, sestej(m.v, k.id, k.vrsta))); });
     if (m.meta.opombe) v.push("", "Opombe: " + m.meta.opombe);
     return v.join("\n");
@@ -107,6 +112,7 @@ export const skriptaVrednotenja = String.raw`
     else ta.select();
   });
   if (!trajno) sporocilo.textContent = "Ta brskalnik ne dovoli shranjevanja – podatki se ob zaprtju strani izgubijo. Uporabi »Kopiraj povzetek«.";
+  document.getElementById("vr-filter").addEventListener("change", zgodovina);
   skupaj(); zgodovina();
 })();
 `;

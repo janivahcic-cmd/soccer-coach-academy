@@ -93,7 +93,16 @@ export default function VrednotenjePage() {
           <p className="mt-1 text-sm text-slate-400 print:hidden">
             Vnosi se sproti shranjujejo v tej napravi (telefon ob igrišču). Za tisk: natisni stran in štej s črtami.
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-4">
+          <div className="mt-4 grid gap-3 sm:grid-cols-5">
+            <label className="text-xs text-slate-400">
+              Ekipa
+              <select data-meta="ekipa" className={polje}>
+                <option value="">–</option>
+                <option value="A">A ekipa</option>
+                <option value="B">B ekipa</option>
+                <option value="C">C ekipa</option>
+              </select>
+            </label>
             <label className="text-xs text-slate-400">Datum<input type="date" data-meta="datum" className={polje} /></label>
             <label className="text-xs text-slate-400">Nasprotnik<input data-meta="nasprotnik" className={polje} /></label>
             <label className="text-xs text-slate-400">Rezultat<input data-meta="rezultat" placeholder="npr. 2:1" className={polje} /></label>
@@ -156,7 +165,18 @@ export default function VrednotenjePage() {
           <textarea id="vr-izpis" hidden readOnly rows={10} className={`${polje} mt-3 font-mono text-sm`} />
 
           <h2 className="mt-12 text-2xl font-semibold">Zgodovina in trend</h2>
-          <p className="mt-1 text-sm text-slate-400">▲▼ glede na prejšnjo tekmo; zelena = izboljšanje.</p>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <p className="text-sm text-slate-400">▲▼ glede na prejšnjo tekmo iste ekipe; zelena = izboljšanje.</p>
+            <label className="text-xs text-slate-400">
+              Prikaži{" "}
+              <select id="vr-filter" className="ml-1 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sm text-slate-100">
+                <option value="">vse ekipe</option>
+                <option value="A">A ekipa</option>
+                <option value="B">B ekipa</option>
+                <option value="C">C ekipa</option>
+              </select>
+            </label>
+          </div>
           <div id="vr-zgodovina" className="mt-3" />
         </section>
 
