@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { treningi } from "@/lib/treningi";
@@ -7,7 +8,7 @@ import { DRIVE_MAPA } from "@/lib/dokumenti";
 import PdfGumb from "../components/PdfGumb";
 
 export const metadata: Metadata = {
-  title: "Treningi – Soccer Coach Academy",
+  title: `Treningi – ${IME_STRANI}`,
 };
 
 export default function TreningiPage() {

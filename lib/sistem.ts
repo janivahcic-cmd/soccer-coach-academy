@@ -5,6 +5,8 @@
 
 export const VERZIJA = "4.1";
 export const EKIPA = "NK Ljubljana U-15";
+/** Ime strani (navigacija, naslovi zavihkov, artifakt). */
+export const IME_STRANI = "U-15 Jani Vahčič";
 
 export type Podrocje = {
   id: string;

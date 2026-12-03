@@ -76,7 +76,7 @@ const html = `<!DOCTYPE html>
 <html lang="sl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trenerski sistem U-15</title>
+<title>U-15 Jani Vahčič</title>
 <style>
 /* VOICE: delovni priročnik trenerja – jasen, strokoven, brez okraskov.
    IDEA: trenerjeva mapa z zavihki (sistem, model igre, analiza, treningi, priprave).
@@ -100,7 +100,7 @@ ${strani}
     let stran = cilj ? (cilj.classList.contains("pg") ? cilj : cilj.closest(".pg")) : null;
     if (!stran) { stran = document.getElementById("domov"); cilj = null; }
     for (const s of strani) s.hidden = s !== stran;
-    document.title = stran.dataset.naslov || "Trenerski sistem U-15";
+    document.title = stran.dataset.naslov || "U-15 Jani Vahčič";
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }

@@ -9,10 +9,11 @@ import {
   masterPodrocja,
   razvojniProces,
   temeljnoNacelo,
+  IME_STRANI,
 } from "@/lib/sistem";
 
 export const metadata: Metadata = {
-  title: `Sistem razvoja ${VERZIJA} – Soccer Coach Academy`,
+  title: `Sistem razvoja ${VERZIJA} – ${IME_STRANI}`,
   description: `MASTER PROMPT ${VERZIJA} in modul MATCH ANALYSIS ${VERZIJA} za ${EKIPA}`,
 };
 

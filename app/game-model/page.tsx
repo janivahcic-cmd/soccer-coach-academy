@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
-import { EKIPA } from "@/lib/sistem";
+import { EKIPA, IME_STRANI } from "@/lib/sistem";
 import {
   GAME_MODEL_VERZIJA,
   fazeIgre,
@@ -13,7 +13,7 @@ import {
 } from "@/lib/game-model";
 
 export const metadata: Metadata = {
-  title: "Game Model – Soccer Coach Academy",
+  title: `Game Model – ${IME_STRANI}`,
   description: `Model igre ${EKIPA}`,
 };
 

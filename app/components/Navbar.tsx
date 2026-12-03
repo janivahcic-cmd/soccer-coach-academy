@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IME_STRANI } from "@/lib/sistem";
 
 const povezave = [
   { href: "/", naslov: "Domov" },
@@ -27,7 +28,7 @@ export default function Navbar() {
       }}
     >
       <h2>
-        <Link href="/">⚽ Soccer Coach Academy</Link>
+        <Link href="/">⚽ {IME_STRANI}</Link>
       </h2>
 
       <div

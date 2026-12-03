@@ -1,4 +1,4 @@
-# Soccer Coach Academy – NK Ljubljana U-15
+# U-15 Jani Vahčič – NK Ljubljana U-15
 
 Trenerski sistem: MASTER PROMPT 4.1, Game Model, analiza tekme, treningi in zimske priprave.
 

@@ -4,6 +4,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { krogMoci, odmor, odmorPravila } from "../lib/priprave.ts";
 import { PDF_ODMOR } from "../lib/dokumenti.ts";
+import { MOTO, standardIgralcev } from "../lib/standard.ts";
+import { IME_STRANI } from "../lib/sistem.ts";
 
 const esc = (t) =>
   String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -49,7 +51,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Program med odmorom – U-15</title>
+<title>Program med odmorom – ${esc(IME_STRANI)}</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -80,6 +82,9 @@ const html = `<!DOCTYPE html>
   .okvir.pravila { border-color: #b45309; background: rgba(69,26,3,.35); }
   .okvir.pravila h2 { color: #fcd34d; }
   .okvir h2 { margin-top: 0; }
+  .znamka { margin: 0 0 6px; color: #60a5fa; font-weight: 700; letter-spacing: .02em; }
+  .okvir.moto { border-color: #1d4ed8; background: rgba(30,58,138,.35); }
+  .okvir.moto h2 { color: #93c5fd; }
   .opomba { font-size: .85rem; color: #94a3b8; margin: 8px 0 0; }
   .napredek { position: sticky; top: 0; z-index: 2; background: #020617; padding: 10px 0; border-bottom: 1px solid #1e293b; font-weight: 600; }
   .vrstica { height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 6px; }
@@ -91,6 +96,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <main>
+  <p class="znamka">⚽ ${esc(IME_STRANI)}</p>
   <h1>Program med odmorom</h1>
   <p class="pod">NK Ljubljana U-15 · 19. 12. 2026 – 10. 1. 2027<br>Priprave se začnejo 11. 1., prva tekma 16./17. 1.</p>
   <p class="info">Prvi teden počivaj. V drugem in tretjem tednu opravi 3 kratke treninge na teden. Tako boš 11. 1. pripravljen in se izogneš poškodbam ob začetku priprav.</p>
@@ -106,6 +112,12 @@ const html = `<!DOCTYPE html>
     <h2>${esc(krogMoci.naslov)}</h2>
     <ol>${krogMoci.vaje.map((v) => `<li>${esc(v)}</li>`).join("")}</ol>
     <p class="opomba">${esc(krogMoci.opomba)}</p>
+  </section>
+
+  <section class="okvir moto">
+    <h2>${esc(MOTO)}</h2>
+    <p class="pod">Rezultat ni naključje – je posledica dela po programu. Tudi med odmorom.</p>
+    <ul style="margin-top:10px">${standardIgralcev.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
   </section>
 
   <section class="okvir pravila">

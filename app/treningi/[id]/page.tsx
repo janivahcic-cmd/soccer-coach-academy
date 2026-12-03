@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/treningi/[id]">): Promise<Metadata> {
   const t = najdiTrening((await params).id);
-  return { title: t ? `Trening ${t.datum} – Soccer Coach Academy` : "Trening" };
+  return { title: t ? `Trening ${t.datum} – ${IME_STRANI}` : "Trening" };
 }
 
 function Seznam({ naslov, items }: { naslov: string; items: string[] }) {

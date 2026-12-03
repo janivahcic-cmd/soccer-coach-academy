@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import ZaganjalnikSkripte from "@/app/components/ZaganjalnikSkripte";
 import Navbar from "../components/Navbar";
@@ -8,7 +9,7 @@ import { principiPoKodi } from "@/lib/game-model";
 import { skriptaVrednotenja } from "./skripta";
 
 export const metadata: Metadata = {
-  title: "Vrednotenje tekme – Soccer Coach Academy",
+  title: `Vrednotenje tekme – ${IME_STRANI}`,
 };
 
 const gumb = "h-9 w-9 rounded-lg bg-slate-800 text-lg font-bold hover:bg-slate-700 print:hidden";

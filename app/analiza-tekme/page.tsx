@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
-import { EKIPA, VERZIJA, korakiAnalize } from "@/lib/sistem";
+import { EKIPA, VERZIJA, korakiAnalize, IME_STRANI } from "@/lib/sistem";
 import { principiPoKodi } from "@/lib/game-model";
 
 export const metadata: Metadata = {
-  title: `Match Analysis ${VERZIJA} – Soccer Coach Academy`,
+  title: `Match Analysis ${VERZIJA} – ${IME_STRANI}`,
   description: `Analiza nogometne tekme za ${EKIPA}`,
 };
 

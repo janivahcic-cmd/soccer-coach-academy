@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { PRIORITETE_SISTEM, PRIORITETE_VIR, prioritete, usmeritveZaMikrocikel } from "@/lib/prioritete";
@@ -6,7 +7,7 @@ import { principiPoKodi } from "@/lib/game-model";
 import { treningi } from "@/lib/treningi";
 
 export const metadata: Metadata = {
-  title: "Razvojne prioritete – Soccer Coach Academy",
+  title: `Razvojne prioritete – ${IME_STRANI}`,
 };
 
 export default function PrioritetePage() {

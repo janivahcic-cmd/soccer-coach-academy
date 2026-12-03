@@ -89,7 +89,7 @@ const html = `<!doctype html>
       <tbody>${vrsticeDnevnika}</tbody>
     </table>
   </section>
-  <footer>NK Ljubljana U-15 · Soccer Coach Academy</footer>
+  <footer>NK Ljubljana U-15 · Jani Vahčič</footer>
 </body></html>`;
 
 const browser = await chromium.launch();

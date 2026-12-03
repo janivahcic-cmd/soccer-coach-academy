@@ -50,7 +50,7 @@ try {
       displayHeaderFooter: true,
       headerTemplate: "<span></span>",
       footerTemplate:
-        '<div style="font-size:8px;width:100%;text-align:center;color:#64748b">NK Ljubljana U-15 · trening ' +
+        '<div style="font-size:8px;width:100%;text-align:center;color:#64748b">U-15 Jani Vahčič · NK Ljubljana · trening ' +
         id + ' · stran <span class="pageNumber"></span>/<span class="totalPages"></span></div>',
     });
     console.log("Zapisano:", `dokumenti/treningi/${id}.pdf`);

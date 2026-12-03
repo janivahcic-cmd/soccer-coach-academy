@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import {
@@ -20,7 +21,7 @@ import {
 } from "@/lib/priprave";
 
 export const metadata: Metadata = {
-  title: "Zimske priprave 2027 – Soccer Coach Academy",
+  title: `Zimske priprave 2027 – ${IME_STRANI}`,
 };
 
 const BARVA_MEZO: Record<number, string> = {

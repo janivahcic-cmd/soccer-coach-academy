@@ -7,7 +7,7 @@ const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 
 export const DRIVE_MAPA = "https://drive.google.com/drive/folders/1ghZMsJ5efmM7fDyQLKSW-0j-k-ujRsU3";
 
-export const PDF_ODMOR = drive("1L7yP1GFIk7PdTsCccz06hk5I63vpLWNf");
+export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {

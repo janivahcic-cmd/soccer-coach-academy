@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import ZaganjalnikSkripte from "@/app/components/ZaganjalnikSkripte";
 import Navbar from "../../components/Navbar";
 import { skriptaIndividualizacije } from "./skripta";
 
 export const metadata: Metadata = {
-  title: "Individualizacija po testih – Soccer Coach Academy",
+  title: `Individualizacija po testih – ${IME_STRANI}`,
 };
 
 export default function IndividualizacijaPage() {
