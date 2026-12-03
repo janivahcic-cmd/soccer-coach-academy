@@ -12,6 +12,7 @@ import {
   progresijaHitrosti,
   progresijaMoci,
   progresijaVzdrzljivosti,
+  rezervniPlan,
   spremljanje,
   tedni,
   testi,
@@ -100,6 +101,22 @@ export default function PripravePage() {
           <span className="text-sm uppercase tracking-wide text-blue-300">Podrobni treningi</span>
           <span className="mt-1 block text-lg font-semibold">T1 (11.–15. 1.) testiranje in vstop · T2 (18.–23. 1.) teden brez tekme z interno igro →</span>
         </Link>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Link
+            href="/priprave/individualizacija"
+            className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
+          >
+            <span className="text-sm uppercase tracking-wide text-blue-300">Po testih 11. in 14. 1.</span>
+            <span className="mt-1 block text-lg font-semibold">Kalkulator: osebne razdalje VIFT in ocena PHV →</span>
+          </Link>
+          <Link
+            href="/vrednotenje"
+            className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
+          >
+            <span className="text-sm uppercase tracking-wide text-blue-300">Vsaka tekma zimske lige</span>
+            <span className="mt-1 block text-lg font-semibold">Vrednotenje tekme: kazalniki prioritet in trend →</span>
+          </Link>
+        </div>
 
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Periodizacija – 3 mezocikli</h2>
@@ -257,6 +274,23 @@ export default function PripravePage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Rezervni plan – vreme in igrišča</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {rezervniPlan.map((r) => (
+              <article key={r.situacija} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+                <h3 className="font-semibold">{r.situacija}</h3>
+                <p className="text-xs text-slate-400">{r.kje}</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+                  {r.namesto.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </section>
 

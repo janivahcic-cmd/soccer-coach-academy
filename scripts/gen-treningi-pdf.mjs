@@ -1,5 +1,5 @@
 // PDF za vsak trening (A4, svetlo za tisk) iz statičnega izvoza out/.
-// Zagon: npm run gen:treningi-pdf  (najprej: STATIC_EXPORT=1 next build)
+// Zagon: npm run gen:treningi-pdf [-- id ...]  (najprej: STATIC_EXPORT=1 next build)
 // Izhod: dokumenti/treningi/<id>.pdf
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
@@ -12,7 +12,9 @@ const OUT = new URL("../out/", import.meta.url).pathname;
 const DEST = new URL("../dokumenti/treningi/", import.meta.url).pathname;
 const PORT = 8765;
 
-const ids = readdirSync(OUT + "treningi").filter((f) => f.endsWith(".html")).map((f) => f.replace(/\.html$/, ""));
+const vsi = readdirSync(OUT + "treningi").filter((f) => f.endsWith(".html")).map((f) => f.replace(/\.html$/, ""));
+// Neobvezno: samo izbrani treningi, npr. `npm run gen:treningi-pdf -- 2026-12-08 2026-12-10`
+const ids = process.argv.length > 2 ? process.argv.slice(2).filter((id) => vsi.includes(id)) : vsi;
 
 const TISK = `
   nav { display: none !important; }

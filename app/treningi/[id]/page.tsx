@@ -145,6 +145,17 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           <VajaKartica key={v.st} v={v} />
         ))}
 
+        {t.vratarji && (
+          <section className="mt-10 break-inside-avoid rounded-2xl border border-yellow-700 bg-yellow-950/20 p-6">
+            <h2 className="text-2xl font-semibold text-yellow-300">🧤 Vratarji (3) – trener vratarjev</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-200">
+              {t.vratarji.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Training Quality Control – po treningu</h2>
           <table className="mt-4 w-full text-left text-sm">

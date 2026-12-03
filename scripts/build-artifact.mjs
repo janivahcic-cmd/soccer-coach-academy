@@ -57,6 +57,8 @@ for (const f of datoteke) {
   // Vsebina strani brez glavne navigacije; edinstvena id-ja markerjev v diagramih.
   let main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
   main = main
+    // Vanilla skripte (v Next.js jih zažene ZaganjalnikSkripte) tu postanejo navadne.
+    .replace(/<script type="text\/plain" data-artifact-skripta="">/g, "<script>")
     .replace(/id="(d\d+-[pt])"/g, `id="${id}-$1"`)
     .replace(/url\(#(d\d+-[pt])\)/g, `url(#${id}-$1)`);
   const naslov = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? id;

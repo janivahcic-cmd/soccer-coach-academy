@@ -4,9 +4,11 @@ const povezave = [
   { href: "/", naslov: "Domov" },
   { href: "/sistem", naslov: "Sistem 4.1" },
   { href: "/game-model", naslov: "Game Model" },
-  { href: "/analiza-tekme", naslov: "Analiza tekme" },
+  { href: "/prioritete", naslov: "Prioritete" },
   { href: "/treningi", naslov: "Treningi" },
   { href: "/priprave", naslov: "Priprave" },
+  { href: "/analiza-tekme", naslov: "Analiza tekme" },
+  { href: "/vrednotenje", naslov: "Vrednotenje" },
 ];
 
 export default function Navbar() {
@@ -32,8 +34,8 @@ export default function Navbar() {
         style={{
           display: "flex",
           flexWrap: "wrap",
-          gap: "8px 24px",
-          fontSize: "18px",
+          gap: "8px 22px",
+          fontSize: "17px",
         }}
       >
         {povezave.map((p) => (
@@ -41,9 +43,6 @@ export default function Navbar() {
             {p.naslov}
           </Link>
         ))}
-        <span>Video</span>
-        <span>AI Trener</span>
-        <span>Kontakt</span>
       </div>
     </nav>
   );

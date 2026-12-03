@@ -426,3 +426,46 @@ export const nogometneVsebine = [
   { tip: "Skupinsko", vsebina: "Rondo, kombinacije (povratna, dvojna podaja, tretji igralec), 1v1–4v3, sektorski trening obrambne linije in vezne vrste." },
   { tip: "Skupno", vsebina: "Pozicijske igre, SSG in igre 8v8–11v11 po fazah Game Modela; standardne situacije v M3." },
 ];
+
+// --- Rezervni plan (vreme in igrišča) ----------------------------------------
+
+export type RezervnaMoznost = { situacija: string; kje: string; namesto: string[] };
+
+export const rezervniPlan: RezervnaMoznost[] = [
+  {
+    situacija: "Sneg ali poledica na VU/MU (igrišče ni varno)",
+    kje: "ODBOJ (dvorana) ali očiščen del umetne trave",
+    namesto: [
+      "Intervalni tek → intervali 15/15 v dvorani na krajši progi (razdaljo pomnoži z 0,9 zaradi obratov) ali krog moči v intervalih.",
+      "Pozicijske igre → rondo 4v2 / 5v2 in igre 4v4 na manjšem prostoru (futsal žoga).",
+      "Moč in preventiva (FIFA 11+, Nordic, Copenhagen) → brez sprememb; dvorana je za to idealna.",
+      "Taktični del → kratka video analiza (10–15 min) + hodna taktika (walk-through) v dvorani.",
+    ],
+  },
+  {
+    situacija: "Na voljo samo 1/4 igrišča ali polovica manj prostora",
+    kje: "VU1/2 ali MU, deljeno z drugo ekipo",
+    namesto: [
+      "Igre manjšega formata (5v5, 6v6 + jokerji) namesto 9v9 – več dotikov, manj tekaške razdalje.",
+      "Vzdržljivost dopolni z intervali na tekaški stezi Trikotnik (če je prosta).",
+      "Sektorski trening z manjšim številom igralcev, ostali na postaji moči (rotacija).",
+    ],
+  },
+  {
+    situacija: "Zelo nizka temperatura (pod −5 °C) ali močan veter",
+    kje: "Kjerkoli",
+    namesto: [
+      "Daljše ogrevanje (+5 min), brez statičnega raztezanja na prostem.",
+      "Krajše serije, krajši odmori – nihče ne stoji; korekcije samo med igro.",
+      "Ob ledenem vetru skrajšaj trening za 15 min raje kot da igralci stojijo.",
+    ],
+  },
+  {
+    situacija: "Trening odpade (zaprto igrišče)",
+    kje: "Doma",
+    namesto: [
+      "Igralci opravijo trening po programu med odmorom (Trening A ali B) in vpišejo RPE.",
+      "Naslednji trening ne podvoji obremenitve – nadaljuj po načrtu.",
+    ],
+  },
+];
