@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "./components/Navbar";
 
 export default function Home() {
@@ -44,7 +45,8 @@ export default function Home() {
           treningi, video analizo in umetno inteligenco.
         </p>
 
-        <button
+        <Link
+          href="/sistem"
           style={{
             marginTop: "40px",
             padding: "16px 40px",
@@ -53,11 +55,11 @@ export default function Home() {
             color: "white",
             border: "none",
             borderRadius: "12px",
-            cursor: "pointer",
+            textDecoration: "none",
           }}
         >
-          Začni brezplačno
-        </button>
+          Odpri sistem 4.1
+        </Link>
       </main>
     </>
   );

@@ -1,3 +1,11 @@
+import Link from "next/link";
+
+const povezave = [
+  { href: "/", naslov: "Domov" },
+  { href: "/sistem", naslov: "Sistem 4.1" },
+  { href: "/analiza-tekme", naslov: "Analiza tekme" },
+];
+
 export default function Navbar() {
   return (
     <nav
@@ -11,7 +19,9 @@ export default function Navbar() {
         borderBottom: "1px solid #1e293b",
       }}
     >
-      <h2>⚽ Soccer Coach Academy</h2>
+      <h2>
+        <Link href="/">⚽ Soccer Coach Academy</Link>
+      </h2>
 
       <div
         style={{
@@ -20,7 +30,11 @@ export default function Navbar() {
           fontSize: "18px",
         }}
       >
-        <span>Domov</span>
+        {povezave.map((p) => (
+          <Link key={p.href} href={p.href} className="hover:text-blue-400">
+            {p.naslov}
+          </Link>
+        ))}
         <span>Treningi</span>
         <span>Video</span>
         <span>AI Trener</span>
