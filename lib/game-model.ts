@@ -2,7 +2,7 @@
 // Edini vir resnice: iz te datoteke se generira prompts/game-model.md
 // (npm run gen:game-model) in prikazuje stran /game-model.
 
-export const GAME_MODEL_VERZIJA = "0.1 (osnutek)";
+export const GAME_MODEL_VERZIJA = "0.2 (odločitev o presingu, 3. 12. 2026)";
 
 export type Princip = {
   /** Koda principa, npr. "N4". Uporablja se v analizi tekme in IDP. */
@@ -151,7 +151,7 @@ export const fazeIgre: FazaIgre[] = [
     naslov: "Organizacija obrambe",
     cilj: "Kot povezana enota nasprotniku zapreti sredino, ga usmeriti na stran in žogo osvojiti čim višje.",
     struktura:
-      "Visok pritisk: 1-4-4-2 (8-ka stopi ob 9). Srednji blok: 1-4-1-4-1. Razdalja med linijami okoli 10–12 m.",
+      "Visok presing v 1-4-3-3: trije napadalci pritiskajo nasprotnikovo zadnjo linijo, vezna trojka (6, 8, 8) ustvarja pritisk v sredini, obrambna linija stoji visoko, pokriva proste igralce in zgosti sredino. Ko presing ni mogoč: srednji blok 1-4-1-4-1. Razdalja med linijami okoli 10–12 m.",
     podfaze: [
       {
         naslov: "Visok pritisk",
@@ -162,8 +162,11 @@ export const fazeIgre: FazaIgre[] = [
             opis: "Pritisk sprožimo skupaj na jasne signale – nikoli posameznik sam.",
             vedenja: [
               "Sprožilci: podaja nazaj, slab sprejem, nasprotnik obrnjen proti svojemu golu, podaja na bočnega branilca ob črti, visoka podaja vratarju.",
-              "Ob sprožilcu se cela ekipa premakne naprej in pokrije najbližje podajne opcije.",
-              "Brez sprožilca držimo strukturo in zapiramo sredino.",
+              "Prva linija (9, 7, 11) pritiska nasprotnikovo zadnjo linijo: 9 na centralnega branilca z žogo, krilo na drugega centralnega branilca in s senco zapira podajo na bočnega branilca.",
+              "Vezna linija ustvari pritisk v sredini: 8-ki na nasprotnikova 6/8, 6 na njihovega 10 – vsak ima svojega igralca na razdalji, ki ne dovoli obrata.",
+              "Obrambna linija ob sprožilcu stopi naprej (do sredine igrišča ali višje), pokrije nasprotnikove napadalce in proste igralce ter zgosti sredino.",
+              "Vratar stoji visoko (okoli 25–30 m pred golom) in pokriva prostor za obrambno linijo.",
+              "Brez sprožilca držimo strukturo 1-4-3-3 in zapiramo sredino; po 2–3 neuspešnih pritiskih zapored prestavimo v srednji blok in se zberemo.",
             ],
             kazalnik: "Število osvojenih žog na nasprotnikovi polovici.",
           },
@@ -173,8 +176,9 @@ export const fazeIgre: FazaIgre[] = [
             opis: "Nasprotnika z zaprto senco usmerimo na stran, kjer je manj prostora in možnosti.",
             vedenja: [
               "9 teče v ukrivljenem loku in s senco zapre podajo na drugo stran.",
-              "Krila zapirajo notranjo podajo in pritiskajo zunanjo.",
-              "Ob črti nastane past: žoga, črta in 2–3 igralci.",
+              "Ko gre žoga na bočnega branilca, krilo pritiska iz notranjosti navzven (zapre podajo v sredino); naš bočni branilec stopi na njihovo krilo, bližnja 8 na njihovega veznega.",
+              "Šibka stran: oddaljeno krilo se pomakne v notranjost do višine 6, oddaljeni bočni branilec zgosti sredino.",
+              "Ob črti nastane past: žoga, črta in 2–3 igralci. Prost igralec je vedno najdlje od žoge.",
             ],
             kazalnik: "Število nasprotnikovih podaj na našo obrambno akcijo na njihovi polovici (nižje = boljše).",
           },
@@ -339,13 +343,13 @@ export type Vloga = { pozicija: string; vPosesti: string; brezPosesti: string };
 
 /** Ključne naloge po pozicijah v 1-4-3-3 (osnova za IDP). */
 export const vloge: Vloga[] = [
-  { pozicija: "Vratar (1)", vPosesti: "Dodatni igralec pri gradnji (N1), igra z obema nogama, izbira med kratko in dolgo podajo.", brezPosesti: "Pokriva prostor za visoko obrambno linijo, vodi obrambo pri predložkih." },
-  { pozicija: "Centralni branilec (4, 5)", vPosesti: "Široka postavitev, vodenje žoge v prostor, podaje skozi prvo linijo.", brezPosesti: "Vodi obrambno linijo (O5), zavarovanje med napadom (PO1)." },
-  { pozicija: "Bočni branilec (2, 3)", vPosesti: "Širina ali notranja pozicija glede na krilo (N5), prekrivanje/podkrivanje (N7).", brezPosesti: "Pritisk ob črti (O2), na šibki strani v notranjost (PO1)." },
-  { pozicija: "Zadnji vezni (6)", vPosesti: "Povezava gradnje, spust med branilca (N1), menjava strani (N6).", brezPosesti: "Varuje prostor pred obrambno linijo (O3), sidro zavarovanja (PO1)." },
-  { pozicija: "Vezna igralca (8)", vPosesti: "Igra med linijami v polprostorih (N4), teki v kazenski prostor (N8).", brezPosesti: "Stopi v prvo linijo pritiska (O1), protipritisk (PO2)." },
-  { pozicija: "Krilo (7, 11)", vPosesti: "Širina (N5), 1v1 (N7), napad druge vratnice (N8).", brezPosesti: "Zapira notranjo podajo (O2), umik na pozicijo (PO3)." },
-  { pozicija: "Napadalec (9)", vPosesti: "Veže centralna branilca, napada globino, igra s hrbtom proti golu za tretjega igralca.", brezPosesti: "Usmerja pritisk in zapira podajo na drugo stran (O2)." },
+  { pozicija: "Vratar (1)", vPosesti: "Dodatni igralec pri gradnji (N1), igra z obema nogama, izbira med kratko in dolgo podajo.", brezPosesti: "Med presingom stoji 25–30 m pred golom in pokriva prostor za visoko linijo (izhod na dolge žoge); vodi obrambo pri predložkih." },
+  { pozicija: "Centralni branilec (4, 5)", vPosesti: "Široka postavitev, vodenje žoge v prostor, podaje skozi prvo linijo.", brezPosesti: "Vodi visoko obrambno linijo (O5): ob presingu stopi naprej, pokrije nasprotnikovega napadalca in zgosti sredino; zavarovanje med napadom (PO1)." },
+  { pozicija: "Bočni branilec (2, 3)", vPosesti: "Širina ali notranja pozicija glede na krilo (N5), prekrivanje/podkrivanje (N7).", brezPosesti: "Ob presingu stopi na nasprotnikovo krilo (O2); na šibki strani v notranjost – zgosti sredino." },
+  { pozicija: "Zadnji vezni (6)", vPosesti: "Povezava gradnje, spust med branilca (N1), menjava strani (N6).", brezPosesti: "V presingu pokrije nasprotnikovega 10 / najvišjega veznega; varuje prostor pred obrambno linijo (O3), sidro zavarovanja (PO1)." },
+  { pozicija: "Vezna igralca (8)", vPosesti: "Igra med linijami v polprostorih (N4), teki v kazenski prostor (N8).", brezPosesti: "Pritisk v sredini: pokrije nasprotnikovega 6/8 (O1), ob podaji na bočnega branilca drsi na stran; protipritisk (PO2)." },
+  { pozicija: "Krilo (7, 11)", vPosesti: "Širina (N5), 1v1 (N7), napad druge vratnice (N8).", brezPosesti: "Pritiska centralnega branilca in s senco zapira bočnega (O1, O2); ob podaji na bočnega branilca pritisk iz notranjosti navzven; umik na pozicijo (PO3)." },
+  { pozicija: "Napadalec (9)", vPosesti: "Veže centralna branilca, napada globino, igra s hrbtom proti golu za tretjega igralca.", brezPosesti: "Pritiska centralnega branilca z žogo, usmerja pritisk in zapira podajo na drugo stran (O2)." },
 ];
 
 export const sekundarniSistem = {
@@ -372,7 +376,6 @@ export const prilagoditveU15 = [
 
 export const odprtaVprasanja = [
   "Ali bočna branilca v gradnji vstopata v notranjost (obrnjen bočni branilec) ali ostajata na širini? Odvisno od profila igralcev.",
-  "Kako visoko pritiskamo glede na fizično pripravljenost ekipe – stalno visoko ali le na sprožilce?",
   "Ali je dolga podaja na 9 ali za obrambno linijo sprejemljiva rešitev pri gradnji pod pritiskom? Kdaj?",
   "Kateri igralci v trenutni ekipi dejansko zmorejo igrati med linijami (N4)? Model mora slediti sposobnostim igralcev.",
   "Standardne situacije še niso del osnutka.",

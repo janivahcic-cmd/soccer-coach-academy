@@ -43,7 +43,7 @@ export const prioritete: Prioriteta[] = [
       "Število prejetih podaj za našo obrambno linijo.",
     ],
     opomba:
-      "»Usklajen presing« zahteva odločitev o višini pritiska (odprto vprašanje v Game Modelu). Agresivnost pri pokrivanju brez kritja (O4) poveča tveganje – učimo ju skupaj.",
+      "Odločeno: visok presing v 1-4-3-3 – napadalci na zadnjo linijo, vezni pritisk v sredini, obrambna linija visoko pokriva proste igralce in zgosti sredino (O1, O2). Agresivnost pri pokrivanju brez kritja (O4) poveča tveganje – učimo ju skupaj; za visoko linijo vratar pokriva prostor.",
   },
   {
     rang: 3,
