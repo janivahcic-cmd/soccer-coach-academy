@@ -24,7 +24,7 @@ export const stebri: Steber[] = [
   {
     ikona: "📋",
     naslov: "Vsak trening načrtovan",
-    opis: "Cilj, 10 obveznih elementov vsake vaje, diagram, časovnica, vratarski del in kontrola kakovosti. PDF pripravljen pred treningom.",
+    opis: "Cilj, 13 obveznih elementov vsake vaje (z A/B/C prilagoditvami), diagram, časovnica, vratarski del in kontrola kakovosti. PDF pripravljen pred treningom.",
     povezava: { href: "/treningi", naslov: "Treningi" },
   },
   {
