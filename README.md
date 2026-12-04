@@ -1,6 +1,6 @@
 # U-15 Jani Vahčič – NK Ljubljana U-15
 
-Trenerski sistem: MASTER PROMPT 4.1, Game Model, analiza tekme, treningi in zimske priprave.
+Trenerski sistem: MASTER PROMPT 7.1 (`prompts/master-prompt-7.1.md`; arhiv 7.0 in 4.1), modul MATCH ANALYSIS 4.1, Game Model, analiza tekme, treningi in zimske priprave.
 
 ## Objava kot artifakt (claude.ai)
 

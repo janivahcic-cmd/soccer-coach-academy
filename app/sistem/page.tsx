@@ -16,6 +16,9 @@ import {
   razvojniProces,
   temeljnoNacelo,
   IME_STRANI,
+  tedenskiCikel,
+  posebnaPravilaTedna,
+  pravilaABC,
 } from "@/lib/sistem";
 
 export const metadata: Metadata = {
@@ -103,14 +106,18 @@ export default function SistemPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – 13 poglavij</h2>
+          <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – {masterPodrocja.length} poglavij</h2>
+          <p className="mt-2 text-sm text-slate-400">Poglavja 1–13 iz 7.0 (dopolnjena), poglavja 14–20 so nova v 7.1.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {masterPodrocja.map((p) => (
               <article
                 key={p.id}
-                className="rounded-xl border border-slate-700 bg-slate-900 p-5"
+                className={`rounded-xl border bg-slate-900 p-5 ${p.novo ? "border-amber-500/60" : "border-slate-700"}`}
               >
-                <h3 className="font-semibold">{p.naslov}</h3>
+                <h3 className="font-semibold">
+                  {p.naslov}
+                  {p.novo && <span className="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-300">novo v 7.1</span>}
+                </h3>
                 <p className="mt-2 text-sm text-slate-400">{p.opis}</p>
               </article>
             ))}
@@ -120,8 +127,9 @@ export default function SistemPage() {
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">14 ključnih razvojnih prioritet</h2>
           <p className="mt-2 text-sm text-slate-400">
-            Upošteva jih vsak trening, analiza in razvojni načrt. Trenutni poudarek (vrstni red) določa stran{" "}
-            <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>.
+            Okvir za vsak trening, analizo in razvojni načrt – ne seznam za hkratno delo. V mezociklu so aktivne največ
+            1–3 prioritete (vrstni red na strani{" "}
+            <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>); vsak trening ima eno glavno.
           </p>
           <ol className="mt-4 grid list-decimal gap-x-8 gap-y-1 pl-6 text-sm sm:grid-cols-2">
             {razvojnePrioritete.map((p) => (
@@ -151,6 +159,43 @@ export default function SistemPage() {
               </article>
             ))}
           </div>
+          <h3 className="mt-6 font-semibold">Skupni trening, prehodi in biološka zrelost (7.1)</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-300">
+            {pravilaABC.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Tedenski cikel glede na tekmo (7.1)</h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs uppercase tracking-wide text-slate-400">
+                <tr>
+                  <th className="py-2 pr-4">Dan</th>
+                  <th className="py-2 pr-4">Vrsta</th>
+                  <th className="py-2 pr-4">Vsebina</th>
+                  <th className="py-2">RPE (okvirno)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tedenskiCikel.map((d) => (
+                  <tr key={d.dan} className="border-t border-slate-800">
+                    <td className="py-2 pr-4 font-semibold text-blue-300">{d.dan}</td>
+                    <td className="py-2 pr-4">{d.naziv}</td>
+                    <td className="py-2 pr-4 text-slate-300">{d.opis}</td>
+                    <td className="py-2 whitespace-nowrap">{d.rpe}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-slate-400">
+            {posebnaPravilaTedna.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-12 grid gap-6 md:grid-cols-2">
@@ -174,7 +219,7 @@ export default function SistemPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-3 text-sm text-slate-400">Če manjka pomemben podatek: eno jasno in ciljno vprašanje.</p>
+            <p className="mt-3 text-sm text-slate-400">Pri strokovnih vprašanjih. Operativne prošnje se izvedejo neposredno. Če manjka pomemben podatek: označena predpostavka in eno jasno, ciljno vprašanje.</p>
           </div>
         </section>
 
