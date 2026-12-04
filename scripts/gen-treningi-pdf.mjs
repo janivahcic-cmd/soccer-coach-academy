@@ -3,7 +3,10 @@
 // Zagon: npm run gen:treningi-pdf [-- id ...]
 // Izhod: dokumenti/treningi/<id>.pdf
 import { createRequire } from "node:module";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { treningi } from "../lib/treningi.ts";
 import { principiPoKodi } from "../lib/game-model.ts";
 import { prioritete } from "../lib/prioritete.ts";
@@ -139,9 +142,10 @@ function vajaHtml(v, t) {
     v.progresija.length ? `<p><b>Zahtevneje:</b> ${v.progresija.map(esc).join(" · ")}</p>` : "",
     v.regresija.length ? `<p><b>Lažje:</b> ${v.regresija.map(esc).join(" · ")}</p>` : "",
   ].join("");
-  return `<section class="vaja${v.diagram ? "" : " brez"}">
+  return `<section class="vaja${v.diagram ? "" : " brez"}" data-st="${v.st}">
 <header><span class="st">${v.st}</span><h3>${esc(v.naslov)}</h3><span class="cas">${esc(v.zacetek)}–${esc(v.konec)}${dur ? ` · ${dur}′` : ""}</span></header>
 <div class="telo">
+${v.diagram ? `<figure><figcaption>${esc(v.diagram.naslov)}</figcaption>${diagramSvg(v.diagram, `d${t.id}-${v.st}`)}${legenda(v.diagram)}${v.diagram.legenda?.length ? seznamHtml(v.diagram.legenda, "dleg") : ""}</figure>` : ""}
 <div class="besedilo">
 <p class="cilj"><b>Cilj:</b> ${esc(v.cilj)}</p>
 ${v.kognitivniCilj ? `<p class="cilj"><b>Kognitivni cilj:</b> ${esc(v.kognitivniCilj)}</p>` : ""}
@@ -150,7 +154,6 @@ ${v.potek.length ? `<h4>Potek</h4>${seznamHtml(v.potek)}` : ""}
 ${v.pravila.length ? `<h4>Pravila</h4>${seznamHtml(v.pravila)}` : ""}
 ${v.poudarki.length ? `<div class="poud"><h4>Trenerski poudarki</h4>${seznamHtml(v.poudarki)}</div>` : ""}
 </div>
-${v.diagram ? `<figure><figcaption>${esc(v.diagram.naslov)}</figcaption>${diagramSvg(v.diagram, `d${t.id}-${v.st}`)}${legenda(v.diagram)}${v.diagram.legenda?.length ? seznamHtml(v.diagram.legenda, "dleg") : ""}</figure>` : ""}
 </div>
 ${v.abc ? `<table class="abc"><tr>${["A", "B", "C"].map((k) => `<td><span class="sk">${k}</span>${esc(v.abc[k])}</td>`).join("")}</tr></table>` : ""}
 <div class="noga">${principi ? `<p><b>Principi:</b> ${principi}</p>` : ""}${pr}<p><b>Povezava s tekmo:</b> ${esc(v.povezavaSTekmo)}</p>${v.merila?.length ? `<p class="mer"><b>Merila uspešnosti:</b> ${v.merila.map((m) => `☐ ${esc(m)}`).join(" &nbsp; ")}</p>` : ""}</div>
@@ -207,14 +210,16 @@ table { border-collapse: collapse; width: 100%; }
 .vr { margin-top: 3mm; border: .6pt solid #000; padding: 1.6mm 2.4mm; }
 .vr h2 { border: 0; margin-bottom: .6mm; padding: 0; }
 .vaja { margin-top: 3.2mm; border-top: 1.2pt solid #000; }
-.vaja header { break-after: avoid; }
+.vaja header, h4 { break-after: avoid; }
 .noga, li, tr, .poud, .cilj, .org { break-inside: avoid; }
 .vaja header { display: flex; align-items: center; gap: 2.4mm; padding: 1.4mm 0; border-bottom: .4pt solid #999; }
 .st { display: inline-flex; width: 6mm; height: 6mm; align-items: center; justify-content: center; background: #000; color: #fff; font-weight: 700; font-size: 9.5pt; }
 h3 { font-size: 10.5pt; font-weight: 700; flex: 1; }
 .cas { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.telo { display: grid; grid-template-columns: 1fr 70mm; gap: 4mm; margin-top: 1.8mm; }
-.vaja.brez .telo { grid-template-columns: 1fr; }
+.telo { display: flow-root; margin-top: 1.8mm; }
+.telo > figure { float: right; width: 70mm; margin-left: 4mm; }
+.telo > .besedilo { margin-right: 74mm; }
+.vaja.brez .telo > .besedilo { margin-right: 0; }
 .cilj { margin-bottom: 1.4mm; }
 .org th { text-align: left; font-weight: 600; font-size: 6.8pt; text-transform: uppercase; letter-spacing: .06em; color: #333; width: 15mm; padding: .5mm 0; vertical-align: top; }
 .org td { padding: .5mm 0; }
@@ -264,6 +269,31 @@ ${t.vaje.map((v) => vajaHtml(v, t)).join("")}
 </body></html>`;
 }
 
+
+/** Vrne številko vaje, katere naslov je med zadnjimi vrsticami katere od strani (razen zadnje), sicer null. */
+function osiroteliNaslov(buf, strani) {
+  let dir;
+  try {
+    dir = mkdtempSync(join(tmpdir(), "trening-"));
+    const pot = join(dir, "t.pdf");
+    writeFileSync(pot, buf);
+    for (let p = 1; p < strani; p++) {
+      const vrstice = execFileSync("pdftotext", ["-f", String(p), "-l", String(p), "-layout", pot, "-"], { encoding: "utf8" })
+        .split("\n").map((v) => v.trim()).filter(Boolean);
+      // Zadnja vrstica je noga strani; naslov vaje v zadnjih 5 vrsticah besedila = premalo vsebine pod njim.
+      for (const v of vrstice.slice(-6, -1)) {
+        const m = v.match(/^(\d+)\s+.*\d{1,2}:\d{2}–\d{1,2}:\d{2}/);
+        if (m) return m[1];
+      }
+    }
+    return null;
+  } catch {
+    return null; // brez pdftotext preverjanje preskočimo
+  } finally {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // ---------------------------------------------------------------------------
 mkdirSync(DEST, { recursive: true });
 const browser = await chromium.launch();
@@ -275,6 +305,8 @@ try {
     await page.setContent(html, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     let buf, strani, scale = 1;
+    const prelomi = new Set();
+    let umaknjeno = false;
     for (;;) {
       buf = await page.pdf({
         format: "A4",
@@ -286,6 +318,19 @@ try {
         footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:7px;width:100%;padding:0 12mm;display:flex;justify-content:space-between;color:#000"><span>NK Ljubljana U-15 · trening ${t.id}</span><span>Rezultat sledi programu.</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
       });
       strani = (buf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+      // Osirotel naslov vaje na dnu strani -> vaja se začne na novi strani (pdftotext, če je na voljo).
+      const sirota = strani <= NAJVEC_STRANI || scale <= 0.86 ? osiroteliNaslov(buf, strani) : null;
+      if (sirota && !prelomi.has(sirota) && !umaknjeno) {
+        prelomi.add(sirota);
+        await page.evaluate((st) => { document.querySelector(`section.vaja[data-st="${st}"]`).style.breakBefore = "page"; }, sirota);
+        continue;
+      }
+      if (strani > NAJVEC_STRANI && scale <= 0.86 && prelomi.size && !umaknjeno) {
+        // Prelom je trening podaljšal čez mejo strani: raje 3 strani kot čist prelom.
+        umaknjeno = true;
+        await page.evaluate(() => document.querySelectorAll("section.vaja").forEach((s) => (s.style.breakBefore = "")));
+        continue;
+      }
       if (strani <= NAJVEC_STRANI || scale <= 0.86) break;
       scale = Math.round((scale - 0.04) * 100) / 100;
     }
