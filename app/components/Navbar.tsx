@@ -3,7 +3,7 @@ import { IME_STRANI } from "@/lib/sistem";
 
 const povezave = [
   { href: "/", naslov: "Domov" },
-  { href: "/sistem", naslov: "Sistem 7.1" },
+  { href: "/sistem", naslov: "Sistem 8.2" },
   { href: "/game-model", naslov: "Game Model" },
   { href: "/prioritete", naslov: "Prioritete" },
   { href: "/ekipe", naslov: "Ekipe" },

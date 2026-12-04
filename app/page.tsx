@@ -21,7 +21,7 @@ export default function Home() {
               Zimske priprave
             </Link>
             <Link href="/sistem" className="rounded-xl border border-slate-600 px-6 py-3 text-lg hover:bg-slate-800">
-              Sistem 7.1
+              Sistem 8.2
             </Link>
           </div>
         </section>

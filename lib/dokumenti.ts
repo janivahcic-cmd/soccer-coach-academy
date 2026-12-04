@@ -12,9 +12,9 @@ export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {
   "2026-12-04": drive("1h3JTwQZANCetSnZaNmtiM6ywxePfH49t"),
-  "2026-12-08": drive("1E4GubVJogiOXAghIiiut8enCh5GuXOqp"),
-  "2026-12-09": drive("1q9JihZVhgbf7bYUMto92dgRPvuzOKLJb"),
-  "2026-12-11": drive("1ZhZRh1LfAXgSB9jt_OjiNLfPKlF-qkq_"),
+  "2026-12-08": drive("13ikf-BVLjDzGM96yTlvjDjWvp_7mnuSe"),
+  "2026-12-09": drive("15CldA8qc94KVsnN6UgRIBEV-AA7CRm1o"),
+  "2026-12-11": drive("13oag7bqgVPq9FpqhztDP09tET99ZlxUu"),
   "2026-12-15": drive("1TAm89kduqH-0aVYz2m1QmvkECrLxFjNv"),
   "2026-12-17": drive("1QsLnQKk22ZgeUazbxD-ORk62xSLcoYBy"),
   "2026-12-18": drive("1WNyWnHv_EL7r_wPkD28Gk5kcL7WZOicf"),

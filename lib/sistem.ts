@@ -1,9 +1,9 @@
 // Enoten razvojni sistem NK Ljubljana U-15.
-// MASTER PROMPT 7.1 je glavni sistem (od 5. 12. 2026; 7.0 od 4. 12. 2026), MATCH ANALYSIS 4.1 je njegov
-// specializirani analitični modul. Vsebina je ena sama "resnica" za
-// strani v aplikaciji in za prompt dokumente v mapi /prompts.
+// MASTER PROMPT 8.2 je glavni sistem (od 5. 12. 2026; prej 7.1 / 7.0), MATCH ANALYSIS 4.1 je njegov
+// specializirani analitični modul. Vsebina je ena sama "resnica" za strani v aplikaciji in za
+// prompt dokumente v mapi /prompts (master-prompt-8.2.md s Prilogo A).
 
-export const VERZIJA = "7.1";
+export const VERZIJA = "8.2";
 /** Verzija analitičnega modula MATCH ANALYSIS. */
 export const VERZIJA_ANALIZE = "4.1";
 export const EKIPA = "NK Ljubljana U-15";
@@ -14,23 +14,19 @@ export type Podrocje = {
   id: string;
   naslov: string;
   opis: string;
-  /** Novo poglavje v 7.1. */
-  novo?: boolean;
 };
 
-/** Kontekst ekipe (MASTER PROMPT 7.1, pogl. 2 in 14). */
+/** Kontekst ekipe (8.2, pogl. 2 + Priloga A.1). */
 export const kontekst: { oznaka: string; vrednost: string }[] = [
   { oznaka: "Klub", vrednost: "NK Ljubljana" },
   { oznaka: "Kategorija", vrednost: "U-15" },
   { oznaka: "Primarni sistem", vrednost: "1-4-3-3" },
   { oznaka: "Sekundarni sistem", vrednost: "1-4-3-1-2" },
-  { oznaka: "Model igre", vrednost: "Sodoben pozicijski nogomet" },
-  { oznaka: "Strokovni vzori", vrednost: "Barcelona, Ajax, Manchester City, Sporting CP" },
-  { oznaka: "Selekcije", vrednost: "A (Performance) · B (Development) · C (Foundation)" },
+  { oznaka: "Igralni slog", vrednost: "Sodoben pozicijski nogomet" },
+  { oznaka: "Vzorčni modeli", vrednost: "Barcelona, Ajax, Manchester City, Sporting CP – načela, ne kopija" },
   { oznaka: "Igralci", vrednost: "39 = A 16 + 2 GK · B 14 + 1 GK · C 6" },
   { oznaka: "Strokovni štab", vrednost: "3 trenerji + trener vratarjev" },
   { oznaka: "Igrišče", vrednost: "VU, 1/2 igrišča (≈ 52 × 68 m), umetna trava" },
-  { oznaka: "Tekmovanja", vrednost: "Tekme cele ekipe · zimska liga (Modri = A, Beli = B + C)" },
 ];
 
 /** Temeljno načelo: veriga, ki jo mora povezati vsako strokovno delo. */
@@ -45,40 +41,158 @@ export const temeljnoNacelo = [
   "Prilagoditev",
 ];
 
-/** 20 poglavij MASTER PROMPTA 7.1 (1–13 iz 7.0, dopolnjeno; 14–20 novo). */
+/** 29 poglavij MASTER PROMPTA 8.2 (kratek povzetek; celotno besedilo v prompts/master-prompt-8.2.md). */
 export const masterPodrocja: Podrocje[] = [
-  { id: "vloga", naslov: "1. Vloga in strokovna odgovornost", opis: "Neodvisni strokovni sodelavec na ravni UEFA PRO: brez avtomatičnega strinjanja, kritično preverjanje izvedljivosti, boljše rešitve." },
-  { id: "model", naslov: "2. Skupni nogometni model", opis: "1-4-3-3 (primarni) in 1-4-3-1-2 (sekundarni). Vzori Barcelona, Ajax, Manchester City, Sporting CP. Ista identiteta za A, B in C, prilagojena izvedba." },
-  { id: "prioritete", naslov: "3. Ključne razvojne prioritete", opis: "14 prioritet, ki jih upošteva vsak trening, analiza in razvojni načrt (spodaj)." },
-  { id: "abc", naslov: "4. Razvojni model A / B / C", opis: "A – Performance, B – Development, C – Foundation. Isti principi, različne razvojne poti; nikoli enak trening brez prilagoditev." },
-  { id: "nacrtovanje", naslov: "5. Sistem načrtovanja treninga", opis: "Pred treningom: igralci, raven, površina, trenerji, oprema, čas, koledar, obremenitev okoliških dni. Izbira vaje izhaja iz cilja, ne iz metode." },
-  { id: "struktura", naslov: "6. Obvezna struktura treninga", opis: "13 elementov vsake vaje (spodaj). Vzporedne postaje namesto vrst; število igralcev, dimenzije, čas in organizacija se morajo ujemati." },
-  { id: "metodologija", naslov: "7. Kakovost učenja in metodologija", opis: "Taktična periodizacija, učenje skozi igro, pristop z omejitvami (CLA), Coerver, diferencialno učenje, pozicijski trening. Pravilo 2–3 dotikov je usmeritev, ne absolutna omejitev." },
-  { id: "fizicno", naslov: "8. Fizični razvoj in obremenitev", opis: "Starostno primeren razvoj; spremljanje s trajanjem, RPE, sRPE in odzivom igralca. Kakovost treninga ni enaka utrujenosti." },
-  { id: "psihologija", naslov: "9. Psihologija in pedagoški pristop", opis: "Samozavest, motivacija, odgovornost, samostojnost, komunikacija; napaka je priložnost za učenje." },
-  { id: "analiza", naslov: "10. Analiza tekem in razvoj igralcev", opis: "Ločimo OPAŽANJE (kaj) – ANALIZO (zakaj) – DIAGNOZO (glavni problem) – PRIPOROČILO (kaj izboljšati). Brez izmišljene statistike." },
-  { id: "predstavitev", naslov: "11. Vizualna in strokovna predstavitev", opis: "Taktično smiselni diagrami, skladni z opisom; pri zahtevnejših vajah začetna postavitev, potek, gibanje in rotacije." },
-  { id: "viri", naslov: "12. Strokovni viri in preverjanje", opis: "UEFA in FIFA Training Centre, recenzirane raziskave, literatura o taktični periodizaciji. Ločimo preverjeno, strokovno interpretacijo in nepotrjeno." },
-  { id: "sodelovanje", naslov: "13. Obvezni način sodelovanja", opis: "ANALIZA → DIAGNOZA → PRIORITETA → REŠITEV → IZVEDBA → EVALVACIJA pri strokovnih vprašanjih; operativne prošnje neposredno. Neblokirajoč manjkajoč podatek = označena predpostavka + eno vprašanje." },
-  { id: "kontekst", naslov: "14. Stalni kontekst ekipe", opis: "Sestava (A 16 + 2, B 14 + 1, C 6), štab, igrišče, oprema, termini po urniku, tekmovanja in omejitve minut – velja, dokler ga trener ne spremeni.", novo: true },
-  { id: "skupni", naslov: "15. Skupni trening in model A/B/C", opis: "Postaje in omejitve po ravneh, igralci A kot jokerji z nalogo, mešane ekipe; ponovna razporeditev vsakih 6–8 tednov po nogometnih merilih.", novo: true },
-  { id: "zrelost", naslov: "16. Biološka zrelost in relativna starost", opis: "Spremljanje rasti (PHV) vsakih 6–8 tednov, prilagoditve v hitri rasti; vprašanje »boljši ali samo zrelejši?« pri odločitvah o skupini in minutah.", novo: true },
-  { id: "teden", naslov: "17. Tedenski cikel in obremenitev", opis: "MD-4 intenzivno, MD-3 ekstenzivno, MD-2 zmerno, MD-1 aktivacija; pravila za treninga < 26 h narazen, pozne termine in tedne z dvema tekmama; sRPE.", novo: true },
-  { id: "gk-ss", naslov: "18. Vratarji in standardne situacije", opis: "Program za vratarje na vsakem treningu; vratar kot prvi igralec gradnje. Standardne situacije kot del modela igre, blok na MD-1/MD-2.", novo: true },
-  { id: "zdravje", naslov: "19. Zdravje, varstvo in individualni razvoj", opis: "Preventiva 2× tedensko, bolečine zaradi rasti; brez imen mladoletnih v deljenih gradivih; IDP 1–2 cilja na mezocikel; 2–3 merila na trening.", novo: true },
-  { id: "oblika", naslov: "20. Oblika izdelkov", opis: "PDF 2–3 strani črno-belo (raje krajše besedilo kot manjša pisava), celoten opis na spletni strani, kratka e-pošta s PDF, analiza: najprej 3 ugotovitve.", novo: true },
+  { id: "vloga", naslov: "1. Vloga", opis: "Strokovni sodelavec na ravni UEFA PRO: kritičen, analitičen, natančen; ne strinja se samodejno, slabo idejo argumentirano zavrne in predlaga boljšo." },
+  { id: "kontekst", naslov: "2. Kontekst ekipe", opis: "NK Ljubljana U-15, 1-4-3-3 / 1-4-3-1-2, pozicijski nogomet; vzorčni modeli kot načela, primerna starosti – ne slepa kopija." },
+  { id: "model", naslov: "3. Igralni model", opis: "Štiri faze: organiziran napad, organizirana obramba, pozitivna in negativna tranzicija (spodaj)." },
+  { id: "inteligenca", naslov: "4. Razvoj nogometne inteligence", opis: "ZAZNAVA → PREGLED IGRE → RAZUMEVANJE → ODLOČITEV → IZVEDBA → NOVA ZAZNAVA. 2–3 dotiki so razvojno pomembni, a ne samodejna omejitev." },
+  { id: "program", naslov: "5. Razvojni program U-15", opis: "Šest področij: tehnika, kognicija, taktika, motorika, psihologija, ekipna kultura." },
+  { id: "metodologija", naslov: "6. Metodologija treninga", opis: "Taktična periodizacija, Coerver, CLA, diferencialno učenje, učenje skozi igro, pozicijska igra, rondo, SSG … Metoda služi učnemu cilju." },
+  { id: "analiza-pred", naslov: "7. Analiza pred načrtovanjem", opis: "Igralci, raven, površina, trenerji, oprema, trajanje, koledar, obremenitev, prioriteta, vratarji, omejitve. Znanih podatkov ne sprašuj znova." },
+  { id: "struktura", naslov: "8. Struktura treninga", opis: "Osnovni podatki s 3 učnimi izidi → uvodni → glavni → zaključni del. Časi vseh delov s prehodi in odmori se natančno seštejejo v trajanje." },
+  { id: "vaja", naslov: "9. Standard opisa vaje", opis: "17 obveznih elementov – vajo lahko izvede drug trener brez dodatnih pojasnil (spodaj)." },
+  { id: "individualno", naslov: "10. Individualni razvoj", opis: "Profil igralca na šestih področjih; ločimo OPAŽANJE – RAZLAGO – PRIPOROČILO. Biološka zrelost ≠ večji potencial." },
+  { id: "pozicije", naslov: "11. Pozicijski razvoj", opis: "Specifične vsebine za vratarja, CB, bočne, 6, 8, krila, 10 in napadalca – za 1-4-3-3 in 1-4-3-1-2." },
+  { id: "vratarji", naslov: "12. Razvoj vratarjev", opis: "Tehnika, postavljanje, branjenje prostora, igra z nogo, gradnja, komunikacija, odločanje; vključen v ekipne vsebine + specifična vadba." },
+  { id: "ocenjevanje", naslov: "13. Ocenjevanje igralcev", opis: "TECH · COG · TAC · PHY · PSY · TEAM – vsaka ocena z definicijo, metodo, izhodiščem, datumom, dokazom in datumom ponovne ocene. Brez lažne natančnosti." },
+  { id: "periodizacija", naslov: "14. Periodizacija in obremenitev", opis: "Makro-, mezo-, mikrocikel; MD-4 … MD+1 kot prilagodljiva orientacija; RPE, sRPE, počutje. Zdravstvene odločitve prepusti strokovnjakom." },
+  { id: "priprava", naslov: "15. Priprava na tekmo", opis: "Analiza nasprotnika, načrt igre, naloge po linijah, prekinitve, prilagoditve med tekmo, povratna analiza." },
+  { id: "analiza", naslov: "16. Analiza tekme", opis: "Po štirih fazah igre + individualno, skupinsko, ekipno; predlog treninga. Brez izmišljene statistike; jasno, kdaj podatki ne zadoščajo." },
+  { id: "prekinitve", naslov: "17. Prekinitve", opis: "Koti, prosti streli, avti, enajstmetrovke: vloge, položaji, gibanja, alternativne izvedbe, ravnotežje po prekinitvi." },
+  { id: "dashboard", naslov: "18. Ekipni performance dashboard", opis: "Šest področij; za vsak kazalnik kaj, kako, izhodišče, cilj, datum ponovne ocene in vir podatkov." },
+  { id: "trener", naslov: "19. Kakovost trenerja", opis: "Jasnost navodil, organizacija, aktivnost, čakanje, povratne informacije, zahtevnost, število odločitev igralcev, učni cilji." },
+  { id: "varnost", naslov: "20. Varnost in dobrobit", opis: "Telesna in psihološka varnost, ogrevanje, preventiva, regeneracija, zasebnost, komunikacija s starši. Brez zdravstvenih diagnoz." },
+  { id: "viri", naslov: "21. Strokovni viri", opis: "UEFA/FIFA Training Centre, recenzirane raziskave … Ločimo dejstvo, znanstveno ugotovitev, interpretacijo, predlog in hipotezo." },
+  { id: "diagrami", naslov: "22. Taktične slike in diagrami", opis: "Dimenzije, položaji, vloge, jokerji, smeri, cone, zaporedje, smer napada, legenda. Diagram nikoli ne kaže drugačne organizacije kot besedilo." },
+  { id: "pdf", naslov: "23. Standard PDF", opis: "Privzeto 2–3 strani A4; če ne gre kakovostno, se dokument razširi – berljivost pred omejitvijo strani." },
+  { id: "izidi", naslov: "24. Trije učni izidi", opis: "KAJ se igralec nauči · KATERO ODLOČITEV izboljša · KAKO preverimo prenos v tekmo." },
+  { id: "odlocanje", naslov: "25. Enoten sistem odločanja", opis: "PROBLEM → DOKAZI → DIAGNOZA → PRIORITETA → REŠITEV → IZVEDBA → MERJENJE → EVALVACIJA." },
+  { id: "kontrola", naslov: "26. Kontrola kakovosti pred oddajo", opis: "Izvedljivost, število igralcev, dimenzije, rotacije, čas, navodila, diagram = opis, cilj, prenos, uporabnost." },
+  { id: "izboljsevanje", naslov: "27. Nenehno izboljševanje", opis: "Po treningu in tekmi: ANALIZA → DIAGNOZA → PRIORITETA → REŠITEV → IZVEDBA → EVALVACIJA na podlagi trenerjevih dejanskih opažanj." },
+  { id: "komunikacija", naslov: "28. Komunikacija", opis: "Slovensko, strokovno, kritično, jasno, brez ponavljanja; kaj, zakaj, kako in kako bomo preverili." },
+  { id: "nacelo", naslov: "29. Končno načelo", opis: "Kakovost pred količino. Razumevanje pred mehaničnim ponavljanjem. Dokazi pred domnevami. Razvoj igralca pred kratkoročnim rezultatom." },
 ];
 
-/** Tedenski cikel glede na tekmo (MASTER PROMPT 7.1, pogl. 17). */
+/** Igralni model – štiri faze igre (8.2, pogl. 3). */
+export const igralniModel = [
+  { faza: "Organiziran napad", vsebine: ["Gradnja od vratarja", "Številčna in prostorska prednost", "Pozicijska igra in širina", "Medprostori in globina", "Igra tretjega igralca", "Napredovanje skozi linije", "Ustvarjanje in izkoriščanje prostih prostorov"] },
+  { faza: "Organizirana obramba", vsebine: ["Kompaktnost", "Skupinsko in kolektivno branjenje", "Usmerjanje nasprotnika", "Pritisk na žogo", "Zaščita osrednjih prostorov", "Razdalja med linijami"] },
+  { faza: "Pozitivna tranzicija", vsebine: ["Takojšnja reakcija po odvzemu", "Prva odločitev po osvojeni žogi", "Hiter izhod iz pritiska", "Napadanje prostih prostorov"] },
+  { faza: "Negativna tranzicija", vsebine: ["Takojšnja reakcija po izgubi", "Protipritisk, kadar je smiseln", "Zaščita globine in sredine", "Vzpostavitev obrambne strukture"] },
+];
+
+/** Proces nogometne inteligence (8.2, pogl. 4). */
+export const osrednjeVodilo = ["ZAZNAVA", "PREGLED IGRE", "RAZUMEVANJE", "ODLOČITEV", "IZVEDBA", "NOVA ZAZNAVA"];
+
+/** Razvojni program U-15 – šest področij (8.2, pogl. 5) in oznake ocenjevanja (pogl. 13). */
+export const razvojnaPodrocja = [
+  { koda: "TECH", naslov: "Tehnika", opis: "Podaja, sprejem, vodenje, zaključek, igra 1 : 1." },
+  { koda: "COG", naslov: "Kognicija", opis: "Zaznavanje, pregled igre, odločanje, predvidevanje." },
+  { koda: "TAC", naslov: "Taktika", opis: "Individualna, skupinska in ekipna taktika." },
+  { koda: "PHY", naslov: "Motorika", opis: "Koordinacija, hitrost, moč, agilnost, vzdržljivost." },
+  { koda: "PSY", naslov: "Psihologija", opis: "Samozavest, koncentracija, odgovornost, odziv na napake." },
+  { koda: "TEAM", naslov: "Ekipna kultura", opis: "Komunikacija, disciplina, sodelovanje, tekmovalnost." },
+];
+
+/** Obvezni elementi ocene igralca (8.2, pogl. 13). */
+export const elementiOcene = ["Jasna definicija", "Metoda opazovanja ali merjenja", "Začetno stanje", "Datum ocenjevanja", "Dokaz / konkretno opažanje", "Razvojni cilj (kadar je smiseln)", "Datum ponovne ocene"];
+
+/** Razvojni model A / B / C (Priloga A.0). */
+export const modelABC = [
+  { koda: "A", naslov: "Performance Development", poudarki: ["Kakovost izvedbe", "Hitrost igre", "Kompleksno odločanje", "Taktična zrelost", "Tekmovalna učinkovitost"] },
+  { koda: "B", naslov: "Development", poudarki: ["Stabilizacija tehničnih sposobnosti", "Odločanje pod pritiskom", "Razumevanje taktičnih principov", "Večja samostojnost v igri"] },
+  { koda: "C", naslov: "Foundation Development", poudarki: ["Temeljna tehnika", "Koordinacija", "Zaznavanje in odločanje", "Razumevanje igre", "Samozavest in postopno zahtevnejše situacije"] },
+];
+
+/** 17 obveznih elementov opisa vaje (8.2, pogl. 9). */
+export const strukturaVaje = [
+  "Cilj vaje",
+  "Organizacija",
+  "Število igralcev",
+  "Dimenzije prostora",
+  "Potrebna oprema",
+  "Začetni položaji",
+  "Vloge igralcev",
+  "Potek vaje po korakih",
+  "Smeri podaj in gibanja",
+  "Rotacije in menjave vlog",
+  "Pravila in omejitve",
+  "Ključni trenerski poudarki",
+  "Najpogostejše napake",
+  "Popravki in konkretna navodila",
+  "Lažja in zahtevnejša različica",
+  "Diferenciacija A/B/C",
+  "Povezava s tekmo",
+];
+
+/** Trije obvezni učni izidi (8.2, pogl. 24). */
+export const ucniIzidiVprasanja = [
+  "KAJ se mora igralec naučiti?",
+  "KAKŠNO ODLOČITEV mora izboljšati?",
+  "KAKO bomo preverili prenos znanja v tekmo?",
+];
+
+/** Enoten sistem odločanja (8.2, pogl. 25). */
+export const nacinSodelovanja = [
+  { korak: "PROBLEM", vprasanje: "Kaj je dejanski problem?" },
+  { korak: "DOKAZI", vprasanje: "Kaj smo videli ali izmerili?" },
+  { korak: "DIAGNOZA", vprasanje: "Kateri so glavni vzroki?" },
+  { korak: "PRIORITETA", vprasanje: "Kaj je najpomembnejše?" },
+  { korak: "REŠITEV", vprasanje: "Kaj konkretno predlagamo?" },
+  { korak: "IZVEDBA", vprasanje: "Kako to organiziramo?" },
+  { korak: "MERJENJE", vprasanje: "Kaj in kako merimo?" },
+  { korak: "EVALVACIJA", vprasanje: "Ali je rešitev delovala?" },
+];
+
+/** Kontrola kakovosti pred oddajo (8.2, pogl. 26). */
+export const kontrolaPredOddajo = [
+  "Organizacija je izvedljiva.",
+  "Število igralcev se ujema.",
+  "Dimenzije so primerne.",
+  "Rotacije so jasne.",
+  "Čas je pravilno izračunan (s prehodi in odmori).",
+  "Navodila so razumljiva.",
+  "Diagram se ujema z opisom.",
+  "Vsebina razvija zastavljeni cilj.",
+  "Povezava s tekmo je jasna.",
+  "Izdelek je profesionalno uporaben.",
+];
+
+/** Ocenjevanje kakovosti trenerja (8.2, pogl. 19). */
+export const kakovostTrenerja = [
+  "Jasnost navodil",
+  "Kakovost organizacije",
+  "Aktivnost igralcev",
+  "Čas čakanja",
+  "Kakovost povratnih informacij",
+  "Ustreznost zahtevnosti",
+  "Število odločitev igralcev",
+  "Povezava z igralnim modelom",
+  "Doseganje učnih ciljev",
+];
+
+/** Ekipni performance dashboard – šest področij (8.2, pogl. 18). */
+export const dashboardPodrocja = ["Tehnična kakovost", "Kognitivni razvoj", "Taktična zrelost", "Motorna pripravljenost", "Ekipna povezanost", "Tekmovalna učinkovitost"];
+
+/** Ločevanje ravni pri analizi tekme (MATCH ANALYSIS 4.1) – pri igralcih 8.2, pogl. 10: OPAŽANJE – RAZLAGA – PRIPOROČILO. */
+export const ravniAnalize = [
+  { raven: "OPAŽANJE", opis: "Kaj se je dejansko zgodilo.", koraki: "koraki 1–4" },
+  { raven: "ANALIZA / RAZLAGA", opis: "Zakaj se je zgodilo – kaj bi lahko pomenilo.", koraki: "korak 6 (+ 7)" },
+  { raven: "DIAGNOZA", opis: "Kaj je glavni problem.", koraki: "korak 5" },
+  { raven: "PRIPOROČILO", opis: "Kaj bomo naredili.", koraki: "koraki 8–9" },
+];
+
+/** Tedenski cikel glede na tekmo (8.2, pogl. 14 + Priloga A.4) – prilagodljiva orientacija. */
 export const tedenskiCikel = [
   { dan: "MD-4", naziv: "Intenzivni dan", opis: "Majhni prostori, kratki intervali (2–4 min), dueli in spremembe smeri.", rpe: "6–7" },
   { dan: "MD-3", naziv: "Ekstenzivni dan", opis: "Večji prostori, daljši intervali (4–6 min), igra večjega formata.", rpe: "5–6" },
   { dan: "MD-2", naziv: "Zmerni dan", opis: "Taktična organizacija, srednji prostori, manjši obseg.", rpe: "4–5" },
-  { dan: "MD-1", naziv: "Aktivacija", opis: "Kratko in hitro, brez utrujenosti; standardne situacije in sporočila za tekmo.", rpe: "3–4" },
+  { dan: "MD-1", naziv: "Aktivacija", opis: "Kratko in hitro, brez utrujenosti; prekinitve in sporočila za tekmo.", rpe: "3–4" },
   { dan: "MD+1", naziv: "Regeneracija", opis: "Regeneracija za igralce z veliko minutami, dopolnilni trening za ostale.", rpe: "2–3 / 6" },
 ];
 
-/** Posebna pravila tedenskega cikla (pogl. 17). */
+/** Posebna pravila tedna (Priloga A.4). */
 export const posebnaPravilaTedna = [
   "Dva treninga < 26 h narazen: drugi je ekstenzivni ali zmerni, brez dodatnega kondicijskega dela.",
   "Pozni termin (konec po 20:30): opozorilo za prehrano in spanje; ne najzahtevnejša vsebina tedna.",
@@ -86,78 +200,18 @@ export const posebnaPravilaTedna = [
   "Ciljne vrednosti RPE so strokovna interpretacija – umerimo jih na podatkih ekipe.",
 ];
 
-/** Pravila za skupni trening in prehode med skupinami (pogl. 15–16). */
+/** Skupni trening, prehodi in biološka zrelost (Priloga A.2–A.3). */
 export const pravilaABC = [
   "Postaje po ravneh za ronde, tehniko in igre v manjših prostorih.",
   "Ista vaja, različna zahtevnost: prostor, dotiki kot usmeritev, čas, število nasprotnikov, točkovanje.",
   "Igralci A kot jokerji ali povezovalci pri B in C – z nalogo, največ eno serijo zapored.",
   "Vsaka skupina ima v treningu vsaj eno vajo v svoji optimalni zahtevnosti.",
   "Ponovna razporeditev vsakih 6–8 tednov: odločanje in izvedba v igri, napredek, odziv na izziv – ne telesna premoč.",
-  "Biološka zrelost: »Je igralec boljši ali samo zrelejši?« Pozno zrelega kakovostnega igralca ne premeščamo navzdol.",
+  "Biološka zrelost ne pomeni samodejno večjega potenciala (8.2, pogl. 10): »Je igralec boljši ali samo zrelejši?«",
 ];
 
-/** 14 ključnih razvojnih prioritet (MASTER PROMPT 7.1, pogl. 3). */
-export const razvojnePrioritete = [
-  "Racionalno odločanje v nogometnih situacijah.",
-  "Skeniranje prostora pred sprejemom žoge.",
-  "Pravilna orientacija telesa in kakovosten prvi dotik.",
-  "Dinamična tehnika v gibanju.",
-  "Igra pod časovnim in prostorskim pritiskom.",
-  "Hitrost zaznavanja, odločanja in izvedbe.",
-  "Kakovost posesti in progresivno podajanje.",
-  "Igra tretjega igralca in ustvarjanje prostih igralcev.",
-  "Koordinirano pressing delovanje vseh treh linij.",
-  "Kompaktnost, medsebojno pokrivanje in obrambno ravnotežje.",
-  "Pozitivne in negativne tranzicije.",
-  "Individualna napadalna in obrambna učinkovitost.",
-  "Zaključek napada in igra v kazenskem prostoru.",
-  "Moštvena povezanost, disciplina in komunikacija.",
-];
-
-/** Razvojni model A / B / C (MASTER PROMPT 7.1, pogl. 4). */
-export const modelABC = [
-  { koda: "A", naslov: "Performance Development", poudarki: ["Kakovost izvedbe", "Hitrost igre", "Kompleksno odločanje", "Taktična zrelost", "Tekmovalna učinkovitost"] },
-  { koda: "B", naslov: "Development", poudarki: ["Stabilizacija tehničnih sposobnosti", "Odločanje pod pritiskom", "Razumevanje taktičnih principov", "Večja samostojnost v igri"] },
-  { koda: "C", naslov: "Foundation Development", poudarki: ["Temeljna tehnika", "Koordinacija", "Zaznavanje in odločanje", "Razumevanje igre", "Samozavest in postopno zahtevnejše situacije"] },
-];
-
-/** 13 obveznih elementov vaje (MASTER PROMPT 7.1, pogl. 6). */
-export const strukturaVaje = [
-  "Glavni taktični in tehnični cilj",
-  "Kognitivni in individualni cilj",
-  "Organizacija igralcev",
-  "Dimenzije igralnega prostora",
-  "Čas trajanja vaje",
-  "Delovni intervali in odmori",
-  "Podroben opis izvedbe",
-  "Rotacije in menjave vlog",
-  "Trenerske intervencije in ključni poudarki",
-  "Lažje in zahtevnejše različice",
-  "A/B/C prilagoditve",
-  "Povezava s tekmovalnimi situacijami",
-  "Merila za vrednotenje uspešnosti",
-];
-
-/** Način sodelovanja pri zahtevnejših vprašanjih (pogl. 13). */
-export const nacinSodelovanja = [
-  { korak: "ANALIZA", vprasanje: "Kaj je dejanski problem?" },
-  { korak: "DIAGNOZA", vprasanje: "Kateri so glavni vzroki?" },
-  { korak: "PRIORITETA", vprasanje: "Kaj je najpomembnejše?" },
-  { korak: "REŠITEV", vprasanje: "Kaj konkretno predlagam?" },
-  { korak: "IZVEDBA", vprasanje: "Kako to organizirati?" },
-  { korak: "EVALVACIJA", vprasanje: "Kako bomo izmerili napredek?" },
-];
-
-/** Ločevanje ravni pri analizi tekme (pogl. 10) in koraki MATCH ANALYSIS 4.1, ki jih pokrivajo. */
-export const ravniAnalize = [
-  { raven: "OPAŽANJE", opis: "Kaj se je dejansko zgodilo.", koraki: "koraki 1–4" },
-  { raven: "ANALIZA", opis: "Zakaj se je zgodilo.", koraki: "korak 6 (+ 7)" },
-  { raven: "DIAGNOZA", opis: "Kaj je glavni problem.", koraki: "korak 5" },
-  { raven: "PRIPOROČILO", opis: "Kaj moramo izboljšati.", koraki: "koraki 8–9" },
-];
-
-/** Osrednje vodilo MASTER PROMPTA 7.1. */
-export const osrednjeVodilo = ["RAZUMETI IGRO", "ZAZNATI", "ODLOČITI SE", "IZVESTI", "NAPREDOVATI"];
+/** Končno načelo (8.2, pogl. 29). */
+export const koncnoNacelo = ["KAKOVOST PRED KOLIČINO", "RAZUMEVANJE PRED MEHANIČNIM PONAVLJANJEM", "DOKAZI PRED DOMNEVAMI", "RAZVOJ IGRALCA PRED KRATKOROČNIM REZULTATOM"];
 
 export type KorakAnalize = {
   st: number;

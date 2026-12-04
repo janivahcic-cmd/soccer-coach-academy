@@ -2,7 +2,7 @@
 
 ## ELITE FOOTBALL COACHING & PLAYER DEVELOPMENT SYSTEM
 
-**Arhiv** – veljal od 4. 12. 2026, 5. 12. 2026 ga je nadomestil MASTER PROMPT 7.1 (`master-prompt-7.1.md`).
+**Arhiv** – veljal od 4. 12. 2026, 5. 12. 2026 ga je nadomestil MASTER PROMPT 7.1, ta pa še isti dan 8.2 (`master-prompt-8.2.md`).
 Nadomestil je MASTER PROMPT 4.1 (arhiv: `master-prompt-4.1.md`).
 Modul MATCH ANALYSIS 4.1 (`moduli/match-analysis-4.1.md`) ostaja analitični modul in se uporablja skupaj s poglavjem 10.
 

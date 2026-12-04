@@ -24,7 +24,7 @@ export default function GameModelPage() {
       <main className="mx-auto max-w-5xl px-6 py-12">
         <p className="text-sm text-slate-400">
           <Link href="/sistem" className="text-blue-400 hover:underline">
-            MASTER PROMPT 7.1
+            MASTER PROMPT 8.2
           </Link>{" "}
           / poglavje 2
         </p>

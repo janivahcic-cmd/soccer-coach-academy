@@ -24,7 +24,7 @@ export const stebri: Steber[] = [
   {
     ikona: "📋",
     naslov: "Vsak trening načrtovan",
-    opis: "Cilj, 13 obveznih elementov vsake vaje (z A/B/C prilagoditvami), diagram, časovnica, vratarski del in kontrola kakovosti. PDF pripravljen pred treningom.",
+    opis: "Cilj in 3 učni izidi, 17 elementov vsake vaje (z A/B/C prilagoditvami), diagram, časovnica, vratarski del in kontrola kakovosti. PDF pripravljen pred treningom.",
     povezava: { href: "/treningi", naslov: "Treningi" },
   },
   {
@@ -37,7 +37,7 @@ export const stebri: Steber[] = [
     ikona: "🔁",
     naslov: "Prilagajamo na podlagi podatkov",
     opis: "Cikel OBSERVE → DIAGNOSE → PRIORITIZE → DESIGN → COACH → EVALUATE → ADAPT. Vsaka tekma določi poudarek naslednjega tedna.",
-    povezava: { href: "/sistem", naslov: "Sistem 7.1" },
+    povezava: { href: "/sistem", naslov: "Sistem 8.2" },
   },
   {
     ikona: "👤",

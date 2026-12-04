@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import TakticniDiagram from "../../components/TakticniDiagram";
-import { najdiTrening, treningi, type Vaja } from "@/lib/treningi";
+import { najdiTrening, treningi, DELI_TRENINGA, type Vaja } from "@/lib/treningi";
 import { principiPoKodi } from "@/lib/game-model";
 import { prioritete } from "@/lib/prioritete";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
@@ -45,6 +45,7 @@ function VajaKartica({ v }: { v: Vaja }) {
           {v.naslov}
         </h3>
         <span className="rounded-full bg-slate-800 px-3 py-1 text-sm">
+          {v.del && <span className="mr-2 text-blue-300">{DELI_TRENINGA[v.del]}</span>}
           {v.zacetek}–{v.konec}
         </span>
       </div>
@@ -63,10 +64,24 @@ function VajaKartica({ v }: { v: Vaja }) {
           <p className="text-sm"><strong>Organizacija:</strong> {v.igralci}</p>
           <p className="text-sm"><strong>Oprema:</strong> {v.oprema.join(", ")}</p>
           {v.intervali && <p className="text-sm"><strong>Intervali in odmori:</strong> {v.intervali}</p>}
+          {v.zacetniPolozaji && <p className="text-sm"><strong>Začetni položaji:</strong> {v.zacetniPolozaji}</p>}
+          {v.vloge && <p className="text-sm"><strong>Vloge igralcev:</strong> {v.vloge}</p>}
           {v.rotacije && <p className="text-sm"><strong>Rotacije in menjave vlog:</strong> {v.rotacije}</p>}
           <Seznam naslov="Potek" items={v.potek} />
           <Seznam naslov="Pravila in omejitve" items={v.pravila} />
           <Seznam naslov="Trenerske intervencije in poudarki" items={v.poudarki} />
+          {v.napake && v.napake.length > 0 && (
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Najpogostejše napake → popravek</h4>
+              <ul className="mt-1 space-y-1 text-sm text-slate-200">
+                {v.napake.map((n) => (
+                  <li key={n.napaka}>
+                    <span className="text-red-300">✗ {n.napaka}</span> → {n.popravek}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {v.principi.length > 0 && (
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Taktični principi</h4>
@@ -145,6 +160,21 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           🎯 <strong>Cilj treninga:</strong> {t.ciljTreninga}
         </p>
 
+        {t.ucniIzidi && (
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {[
+              ["1 · KAJ se naučimo", t.ucniIzidi.kaj],
+              ["2 · Katero ODLOČITEV izboljšamo", t.ucniIzidi.odlocitev],
+              ["3 · KAKO preverimo prenos v tekmo", t.ucniIzidi.prenos],
+            ].map(([n, b]) => (
+              <div key={n} className="rounded-xl border border-green-800 bg-green-950/20 p-4 text-sm">
+                <p className="text-xs font-semibold uppercase tracking-wide text-green-300">{n}</p>
+                <p className="mt-1 text-slate-200">{b}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
             <Seznam naslov="Predpostavke (preveri)" items={t.predpostavke} />
@@ -161,9 +191,10 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">Časovnica</h2>
           <ol className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-700">
-            {t.vaje.map((v) => (
+            {t.vaje.map((v, i) => (
               <li key={v.st} className="flex gap-4 px-4 py-2 text-sm">
                 <span className="w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
+                <span className="w-28 shrink-0 text-xs text-blue-300">{v.del && v.del !== t.vaje[i - 1]?.del ? DELI_TRENINGA[v.del] : ""}</span>
                 <span>{v.naslov}</span>
               </li>
             ))}

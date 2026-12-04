@@ -10,7 +10,13 @@ import {
   modelABC,
   nacinSodelovanja,
   osrednjeVodilo,
-  razvojnePrioritete,
+  igralniModel,
+  razvojnaPodrocja,
+  elementiOcene,
+  ucniIzidiVprasanja,
+  kontrolaPredOddajo,
+  kakovostTrenerja,
+  koncnoNacelo,
   strukturaVaje,
   masterPodrocja,
   razvojniProces,
@@ -53,7 +59,7 @@ export default function SistemPage() {
         </p>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Osrednje vodilo</h2>
+          <h2 className="text-2xl font-semibold">Razvoj nogometne inteligence</h2>
           <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
             {osrednjeVodilo.map((k, i) => (
               <span key={k} className="flex items-center gap-2">
@@ -107,17 +113,14 @@ export default function SistemPage() {
 
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – {masterPodrocja.length} poglavij</h2>
-          <p className="mt-2 text-sm text-slate-400">Poglavja 1–13 iz 7.0 (dopolnjena), poglavja 14–20 so nova v 7.1.</p>
+          <p className="mt-2 text-sm text-slate-400">Povzetek. Celotno besedilo in Priloga A (stalni kontekst ekipe, A/B/C, biološka zrelost, tedenski cikel) sta v prompts/master-prompt-8.2.md.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {masterPodrocja.map((p) => (
               <article
                 key={p.id}
-                className={`rounded-xl border bg-slate-900 p-5 ${p.novo ? "border-amber-500/60" : "border-slate-700"}`}
+                className="rounded-xl border border-slate-700 bg-slate-900 p-5"
               >
-                <h3 className="font-semibold">
-                  {p.naslov}
-                  {p.novo && <span className="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-300">novo v 7.1</span>}
-                </h3>
+                <h3 className="font-semibold">{p.naslov}</h3>
                 <p className="mt-2 text-sm text-slate-400">{p.opis}</p>
               </article>
             ))}
@@ -125,17 +128,40 @@ export default function SistemPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">14 ključnih razvojnih prioritet</h2>
-          <p className="mt-2 text-sm text-slate-400">
-            Okvir za vsak trening, analizo in razvojni načrt – ne seznam za hkratno delo. V mezociklu so aktivne največ
-            1–3 prioritete (vrstni red na strani{" "}
-            <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>); vsak trening ima eno glavno.
-          </p>
-          <ol className="mt-4 grid list-decimal gap-x-8 gap-y-1 pl-6 text-sm sm:grid-cols-2">
-            {razvojnePrioritete.map((p) => (
-              <li key={p}>{p}</li>
+          <h2 className="text-2xl font-semibold">Igralni model – štiri faze</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {igralniModel.map((f) => (
+              <article key={f.faza} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+                <h3 className="font-semibold text-blue-300">{f.faza}</h3>
+                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                  {f.vsebine.map((v) => (
+                    <li key={v}>{v}</li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </ol>
+          </div>
+          <p className="mt-3 text-sm text-slate-400">
+            Podrobni principi (N1–N8, O1–O6, prehodi) so na strani{" "}
+            <Link href="/game-model" className="text-blue-400 hover:underline">Game Model</Link>; trenutni poudarek na strani{" "}
+            <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>.
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Razvojni program U-15 in ocenjevanje igralcev</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {razvojnaPodrocja.map((r) => (
+              <div key={r.koda} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm">
+                <span className="mr-2 rounded bg-blue-600 px-1.5 py-0.5 text-xs font-bold">{r.koda}</span>
+                <strong>{r.naslov}</strong>
+                <p className="mt-1 text-slate-400">{r.opis}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-slate-400">
+            Vsaka ocena: {elementiOcene.join(" · ")}. Igralca primerjamo z njegovim lastnim napredkom – brez lažne številčne natančnosti.
+          </p>
         </section>
 
         <section className="mt-12">
@@ -159,7 +185,7 @@ export default function SistemPage() {
               </article>
             ))}
           </div>
-          <h3 className="mt-6 font-semibold">Skupni trening, prehodi in biološka zrelost (7.1)</h3>
+          <h3 className="mt-6 font-semibold">Skupni trening, prehodi in biološka zrelost (Priloga A)</h3>
           <ul className="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-300">
             {pravilaABC.map((p) => (
               <li key={p}>{p}</li>
@@ -168,7 +194,7 @@ export default function SistemPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Tedenski cikel glede na tekmo (7.1)</h2>
+          <h2 className="text-2xl font-semibold">Tedenski cikel glede na tekmo (prilagodljiva orientacija)</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-slate-400">
@@ -200,7 +226,8 @@ export default function SistemPage() {
 
         <section className="mt-12 grid gap-6 md:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-semibold">Obvezna struktura vaje (13)</h2>
+            <h2 className="text-2xl font-semibold">Standard opisa vaje ({strukturaVaje.length})</h2>
+            <p className="mt-1 text-sm text-slate-400">Trening: osnovni podatki s 3 učnimi izidi → uvodni → glavni → zaključni del; časi se natančno seštejejo.</p>
             <ol className="mt-4 list-decimal space-y-0.5 pl-6 text-sm">
               {strukturaVaje.map((s) => (
                 <li key={s}>{s}</li>
@@ -208,7 +235,7 @@ export default function SistemPage() {
             </ol>
           </div>
           <div>
-            <h2 className="text-2xl font-semibold">Način sodelovanja</h2>
+            <h2 className="text-2xl font-semibold">Enoten sistem odločanja</h2>
             <ol className="mt-4 space-y-2 text-sm">
               {nacinSodelovanja.map((k, i) => (
                 <li key={k.korak} className="flex gap-3">
@@ -219,8 +246,43 @@ export default function SistemPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-3 text-sm text-slate-400">Pri strokovnih vprašanjih. Operativne prošnje se izvedejo neposredno. Če manjka pomemben podatek: označena predpostavka in eno jasno, ciljno vprašanje.</p>
+            <p className="mt-3 text-sm text-slate-400">Znanih podatkov ne sprašujemo znova; če manjka ključna informacija, samo najpomembnejše vprašanje.</p>
+            <h3 className="mt-6 font-semibold">Trije učni izidi vsakega treninga</h3>
+            <ol className="mt-2 list-decimal space-y-0.5 pl-6 text-sm">
+              {ucniIzidiVprasanja.map((u) => (
+                <li key={u}>{u}</li>
+              ))}
+            </ol>
           </div>
+        </section>
+
+        <section className="mt-12 grid gap-6 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-semibold">Kontrola kakovosti pred oddajo</h2>
+            <ul className="mt-4 space-y-0.5 text-sm">
+              {kontrolaPredOddajo.map((k) => (
+                <li key={k}>☐ {k}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold">Kakovost trenerja</h2>
+            <ul className="mt-4 space-y-0.5 text-sm">
+              {kakovostTrenerja.map((k) => (
+                <li key={k}>☐ {k}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-slate-400">Trener ustvarja okolje, v katerem igralci zaznavajo, razmišljajo in se odločajo.</p>
+          </div>
+        </section>
+
+        <section className="mt-12 rounded-xl border border-amber-600/60 bg-amber-950/20 p-6">
+          <h2 className="text-2xl font-semibold">Končno načelo</h2>
+          <ul className="mt-3 grid gap-1 font-semibold sm:grid-cols-2">
+            {koncnoNacelo.map((k) => (
+              <li key={k}>{k}.</li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-12 rounded-xl border border-blue-800 bg-blue-950/40 p-6">
