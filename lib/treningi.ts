@@ -1,6 +1,8 @@
 // Treningi NK Ljubljana U-15 (faza DESIGN).
-// Struktura treninga in vaje po MASTER PROMPTU 8.2 (pogl. 8, 9, 24); starejši treningi po 7.0 (13 elementov).
+// Struktura treninga in vaje po MASTER PROMPTU 8.2 (pogl. 8, 9, 24); starejši treningi so dopolnjeni v lib/treningi-82.ts.
 // Diagrami so podatki (enote = metri), izriše jih komponenta TaktičniDiagram.
+
+import { dopolnitve82, prehodi82, type Dopolnitev } from "./treningi-82.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -34,7 +36,7 @@ export type Vaja = {
   naslov: string;
   zacetek: string;
   konec: string;
-  // Struktura vaje – MASTER PROMPT 7.0, pogl. 6 (številka elementa v oklepaju).
+  // Struktura vaje – MASTER PROMPT 7.0, pogl. 6 → 8.2, pogl. 9 (številka elementa v oklepaju).
   cilj: string; // (1) glavni taktični in tehnični cilj
   prostor: string;
   igralci: string;
@@ -143,105 +145,6 @@ const diagramRondo: Diagram = {
     { od: { x: 1.2, y: 6 }, do: { x: 10.5, y: 6 }, vrsta: "podaja", oznaka: "razcepna podaja = 1 točka" },
   ],
   legenda: ["Modri: posest (5)", "Rdeči: branilca (2)", "Razcepna podaja med branilcema = točka"],
-};
-
-const diagramPozicijska: Diagram = {
-  naslov: "Pozicijska igra 6v6 + 4 jokerji – eno od 3 igrišč (32 × 30 m; pri 36 igralcih 5v5 + 2)",
-  sirina: 32,
-  visina: 30,
-  cone: [
-    { x: 11, y: 0, s: 10, v: 30, poudarjena: true },
-  ],
-  stozci: [
-    { x: 0, y: 0 }, { x: 32, y: 0 }, { x: 0, y: 30 }, { x: 32, y: 30 },
-    { x: 11, y: 0 }, { x: 21, y: 0 }, { x: 11, y: 30 }, { x: 21, y: 30 },
-  ],
-  zoge: [{ x: 1.4, y: 15 }],
-  igralci: [
-    { x: 0.8, y: 15, ekipa: "GK", oznaka: "J" },
-    { x: 31.2, y: 15, ekipa: "GK", oznaka: "J" },
-    { x: 16, y: 0.8, ekipa: "N", oznaka: "J" },
-    { x: 16, y: 29.2, ekipa: "N", oznaka: "J" },
-    { x: 6, y: 10, ekipa: "A", oznaka: "1" },
-    { x: 6, y: 21, ekipa: "A", oznaka: "2" },
-    { x: 13, y: 15, ekipa: "A", oznaka: "3" },
-    { x: 18, y: 8, ekipa: "A", oznaka: "4" },
-    { x: 24, y: 19, ekipa: "A", oznaka: "5" },
-    { x: 26, y: 6, ekipa: "A", oznaka: "6" },
-    { x: 9, y: 14, ekipa: "B" },
-    { x: 11, y: 22, ekipa: "B" },
-    { x: 17.5, y: 13.5, ekipa: "B" },
-    { x: 20, y: 16, ekipa: "B" },
-    { x: 22, y: 5, ekipa: "B" },
-    { x: 27, y: 17.5, ekipa: "B" },
-  ],
-  puscice: [
-    { od: { x: 1.4, y: 15 }, do: { x: 5.6, y: 10.6 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 6.4, y: 10.4 }, do: { x: 12.6, y: 14.6 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 13.4, y: 14.6 }, do: { x: 17.6, y: 8.6 }, vrsta: "podaja", oznaka: "3 – tretji igralec" },
-    { od: { x: 18.4, y: 8.4 }, do: { x: 30.6, y: 14.6 }, vrsta: "podaja", oznaka: "4" },
-    { od: { x: 24, y: 19 }, do: { x: 28, y: 22 }, vrsta: "tek" },
-  ],
-  legenda: [
-    "Modri: posest (6) · Rdeči: brez posesti (6)",
-    "J (rumeni) = vratarja kot globinska jokerja · J (sivi) = stranska jokerja (širina)",
-    "Rumena črtkana cona = srednja cona (v njej ni preigravanja)",
-    "Točka: žoga od enega globinskega jokerja do drugega",
-    "Dvojna točka: če je pred tem vsaj ena kombinacija s tretjim igralcem",
-  ],
-};
-
-const diagramIgra: Diagram = {
-  naslov: "Igra 1-4-3-3 na 2 gola + rondo čakajoče ekipe (polovica igrišča, 52 × 68 m)",
-  sirina: 52,
-  visina: 68,
-  cone: [
-    { x: 0, y: 12, s: 52, v: 44, oznaka: "igralno polje 52 × 44 m" },
-    { x: 18, y: 18, s: 16, v: 32, oznaka: "cona med linijami", poudarjena: true },
-    { x: 8, y: 57, s: 16, v: 11 },
-  ],
-  goli: [
-    { x: 0, y: 34, navpicen: true, velikost: 7.32 },
-    { x: 52, y: 34, navpicen: true, velikost: 7.32 },
-  ],
-  igralci: [
-    { x: 1.5, y: 34, ekipa: "GK" },
-    { x: 8, y: 27, ekipa: "A", oznaka: "4" },
-    { x: 8, y: 41, ekipa: "A", oznaka: "5" },
-    { x: 15, y: 19, ekipa: "A", oznaka: "2" },
-    { x: 15, y: 49, ekipa: "A", oznaka: "3" },
-    { x: 14, y: 34, ekipa: "A", oznaka: "6" },
-    { x: 26, y: 26, ekipa: "A", oznaka: "8" },
-    { x: 26, y: 42, ekipa: "A", oznaka: "8" },
-    { x: 36, y: 14, ekipa: "A", oznaka: "7" },
-    { x: 36, y: 54, ekipa: "A", oznaka: "11" },
-    { x: 40, y: 34, ekipa: "A", oznaka: "9" },
-    { x: 50.5, y: 34, ekipa: "GK" },
-    { x: 22, y: 34, ekipa: "B" },
-    { x: 20, y: 24, ekipa: "B" },
-    { x: 20, y: 44, ekipa: "B" },
-    { x: 30, y: 30, ekipa: "B" },
-    { x: 30, y: 38, ekipa: "B" },
-    { x: 42, y: 22, ekipa: "B" },
-    { x: 42, y: 30, ekipa: "B" },
-    { x: 42, y: 38, ekipa: "B" },
-    { x: 42, y: 46, ekipa: "B" },
-    { x: 10, y: 59, ekipa: "N" }, { x: 16, y: 58.5, ekipa: "N" }, { x: 22, y: 59, ekipa: "N" },
-    { x: 22.5, y: 66, ekipa: "N" }, { x: 16, y: 66.8, ekipa: "N" }, { x: 9.5, y: 66, ekipa: "N" },
-    { x: 14, y: 62.5, ekipa: "B" }, { x: 18, y: 62.5, ekipa: "B" },
-  ],
-  zoge: [{ x: 9.2, y: 28.8 }],
-  puscice: [
-    { od: { x: 9.6, y: 29.2 }, do: { x: 13.2, y: 33.2 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 14.4, y: 33.6 }, do: { x: 9, y: 40.4 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 9, y: 41 }, do: { x: 25.4, y: 41.6 }, vrsta: "podaja", oznaka: "3 – med linije" },
-    { od: { x: 37, y: 53 }, do: { x: 47, y: 43 }, vrsta: "tek" },
-  ],
-  legenda: [
-    "Modri 1-4-3-3 (ekipa z 9 igra brez 9) · Rdeči: nasprotnik",
-    "Spodnja črtkana cona 16 × 11 m: čakajoča ekipa v rondu (sivi = posest, rdeča = branilca) – ne stoji!",
-    "Primer: CB → 6 → CB (povratna) → 8 med linijami (tretji igralec)",
-  ],
 };
 
 const diagramIFT: Diagram = {
@@ -953,6 +856,84 @@ const diagram6v6Cone: Diagram = {
   ],
 };
 
+
+// --- Diagrami, usklajeni z besedilom (8.2, pogl. 22) ---------------------------
+
+/** Sorazmerno preslika diagram na nove mere (vsi položaji, cone, goli, puščice). */
+function skaliraj(d: Diagram, sirina: number, visina: number, naslov: string, legenda = d.legenda): Diagram {
+  const kx = sirina / d.sirina;
+  const ky = visina / d.visina;
+  const t = <T extends Tocka>(p: T): T => ({ ...p, x: Math.round(p.x * kx * 10) / 10, y: Math.round(p.y * ky * 10) / 10 });
+  return {
+    ...d,
+    naslov,
+    sirina,
+    visina,
+    legenda,
+    cone: d.cone?.map((c) => ({ ...t(c), s: Math.round(c.s * kx * 10) / 10, v: Math.round(c.v * ky * 10) / 10 })),
+    goli: d.goli?.map(t),
+    stozci: d.stozci?.map(t),
+    zoge: d.zoge?.map(t),
+    igralci: d.igralci.map(t),
+    puscice: d.puscice?.map((a) => ({ ...a, od: t(a.od), do: t(a.do) })),
+  };
+}
+
+const diagramPoz32 = skaliraj(
+  diagramPoz5v5,
+  32,
+  30,
+  "Pozicijska igra 5v5 + 2 stranska + 2 globinska jokerja – eno od 3 igrišč (32 × 30 m)",
+);
+
+const diagramStruktura70 = skaliraj(
+  diagramStruktura,
+  70,
+  64,
+  "Igra 10v10 na velika gola: struktura 1-4-3-3 pri gradnji proti pritisku (VU med kazenskima prostoroma, ~70 × 64 m)",
+  [
+    "Modri 1-4-3-3: centralna branilca široko, 6 med njima, bočna branilca visoko, 8-ka med linijami (rumena cona)",
+    "Rdeči: pritisk 1-4-3-3 · 10 + vratar na ekipo, tretja ekipa ob strani v 2 rondih 4v2 (ni prikazano)",
+  ],
+);
+
+const diagramPresing65: Diagram = {
+  ...skaliraj(
+    diagramPresing,
+    65,
+    68,
+    "Visok presing 1-4-3-3 proti gradnji (65 m: velik gol rdečih levo, 2 mala gola modrih na sredinski črti desno)",
+  ),
+  goli: [
+    { x: 0, y: 34, navpicen: true, velikost: 7.32 },
+    { x: 65, y: 20, navpicen: true, velikost: 3 },
+    { x: 65, y: 48, navpicen: true, velikost: 3 },
+  ],
+};
+
+const diagram5v5Cone: Diagram = {
+  ...skaliraj(diagram6v6Cone, 32, 25, "5v5 + 2 stranska jokerja na končni coni – eno od 3 igrišč (32 × 25 m, končni coni 3 m)", [
+    "Modri napadajo → desno končno cono, rdeči ← levo; stranska jokerja (J, sivi) igrata z ekipo v posesti",
+    "Brez žoge: na sprožilec (podaja nazaj, slab sprejem, nasprotnik obrnjen proti svojemu golu) »SKUPAJ!« – najbližji v loku, drugi kritje",
+    "Prikazano: modri so žogo pravkar osvojili → stena (1–2), podaja 3 in vtek v končno cono v 6 s",
+  ]),
+  cone: [
+    { x: 0, y: 0, s: 3, v: 25, poudarjena: true },
+    { x: 29, y: 0, s: 3, v: 25, poudarjena: true },
+  ],
+  stozci: [
+    { x: 0, y: 0 }, { x: 32, y: 0 }, { x: 0, y: 25 }, { x: 32, y: 25 },
+    { x: 3, y: 0 }, { x: 3, y: 25 }, { x: 29, y: 0 }, { x: 29, y: 25 },
+  ],
+};
+// 5v5: brez enega modrega in enega rdečega, + 2 stranska jokerja.
+diagram5v5Cone.igralci = [
+  ...diagram5v5Cone.igralci.filter((_, i) => i !== 0 && i !== 6),
+  { x: 16, y: 0.8, ekipa: "N", oznaka: "J" },
+  { x: 16, y: 24.2, ekipa: "N", oznaka: "J" },
+];
+
+
 export const treningi: Trening[] = [
   {
     id: "2026-12-04",
@@ -975,7 +956,7 @@ export const treningi: Trening[] = [
       "Tekma ta vikend ni znana: obremenitev je zmerna. Če je tekma v soboto (MD-1), igro (vaja 4) skrajšaj na 2 × 4 min in brez sprinterskih tekov.",
     ],
     posebnosti: [
-      "Organizacija po MASTER PROMPT 7.0: skupine po razvojnih ravneh – A (16 igralcev v polju + 2 vratarja), B (14 + 1), C (6). Prilagoditve A/B/C so pri vsaki vaji.",
+      "Organizacija po MASTER PROMPT 8.2 (Priloga A): skupine po razvojnih ravneh – A (16 igralcev v polju + 2 vratarja), B (14 + 1), C (6). Prilagoditve A/B/C so pri vsaki vaji.",
       "Hladno vreme: igralci pridejo v dolgih rokavih, kapah in rokavicah; slojev ne slačijo pred koncem vaje 2.",
       "Vse postavljeno pred 18:00; korekcije do 20–30 s, raje individualno med igro; čakajoča ekipa ima svoj rondo.",
       "Pitje vode tudi v mrazu (odmora 18:18 in 18:36).",
@@ -1019,7 +1000,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Rondo 5v2 z razcepno podajo",
         zacetek: "18:08",
-        konec: "18:18",
+        konec: "18:20",
         cilj: "Hitra cirkulacija žoge in iskanje podaje med branilcema namesto duela.",
         prostor: "5 mrež 12 × 12 m.",
         igralci: "5 mrež po ravneh: A 2 mreži po 8 (6v2), B 2 mreži po 7 (5v2), C 1 mreža po 6 (4v2).",
@@ -1058,7 +1039,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Pozicijska igra 6v6 + 4 jokerji – tretji igralec",
         zacetek: "18:20",
-        konec: "18:35",
+        konec: "18:37",
         cilj: "Preigrati pritisk s povratno podajo in tretjim igralcem ter izkoristiti širino in globino.",
         prostor: "3 igrišča 32 × 30 m vzporedno (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m); srednja cona 10 m označena.",
         igralci:
@@ -1091,7 +1072,7 @@ export const treningi: Trening[] = [
         regresija: ["Brez pravila o srednji coni.", "7v5 v korist ekipe v posesti."],
         povezavaSTekmo:
           "Globinska jokerja predstavljata vratarja in napadalca, stranska pa bočne branilce/krila. Isti vzorec kot gradnja 1-4-3-3: privabi, povratna podaja, tretji igralec, napredovanje (N2, N4).",
-        diagram: diagramPozicijska,
+        diagram: diagramPoz32,
         kognitivniCilj: "Ko je podaja naprej zaprta, prepoznati, kdo je tretji igralec (obrnjen, na podajni liniji), in ga uporabiti; joker prepozna, kdaj žogo zadrži in kdaj jo takoj vrne.",
         intervali: "3 serije × 4 min, 1 min aktivnega odmora.",
         rotacije: "Jokerji A se po vsaki seriji zamenjajo: A-igralci z igrišča A gredo za jokerje na igrišči B in B/C, dosedanji jokerji v 5v5 na igrišču A – vsak igralec A je največ eno serijo joker.",
@@ -1133,7 +1114,7 @@ export const treningi: Trening[] = [
         regresija: ["Brez omejitve dotikov in brez obveznega začetka pri vratarju."],
         povezavaSTekmo:
           "Igra v sistemu 1-4-3-3 z isto strukturo kot na tekmi; točkovanje nagrajuje racionalne kombinacije namesto duelov.",
-        diagram: diagramIgra,
+        diagram: diagramIgra44,
         kognitivniCilj: "Po vsaki akciji igralec zna odgovoriti »Kdo je bil prost?« – zaznavanje prostega igralca pred odločitvijo za duel.",
         intervali: "3 × 4,5 min, 30 s menjave; čakajoča ekipa v rondu (aktivni odmor).",
         rotacije: "Stalni razpored tekem; v ekipi 2 menjavi rotirata vsake 1,5 min; v mešani ekipi igralci A igrajo na pozicijah 6 in 8 (povezovanje).",
@@ -1215,9 +1196,8 @@ export const treningi: Trening[] = [
       prenos: "Na tekmi z NK Opatija štejemo izgube žoge po obratu v duel v prvi tretjini in akcije »povratna podaja → naprej« (opazovalec na klopi ali video); izhodiščni cilj: izgub ≤ 2, akcij ≥ 4 – interpretacija, umerimo po tekmi.",
     },
     predpostavke: [
-      "Tedenski urnik: tor 8. 12. 16:50–18:00 (MD-4), sre 9. 12. 19:45–21:00 (MD-3), pet 11. 12. 18:00–19:00 (MD-1), sob 12. 12. 13:00 tekma NK Opatija – NK Ljubljana U-15 Jani Vahčič (gostovanje; cela ekipa, ni tekma zimske lige).",
-      "MD-4 = intenzivni dan: majhni prostori, kratki intervali (3–4 min), veliko akcij in duelov; obseg zmeren (70 min).",
-      "Med koncem treninga v torek (18:00) in začetkom v sredo (19:45) je manj kot 26 ur – zato je sreda ekstenzivna (večji prostori, nižja gostota akcij).",
+      "Teden: tor MD-4, sre MD-3, pet MD-1, sob 12. 12. 13:00 NK Opatija – NK Ljubljana U-15 Jani Vahčič (cela ekipa, ni zimska liga).",
+      "MD-4 = intenzivno: majhni prostori, intervali 3–4 min, veliko duelov; do srede < 26 ur, zato je sreda ekstenzivna.",
       "3 trenerji + trener vratarjev; oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10). Lokacija je predpostavka – preveri.",
     ],
     posebnosti: [
@@ -1433,16 +1413,16 @@ export const treningi: Trening[] = [
     ],
     vratarji: [
       "16:50–17:03: aktivacija rok in nog (lovljenje nizkih/srednjih žog, padci na obe strani).",
-      "17:03–17:16: igra z nogo – sprejem povratne podaje pod pritiskom trenerja vratarjev, sprejem z nogo, ki je dlje od napadalca, in podaja na CB na drugi strani ali na 6.",
+      "17:03–17:16: igra z nogo – sprejem povratne podaje pod pritiskom, podaja na CB na drugi strani ali na 6.",
       "17:16 dalje: globinski joker v vaji 3, nato vratar v igri (vaja 4).",
     ],
     kontrolaKakovosti: [
-      { kriterij: "Povezanost s ciljem", cilj: "Vaje 1–4 stopnjujejo povratno podajo od vzorca do igre." },
-      { kriterij: "Obremenitev MD-4", cilj: "Kratki intervali, visoka intenzivnost; sRPE ekipe pričakovano 6–7." },
-      { kriterij: "Aktivni čas igralcev", cilj: "≥ 52 od 70 min; nihče ne stoji več kot 1 min." },
-      { kriterij: "Prilagoditve A/B/C", cilj: "Vse 3 ravni so imele svojo zahtevnost – nihče ni bil pre- ali podzahtevan." },
-      { kriterij: "Kakovost odločanja", cilj: "Vaja 4: manj obratov v duel s hrbtom proti nasprotniku." },
-      { kriterij: "Prenos v tekmo", cilj: "Povratna podaja z namenom (ji sledi napredovanje), ne zaradi strahu." },
+      { kriterij: "Povezanost s ciljem", cilj: "Vaje 1–4: od vzorca do igre." },
+      { kriterij: "Obremenitev MD-4", cilj: "Kratki intervali; sRPE 6–7." },
+      { kriterij: "Aktivni čas igralcev", cilj: "≥ 52 od 70 min." },
+      { kriterij: "Prilagoditve A/B/C", cilj: "Vsaka raven primerno zahtevna." },
+      { kriterij: "Kakovost odločanja", cilj: "Vaja 4: manj obratov v duel." },
+      { kriterij: "Prenos v tekmo", cilj: "Povratni podaji sledi napredovanje." },
     ],
   },
   {
@@ -1939,7 +1919,7 @@ export const treningi: Trening[] = [
         st: 1,
         naslov: "Dolge podaje v parih – menjava strani",
         zacetek: "18:00",
-        konec: "18:10",
+        konec: "18:11",
         cilj: "Ogrevanje in tehnika dolge podaje po tleh (25–30 m) in sprejem v gibanju (prioriteta 3).",
         prostor: "Širina polovice igrišča.",
         igralci: "18 parov; vratarji s trenerjem vratarjev.",
@@ -1959,7 +1939,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Pozicijska igra 6v6 + 4 – menjava strani",
         zacetek: "18:11",
-        konec: "18:27",
+        konec: "18:29",
         cilj: "Igrati na eni strani, privabiti nasprotnika in preigrati na drugo stran.",
         prostor: "3 igrišča 32 × 30 m (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m).",
         igralci: "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
@@ -1978,13 +1958,13 @@ export const treningi: Trening[] = [
         progresija: ["2 dotika."],
         regresija: ["7v5."],
         povezavaSTekmo: "Menjava strani, ko nasprotnik prestavi blok na stran žoge (N6).",
-        diagram: diagramPozicijska,
+        diagram: diagramPoz32,
       },
       {
         st: 3,
         naslov: "Igra 9v9 s 5 kanali",
         zacetek: "18:29",
-        konec: "18:54",
+        konec: "18:55",
         cilj: "Zasedenost 5 kanalov v posesti in izkoriščanje širine za napad.",
         prostor: "60 × 44 m (VU 1/2) z velikima goloma; 5 kanalov označenih s stožci na stranskih črtah.",
         igralci: "3 ekipe po 12 + vratar. 2 ekipi igrata (10 + vratar na igrišču, 2 menjavi rotirata vsake 3 min), tretja ob strani igra 2 ronda 4v2.",
@@ -2048,7 +2028,7 @@ export const treningi: Trening[] = [
         st: 1,
         naslov: "Rondo turnir 5v2",
         zacetek: "18:00",
-        konec: "18:14",
+        konec: "18:15",
         cilj: "Ogrevanje in tekmovalnost; pregled tehnike pod pritiskom.",
         prostor: "5 mrež 12 × 12 m.",
         igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
@@ -2066,7 +2046,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "7v7 na končni coni",
         zacetek: "18:15",
-        konec: "18:30",
+        konec: "18:32",
         cilj: "Kombinacije v igri z več možnostmi.",
         prostor: "3 igrišča 45 × 35 m (cela VU; na VU 1/2: 3 × 40 × 22 m) s končnima conama.",
         igralci: "6 ekip po 6 na 3 igriščih.",
@@ -2084,7 +2064,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Turnir 1-4-3-3 z merjenjem kazalnikov",
         zacetek: "18:32",
-        konec: "18:54",
+        konec: "18:55",
         cilj: "Igra brez navodil; merjenje kazalnikov prioritete 1.",
         prostor: "52 × 44 m z velikima goloma.",
         igralci: "3 ekipe po 12 + vratar (2 menjavi na ekipo rotirata vsake 3 min).",
@@ -2099,7 +2079,7 @@ export const treningi: Trening[] = [
         progresija: [],
         regresija: [],
         povezavaSTekmo: "Izhodiščna meritev za kazalnike prioritete 1 pred zimskimi pripravami.",
-        diagram: diagramIgra,
+        diagram: diagramIgra44,
       },
       ohlajanje(
         4,
@@ -2142,7 +2122,7 @@ export const treningi: Trening[] = [
         st: 1,
         naslov: "Tehnični izzivi na postajah",
         zacetek: "18:00",
-        konec: "18:22",
+        konec: "18:24",
         cilj: "Tehnična kakovost (prioriteta 3) v tekmovalni obliki.",
         prostor: "6 postaj na polovici igrišča.",
         igralci: "6 skupin po 6; rotacija vsakih 5 min (6 postaj).",
@@ -2164,7 +2144,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Turnir – igralci izberejo pravilo",
         zacetek: "18:24",
-        konec: "18:52",
+        konec: "18:53",
         cilj: "Igra z veseljem; igralci sami izberejo pravilo iz vsebin, ki smo jih trenirali.",
         prostor: "52 × 44 m z velikima goloma.",
         igralci: "3 ekipe po 12 + vratar (2 menjavi na ekipo rotirata vsake 3 min).",
@@ -2179,7 +2159,7 @@ export const treningi: Trening[] = [
         progresija: [],
         regresija: [],
         povezavaSTekmo: "Igralci pokažejo, katere rešitve so ponotranjili.",
-        diagram: diagramIgra,
+        diagram: diagramIgra44,
       },
       ohlajanje(
         3,
@@ -2272,7 +2252,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "30-15 Intermittent Fitness Test",
         zacetek: "35'",
-        konec: "57'",
+        konec: "60'",
         cilj: "Izmeriti VIFT – osnova za individualne razdalje pri intervalnem teku (T1-2, T2).",
         prostor: "2 vzporedni progi po 40 m na VU (glej diagram).",
         igralci: "Proge A, B in C, vsaka 12 igralcev; na vsaki progi en trener beleži (potrebni 3 merilci).",
@@ -2397,7 +2377,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Intervalni tek 15/15 po VIFT",
         zacetek: "15'",
-        konec: "32'",
+        konec: "35'",
         cilj: "Aerobna moč z individualno razdaljo – vsak igralec dela pri enaki relativni intenzivnosti.",
         prostor: "Vzdolž VU, proge do 76 m (glej diagram).",
         igralci: "3 skupine glede na VIFT.",
@@ -2419,7 +2399,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Pozicijska igra 6v6 + 4 jokerji – tretji igralec",
         zacetek: "35'",
-        konec: "55'",
+        konec: "57'",
         cilj: "Nadaljevati prioriteto 1: preigrati pritisk s povratno podajo in tretjim igralcem.",
         prostor: "3 igrišča 32 × 30 m (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m) (kot 4. 12.).",
         igralci: "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
@@ -2438,7 +2418,7 @@ export const treningi: Trening[] = [
         progresija: ["Jokerji en dotik."],
         regresija: ["7v5 v korist ekipe v posesti."],
         povezavaSTekmo: "Igralci vajo poznajo iz decembra – hitrejši začetek in neposredna primerjava kakovosti.",
-        diagram: diagramPozicijska,
+        diagram: diagramPoz32,
       },
       {
         st: 4,
@@ -2456,7 +2436,7 @@ export const treningi: Trening[] = [
         progresija: ["Največ 3 dotiki."],
         regresija: ["Brez obveznega začetka pri vratarju."],
         povezavaSTekmo: "Struktura in principi kot na tekmi 16. 1.",
-        diagram: diagramIgra,
+        diagram: diagramIgra44,
       },
       {
         st: 5,
@@ -2535,7 +2515,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Testne postaje: šprint 30 m · CMJ · aktivna postaja",
         zacetek: "15'",
-        konec: "38'",
+        konec: "40'",
         cilj: "Izhodiščne vrednosti hitrosti in eksplozivne moči.",
         prostor: "VU1/2: proga 35 m, prostor za CMJ, trikotniki za podaje (glej diagram).",
         igralci: "3 skupine po 12, menjava vsakih 7 min.",
@@ -2829,7 +2809,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Program moči – stopnja 2 (lastna teža, v paru)",
         zacetek: "27'",
-        konec: "45'",
+        konec: "47'",
         cilj: "Stopnjevati obseg moči in pliometrije iz T1.",
         prostor: "Polovica igrišča, pari.",
         igralci: "18 parov.",
@@ -2951,7 +2931,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Intervalni tek 15/15 – 90 % VIFT",
         zacetek: "15'",
-        konec: "34'",
+        konec: "37'",
         cilj: "Aerobna moč pri višji intenzivnosti kot v T1.",
         prostor: "Vzdolž VU, proge do 81 m (glej diagram).",
         igralci: "3 skupine glede na VIFT.",
@@ -2972,7 +2952,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "7v7 na končni coni – pravočasen vtek in tretji igralec",
         zacetek: "37'",
-        konec: "60'",
+        konec: "62'",
         cilj: "Racionalna igra v posesti v večjem prostoru: širina, globina, pravočasen vtek za obrambno linijo.",
         prostor: "3 igrišča 45 × 35 m (cela VU; na VU 1/2: 3 × 40 × 22 m) s končnima conama 5 m.",
         igralci: "3 × 6v6 = 36 igralcev na 3 igriščih (vratarji s trenerjem vratarjev).",
@@ -3101,7 +3081,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Pospešek in reakcija",
         zacetek: "13'",
-        konec: "25'",
+        konec: "27'",
         cilj: "Tehnika pospeška (T1–T2 faza) in hitrost reakcije na vizualni signal.",
         prostor: "6 prog po 20 m.",
         igralci: "6 skupin po 6 (2 postaji več, enake mere).",
@@ -3367,7 +3347,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Program moči – razvoj (enonožna moč)",
         zacetek: "28'",
-        konec: "45'",
+        konec: "47'",
         cilj: "Razvoj enonožne moči; pliometrija nizka (T3).",
         prostor: "Polovica igrišča, pari.",
         igralci: "18 parov.",
@@ -3490,7 +3470,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Pozicijska igra 5v5 + 2 jokerja: tretji igralec",
         zacetek: "15'",
-        konec: "35'",
+        konec: "37'",
         cilj: "Ohraniti posest s kombinacijami s tretjim igralcem in preigrati srednjo cono (N2, N4); po izgubi protipritisk (PO2).",
         prostor: "3 igrišča 32 × 30 m vzporedno s srednjo cono 10 m (na VU1/2 ni prostora – takrat 3 × 30 × 22 m).",
         igralci: "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
@@ -3510,13 +3490,13 @@ export const treningi: Trening[] = [
         progresija: ["T5: 2 dotika v srednji coni."],
         regresija: ["Brez srednje cone."],
         povezavaSTekmo: "Igra med linijami in preigravanje pritiska s tretjim igralcem.",
-        diagram: diagramPozicijska,
+        diagram: diagramPoz32,
       },
       {
         st: 3,
         naslov: "Sektorski trening: gradnja 1-4-3 proti pritisku 6 + protipritisk",
         zacetek: "37'",
-        konec: "55'",
+        konec: "57'",
         cilj: "Gradnja proti organiziranemu pritisku s tretjim igralcem (N1, N2); po izgubi žoge takoj protipritisk, da nasprotnik ne zaključi (PO2).",
         prostor: "Polovica VU z velikim golom; ciljna cona 6 m na sredinski črti.",
         igralci: "3 ekipe po 12 + vratar: modri gradijo (vratar + 4 + 6 + 2 × 8 + joker 9), rdeči pritiskajo s 6; tretja ekipa čaka v 2 rondih ob strani; rotacija vsakih 6 min.",
@@ -3557,7 +3537,7 @@ export const treningi: Trening[] = [
         progresija: [],
         regresija: ["3 × 6 min."],
         povezavaSTekmo: "Igra v strukturi tekme 3 dni pred tekmo.",
-        diagram: diagramStruktura,
+        diagram: diagramStruktura70,
       },
       {
         st: 5,
@@ -3636,7 +3616,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Pospešek in sprememba smeri (505)",
         zacetek: "13'",
-        konec: "23'",
+        konec: "25'",
         cilj: "Pospešek 10–20 m in zaviranje s spremembo smeri (T3–T5).",
         prostor: "6 prog po 20 m.",
         igralci: "6 skupin po 6.",
@@ -3918,7 +3898,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Program moči – razvoj (stopnja 3)",
         zacetek: "28'",
-        konec: "46'",
+        konec: "48'",
         cilj: "Razvoj enonožne moči in pliometrije (T3–T5).",
         prostor: "Polovica igrišča, pari.",
         igralci: "18 parov.",
@@ -4042,7 +4022,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Ponavljajoči šprinti v obliki presinga",
         zacetek: "15'",
-        konec: "25'",
+        konec: "27'",
         cilj: "Sposobnost ponavljanja šprintov (specialna vzdržljivost, od T4) – v gibanju presinga.",
         prostor: "6 prog po 20 m (stožec na 20 m = »nasprotnik«).",
         igralci: "6 skupin po 6.",
@@ -4063,7 +4043,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Visok presing 1-4-3-3 proti gradnji 1-4-3-3 (65 m)",
         zacetek: "27'",
-        konec: "52'",
+        konec: "55'",
         cilj: "Vloge v visokem presingu: 9 in krila na zadnjo linijo, 8-ki in 6 na vezne, obrambna linija visoko na proste igralce, vratar za linijo (O1, O2, O5).",
         prostor: "65 m VU (od nasprotnikovega gola do 10 m čez sredino) s polno širino; velik gol pri rdečih, 2 mala gola na sredinski črti za modre.",
         igralci: "3 ekipe po 12 + vratar: ena presinga (modri), druga gradi (rdeči), tretja ob strani igra 2 ronda 4v2; rotacija vsakih 7 min.",
@@ -4090,7 +4070,7 @@ export const treningi: Trening[] = [
         progresija: ["T5: rdeči lahko igrajo tudi dolgo – presing mora preprečiti čas za dolgo podajo (zaprta žoga)."],
         regresija: ["Rdeči brez 9 (10 igralcev), modri presingajo z vsemi 11."],
         povezavaSTekmo: "Visok presing na tekmah zimske lige 13./14. 2. in v prvenstvu.",
-        diagram: diagramPresing,
+        diagram: diagramPresing65,
       },
       {
         st: 4,
@@ -4111,7 +4091,7 @@ export const treningi: Trening[] = [
         progresija: ["T5: 3 × 10 min."],
         regresija: ["3 × 6 min."],
         povezavaSTekmo: "Celotna faza obrambe in prehoda v napad v strukturi tekme.",
-        diagram: diagramStruktura,
+        diagram: diagramStruktura70,
       },
       {
         st: 5,
@@ -4191,7 +4171,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Pospešek in reakcijski šprinti",
         zacetek: "13'",
-        konec: "23'",
+        konec: "25'",
         cilj: "Pospešek 10–20 m in reakcija na signal (T3–T5).",
         prostor: "6 prog po 20 m.",
         igralci: "6 skupin po 6 (v paru: lovec in bežeči).",
@@ -4473,7 +4453,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Program moči – največji volumen (razvoj, T5)",
         zacetek: "28'",
-        konec: "46'",
+        konec: "48'",
         cilj: "Vrh razvojne faze moči in pliometrije (3 × 8, ~100 dotikov) pred razbremenitvijo v T6.",
         prostor: "Polovica igrišča, pari.",
         igralci: "18 parov.",
@@ -4516,7 +4496,7 @@ export const treningi: Trening[] = [
         progresija: ["T7: 6v6 + 2 na večjem igrišču z malimi goli."],
         regresija: ["4 serije × 3 min; osvojitev povsod šteje 1 točko."],
         povezavaSTekmo: "Kazalnik prioritete 2: osvojene žoge na nasprotnikovi polovici na tekmi 13./14. 2.",
-        diagram: diagramPozicijska,
+        diagram: diagram5v5Cone,
       },
       {
         st: 5,
@@ -4599,7 +4579,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Ponavljajoči šprinti v obliki presinga (2 × 7)",
         zacetek: "15'",
-        konec: "25'",
+        konec: "27'",
         cilj: "Sposobnost ponavljanja šprintov – največji volumen v pripravah.",
         prostor: "6 prog po 20 m (stožec na 20 m = »nasprotnik«).",
         igralci: "6 skupin po 6.",
@@ -4620,7 +4600,7 @@ export const treningi: Trening[] = [
         st: 3,
         naslov: "Visok presing proti gradnji, ki igra tudi dolgo (65 m)",
         zacetek: "27'",
-        konec: "50'",
+        konec: "53'",
         cilj: "Presing, ki nasprotniku ne pusti časa za dolgo podajo (zaprta žoga – O5); obrambna linija in vratar zavarujeta prostor za linijo.",
         prostor: "65 m VU (od nasprotnikovega gola do 10 m čez sredino) s polno širino; velik gol pri rdečih, 2 mala gola na sredinski črti za modre.",
         igralci: "3 ekipe po 12 + vratar: ena presinga (modri), druga gradi (rdeči), tretja ob strani igra 2 ronda 4v2; rotacija vsakih 7 min.",
@@ -4645,7 +4625,7 @@ export const treningi: Trening[] = [
         progresija: ["T7: celoten Game Model v igri 11v11 z enakimi pravili točkovanja."],
         regresija: ["Rdeči samo kratko (kot v T4)."],
         povezavaSTekmo: "Visok presing na tekmi 13./14. 2. – nasprotniki v zimski ligi pod pritiskom pogosto igrajo dolgo.",
-        diagram: diagramPresing,
+        diagram: diagramPresing65,
       },
       {
         st: 4,
@@ -4670,7 +4650,7 @@ export const treningi: Trening[] = [
         progresija: ["T7: 11v11 na celem igrišču, 2 × 15 min."],
         regresija: ["3 × 8 min."],
         povezavaSTekmo: "Generalka za tekmo 13./14. 2.: struktura, vloge in oba kazalnika prioritet.",
-        diagram: diagramStruktura,
+        diagram: diagramStruktura70,
       },
       {
         st: 5,
@@ -4749,7 +4729,7 @@ export const treningi: Trening[] = [
         st: 2,
         naslov: "Leteči šprinti 20–30 m (največja hitrost)",
         zacetek: "12'",
-        konec: "24'",
+        konec: "26'",
         cilj: "Razvoj največje hitrosti (T5): leteči šprint po zaletu, popoln odmor.",
         prostor: "6 prog: 20 m zaleta + 20–30 m leteče cone + 10 m zaviranja.",
         igralci: "6 skupin po 6.",
@@ -4962,6 +4942,25 @@ export const treningi: Trening[] = [
     ],
   },
 ];
+
+// MASTER PROMPT 8.2 za starejše treninge: učni izidi, deli, položaji, vloge, napake, A/B/C, prehodi.
+for (const t of treningi) {
+  const d = dopolnitve82[t.id];
+  if (d) {
+    t.ucniIzidi ??= d.ucniIzidi;
+    for (const v of t.vaje) {
+      const dv = d.vaje[v.st];
+      if (!dv) continue;
+      for (const [k, val] of Object.entries(dv) as [keyof Dopolnitev, never][]) {
+        if (v[k] === undefined) v[k] = val;
+      }
+    }
+  }
+  for (const [st, min] of Object.entries(prehodi82[t.id] ?? {})) {
+    const v = t.vaje.find((x) => x.st === Number(st));
+    if (v && !v.intervali?.includes("prehod")) v.intervali = `${v.intervali ? v.intervali + " · " : ""}vključno z ${min} min prehoda (voda, menjava organizacije)`;
+  }
+}
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);

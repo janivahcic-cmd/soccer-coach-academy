@@ -301,7 +301,7 @@ function osiroteliNaslov(buf, strani) {
         .split("\n").map((v) => v.trim()).filter(Boolean);
       // Zadnja vrstica je noga strani; naslov vaje v zadnjih 8 vrsticah besedila = premalo vsebine pod njim.
       for (const v of vrstice.slice(-9, -1)) {
-        const m = v.match(/^(\d+)\s+.*\d{1,2}:\d{2}–\d{1,2}:\d{2}/);
+        const m = v.match(/^(\d+)\s+.*(\d{1,2}:\d{2}–\d{1,2}:\d{2}|\d+'–\d+')/);
         if (m) return m[1];
       }
     }
@@ -326,7 +326,6 @@ try {
     let buf, strani, scale = 1;
     const prelomi = new Set();
     let umaknjeno = false;
-    let straniPredPrelomi = 0;
     const narediPdf = () => page.pdf({
       format: "A4",
       printBackground: true,
@@ -344,24 +343,26 @@ try {
       scale = Math.max(0.9, Math.round((scale - 0.04) * 100) / 100);
     }
     // 2) Osirotel naslov vaje na dnu strani -> vaja se začne na novi strani (pdftotext, če je na voljo).
-    //    Prelomi se razveljavijo, če bi dodali stran.
-    straniPredPrelomi = strani;
-    const zacetni = buf;
+    //    Prelom, ki bi dokument podaljšal čez dovoljeno (8.2, pogl. 23: največ 4 strani), se razveljavi – prejšnji ostanejo.
+    const meja = Math.max(strani, NAJVEC_STRANI + 1);
     for (let i = 0; i < 6; i++) {
       const sirota = osiroteliNaslov(buf, strani);
       if (!sirota || prelomi.has(sirota)) break;
+      const prelom = (v) => page.evaluate(([st, v]) => { document.querySelector(`section.vaja[data-st="${st}"]`).style.breakBefore = v; }, [sirota, v]);
+      await prelom("page");
+      const novi = await narediPdf();
+      const noveStrani = (novi.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+      if (noveStrani > meja) {
+        await prelom("");
+        umaknjeno = true;
+        break;
+      }
       prelomi.add(sirota);
-      await page.evaluate((st) => { document.querySelector(`section.vaja[data-st="${st}"]`).style.breakBefore = "page"; }, sirota);
-      buf = await narediPdf();
-      strani = (buf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
-    }
-    if (strani > straniPredPrelomi) {
-      umaknjeno = true;
-      buf = zacetni;
-      strani = straniPredPrelomi;
+      buf = novi;
+      strani = noveStrani;
     }
     writeFileSync(`${DEST}${t.id}.pdf`, buf);
-    console.log(`Zapisano: dokumenti/treningi/${t.id}.pdf · ${strani} str.${scale < 1 ? ` · merilo ${scale}` : ""}${prelomi.size ? (umaknjeno ? " · prelomi razveljavljeni (+ stran)" : ` · prelom pred vajo ${[...prelomi].join(", ")}`) : ""}`);
+    console.log(`Zapisano: dokumenti/treningi/${t.id}.pdf · ${strani} str.${scale < 1 ? ` · merilo ${scale}` : ""}${prelomi.size ? ` · prelom pred vajo ${[...prelomi].join(", ")}` : ""}${umaknjeno ? " · en prelom razveljavljen (preveč strani)" : ""}`);
   }
 } finally {
   await browser.close();
