@@ -6,6 +6,7 @@ import { treningi } from "@/lib/treningi";
 import { prioritete } from "@/lib/prioritete";
 import { DRIVE_MAPA } from "@/lib/dokumenti";
 import PdfGumb from "../components/PdfGumb";
+import { koledarTekem } from "@/lib/tekme";
 
 export const metadata: Metadata = {
   title: `Treningi – ${IME_STRANI}`,
@@ -23,9 +24,28 @@ export default function TreningiPage() {
           <section key={sklop} className="mt-10">
             <h2 className="text-xl font-semibold text-blue-300">{sklop}</h2>
             <ul className="mt-4 space-y-3">
-              {treningi
-                .filter((t) => (t.sklop ?? "Ostalo") === sklop)
-                .map((t) => (
+              {[
+                ...treningi.filter((t) => (t.sklop ?? "Ostalo") === sklop).map((t) => ({ kljuc: t.id, t, tekma: undefined })),
+                ...koledarTekem.filter((k) => k.sklop === sklop).map((k) => ({ kljuc: k.datum, t: undefined, tekma: k })),
+              ]
+                .sort((a, b) => a.kljuc.localeCompare(b.kljuc))
+                .map(({ t, tekma }) =>
+                  tekma ? (
+                  <li key={`tekma-${tekma.datum}`}>
+                    <Link
+                      href="/tekme"
+                      className="block rounded-xl border border-amber-500/70 bg-amber-950/30 p-5 hover:border-amber-400"
+                    >
+                      <p className="text-sm text-amber-300">
+                        {tekma.dan} · {tekma.ura} · TEKMA · {tekma.tekmovanje}
+                      </p>
+                      <h3 className="mt-1 text-lg font-semibold">
+                        {tekma.domaci} – {tekma.gostje}
+                      </h3>
+                      <p className="mt-2 text-sm text-slate-400">Po tekmi: vnos kazalnikov in ocen na strani Tekme.</p>
+                    </Link>
+                  </li>
+                  ) : t ? (
                   <li key={t.id}>
                     <Link
                       href={`/treningi/${t.id}`}
@@ -40,7 +60,8 @@ export default function TreningiPage() {
                       </p>
                     </Link>
                   </li>
-                ))}
+                  ) : null,
+                )}
             </ul>
           </section>
         ))}

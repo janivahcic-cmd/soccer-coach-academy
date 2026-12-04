@@ -13,6 +13,7 @@ export const skriptaTekme = String.raw`
   var NAZ = JSON.parse(koren.dataset.ekipe || "{}");
   function naziv(e) { return NAZ[e] || (e ? e + " ekipa" : "–"); }
   function vEkipi(x, t) {
+    if (t.ekipa === "U15") return true; // cela ekipa – vsi igralci
     // x.liga: za katero ligaško ekipo igralec igra, če ni iz svoje skupine (npr. vratar iz B brani za Modre).
     if (x.liga && (t.ekipa === "A" || t.ekipa === "BC")) return x.liga === t.ekipa;
     return t.ekipa === "BC" ? x.ekipa === "B" || x.ekipa === "C" : x.ekipa === t.ekipa;

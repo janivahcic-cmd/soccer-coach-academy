@@ -980,10 +980,10 @@ export const treningi: Trening[] = [
     ],
   },
   // ===================== DECEMBER · PRIORITETA 1 (8. – 18. 12. 2026) =====================
-  // Teden 7.–13. 12. po dejanskem urniku: tor 16:50–18:00 (MD-4), sre 19:45–21:00 (MD-3), pet 18:00–19:00 (MD-1), sob 13:00 NK Opatija – NK Ljubljana U-15.
+  // Teden 7.–13. 12. po dejanskem urniku: tor 16:50–18:00 (MD-4), sre 19:45–21:00 (MD-3), pet 18:00–19:00 (MD-1), sob 13:00 NK Opatija – NK Ljubljana U-15 Jani Vahčič (ni zimska liga).
   {
     id: "2026-12-08",
-    sklop: "December · prioriteta 1 · MD-4",
+    sklop: "December · prioriteta 1",
     datum: "Torek, 8. 12. 2026",
     ura: "16:50–18:00",
     trajanje: 70,
@@ -995,7 +995,7 @@ export const treningi: Trening[] = [
     ciljTreninga:
       "Igralec s hrbtom proti nasprotniku zazna pritisk od zadaj in odigra povratno podajo soigralcu, ki je obrnjen naprej; ta igra takoj naprej – namesto obrata v duel.",
     predpostavke: [
-      "Tedenski urnik: tor 8. 12. 16:50–18:00 (MD-4), sre 9. 12. 19:45–21:00 (MD-3), pet 11. 12. 18:00–19:00 (MD-1), sob 12. 12. 13:00 tekma NK Opatija – NK Ljubljana U-15 (gostovanje).",
+      "Tedenski urnik: tor 8. 12. 16:50–18:00 (MD-4), sre 9. 12. 19:45–21:00 (MD-3), pet 11. 12. 18:00–19:00 (MD-1), sob 12. 12. 13:00 tekma NK Opatija – NK Ljubljana U-15 Jani Vahčič (gostovanje; cela ekipa, ni tekma zimske lige).",
       "MD-4 = intenzivni dan: majhni prostori, kratki intervali (3–4 min), veliko akcij in duelov; obseg zmeren (70 min).",
       "Med koncem treninga v torek (18:00) in začetkom v sredo (19:45) je manj kot 26 ur – zato je sreda ekstenzivna (večji prostori, nižja gostota akcij).",
       "3 trenerji + trener vratarjev; oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10). Lokacija je predpostavka – preveri.",
@@ -1195,7 +1195,7 @@ export const treningi: Trening[] = [
   },
   {
     id: "2026-12-09",
-    sklop: "December · prioriteta 1 · MD-3",
+    sklop: "December · prioriteta 1",
     datum: "Sreda, 9. 12. 2026",
     ura: "19:45–21:00",
     trajanje: 75,
@@ -1399,7 +1399,7 @@ export const treningi: Trening[] = [
   },
   {
     id: "2026-12-11",
-    sklop: "December · prioriteta 1 · MD-1",
+    sklop: "December · prioriteta 1",
     datum: "Petek, 11. 12. 2026",
     ura: "18:00–19:00",
     trajanje: 60,
@@ -1411,7 +1411,7 @@ export const treningi: Trening[] = [
     ciljTreninga:
       "Ko je direktna podaja naprej zaprta, ekipa pride do prostega igralca prek tretjega igralca (A → B → C); igralci odidejo na tekmo spočiti, hitri in z jasnimi nalogami pri standardnih situacijah.",
     predpostavke: [
-      "MD-1 pred tekmo NK Opatija – NK Ljubljana U-15 (sob 12. 12. ob 13:00, gostovanje): nizek obseg, kratki intervali, hitrost brez utrujenosti. Glavna igra 3 × 3 min.",
+      "MD-1 pred tekmo NK Opatija – NK Ljubljana U-15 Jani Vahčič (sob 12. 12. ob 13:00, gostovanje; ni tekma zimske lige): nizek obseg, kratki intervali, hitrost brez utrujenosti. Glavna igra 3 × 3 min.",
       "Igralci, ki ne potujejo na tekmo, imajo v vaji 4 svoj program (igra 6v6) namesto standardnih situacij.",
       "O nasprotniku nimamo preverjenih podatkov – poudarek je na naši igri, ne na prilagoditvi nasprotniku.",
       "3 trenerji + trener vratarjev; oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10). Lokacija je predpostavka – preveri.",

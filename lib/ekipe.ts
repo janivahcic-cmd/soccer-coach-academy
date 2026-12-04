@@ -4,10 +4,14 @@
 
 export const EKIPE = ["A", "B", "C"] as const;
 
-/** Zimska liga: A ekipa nastopa kot »Modri«, B in C skupaj kot »Beli« (vsaka ekipa svojo tekmo). */
+/**
+ * Ekipe za tekme. »U15« = cela ekipa NK Ljubljana U-15 Jani Vahčič (tekme izven zimske lige).
+ * Zimska liga: A ekipa nastopa kot »Modri«, B in C skupaj kot »Beli« (vsaka ekipa svojo tekmo).
+ */
 export const EKIPE_TEKME = [
-  { koda: "A", naziv: "Modri (A ekipa)" },
-  { koda: "BC", naziv: "Beli (B + C)" },
+  { koda: "U15", naziv: "NK Ljubljana U-15 Jani Vahčič" },
+  { koda: "A", naziv: "Modri (A ekipa) – zimska liga" },
+  { koda: "BC", naziv: "Beli (B + C) – zimska liga" },
   { koda: "B", naziv: "B ekipa" },
   { koda: "C", naziv: "C ekipa" },
 ] as const;
