@@ -10,6 +10,7 @@ import { prioritete } from "@/lib/prioritete";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
 import PdfGumb from "../../components/PdfGumb";
 import { organizacijaSkupaj } from "@/lib/ekipe";
+import { PODROCJA, razvojTreningov, trendi } from "@/lib/razvoj";
 
 export const dynamicParams = false;
 
@@ -128,6 +129,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
   const t = najdiTrening((await params).id);
   if (!t) notFound();
   const prio = prioritete.find((p) => p.rang === t.prioriteta);
+  const rz = razvojTreningov[t.id];
 
   return (
     <>
@@ -173,6 +175,43 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
               </div>
             ))}
           </div>
+        )}
+
+        {rz && (
+          <section className="mt-4 rounded-xl border border-purple-800 bg-purple-950/20 p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-lg font-semibold text-purple-200">🌱 Razvoj igralca (8.2)</h2>
+              <Link href="/razvoj" className="text-sm text-blue-400 hover:underline">Razvoj igralcev →</Link>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {PODROCJA.filter((p) => rz.fokus[p.koda]).map((p) => (
+                <span key={p.koda} className={`rounded-full px-2 py-0.5 text-xs ${rz.fokus[p.koda] === 3 ? "bg-purple-500 font-bold text-white" : rz.fokus[p.koda] === 2 ? "bg-purple-800 text-purple-100" : "bg-purple-950 text-purple-300"}`}>
+                  {p.naslov} {"●".repeat(rz.fokus[p.koda]!)}
+                </span>
+              ))}
+            </div>
+            <div className="mt-3 grid gap-3 text-sm md:grid-cols-3">
+              <p><strong className="text-purple-200">Izziv dneva:</strong> {rz.izziv}</p>
+              <div>
+                <strong className="text-purple-200">Opazuj (IDP, 3–4 igralci):</strong>
+                <ul className="mt-1 list-disc pl-5">
+                  {rz.opazuj.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+              </div>
+              <p><strong className="text-purple-200">Glas igralca:</strong> {rz.glasIgralca}</p>
+            </div>
+            <p className="mt-3 text-xs text-slate-400">
+              Trendi:{" "}
+              {rz.trendi.map((id, i) => (
+                <span key={id}>
+                  {i > 0 && " · "}
+                  {trendi.find((x) => x.id === id)?.naslov}
+                </span>
+              ))}
+            </p>
+          </section>
         )}
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">

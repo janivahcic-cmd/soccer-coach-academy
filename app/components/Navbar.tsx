@@ -8,6 +8,7 @@ const povezave = [
   { href: "/prioritete", naslov: "Prioritete" },
   { href: "/ekipe", naslov: "Ekipe" },
   { href: "/treningi", naslov: "Treningi" },
+  { href: "/razvoj", naslov: "Razvoj" },
   { href: "/priprave", naslov: "Priprave" },
   { href: "/analiza-tekme", naslov: "Analiza tekme" },
   { href: "/tekme", naslov: "Tekme" },
