@@ -1,5 +1,5 @@
 // Treningi NK Ljubljana U-15 (faza DESIGN).
-// Vsaka vaja vsebuje 10 obveznih elementov iz MASTER PROMPTA 4.1, poglavje 3.
+// Vsaka vaja sledi obvezni strukturi MASTER PROMPTA 7.0, poglavje 6 (13 elementov).
 // Diagrami so podatki (enote = metri), izriše jih komponenta TaktičniDiagram.
 
 export type Tocka = { x: number; y: number };
@@ -34,8 +34,8 @@ export type Vaja = {
   naslov: string;
   zacetek: string;
   konec: string;
-  // 10 obveznih elementov (MASTER PROMPT 4.1, pogl. 3)
-  cilj: string;
+  // Struktura vaje – MASTER PROMPT 7.0, pogl. 6 (številka elementa v oklepaju).
+  cilj: string; // (1) glavni taktični in tehnični cilj
   prostor: string;
   igralci: string;
   oprema: string[];
@@ -47,6 +47,16 @@ export type Vaja = {
   regresija: string[];
   povezavaSTekmo: string;
   diagram?: Diagram;
+  /** (2) Kognitivni in individualni cilj – kaj igralec zazna in odloči. */
+  kognitivniCilj?: string;
+  /** (6) Delovni intervali in odmori, npr. "3 × 4 min / 1 min". */
+  intervali?: string;
+  /** (8) Rotacije in menjave vlog. */
+  rotacije?: string;
+  /** (11) A/B/C prilagoditve (A Performance, B Development, C Foundation). */
+  abc?: { A: string; B: string; C: string };
+  /** (13) Merila za vrednotenje uspešnosti (opazljiva, merljiva). */
+  merila?: string[];
 };
 
 export type Trening = {
@@ -750,10 +760,9 @@ export const treningi: Trening[] = [
       "Tekma ta vikend ni znana: obremenitev je zmerna. Če je tekma v soboto (MD-1), igro (vaja 4) skrajšaj na 2 × 4 min in brez sprinterskih tekov.",
     ],
     posebnosti: [
+      "Organizacija po MASTER PROMPT 7.0: skupine po razvojnih ravneh – A (16 igralcev v polju + 2 vratarja), B (14 + 1), C (6). Prilagoditve A/B/C so pri vsaki vaji.",
       "Hladno vreme: igralci pridejo v dolgih rokavih, kapah in rokavicah; slojev ne slačijo pred koncem vaje 2.",
-      "Vse vaje so pripravljene pred 18:00 (stožci, žoge, majice), da ni stanja med vajami.",
-      "Prekinitve za korekcije max 20–30 s; raje individualna korekcija med igro kot ustavljanje vseh.",
-      "Čakajoča ekipa nikoli ne stoji – ima svoj rondo.",
+      "Vse postavljeno pred 18:00; korekcije do 20–30 s, raje individualno med igro; čakajoča ekipa ima svoj rondo.",
       "Pitje vode tudi v mrazu (odmora 18:18 in 18:36).",
     ],
     vaje: [
@@ -764,14 +773,14 @@ export const treningi: Trening[] = [
         konec: "18:08",
         cilj: "Dvig telesne temperature v mrazu in priprava sprejema/podaje z odprtim telesom.",
         prostor: "Polovica igrišča, prosto gibanje v parih (18 parov).",
-        igralci: "36 igralcev v parih (18 parov); vratarji s trenerjem vratarjev.",
+        igralci: "18 parov znotraj iste ravni: A 8 parov, B 7 parov, C 3 pari; vratarji s trenerjem vratarjev.",
         oprema: ["14 žog"],
         potek: [
           "2 min: lahek tek s podajami v paru (razdalja 8–10 m), vmes mobilnost bokov in gležnjev v gibanju.",
           "3 min: podaja – sprejem z nogo, ki je dlje od soigralca – vodenje 3 m – podaja nazaj. Pred sprejemom pogled čez ramo.",
           "3 min: dvojna podaja v gibanju: A poda B, B vrne z enim dotikom v tek A (povratna podaja v prostor).",
         ],
-        pravila: ["Nihče ne stoji: tudi igralec brez žoge se giblje.", "Zadnje 3 min: največ 2 dotika."],
+        pravila: ["Nihče ne stoji: tudi igralec brez žoge se giblje.", "Zadnje 3 min: 2 dotika kot usmeritev (ne kot kazen)."],
         poudarki: [
           "Pogled čez ramo pred prihodom žoge.",
           "Sprejem v smeri igre, ne pod sabo.",
@@ -781,6 +790,15 @@ export const treningi: Trening[] = [
         progresija: ["En dotik pri povratni podaji.", "Pasivni tretji igralec, ki pritiska sprejemalca."],
         regresija: ["Večja razdalja in več dotikov."],
         povezavaSTekmo: "Sprejem z odprtim telesom je osnova za vsako kombinacijo v vajah 2–4 in na tekmi (N3).",
+        kognitivniCilj: "Igralec pred sprejemom pogleda čez ramo in se odloči, v katero smer bo sprejel (stran od pritiska).",
+        intervali: "2 + 3 + 3 min neprekinjeno, med deli 15 s za navodilo.",
+        rotacije: "Vloge v paru (podajalec/sprejemalec) se menjajo vsako ponovitev; na 3. del trener zamenja pare znotraj ravni.",
+        abc: {
+          A: "Razdalja 12 m, sprejem z eno nogo in podaja z drugo; povratna podaja z enim dotikom, kadar je mogoče.",
+          B: "Razdalja 10 m, sprejem z nogo, ki je dlje od soigralca; 2 dotika kot usmeritev.",
+          C: "Razdalja 8 m, podaja in sprejem z notranjim delom stopala; trener popravlja orientacijo telesa pri vsakem paru.",
+        },
+        merila: ["Trener pri 3 parih vsake ravni šteje sprejeme v smeri igre: A ≥ 9/10, B ≥ 8/10, C ≥ 6/10.", "Pogled čez ramo pred vsakim sprejemom v 2. delu."],
       },
       {
         st: 2,
@@ -789,7 +807,7 @@ export const treningi: Trening[] = [
         konec: "18:18",
         cilj: "Hitra cirkulacija žoge in iskanje podaje med branilcema namesto duela.",
         prostor: "5 mrež 12 × 12 m.",
-        igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
+        igralci: "5 mrež po ravneh: A 2 mreži po 8 (6v2), B 2 mreži po 7 (5v2), C 1 mreža po 6 (4v2).",
         oprema: ["16 stožcev", "8 žog (rezervne ob mrežah)", "Majice za branilce"],
         potek: [
           "5 napadalcev na robu, 2 branilca v sredini.",
@@ -797,7 +815,7 @@ export const treningi: Trening[] = [
           "Serije po 2 min, po vsaki seriji obvezna menjava branilcev (mraz – nihče ne stoji dlje časa).",
         ],
         pravila: [
-          "Največ 2 dotika.",
+          "Dotiki po ravneh (usmeritev, prednost ima pravilna odločitev – glej A/B/C).",
           "Razcepna podaja med branilcema = 1 točka.",
           "10 zaporednih podaj = 1 točka.",
         ],
@@ -811,6 +829,15 @@ export const treningi: Trening[] = [
         regresija: ["3 dotiki ali 5v1."],
         povezavaSTekmo: "Iskanje podaje skozi linijo namesto duela – neposredno prioriteta 1.",
         diagram: diagramRondo,
+        kognitivniCilj: "Zaznati, ali je kot med branilcema odprt, in se odločiti: razcepna podaja (odprt) ali podaja ob strani, ki ga odpre (zaprt).",
+        intervali: "4 serije × 2 min, 30 s odmora (menjava branilcev).",
+        rotacije: "Branilec, ki osvoji žogo, zamenja igralca, ki je naredil napako; po vsaki seriji obvezno nova branilca.",
+        abc: {
+          A: "6v2 v 12 × 12 m: 5 na robu + 1 v sredini med branilcema; 1–2 dotika; točka samo za razcepno podajo na igralca v sredini.",
+          B: "5v2 v 12 × 12 m; 2 dotika kot usmeritev, 3 dovoljeni, kadar odpre boljšo podajo.",
+          C: "4v2 v 14 × 14 m (več časa); brez omejitve dotikov; trener pred serijo pokaže »kot« med branilcema.",
+        },
+        merila: ["Razcepne podaje na serijo: A ≥ 4, B ≥ 3, C ≥ 2.", "Branilca ne osvojita žoge pogosteje kot vsakih 20 s (A) / 15 s (B, C)."],
       },
       {
         st: 3,
@@ -820,7 +847,7 @@ export const treningi: Trening[] = [
         cilj: "Preigrati pritisk s povratno podajo in tretjim igralcem ter izkoristiti širino in globino.",
         prostor: "3 igrišča 32 × 30 m vzporedno (na VU 1/2 ni prostora – takrat 3 × 30 × 22 m); srednja cona 10 m označena.",
         igralci:
-          "3 igrišča (namesto 2) z enakimi merami, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake 2 min); vratarji kot globinski jokerji (en na igrišče).",
+          "3 igrišča po 12: igrišče A – 5v5 iz A + 2 jokerja A; igrišče B – 5v5 iz B + 2 jokerja A; igrišče B/C – 5v5 (vsaka ekipa 3 C + 2 B) + 2 jokerja A. Vratarji kot globinski jokerji (en na igrišče).",
         oprema: ["16 stožcev", "12 žog", "Majice v 2 barvah", "Majice za jokerje"],
         potek: [
           "Ekipa v posesti igra od enega globinskega jokerja do drugega.",
@@ -830,8 +857,8 @@ export const treningi: Trening[] = [
         pravila: [
           "Točka: žoga od enega globinskega jokerja do drugega.",
           "Dvojna točka: če je bila v akciji vsaj ena kombinacija s tretjim igralcem.",
-          "Jokerji: največ 2 dotika, ne smejo podati drug drugemu direktno.",
-          "Igralci v polju: največ 3 dotiki.",
+          "Jokerji: ne smejo podati drug drugemu direktno.",
+          "Dotiki po ravneh (glej A/B/C) – usmeritev, ne absolutna omejitev.",
           "V srednji coni ni duelov z žogo ob nogi – če si pod pritiskom, igraj (prepoved preigravanja v srednji coni).",
         ],
         poudarki: [
@@ -850,6 +877,15 @@ export const treningi: Trening[] = [
         povezavaSTekmo:
           "Globinska jokerja predstavljata vratarja in napadalca, stranska pa bočne branilce/krila. Isti vzorec kot gradnja 1-4-3-3: privabi, povratna podaja, tretji igralec, napredovanje (N2, N4).",
         diagram: diagramPozicijska,
+        kognitivniCilj: "Ko je podaja naprej zaprta, prepoznati, kdo je tretji igralec (obrnjen, na podajni liniji), in ga uporabiti; joker prepozna, kdaj žogo zadrži in kdaj jo takoj vrne.",
+        intervali: "3 serije × 4 min, 1 min aktivnega odmora.",
+        rotacije: "Jokerji A se po vsaki seriji zamenjajo: A-igralci z igrišča A gredo za jokerje na igrišči B in B/C, dosedanji jokerji v 5v5 na igrišču A – vsak igralec A je največ eno serijo joker.",
+        abc: {
+          A: "Igrišče 30 × 22 m (manj prostora); jokerji 1 dotik kot usmeritev; točka velja samo, če globinski joker prejme podajo iz srednje cone. Kot jokerji pri B in C: kakovost podaje in komunikacija (»obrni se«, »nazaj«).",
+          B: "32 × 30 m, osnovna pravila; 2–3 dotiki kot usmeritev; prepoved preigravanja v srednji coni.",
+          C: "Mešano z B, 32 × 30 m; brez omejitve dotikov; v srednji coni preigravanje dovoljeno; točka tudi po povratni podaji (ne le po tretjem igralcu).",
+        },
+        merila: ["Točke po tretjem igralcu na serijo na ekipo: A ≥ 3, B ≥ 2, B/C ≥ 1.", "Izgubljene žoge v srednji coni: ≤ 2 na serijo na ekipo."],
       },
       {
         st: 4,
@@ -858,11 +894,10 @@ export const treningi: Trening[] = [
         konec: "18:53",
         cilj: "Prenos kombinacij (povratna, dvojna podaja, tretji igralec) v igro z jasno strukturo 1-4-3-3.",
         prostor: "Igralno polje 52 × 44 m z velikima goloma; ob strani cona 16 × 11 m za rondo čakajoče ekipe.",
-        igralci: "3 ekipe po 12 + vratar. 2 ekipi igrata (10 + vratar na igrišču, 2 menjavi rotirata vsake 3 min), tretja ob strani igra 2 ronda 4v2.",
+        igralci: "3 ekipe po 12 + vratar: ekipa A (12 A), ekipa B (12 B), mešana ekipa (4 A + 2 B + 6 C). 2 ekipi igrata (10 + vratar, 2 menjavi rotirata), tretja ob strani igra 2 ronda 4v2.",
         oprema: ["2 velika gola (1 prenosni)", "Majice v 3 barvah", "10 žog za goloma", "4 stožci za cono ronda"],
         potek: [
-          "4 tekme po 3,5 min, vmes 30 s za menjavo ekip.",
-          "Zmagovalec ostane, pri izenačenju ostane ekipa, ki je dosegla več dvojnih točk.",
+          "3 tekme po 4,5 min, vmes 30 s za menjavo: A–B, B–mešana, A–mešana (stalni razpored, ne »zmagovalec ostane« – vsaka ekipa igra 2 tekmi).",
           "Čakajoča ekipa: rondo 6v3 / 7v3 v coni ob strani (2 dotika).",
           "Vratar čakajoče ekipe dela s trenerjem vratarjev za golom.",
         ],
@@ -884,6 +919,15 @@ export const treningi: Trening[] = [
         povezavaSTekmo:
           "Igra v sistemu 1-4-3-3 z isto strukturo kot na tekmi; točkovanje nagrajuje racionalne kombinacije namesto duelov.",
         diagram: diagramIgra,
+        kognitivniCilj: "Po vsaki akciji igralec zna odgovoriti »Kdo je bil prost?« – zaznavanje prostega igralca pred odločitvijo za duel.",
+        intervali: "3 × 4,5 min, 30 s menjave; čakajoča ekipa v rondu (aktivni odmor).",
+        rotacije: "Stalni razpored tekem; v ekipi 2 menjavi rotirata vsake 1,5 min; v mešani ekipi igralci A igrajo na pozicijah 6 in 8 (povezovanje).",
+        abc: {
+          A: "Proti mešani ekipi A igra z enim igralcem manj (9 + vratar); 2–3 dotiki kot usmeritev; gol po kombinaciji s tretjim = 2 točki, gol po duelu = 0.",
+          B: "Osnovna pravila; od B pričakujemo stabilno gradnjo od vratarja in menjavo strani.",
+          C: "V mešani ekipi C igrajo na krilu in bočnem branilcu (več časa in prostora); brez omejitve dotikov; igralec A ob njih je »povezovalec«, ne izvajalec vseh akcij.",
+        },
+        merila: ["Akcije s tretjim igralcem na tekmo na ekipo: ≥ 3 (A ≥ 4).", "Pravilen odgovor na »Kdo je bil prost?« pri ≥ 2 od 3 vprašanj."],
       },
       {
         st: 5,
@@ -908,6 +952,15 @@ export const treningi: Trening[] = [
         progresija: [],
         regresija: [],
         povezavaSTekmo: "Igralci sami ubesedijo rešitev – podpora samostojnemu odločanju (identiteta).",
+        kognitivniCilj: "Igralec z lastnimi besedami opiše situacijo, v kateri je izbral povratno podajo ali tretjega igralca.",
+        intervali: "7 min: 4 min ohlajanje, 3 min pogovor po ravneh.",
+        rotacije: "Pogovor v 3 krogih (A, B, C), vsak trener vodi eno skupino.",
+        abc: {
+          A: "»Kdaj si izbral tretjega igralca namesto povratne podaje in zakaj?«",
+          B: "»Kdaj je bila povratna podaja boljša rešitev od duela?«",
+          C: "»Kdaj si pred sprejemom pogledal čez ramo in kaj si videl?«",
+        },
+        merila: ["Vsak igralec navede vsaj en konkreten primer s treninga."],
       },
     ],
     vratarji: [

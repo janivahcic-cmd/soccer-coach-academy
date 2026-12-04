@@ -11,7 +11,7 @@ export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {
-  "2026-12-04": drive("1FHWY2Fvx9ZKSGeLLjedXu7cUGnRuyuGN"),
+  "2026-12-04": drive("1h3JTwQZANCetSnZaNmtiM6ywxePfH49t"),
   "2026-12-08": drive("11z39PGnr6-y8Df4BIVWW8AigccU5YLG2"),
   "2026-12-10": drive("1os3-CDvDmUAjMMqeNdtX59L4KGXVqpPi"),
   "2026-12-11": drive("1WhVr348dRlj65zJhBvlJfGfpIGHQuUXV"),

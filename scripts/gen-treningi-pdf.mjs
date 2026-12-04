@@ -136,22 +136,24 @@ function vajaHtml(v, t) {
   const dur = minut(v.zacetek, v.konec);
   const principi = v.principi.map((k) => `<span class="tag">${esc(k)}</span> ${esc(principiPoKodi[k]?.naslov ?? "")}`).join(" &nbsp; ");
   const pr = [
-    v.progresija.length ? `<p><b>Progresija:</b> ${v.progresija.map(esc).join(" · ")}</p>` : "",
-    v.regresija.length ? `<p><b>Regresija:</b> ${v.regresija.map(esc).join(" · ")}</p>` : "",
+    v.progresija.length ? `<p><b>Zahtevneje:</b> ${v.progresija.map(esc).join(" · ")}</p>` : "",
+    v.regresija.length ? `<p><b>Lažje:</b> ${v.regresija.map(esc).join(" · ")}</p>` : "",
   ].join("");
   return `<section class="vaja${v.diagram ? "" : " brez"}">
 <header><span class="st">${v.st}</span><h3>${esc(v.naslov)}</h3><span class="cas">${esc(v.zacetek)}–${esc(v.konec)}${dur ? ` · ${dur}′` : ""}</span></header>
 <div class="telo">
 <div class="besedilo">
 <p class="cilj"><b>Cilj:</b> ${esc(v.cilj)}</p>
-<table class="org"><tr><th>Prostor</th><td>${esc(v.prostor)}</td></tr><tr><th>Igralci</th><td>${esc(v.igralci)}</td></tr>${v.oprema.length ? `<tr><th>Oprema</th><td>${esc(v.oprema.join(", "))}</td></tr>` : ""}</table>
+${v.kognitivniCilj ? `<p class="cilj"><b>Kognitivni cilj:</b> ${esc(v.kognitivniCilj)}</p>` : ""}
+<table class="org"><tr><th>Prostor</th><td>${esc(v.prostor)}</td></tr><tr><th>Igralci</th><td>${esc(v.igralci)}</td></tr>${v.intervali ? `<tr><th>Intervali</th><td>${esc(v.intervali)}</td></tr>` : ""}${v.rotacije ? `<tr><th>Rotacije</th><td>${esc(v.rotacije)}</td></tr>` : ""}${v.oprema.length ? `<tr><th>Oprema</th><td>${esc(v.oprema.join(", "))}</td></tr>` : ""}</table>
 ${v.potek.length ? `<h4>Potek</h4>${seznamHtml(v.potek)}` : ""}
 ${v.pravila.length ? `<h4>Pravila</h4>${seznamHtml(v.pravila)}` : ""}
 ${v.poudarki.length ? `<div class="poud"><h4>Trenerski poudarki</h4>${seznamHtml(v.poudarki)}</div>` : ""}
 </div>
 ${v.diagram ? `<figure><figcaption>${esc(v.diagram.naslov)}</figcaption>${diagramSvg(v.diagram, `d${t.id}-${v.st}`)}${legenda(v.diagram)}${v.diagram.legenda?.length ? seznamHtml(v.diagram.legenda, "dleg") : ""}</figure>` : ""}
 </div>
-<div class="noga">${principi ? `<p><b>Principi:</b> ${principi}</p>` : ""}${pr}<p><b>Povezava s tekmo:</b> ${esc(v.povezavaSTekmo)}</p></div>
+${v.abc ? `<table class="abc"><tr>${["A", "B", "C"].map((k) => `<td><span class="sk">${k}</span>${esc(v.abc[k])}</td>`).join("")}</tr></table>` : ""}
+<div class="noga">${principi ? `<p><b>Principi:</b> ${principi}</p>` : ""}${pr}<p><b>Povezava s tekmo:</b> ${esc(v.povezavaSTekmo)}</p>${v.merila?.length ? `<p class="mer"><b>Merila uspešnosti:</b> ${v.merila.map((m) => `☐ ${esc(m)}`).join(" &nbsp; ")}</p>` : ""}</div>
 </section>`;
 }
 
@@ -168,7 +170,7 @@ function treningHtml(t) {
     .map((v) => { const d = minut(v.zacetek, v.konec); return `<tr><td class="num">${esc(v.zacetek)}–${esc(v.konec)}</td><td>${v.st}. ${esc(v.naslov)}</td><td class="num r">${d ? d + "′" : ""}</td></tr>`; })
     .join("");
   const kontrola = t.kontrolaKakovosti
-    .map((k) => `<tr><td><b>${esc(k.kriterij)}</b></td><td>${esc(k.cilj)}</td><td class="ocena">1 2 3 4 5</td></tr>`)
+    .map((k) => `<div class="kki"><div><b>${esc(k.kriterij)}</b> – ${esc(k.cilj)}</div><div class="ocena">1 2 3 4 5</div></div>`)
     .join("");
 
   return `<!DOCTYPE html><html lang="sl"><head><meta charset="utf-8"><title>Trening ${esc(t.id)}</title><style>
@@ -230,13 +232,19 @@ figure svg { width: 100%; height: auto; max-height: 80mm; display: block; }
 .dleg { font-size: 6.8pt; margin-top: .8mm; color: #222; }
 .noga { margin-top: 1.8mm; font-size: 7.4pt; color: #222; border-top: .3pt dotted #888; padding-top: 1mm; }
 .noga p + p { margin-top: .4mm; }
+.abc { margin-top: 1.6mm; table-layout: fixed; }
+.abc td { width: 33.3%; vertical-align: top; border: .5pt solid #000; padding: 1mm 1.6mm; font-size: 7.6pt; }
+.abc .sk { display: inline-block; background: #000; color: #fff; font-weight: 700; padding: 0 1.2mm; margin-right: 1.2mm; }
+.mer { margin-top: .6mm; }
 .tag { display: inline-block; border: .5pt solid #000; padding: 0 1mm; font-weight: 700; font-size: 6.6pt; }
-.po { margin-top: 4mm; break-inside: avoid; }
-.kk td { border-bottom: .4pt solid #bbb; padding: .6mm 1mm .6mm 0; vertical-align: top; }
+.po { margin-top: 2mm; break-inside: avoid; }
+.po h2 { break-after: avoid; }
+.kk { columns: 2; column-gap: 6mm; font-size: 7.4pt; }
+.kki { display: flex; gap: 2mm; justify-content: space-between; border-bottom: .4pt solid #bbb; padding: .5mm 0; break-inside: avoid; }
 .ocena { white-space: nowrap; letter-spacing: .35em; text-align: right; font-variant-numeric: tabular-nums; }
-.zapis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 2.5mm; font-size: 7.6pt; }
+.zapis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 1.5mm; font-size: 7.6pt; }
 .zapis div { border-bottom: .5pt solid #000; padding-top: 4mm; }
-.opombe { margin-top: 2.5mm; height: 11mm; border: .5pt solid #000; padding: 1mm 1.6mm; font-size: 7pt; color: #444; }
+.opombe { margin-top: 1.5mm; height: 7mm; border: .5pt solid #000; padding: 1mm 1.6mm; font-size: 7pt; color: #444; }
 </style></head><body>
 <div class="glava"><div><div class="klub">NK Ljubljana · U-15 · Trening</div><h1>${esc(t.datum.replace(/\s*\(.*\)$/, ""))}</h1></div>
 <div class="sklop"><b>${esc(t.sklop ?? "Trening")}</b><br>${esc(t.datum.match(/\((.*)\)$/)?.[1] ?? "")}</div></div>
@@ -250,7 +258,7 @@ figure svg { width: 100%; height: auto; max-height: 80mm; display: block; }
 ${t.vratarji?.length ? `<div class="vr"><h2>Vratarji – trener vratarjev</h2>${seznamHtml(t.vratarji)}</div>` : ""}
 ${t.vaje.map((v) => vajaHtml(v, t)).join("")}
 <div class="po"><h2>Po treningu – kontrola kakovosti</h2>
-<table class="kk">${kontrola}</table>
+<div class="kk">${kontrola}</div>
 <div class="zapis"><div>Prisotnih: </div><div>RPE ekipe (1–10): </div><div>Poškodbe: </div></div>
 <div class="opombe">Opombe:</div></div>
 </body></html>`;

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
-import { EKIPA, VERZIJA, korakiAnalize, IME_STRANI } from "@/lib/sistem";
+import { EKIPA, VERZIJA, VERZIJA_ANALIZE, korakiAnalize, ravniAnalize, IME_STRANI } from "@/lib/sistem";
 import { principiPoKodi } from "@/lib/game-model";
 
 export const metadata: Metadata = {
-  title: `Match Analysis ${VERZIJA} – ${IME_STRANI}`,
+  title: `Match Analysis ${VERZIJA_ANALIZE} – ${IME_STRANI}`,
   description: `Analiza nogometne tekme za ${EKIPA}`,
 };
 
@@ -26,10 +26,24 @@ export default function AnalizaTekmePage() {
           </Link>{" "}
           / modul
         </p>
-        <h1 className="mt-2 text-4xl font-bold">MATCH ANALYSIS {VERZIJA}</h1>
+        <h1 className="mt-2 text-4xl font-bold">MATCH ANALYSIS {VERZIJA_ANALIZE}</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
           Analiza nogometne tekme za {EKIPA}. Igro ocenjujemo glede na Game Model in
           igralno identiteto, ki ju določa glavni sistem.
+        </p>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {ravniAnalize.map((r) => (
+            <div key={r.raven} className="rounded-lg border border-blue-800 bg-blue-950/30 px-4 py-3">
+              <p className="text-sm font-bold tracking-wide text-blue-300">{r.raven}</p>
+              <p className="mt-1 text-sm">{r.opis}</p>
+              <p className="mt-1 text-xs text-slate-400">{r.koraki}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-slate-400">
+          MASTER PROMPT {VERZIJA}, pogl. 10: ravni ne mešamo – opažanje ni diagnoza. Ne izmišljamo si statistike ali
+          dogodkov, ki niso bili posredovani ali preverjeni.
         </p>
 
         {skupine.map((s) => (

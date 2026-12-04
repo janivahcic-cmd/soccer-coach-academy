@@ -5,7 +5,13 @@ import {
   CILJ_EKIPE,
   EKIPA,
   VERZIJA,
+  VERZIJA_ANALIZE,
   kontekst,
+  modelABC,
+  nacinSodelovanja,
+  osrednjeVodilo,
+  razvojnePrioritete,
+  strukturaVaje,
   masterPodrocja,
   razvojniProces,
   temeljnoNacelo,
@@ -14,7 +20,7 @@ import {
 
 export const metadata: Metadata = {
   title: `Sistem razvoja ${VERZIJA} – ${IME_STRANI}`,
-  description: `MASTER PROMPT ${VERZIJA} in modul MATCH ANALYSIS ${VERZIJA} za ${EKIPA}`,
+  description: `MASTER PROMPT ${VERZIJA} in modul MATCH ANALYSIS ${VERZIJA_ANALIZE} za ${EKIPA}`,
 };
 
 export default function SistemPage() {
@@ -25,7 +31,7 @@ export default function SistemPage() {
         <p className="text-sm uppercase tracking-widest text-blue-400">{EKIPA}</p>
         <h1 className="mt-2 text-4xl font-bold">Enoten razvojni sistem</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
-          MASTER PROMPT {VERZIJA} je glavni sistem. MATCH ANALYSIS {VERZIJA} je njegov
+          MASTER PROMPT {VERZIJA} (Elite Football Coaching &amp; Player Development System) je glavni sistem. MATCH ANALYSIS {VERZIJA_ANALIZE} je njegov
           specializirani analitični modul. Ni dveh ločenih sistemov, ampak en povezan
           razvojni proces.
         </p>
@@ -44,7 +50,23 @@ export default function SistemPage() {
         </p>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Temeljno načelo</h2>
+          <h2 className="text-2xl font-semibold">Osrednje vodilo</h2>
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
+            {osrednjeVodilo.map((k, i) => (
+              <span key={k} className="flex items-center gap-2">
+                <span className="rounded-full bg-blue-900/60 px-3 py-1 text-blue-100">{k}</span>
+                {i < osrednjeVodilo.length - 1 && <span className="text-blue-400">→</span>}
+              </span>
+            ))}
+          </p>
+          <p className="mt-3 max-w-3xl text-sm text-slate-300">
+            Vsak trening mora izboljševati sposobnost igralca, da v realni nogometni situaciji pravilno zazna
+            informacije, sprejme racionalno odločitev in jo kakovostno izvede.
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Temeljno načelo dela</h2>
           <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             {temeljnoNacelo.map((k, i) => (
               <span key={k} className="flex items-center gap-2">
@@ -81,7 +103,7 @@ export default function SistemPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – 10 poglavij</h2>
+          <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – 13 poglavij</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {masterPodrocja.map((p) => (
               <article
@@ -95,8 +117,69 @@ export default function SistemPage() {
           </div>
         </section>
 
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">14 ključnih razvojnih prioritet</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Upošteva jih vsak trening, analiza in razvojni načrt. Trenutni poudarek (vrstni red) določa stran{" "}
+            <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>.
+          </p>
+          <ol className="mt-4 grid list-decimal gap-x-8 gap-y-1 pl-6 text-sm sm:grid-cols-2">
+            {razvojnePrioritete.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Razvojni model A / B / C</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Ista nogometna identiteta, različne razvojne poti. Ne uporabljamo enakega treninga za vse tri skupine
+            brez prilagoditev – pri skupnem treningu ima vsaka vaja prilagoditve A/B/C.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {modelABC.map((m) => (
+              <article key={m.koda} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+                <h3 className="font-semibold">
+                  <span className="mr-2 rounded bg-blue-600 px-2 py-0.5 text-sm">{m.koda}</span>
+                  {m.naslov}
+                </h3>
+                <ul className="mt-3 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                  {m.poudarki.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-12 grid gap-6 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-semibold">Obvezna struktura vaje (13)</h2>
+            <ol className="mt-4 list-decimal space-y-0.5 pl-6 text-sm">
+              {strukturaVaje.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold">Način sodelovanja</h2>
+            <ol className="mt-4 space-y-2 text-sm">
+              {nacinSodelovanja.map((k, i) => (
+                <li key={k.korak} className="flex gap-3">
+                  <span className="w-28 shrink-0 font-semibold text-blue-300">
+                    {i + 1}. {k.korak}
+                  </span>
+                  <span className="text-slate-300">{k.vprasanje}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 text-sm text-slate-400">Če manjka pomemben podatek: eno jasno in ciljno vprašanje.</p>
+          </div>
+        </section>
+
         <section className="mt-12 rounded-xl border border-blue-800 bg-blue-950/40 p-6">
-          <h2 className="text-2xl font-semibold">Modul: MATCH ANALYSIS {VERZIJA}</h2>
+          <h2 className="text-2xl font-semibold">Modul: MATCH ANALYSIS {VERZIJA_ANALIZE}</h2>
           <p className="mt-2 text-slate-300">
             Analiza in diagnoza igre v 10 korakih – od štirih faz igre do treninga in
             evalvacije prenosa na tekmo.

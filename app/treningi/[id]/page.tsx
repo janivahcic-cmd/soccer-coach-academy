@@ -49,20 +49,27 @@ function VajaKartica({ v }: { v: Vaja }) {
         </span>
       </div>
       <p className="mt-3 text-slate-200">
-        <strong>1. Cilj:</strong> {v.cilj}
+        <strong>Cilj:</strong> {v.cilj}
       </p>
+      {v.kognitivniCilj && (
+        <p className="mt-1 text-slate-200">
+          <strong>Kognitivni / individualni cilj:</strong> {v.kognitivniCilj}
+        </p>
+      )}
 
       <div className="mt-5 grid gap-6 lg:grid-cols-2">
         <div className="space-y-4">
-          <p className="text-sm"><strong>2. Prostor:</strong> {v.prostor}</p>
-          <p className="text-sm"><strong>3. Igralci:</strong> {v.igralci}</p>
-          <p className="text-sm"><strong>4. Oprema:</strong> {v.oprema.join(", ")}</p>
-          <Seznam naslov="5. Potek" items={v.potek} />
-          <Seznam naslov="6. Pravila in omejitve" items={v.pravila} />
-          <Seznam naslov="7. Trenerski poudarki" items={v.poudarki} />
+          <p className="text-sm"><strong>Prostor:</strong> {v.prostor}</p>
+          <p className="text-sm"><strong>Organizacija:</strong> {v.igralci}</p>
+          <p className="text-sm"><strong>Oprema:</strong> {v.oprema.join(", ")}</p>
+          {v.intervali && <p className="text-sm"><strong>Intervali in odmori:</strong> {v.intervali}</p>}
+          {v.rotacije && <p className="text-sm"><strong>Rotacije in menjave vlog:</strong> {v.rotacije}</p>}
+          <Seznam naslov="Potek" items={v.potek} />
+          <Seznam naslov="Pravila in omejitve" items={v.pravila} />
+          <Seznam naslov="Trenerske intervencije in poudarki" items={v.poudarki} />
           {v.principi.length > 0 && (
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">8. Taktični principi</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Taktični principi</h4>
               <div className="mt-1 flex flex-wrap gap-2">
                 {v.principi.map((k) => (
                   <Link
@@ -76,12 +83,28 @@ function VajaKartica({ v }: { v: Vaja }) {
               </div>
             </div>
           )}
-          <Seznam naslov="9a. Progresija" items={v.progresija} />
-          <Seznam naslov="9b. Regresija" items={v.regresija} />
-          <p className="text-sm"><strong>10. Povezava s tekmo:</strong> {v.povezavaSTekmo}</p>
+          <Seznam naslov="Zahtevnejša različica" items={v.progresija} />
+          <Seznam naslov="Lažja različica" items={v.regresija} />
+          <p className="text-sm"><strong>Povezava s tekmo:</strong> {v.povezavaSTekmo}</p>
         </div>
         {v.diagram && <TakticniDiagram d={v.diagram} id={`d${v.st}`} />}
       </div>
+
+      {v.abc && (
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          {(["A", "B", "C"] as const).map((k) => (
+            <div key={k} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm">
+              <span className="mr-2 rounded bg-blue-600 px-1.5 py-0.5 text-xs font-bold">{k}</span>
+              {v.abc![k]}
+            </div>
+          ))}
+        </div>
+      )}
+      {v.merila && v.merila.length > 0 && (
+        <div className="mt-4 rounded-lg border border-green-800 bg-green-950/20 px-4 py-3">
+          <Seznam naslov="Merila uspešnosti" items={v.merila} />
+        </div>
+      )}
     </section>
   );
 }
