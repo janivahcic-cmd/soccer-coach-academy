@@ -34,7 +34,7 @@ export const skriptaRazvoj = String.raw`
   function fmt(id, x) { return x === null ? "–" : id === "podaje-pritisk" ? x + " %" : String(x); }
 
   function danes() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function naslednji(n) { var d = danes(); return TR.filter(function (t) { return t.id >= d; }).slice(0, n); }
+  function naslednji(n) { var d = danes(); return TR.filter(function (t) { return /^\d/.test(t.id) && t.id >= d; }).slice(0, n); }
 
   function izrisiEkipno(T) {
     var el = $("rz-ekipno");
