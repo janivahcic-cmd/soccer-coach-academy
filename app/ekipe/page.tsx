@@ -73,6 +73,21 @@ export default function EkipePage() {
             </details>
           </section>
 
+          <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["A", "Ekipa A", "Modri – zimska liga"],
+              ["B", "Ekipa B", "Beli – zimska liga"],
+              ["C", "Ekipa C", "Beli – zimska liga"],
+              ["GK", "Vratarji", "trener vratarjev"],
+            ].map(([k, n, o]) => (
+              <div key={k} className="ploscica rounded-2xl border border-slate-700 bg-slate-900 p-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">{n}</p>
+                <p className="mt-2 text-4xl font-extrabold tracking-tight" data-ek-stevec={k}>–</p>
+                <p className="mt-1 text-xs text-slate-400"><span data-ek-prisotni={k}>–</span> prisotnih · {o}</p>
+              </div>
+            ))}
+          </section>
+
           <section className="mt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-2xl font-semibold">Seznam in prisotnost</h2>
@@ -136,7 +151,7 @@ export default function EkipePage() {
             <p className="mt-3 text-xs text-slate-500">Vsak klik na »Razdeli« premeša igralce znotraj položaja – ob nepravični delitvi klikni znova.</p>
           </section>
 
-          <section className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5">
+          <section id="kopija" className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5">
             <h2 className="text-xl font-semibold">Varnostna kopija</h2>
             <p className="mt-1 text-sm text-slate-400">Vse v enem: ekipe, tekme, obremenitev, moji treningi in razvojni zapisi. Kopija vsebuje imena – hrani jo zasebno.</p>
             <div className="mt-3 flex flex-wrap gap-2">

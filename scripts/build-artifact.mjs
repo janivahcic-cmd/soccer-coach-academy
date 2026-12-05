@@ -31,7 +31,7 @@ function potIzDatoteke(f) {
 
 function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
-    if (sidro && (!pot || pot === "/game-model")) return `href="${sidro}"`;
+    if (sidro && (!pot || pot === "/game-model" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
     return `href="#${oznaka(pot)}"`;
   });
@@ -85,7 +85,7 @@ const html = `<!DOCTYPE html>
    COLOUR and TYPE: temna klubska modra s steklenimi paneli, modri in cian poudarki; Inter/sistemska pisava.
    LAYOUT: ena stran naenkrat, stranski meni (na telefonu vrstica zgoraj), vsebina do 1150 px. */
 ${css}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:96px}
 body{overflow-x:clip}
 .pg[hidden]{display:none}
 </style>
@@ -106,6 +106,9 @@ ${strani}
     for (const a of document.querySelectorAll(".stranska .skupina a")) {
       if (a.getAttribute("href") === kljuc) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
+    const akt = document.querySelector(".stranska .skupina a[aria-current]");
+    const ns = document.querySelector("[data-naslov-strani]");
+    if (ns) ns.textContent = stran.id.startsWith("trening-") ? "Trening" : stran.id === "domov" ? "Pregled ekipe" : akt ? akt.textContent.replace(akt.querySelector(".ikona")?.textContent ?? "", "").trim() : (stran.dataset.naslov || "").split(" – ")[0];
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }

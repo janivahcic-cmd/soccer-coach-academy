@@ -51,13 +51,16 @@ const skupine = [
 export default function Navbar() {
   const pot = usePathname() ?? "/";
   const aktivna = (href: string) => (href === "/" ? pot === "/" : pot === href || (href === "/treningi" && pot.startsWith("/treningi/")));
+  const naslovStrani = pot.startsWith("/treningi/")
+    ? "Trening"
+    : (skupine.flatMap((s) => s.povezave).find((p) => p.href === pot)?.naslov ?? "Pregled").replace(/^Domov$/, "Pregled ekipe");
   return (
     <nav className="stranska print:hidden" aria-label="Glavni meni">
       <Link href="/" className="znamka">
-        <span className="znak">U15</span>
+        <span className="znak">SCA</span>
         <span>
-          <strong>{IME_STRANI}</strong>
-          <small>NK Ljubljana · 2026/27</small>
+          <strong>SOCCER COACH</strong>
+          <small>Academy · U-15</small>
         </span>
       </Link>
       <div className="skupine">
@@ -72,6 +75,17 @@ export default function Navbar() {
             ))}
           </div>
         ))}
+      </div>
+      <div className="zgornja">
+        <div>
+          <p className="obrv">NK Ljubljana · Performance &amp; Development</p>
+          <p className="naslov-strani" data-naslov-strani="">{naslovStrani}</p>
+        </div>
+        <div className="dejanja">
+          <span className="cip">1-4-3-3 · {IME_STRANI}</span>
+          <Link href="/ekipe#kopija" className="gumb">↓ Varnostna kopija</Link>
+          <Link href="/nov-trening" className="gumb glavni">＋ Nov trening</Link>
+        </div>
       </div>
       <div className="cikel">
         <strong>MASTER PROMPT {VERZIJA}</strong>

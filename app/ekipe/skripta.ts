@@ -90,6 +90,12 @@ export const skriptaEkip = String.raw`
     });
     document.getElementById("ek-seznam").innerHTML = h;
     var vsi = d.igralci.length, pris = d.igralci.filter(function (x) { return x.status === "ok"; }).length;
+    ["A", "B", "C", "GK"].forEach(function (k) {
+      var v = d.igralci.filter(function (x) { return k === "GK" ? x.pol === "GK" : x.ekipa === k; });
+      var a = document.querySelector('[data-ek-stevec="' + k + '"]'), b = document.querySelector('[data-ek-prisotni="' + k + '"]');
+      if (a) a.textContent = v.length;
+      if (b) b.textContent = v.filter(function (x) { return x.status === "ok"; }).length;
+    });
     document.getElementById("ek-povzetek").textContent = "Skupaj " + vsi + " igralcev · prisotnih " + pris + " (vratarjev " + d.igralci.filter(function (x) { return x.status === "ok" && x.pol === "GK"; }).length + ")" +
       (function (n) { return n ? " · nerazporejenih " + n : ""; })(d.igralci.filter(function (x) { return !x.ekipa; }).length);
   }

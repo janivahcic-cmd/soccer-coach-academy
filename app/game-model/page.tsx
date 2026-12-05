@@ -33,9 +33,10 @@ export default function GameModelPage() {
           Verzija {GAME_MODEL_VERZIJA}
         </p>
 
-        <section className="mt-8 rounded-xl border border-blue-800 bg-blue-950/40 p-6">
-          <h2 className="text-xl font-semibold">Igralna identiteta</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-300">
+        <section className="junak mt-8 rounded-3xl border border-[#5ce1d2]/30 bg-gradient-to-br from-[#174a6e] via-[#123a5c] to-[#0f2c4a] p-7">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5ce1d2]">Igralna identiteta</p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight">Posest je sredstvo za napredovanje.</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-200">
             {identiteta.map((i) => (
               <li key={i}>{i}</li>
             ))}
@@ -47,12 +48,12 @@ export default function GameModelPage() {
             <a
               key={f.id}
               href={`#${f.id}`}
-              className="rounded-lg border border-slate-700 px-3 py-1 hover:border-blue-500"
+              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 hover:border-blue-500"
             >
               {f.naslov}
             </a>
           ))}
-          <a href="#vloge" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-blue-500">
+          <a href="#vloge" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 hover:border-blue-500">
             Vloge
           </a>
         </nav>
@@ -77,14 +78,12 @@ export default function GameModelPage() {
                     <article
                       key={pr.koda}
                       id={pr.koda}
-                      className="scroll-mt-6 rounded-xl border border-slate-700 bg-slate-900 p-5 target:border-blue-500"
+                      className="princip scroll-mt-24 rounded-xl border border-slate-700 bg-slate-900 p-5 target:border-blue-500"
                     >
-                      <h4 className="font-semibold">
-                        <span className="mr-2 rounded bg-blue-900 px-2 py-0.5 text-sm text-blue-200">
-                          {pr.koda}
-                        </span>
-                        {pr.naslov}
-                      </h4>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5ce1d2]">
+                        {pr.koda} · {f.naslov}
+                      </p>
+                      <h4 className="mt-1 text-lg font-bold">{pr.naslov}</h4>
                       <p className="mt-2 text-sm text-slate-300">{pr.opis}</p>
                       <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400">
                         {pr.vedenja.map((v) => (

@@ -39,10 +39,13 @@ export default function Home() {
     <>
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5ce1d2]">{EKIPA} · Performance &amp; Development</p>
-        <h1 className="mt-1 text-3xl font-extrabold">Pregled ekipe</h1>
+        <div className="lg:hidden">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5ce1d2]">{EKIPA} · Performance &amp; Development</p>
+          <h1 className="mt-1 text-3xl font-extrabold">Pregled ekipe</h1>
+        </div>
+        <h1 className="sr-only max-lg:hidden">Pregled ekipe</h1>
 
-        <section className="relative mt-6 overflow-hidden rounded-3xl border border-blue-700/60 bg-gradient-to-br from-[#1a4a78] via-[#123459] to-[#0d2744] p-8 shadow-2xl sm:p-10">
+        <section className="relative mt-6 overflow-hidden lg:mt-0 rounded-3xl border border-blue-700/60 bg-gradient-to-br from-[#1a4a78] via-[#123459] to-[#0d2744] p-8 shadow-2xl sm:p-10">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border-[36px] border-white/[0.04]" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-6 bottom-[-140px] h-80 w-80 rounded-full border-[28px] border-[#5ce1d2]/[0.06]" />
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5ce1d2]">Elite youth development · sezona 2026/27</p>
@@ -68,7 +71,7 @@ export default function Home() {
             ["Operativni standard", VERZIJA, "MASTER PROMPT · 9 korakov"],
             ["Prva prvenstvena tekma", "13. 3.", "2027 – cilj zimskih priprav"],
           ].map(([o, v, p]) => (
-            <div key={o} className="rounded-2xl border border-slate-700 bg-slate-900 p-5">
+            <div key={o} className="ploscica rounded-2xl border border-slate-700 bg-slate-900 p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">{o}</p>
               <p className="mt-2 text-4xl font-extrabold tracking-tight">{v}</p>
               <p className="mt-1 text-xs text-slate-400">{p}</p>
@@ -83,7 +86,7 @@ export default function Home() {
                 <h2 className="text-xl font-bold">Operativni sistem</h2>
                 <p className="text-sm text-slate-400">Enoten cikel odločanja – vsaka tekma določi poudarek naslednjega tedna.</p>
               </div>
-              <span className="rounded-lg border border-green-700 bg-green-950/50 px-2 py-1 text-[11px] font-bold tracking-wider text-green-300">MASTER {VERZIJA}</span>
+              <span className="whitespace-nowrap rounded-lg border border-green-700 bg-green-950/50 px-2 py-1 text-[11px] font-bold tracking-wider text-green-300">MASTER {VERZIJA}</span>
             </div>
             <ol className="mt-4 divide-y divide-slate-800">
               {razvojniProces.map((f, i) => (
