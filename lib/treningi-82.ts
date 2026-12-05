@@ -183,7 +183,6 @@ const ohlajanjeOrg: Dopolnitev = {
 
 export const dopolnitve82: Record<string, Dopolnitve82> = {
   // 8. 12.: brez napak pri ohlajanju – sicer PDF preseže 4 strani (vaja 3 ne more začeti na novi strani).
-  "2026-12-09": { vaje: { 5: ohlajanjeOrg } },
   "2026-12-11": { vaje: { 5: ohlajanjeOrg } },
   "2026-12-04": {
     ucniIzidi: {

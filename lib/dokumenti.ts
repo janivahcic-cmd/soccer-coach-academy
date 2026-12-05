@@ -13,7 +13,7 @@ export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 export const PDF_TRENINGI: Record<string, string> = {
   "2026-12-04": drive("1mdfIelhZkFIXRsioHMFpV1jQTR4eIf14"),
   "2026-12-08": drive("1OXgrYpegl4qDi58pk0ETRt8y9cOfDxsf"),
-  "2026-12-09": drive("1OxIBghlbLl_H_0hVhM7O-Y9A_Tu7MN2E"),
+  "2026-12-09": drive("1Ptuu-0_BAVS2Kbcu967EBDoRmLTqZd4I"),
   "2026-12-11": drive("1MIM1DyN9htibSYDPcA4Arwol_1ieQCAu"),
   "2026-12-15": drive("1x0q40dF-WbDr6h2AGA7An6Woa3DJ8R8M"),
   "2026-12-17": drive("1pp7o1_MebFafBF4hL6-kgwSnLy1oXB1d"),
