@@ -73,6 +73,35 @@ export default function UefaProPage() {
                     )}
                   </details>
 
+                  {l.nacrt && (
+                    <details className="mt-3 rounded-lg border border-blue-800 bg-blue-950/20 p-4">
+                      <summary className="cursor-pointer text-sm font-semibold text-blue-300">📅 {l.nacrt.naslov}</summary>
+                      {l.nacrt.uvod && <p className="mt-2 text-sm text-slate-200">{l.nacrt.uvod}</p>}
+                      <div className="mt-3 grid gap-3 md:grid-cols-2">
+                        {l.nacrt.dnevi.map((d) => (
+                          <div key={d.dan} className="rounded-lg border border-slate-800 p-3">
+                            <h5 className="text-sm font-semibold text-slate-100">{d.dan}</h5>
+                            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                              {d.vsebina.map((v) => (
+                                <li key={v}>{v}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      {l.nacrt.spremljanje && (
+                        <>
+                          <h5 className="mt-3 text-xs font-semibold uppercase tracking-wide text-blue-300">Kaj trener spremlja</h5>
+                          <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-200">
+                            {l.nacrt.spremljanje.map((x) => (
+                              <li key={x}>{x}</li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                    </details>
+                  )}
+
                   <div className="mt-4 grid gap-4 md:grid-cols-2">
                     <div>
                       <h4 className="text-sm font-semibold text-red-300">Napake, ki jih komisija čaka</h4>
@@ -91,6 +120,7 @@ export default function UefaProPage() {
                       </ul>
                     </div>
                   </div>
+                  {l.opomba && <p className="mt-3 text-xs text-slate-500">{l.opomba}</p>}
                 </article>
               ))}
           </section>

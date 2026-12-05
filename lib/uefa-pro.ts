@@ -12,6 +12,9 @@ export type Lekcija = {
   dopolnitve?: string[];
   napake: string[];
   u15: string[];
+  /** Neobvezno: konkreten načrt (npr. teden po dnevih). */
+  nacrt?: { naslov: string; uvod?: string; dnevi: { dan: string; vsebina: string[] }[]; spremljanje?: string[] };
+  opomba?: string;
 };
 
 export const STEBRI = [
@@ -202,5 +205,111 @@ export const lekcije: Lekcija[] = [
       "Sistem že meri kazalnik »podaje pod pritiskom« (stran Tekme, pravilo na strani Razvoj).",
       "Razvoj profila stoperja: U-15 pogum za gradnjo in odprto telo → U-17 podaje skozi linijo in vodenje žoge v prostor → člani gradnja pod visokim pritiskom in vodenje linije.",
     ],
+  },
+  {
+    id: "3-2",
+    steber: "3",
+    naslov: "Kultura visoke uspešnosti: varnost in standardi po porazih",
+    bistvo:
+      "Po porazih ne nižaš standardov in ne stopnjuješ pritiska. Dvigneš psihološko varnost in vrneš odgovornost igralcem – tako ekipa pride v kvadrant visoke uspešnosti (visoka varnost + visoki standardi).",
+    vsebina: [
+      {
+        naslov: "Štirje kvadranti (varnost × standardi)",
+        tocke: [
+          "Nizka varnost, nizki standardi: apatija.",
+          "Visoka varnost, nizki standardi: udobje – prijetno, a brez napredka.",
+          "Nizka varnost, visoki standardi: tesnoba – strah pred napako, mladi ne poskušajo.",
+          "Visoka varnost, visoki standardi: visoka uspešnost – drzni poskusi in tekmovalna raven.",
+        ],
+      },
+      {
+        naslov: "Trije ukrepi za naslednji teden",
+        tocke: [
+          "Sestanek s 3–5 vodji pred zborom ekipe: dejstva (standardi in rezultat), en fokus tedna, ki ga vodje predstavijo in nadzorujejo.",
+          "Varnost za mlade: hvalim odločitev in poskus, ne izida; bonus točka za drzno rešitev; mentor med izkušenimi; napaka je podatek za učenje.",
+          "Tekmovalnost nazaj: kratke tekmovalne vaje z vidnim rezultatom, mešane ekipe, ekipa tedna; izkušeni so odgovorni za korak svojega mladinca.",
+        ],
+      },
+    ],
+    preverjanje:
+      "Ekipa je izgubila več tekem zapored. Izkušeni igralci so popustili pri intenzivnosti in odnosu, mladi se bojijo napak in ne poskušajo. Kaj narediš naslednji teden?",
+    odgovor:
+      "Za naslednji teden predlagam tri ukrepe. Prvič, v ponedeljek pred zborom ekipe sestanek s 3–5 vodji: pregledamo, kaj se je pokvarilo pri standardih in kaj pri rezultatu, in se dogovorimo za en fokus tedna, na primer »vsaka vaja na tekmovalni ravni«; vodje ga predstavijo ekipi in ga nadzorujejo, tako standard nosijo igralci, ne samo trener. Drugič, varnost za mlade: hvalim odločitev in poskus, ne izida, v igralnih oblikah dam bonus točko za drzno rešitev, vsak mladinec dobi mentorja med izkušenimi, napaka je podatek za učenje, ne razlog za kazen. Tretjič, tekmovalnost nazaj na trening: kratke tekmovalne vaje z vidnim rezultatom, mešane ekipe izkušenih in mladih, ekipa tedna; izkušeni dobijo odgovornost, da njihov mladinec naredi korak naprej. Opazujem, kdo se vrne na tekmovalno raven – to mi pomaga pri postavi in pri naslednjem sestanku z vodji. Bistvo: po porazih ne nižam standardov in ne stopnjujem pritiska, dvignem varnost in vrnem odgovornost igralcem.",
+    dopolnitve: [
+      "Merila za kvadrant: več poskusov skozi linijo in več dobljenih dvobojev kot prejšnji teden, RPE v načrtovanem območju.",
+      "Neformalni negativni vodje ne gredo v skupino vodij – z njimi govoriš posebej.",
+      "Rezultat ni edini kriterij tedna: če tekmo izgubimo, a se kazalniki izboljšajo, je teden uspešen – to pred tekmo poveš tudi upravi (Lekcija 2.3).",
+      "Konkreten načrt treningov po dnevih (spodaj) pokaže, da ukrepi niso samo besede.",
+    ],
+    napake: [
+      "Več teka in kazni po porazu – ekipa pade v tesnobo, mladi nehajo poskušati.",
+      "Znižanje zahtev, »da se sprostijo« – ekipa pade v udobje.",
+      "Trener sam nosi standard, vodje pa samo poslušajo.",
+      "Javna analiza napak posameznikov pred ekipo.",
+    ],
+    u15: [
+      "Pri 14–15 letih je strah pred napako še močnejši: pohvala poskusa (»dobro, da si igral skozi linijo«) je del vsakega treninga.",
+      "Vodje so kapetani in igralci, ki jih izbere ekipa; mentor je starejši ali bolj izkušen igralec iste skupine.",
+      "Kazalniki iz sistema: podaje pod pritiskom, osvojitve v 5 s, dueli (strani Tekme in Razvoj).",
+    ],
+    nacrt: {
+      naslov: "Teden po porazih po dnevih (tekma v soboto, 5 treningov)",
+      uvod:
+        "Fokus tedna izberejo vodje: »Vsaka vaja na tekmovalni ravni.« Štiri stalne ekipe tedna, izkušeni in mladi skupaj, vsak mladinec ima mentorja v isti ekipi. Lestvica dvobojev in ekipa tedna sta vsak dan na tabli v slačilnici.",
+      dnevi: [
+        {
+          dan: "Ponedeljek (MD-5): reset in odgovornost",
+          vsebina: [
+            "30 min s 3–5 vodji pred zborom: standardi in rezultat, en fokus, kdo ga predstavi.",
+            "10 min ekipa: vodje predstavijo fokus, razglasijo ekipe tedna in pare mentor–mladinec.",
+            "10 min video: 3 dobre situacije s tekme; napake samo na individualnih pogovorih.",
+            "60 min nizka obremenitev: regeneracija za igralce z veliko minutami, rondo 5v2 s točkovanjem, 5v5 za igralce brez minut.",
+          ],
+        },
+        {
+          dan: "Torek (MD-4): tekmovalnost in dvoboji",
+          vsebina: [
+            "Turnir 1v1 in 2v2 na mala gola, 6–8 krogov po 45 s – točke na lestvico dvobojev.",
+            "4v4 + 2 vratarja, mešane ekipe, 4 × 4 min: bonus točka za drzno rešitev, neuspešen poskus brez negativne točke.",
+            "7v7 + 2 vratarja, 3 × 6 min: pritisk in protipritisk, štetje osvojitev v 5 s.",
+            "5 min v parih: mentor mladincu pove eno pohvalo in en popravek.",
+          ],
+        },
+        {
+          dan: "Sreda (MD-3): igra skozi linije",
+          vsebina: [
+            "Pozicijska igra 8v8 + 3 v treh conah: podaja skozi linijo 2 točki, nazaj ali vstran 0; trener glasno pohvali poskus.",
+            "10v10 na 3/4 igrišča, 2 × 12 min, po izgubi 5 s protipritisk; izkušeni vodijo komunikacijo, trener čim manj ustavlja.",
+            "10 min individualno z igralci, ki so po porazih padli: kaj potrebujejo, ne kaj so naredili narobe.",
+          ],
+        },
+        {
+          dan: "Četrtek (MD-2): priprava na nasprotnika",
+          vsebina: [
+            "15 min video: 2–3 značilnosti nasprotnika in naš odgovor.",
+            "11v0, nato 11v11 v polovični hitrosti: gradnja proti njihovemu pritisku.",
+            "Prekinitve v obrambi in napadu – mladi dobijo naloge napisane na listu.",
+            "8v8, 2 × 5 min, ekipe tedna – rezultat na lestvico.",
+          ],
+        },
+        {
+          dan: "Petek (MD-1): aktivacija in zaupanje",
+          vsebina: [
+            "45 min: hitrost, kratek rondo, prekinitve, 5v5 na dva dotika.",
+            "Razglasitev ekipe tedna in »koraka tedna«: vsak mentor v eni povedi pove, kaj je njegov mladinec izboljšal.",
+            "Postava po pogovoru; kdor ostane na klopi, izve osebno.",
+            "2 min nagovor vodij; trener zaključi s tremi sporočili: smo ekipa, naš standard ostaja, igramo pogumno.",
+          ],
+        },
+      ],
+      spremljanje: [
+        "Lestvica dvobojev (tor, čet): kdo se vrača na tekmovalno raven.",
+        "Poskusi podaje skozi linijo pri mladih (sre): ali varnost deluje.",
+        "Osvojitve v 5 s (tor, sre): intenzivnost po izgubi.",
+        "RPE in počutje vsak dan: brez preobremenitve po porazih.",
+        "Po tekmi sestanek z vodji: kaj je fokus prinesel, kdo je dvignil raven, naslednji fokus.",
+      ],
+    },
+    opomba: "Vprašanje za preverjanje je povzeto po tvojem odgovoru; besedilo lekcije ni bilo dostopno (deljena povezava se ne naloži).",
   },
 ];
