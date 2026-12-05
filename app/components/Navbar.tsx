@@ -32,6 +32,7 @@ const skupine = [
       { href: "/ekipe", naslov: "Ekipe A / B / C", ikona: "♟" },
       { href: "/obremenitev", naslov: "Obremenitev", ikona: "⌁" },
       { href: "/razvoj", naslov: "Razvoj igralcev", ikona: "↗" },
+      { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
     ],
   },
   {
