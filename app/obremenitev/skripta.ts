@@ -42,7 +42,8 @@ export const skriptaObremenitve = String.raw`
     tekme().forEach(function (t) {
       if (!t.datum || t.datum < pon || t.datum > konec) return;
       var z = (t.ocene || {})[pid]; if (!z || !Number(z.min)) return;
-      var m = Number(z.min); r.minTekme += m; r.au += m * N.rpeTekme;
+      var m = Number(z.min); r.minTekme += m;
+      if (z.rpe === "" || z.rpe === undefined) r.brezRpe++; else r.au += m * Number(z.rpe);
       N.omejitve.forEach(function (o) { if (t.datum >= o.od && t.datum <= o.do && m > o.max) r.preseg.push(m + " min (" + o.teden + " največ " + o.max + ")"); });
     });
     return r;
@@ -90,13 +91,6 @@ export const skriptaObremenitve = String.raw`
     var tr = ev.target.closest("[data-pid]"), t = izbran(); if (!tr || !t) return;
     var z = t.ig[tr.dataset.pid] || (t.ig[tr.dataset.pid] = { p: "odsoten" });
     z[ev.target.dataset.o] = ev.target.value.trim();
-    shrani(); izrisiVnos(); izrisiPregled();
-  });
-  $("ob-vsi-rpe").addEventListener("click", function () {
-    var t = izbran(); if (!t) return;
-    var v = prompt("RPE za vse prisotne, ki še nimajo vpisanega (0–10):", "5"); if (v === null) return;
-    v = String(Math.max(0, Math.min(10, Math.round(Number(v) || 0))));
-    Object.keys(t.ig).forEach(function (pid) { var z = t.ig[pid]; if (z.p === "ok" && (z.rpe === "" || z.rpe === undefined)) z.rpe = v; });
     shrani(); izrisiVnos(); izrisiPregled();
   });
   $("ob-nov").addEventListener("submit", function (ev) {

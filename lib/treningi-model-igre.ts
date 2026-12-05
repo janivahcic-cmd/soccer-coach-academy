@@ -336,10 +336,10 @@ export const treningiModelIgre: Trening[] = [
     ucniIzidi: {
       kaj: "Pravilo 5 sekund: najbližji napade žogo, druga dva zapreta najbližji podaji, ostali zaprejo sredino.",
       odlocitev: "Presing ali umik: presing, ko smo blizu in v številčni enakosti; umik, ko nosilec ni pod pritiskom, smo v manjšini ali po 5 s.",
-      prenos: "Na tekmi 27./28. 2. štejemo osvojitve v 5 s po izgubi (cilj ≥ 6) in nasprotnikove protinapade do naše tretjine (cilj ≤ 3).",
+      prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem osvojitve v 5 s po izgubi in nasprotnikove protinapade do naše tretjine.",
     },
     predpostavke: [
-      `Vsebina iz: ${MODEL}, trenutek 2. Usklajeno z Game Modelom 0.3 (PO1–PO3).`,
+      `Vsebina iz: ${MODEL}, trenutek 2. Usklajeno z Game Modelom 0.4 (PO1–PO3).`,
       "Teden T7: moč-hitrost (kontrastne vaje), visoka intenzivnost; zimska liga 27./28. 2. brez omejitve minut.",
     ],
     posebnosti: [
@@ -468,7 +468,7 @@ export const treningiModelIgre: Trening[] = [
       "Vsak igralec ≥ 15 situacij po izgubi.",
       "Pravilna odločitev presing/umik ≥ 70 %.",
       "Vsak igralec vsaj enkrat kliče »NAZAJ!« ali »3 + 1!«.",
-      "Na tekmi 27./28. 2.: osvojitve v 5 s ≥ 6, protinapadi nasprotnika ≤ 3.",
+      "Na tekmi 27./28. 2.: osvojitve v 5 s in protinapadi nasprotnika – primerjava z izhodiščem (12. 12. in zimska liga), brez cilja pred meritvijo.",
     ),
   },
 
@@ -489,7 +489,7 @@ export const treningiModelIgre: Trening[] = [
     ucniIzidi: {
       kaj: "Struktura gradnje 1-4-3-3 in podaja skozi linijo; trikotniki s tretjim igralcem.",
       odlocitev: "Skozi linijo, ko je pot odprta; ob strani ali nazaj, da privabimo pritisk in odpremo pot naprej.",
-      prenos: "Na tekmi 27./28. 2. štejemo podaje skozi linijo (cilj ≥ 8) in kombinacije s tretjim igralcem (cilj ≥ 4).",
+      prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem podaje skozi linijo in kombinacije s tretjim igralcem.",
     },
     predpostavke: [
       `Vsebina iz: ${MODEL}, trenutek 1. Kode Game Modela: N1–N6.`,
@@ -617,7 +617,7 @@ export const treningiModelIgre: Trening[] = [
       "Vsak branilec ≥ 15 začetkov gradnje.",
       "Pravilna izbira skozi/privabi ≥ 70 %.",
       "Vsak igralec ≥ 1 podaja skozi linijo v igri.",
-      "Na tekmi 27./28. 2.: podaje skozi linijo ≥ 8, kombinacije s tretjim ≥ 4.",
+      "Na tekmi 27./28. 2.: podaje skozi linijo in kombinacije s tretjim igralcem – primerjava z izhodiščem zimske lige.",
     ),
   },
 
@@ -638,7 +638,7 @@ export const treningiModelIgre: Trening[] = [
     ucniIzidi: {
       kaj: "Prvi pogled naprej, prva podaja ven iz pritiska in 3 teki v prostor.",
       odlocitev: "Hiter napad, ko je prostor za obrambo odprt; varovanje žoge, ko ni prednosti.",
-      prenos: "Na tekmi 27./28. 2. štejemo protinapade z zaključkom (cilj ≥ 3) in izgube žoge v 5 s po osvojitvi (cilj ≤ 4).",
+      prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem protinapade z zaključkom in izgube žoge v 5 s po osvojitvi.",
     },
     predpostavke: [`Vsebina iz: ${MODEL}, trenutek 4. Kode Game Modela: PN1–PN4.`, "MD-2: hitrost in eksplozivnost, popoln odmor med šprinti."],
     posebnosti: [STANDARDI, "Šprinti samo spočiti – med ponovitvami popoln odmor."],
@@ -757,7 +757,7 @@ export const treningiModelIgre: Trening[] = [
       "Vsak igralec ≥ 8 prehodov.",
       "Hiter napad ali varovanje: pravilno ≥ 70 %.",
       "Vsak igralec vsaj enkrat prva podaja po osvojitvi.",
-      "Na tekmi 27./28. 2.: protinapadi z zaključkom ≥ 3.",
+      "Na tekmi 27./28. 2.: protinapadi z zaključkom – prvo štetje je izhodišče (opredelitev: zaključek v 10 s po osvojitvi).",
     ),
   },
 
@@ -778,7 +778,7 @@ export const treningiModelIgre: Trening[] = [
     ucniIzidi: {
       kaj: "Tri različice kota in prostega strela; hitro izvajanje.",
       odlocitev: "Hitro izvajanje, ko nasprotnik ni organiziran; dogovorjena različica, ko je.",
-      prenos: "Na tekmi 27./28. 2. štejemo zaključke po prekinitvah (cilj ≥ 2) in hitre izvedbe (cilj ≥ 1).",
+      prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem zaključke po prekinitvah in hitre izvedbe.",
     },
     predpostavke: [`Vsebina iz: ${MODEL}, trenutek 5.`, "MD-1: nizek volumen, svežina."],
     posebnosti: [
@@ -895,7 +895,7 @@ export const treningiModelIgre: Trening[] = [
       "Vsak igralec ≥ 2 izvedbi vsake različice.",
       "Pravilna odločitev hitro/dogovorjeno ≥ 80 %.",
       "Vsak igralec pozna svojo vlogo.",
-      "Na tekmi 27./28. 2.: zaključki po prekinitvah ≥ 2.",
+      "Na tekmi 27./28. 2.: zaključki po prekinitvah – prvo štetje je izhodišče (opredelitev: strel v 10 s po kotu ali prostem strelu).",
     ),
   },
 
@@ -916,7 +916,7 @@ export const treningiModelIgre: Trening[] = [
     ucniIzidi: {
       kaj: "Kompaktnost ≤ 35 m, usmerjanje na stran, sprožilci za visok presing.",
       odlocitev: "Ostanemo v bloku ali sprožimo visok presing (slaba podaja, hrbet, ob črti).",
-      prenos: "Na generalki 6./7. 3. štejemo podaje skozi naš blok (cilj ≤ 4 na polčas) in osvojitve po sprožilcu.",
+      prenos: "Na generalki 6./7. 3. štejemo in primerjamo z izhodiščem podaje skozi naš blok in osvojitve po sprožilcu.",
     },
     predpostavke: [
       `Vsebina iz: ${MODEL}, trenutek 3. Kode Game Modela: O1–O5.`,
@@ -1031,7 +1031,7 @@ export const treningiModelIgre: Trening[] = [
       "Vsak igralec ≥ 10 situacij v bloku.",
       "Pravilna odločitev blok/presing ≥ 70 %.",
       "Vsak branilec vsaj eno serijo vodi klice.",
-      "Na generalki 6./7. 3.: podaje skozi blok ≤ 4 na polčas.",
+      "Na generalki 6./7. 3.: podaje med naše linije – primerjava z izhodiščem zimske lige.",
     ),
   },
 
@@ -1162,7 +1162,7 @@ export const treningiModelIgre: Trening[] = [
     ucniIzidi: {
       kaj: "Kombinirana obramba pri kotih in prostih strelih.",
       odlocitev: "Cona: napadi žogo; pokrivanje: telo med igralcem in golom.",
-      prenos: "Na generalki 6./7. 3. štejemo zaključke nasprotnika po prekinitvah (cilj ≤ 1).",
+      prenos: "Na generalki 6./7. 3. štejemo zaključke nasprotnika po prekinitvah.",
     },
     predpostavke: [`Vsebina iz: ${MODEL}, trenutek 5.`, "Hitrost in eksplozivnost: kratki šprinti s popolnim odmorom."],
     posebnosti: [STANDARDI, "Največ ~5 udarcev z glavo na igralca.", "List vlog po pozicijah (brez imen) – v slačilnici."],
@@ -1278,7 +1278,7 @@ export const treningiModelIgre: Trening[] = [
       "Vsak igralec ≥ 8 kotov v obrambi.",
       "Pravilna vloga ≥ 90 %.",
       "Vsak igralec pozna svojo vlogo.",
-      "Na generalki 6./7. 3.: zaključki nasprotnika po prekinitvah ≤ 1.",
+      "Na generalki 6./7. 3.: zaključki nasprotnika po prekinitvah – prvo štetje je izhodišče.",
     ),
   },
 

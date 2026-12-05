@@ -25,6 +25,7 @@ import {
   tedenskiCikel,
   posebnaPravilaTedna,
   pravilaABC,
+  protokol83,
 } from "@/lib/sistem";
 
 export const metadata: Metadata = {
@@ -113,7 +114,7 @@ export default function SistemPage() {
 
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">MASTER PROMPT {VERZIJA} – {masterPodrocja.length} poglavij</h2>
-          <p className="mt-2 text-sm text-slate-400">Povzetek. Celotno besedilo in Priloga A (stalni kontekst ekipe, A/B/C, biološka zrelost, tedenski cikel) sta v prompts/master-prompt-8.2.md.</p>
+          <p className="mt-2 text-sm text-slate-400">Povzetek. Celotno besedilo in Priloga A (stalni kontekst ekipe, A/B/C, biološka zrelost, tedenski cikel) sta v prompts/master-prompt-{VERZIJA}.md.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {masterPodrocja.map((p) => (
               <article
@@ -125,6 +126,21 @@ export default function SistemPage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Operativni protokol {VERZIJA} – obvezno zaporedje</h2>
+          <p className="mt-2 text-sm text-slate-400">Pogl. 7: vsak trening, analiza in predlog gre skozi teh devet korakov.</p>
+          <ol className="mt-4 grid gap-3 md:grid-cols-3">
+            {protokol83.map((k, i) => (
+              <li key={k.korak} className="rounded-xl border border-blue-800 bg-slate-900 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
+                  {i + 1}. {k.korak}
+                </p>
+                <p className="mt-1 text-sm text-slate-300">{k.opis}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="mt-12">

@@ -68,9 +68,21 @@ export default function IndividualizacijaPage() {
           <article className="rounded-xl border border-amber-700 bg-amber-950/30 p-5 text-sm text-slate-300">
             <h2 className="text-lg font-semibold text-amber-300">Ocena biološke zrelosti – omejitve</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Enačba Mirwald in sod. (2002) za dečke; napaka ±1 leto. Rezultat je usmeritev, ne diagnoza.</li>
+              <li>
+                Enačba Mirwald in sod. (2002) za dečke: odmik = −9,236 + 0,0002708 · (dolžina nog × sedna višina) − 0,001663 · (starost × dolžina nog) +
+                0,007216 · (starost × sedna višina) + 0,02292 · (masa / višina × 100).
+              </li>
+              <li>Enote: starost v letih (decimalno), višina, sedna višina in dolžina nog v cm, masa v kg.</li>
+              <li>
+                Negotovost: približno ±1 leto; pri zgodaj in pozno zrelih dečkih je napaka večja (enačba podceni ali preceni odmik). Rezultat je
+                približna antropometrična ocena, ne diagnoza.
+              </li>
               <li>Natančnejši kazalnik je hitrost rasti: mesečno merjenje višine; &gt; ~7 cm/leto = obdobje hitre rasti.</li>
-              <li>Okoli PHV: manj skokov in šprintov, brez globinskih skokov, pozornost na bolečine v kolenu in peti.</li>
+              <li>
+                Ocena PHV sama ne sproži samodejnega zmanjšanja ali povečanja obremenitve (8.3, pogl. 16). Odločitev temelji na longitudinalni rasti,
+                koordinaciji, počutju, bolečinah in odzivu na vadbo; zdravstvene odločitve prepusti strokovnjakom.
+              </li>
+              <li>30-15 IFT (VIFT) spremlja intermitentno zmogljivost in individualizira hitrost intervalov; ni enak laboratorijskemu VO₂max.</li>
               <li>Podatki o zdravju in rasti so osebni – ne objavljaj jih v skupini.</li>
             </ul>
           </article>

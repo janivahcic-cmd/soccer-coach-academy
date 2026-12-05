@@ -62,9 +62,9 @@ export const skriptaIndividualizacije = String.raw`
       var phv = "–", pril = "";
       if (r.phv !== undefined) {
         phv = (r.phv > 0 ? "+" : "") + r.phv.toFixed(1) + " let";
-        if (r.phv >= -1 && r.phv <= 1) { pril = '<span class="text-amber-300">okoli PHV: −30 % skokov in šprintov, brez globinskih skokov, spremljaj koleno/peto</span>'; okoli.push(r.ime); }
-        else if (r.phv < -1) pril = '<span class="text-slate-300">pred PHV: poudarek na koordinaciji in tehniki</span>';
-        else pril = '<span class="text-green-300">po PHV: normalna progresija moči</span>';
+        if (r.phv >= -1 && r.phv <= 1) { pril = '<span class="text-amber-300">verjetno okoli PHV: preglej rast, koordinacijo, počutje in bolečine (koleno/peto) – obremenitev prilagodi po individualni presoji</span>'; okoli.push(r.ime); }
+        else if (r.phv < -1) pril = '<span class="text-slate-300">verjetno pred PHV: spremljaj rast</span>';
+        else pril = '<span class="text-green-300">verjetno po PHV: spremljaj odziv na vadbo</span>';
       }
       h += '<tr class="border-t border-slate-800"><td class="py-2 pr-3 font-medium">' + esc(r.ime) + '</td><td class="py-2 pr-3">' + r.vift.toFixed(1) + '</td><td class="py-2 pr-3">' + g + '</td>' +
         '<td class="py-2 pr-3">' + razdalja(r.vift, 0.85) + ' m</td><td class="py-2 pr-3 font-semibold">' + razdalja(r.vift, 0.9) + ' m</td><td class="py-2 pr-3">' + razdalja(r.vift, 0.95) + ' m</td>' +

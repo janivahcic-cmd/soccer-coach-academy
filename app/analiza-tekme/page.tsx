@@ -42,7 +42,7 @@ export default function AnalizaTekmePage() {
           ))}
         </div>
         <p className="mt-3 text-sm text-slate-400">
-          MASTER PROMPT {VERZIJA}, pogl. 10: ravni ne mešamo – opažanje ni diagnoza. Ne izmišljamo si statistike ali
+          MASTER PROMPT {VERZIJA}, pogl. 10 in 11: ravni ne mešamo – opažanje ni diagnoza. Ne izmišljamo si statistike ali
           dogodkov, ki niso bili posredovani ali preverjeni.
         </p>
 

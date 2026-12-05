@@ -59,7 +59,7 @@ export default function RazvojPage() {
             <h2 className="text-2xl font-semibold">1 · Iz analize tekme v naslednji trening</h2>
             <p className="mt-1 text-sm text-slate-400">
               Kazalniki s strani <Link href="/tekme" className="text-blue-400 hover:underline">Tekme</Link> (MATCH ANALYSIS) → pravila prilagoditve →
-              konkreten vzorčni trening in naslednji termini. Zaporedje 8.2: problem → dokazi → diagnoza → prioriteta → rešitev.
+              konkreten vzorčni trening in naslednji termini. Zaporedje {VERZIJA}: problem → dokazi → diagnoza → prioriteta → rešitev.
             </p>
             <div id="rz-ekipno" className="mt-2 text-sm text-slate-400">Nalagam …</div>
           </section>
@@ -130,7 +130,7 @@ export default function RazvojPage() {
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">4 · Sodobni trendi razvoja igralcev 14–15 let</h2>
           <p className="mt-1 text-sm text-slate-400">
-            Vsak trend ima raven dokazov (8.2: dokaz ≠ domneva) in konkretno uporabo pri nas. Trendi so zapisani pri treningih, ki jih uporabljajo.
+            Vsak trend ima raven dokazov (dokaz ≠ domneva) in konkretno uporabo pri nas. Trendi so zapisani pri treningih, ki jih uporabljajo.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {trendi.map((tr) => {

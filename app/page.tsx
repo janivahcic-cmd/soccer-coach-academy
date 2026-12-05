@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Navbar from "./components/Navbar";
-import { EKIPA, IME_STRANI } from "@/lib/sistem";
+import { EKIPA, IME_STRANI, VERZIJA } from "@/lib/sistem";
 import { MOTO, casovnica, motoRazlaga, standardIgralcev, standardTrenerjev, stebri } from "@/lib/standard";
 
 export default function Home() {
@@ -21,7 +21,7 @@ export default function Home() {
               Zimske priprave
             </Link>
             <Link href="/sistem" className="rounded-xl border border-slate-600 px-6 py-3 text-lg hover:bg-slate-800">
-              Sistem 8.2
+              Sistem {VERZIJA}
             </Link>
           </div>
         </section>

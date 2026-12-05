@@ -12,7 +12,6 @@ import {
   NACRT_TEDNOV,
   OMEJITVE_MINUT,
   PRAG_PORASTA,
-  RPE_TEKME,
   ZACETEK_PRIPRAV,
   navodilaObremenitve,
 } from "@/lib/obremenitev";
@@ -51,7 +50,6 @@ export default function ObremenitevPage() {
             zacetek: ZACETEK_PRIPRAV,
             nacrt: NACRT_TEDNOV,
             omejitve: OMEJITVE_MINUT,
-            rpeTekme: RPE_TEKME,
             prag: PRAG_PORASTA,
           })}
         >
@@ -89,9 +87,6 @@ export default function ObremenitevPage() {
           <section id="ob-vnos" hidden className="mt-6">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-xl font-semibold" id="ob-naslov" />
-              <button type="button" id="ob-vsi-rpe" className="text-sm text-blue-400 hover:underline print:hidden">
-                Vsem prisotnim isti RPE …
-              </button>
             </div>
             <p className="mt-1 text-sm text-slate-400">
               RPE vprašaj 30 min po treningu, vsakega igralca posebej (da se ne ozirajo drug na drugega).

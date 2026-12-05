@@ -180,7 +180,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         {rz && (
           <section className="mt-4 rounded-xl border border-purple-800 bg-purple-950/20 p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-lg font-semibold text-purple-200">🌱 Razvoj igralca (8.2)</h2>
+              <h2 className="text-lg font-semibold text-purple-200">🌱 Razvoj igralca</h2>
               <Link href="/razvoj" className="text-sm text-blue-400 hover:underline">Razvoj igralcev →</Link>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">

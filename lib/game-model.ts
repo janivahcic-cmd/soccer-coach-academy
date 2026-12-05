@@ -30,6 +30,7 @@ export const identiteta = [
   "Igro želimo nadzorovati z žogo: posest ni cilj, ampak sredstvo za napredovanje in ustvarjanje priložnosti.",
   "Brez žoge smo aktivni in povezani: žogo želimo osvojiti čim višje in čim hitreje.",
   "Igralci so samostojni odločevalci: principi dajejo okvir, rešitev izbere igralec na podlagi zaznave.",
+  "Principi so opazljivi vedenjski opisi, ne toge formule: številčna prednost +1, 5 s protipritiska, 3 + 1, 35 m in 5 kanalov so orientacijska orodja, ki jih prilagodimo nasprotniku, prostoru in položaju žoge (MASTER PROMPT 8.3, pogl. 4).",
 ];
 
 export const fazeIgre: FazaIgre[] = [

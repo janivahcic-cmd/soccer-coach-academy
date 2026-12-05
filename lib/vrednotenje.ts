@@ -103,6 +103,8 @@ export const postopek = [
   "Kdaj: vsaka tekma zimske lige (16./17. 1., 30./31. 1., 13./14. 2., 27./28. 2.) in prvenstvene tekme od 13. 3.",
   "Kako: štej po polčasih; dogodek zapiši takoj (obrazec spodaj ali papir). Ob dvomu ne štej.",
   "Prva tekma (16./17. 1.) je izhodišče. Napredek ocenjuj šele po 2–3 tekmah (trend), ne po eni.",
+  "Cilj določimo šele po izhodišču (2 tekmi) – brez številk brez definicije in meritve (8.3, pogl. 10 in 18).",
+  "Ponovna ocena: po T5 (13./14. 2.), na generalki (6./7. 3.) in nato vsake 4 prvenstvene tekme.",
   "Upoštevaj nasprotnika: močnejši nasprotnik = več pritiska = slabši kazalniki. Zapiši oceno nasprotnika (slabši / enak / močnejši).",
 ];
 
