@@ -2,6 +2,8 @@ import Link from "next/link";
 import Navbar from "./components/Navbar";
 import { EKIPA, VERZIJA, razvojniProces } from "@/lib/sistem";
 import { treningi } from "@/lib/treningi";
+import { tedni } from "@/lib/tedni";
+import PregledTedna from "./components/PregledTedna";
 import { principiPoKodi, identiteta } from "@/lib/game-model";
 
 const POSTAVA: [string, number, number][] = [
@@ -35,6 +37,9 @@ function Igrisce() {
 import { MOTO, casovnica, motoRazlaga, standardIgralcev, standardTrenerjev, stebri } from "@/lib/standard";
 
 export default function Home() {
+  // Statični izvoz: teden, ki ob gradnji še traja ali je naslednji.
+  const danes = new Date().toISOString().slice(0, 10);
+  const tedenZdaj = tedni.find((t) => t.dnevi[t.dnevi.length - 1].datum >= danes) ?? tedni[tedni.length - 1];
   return (
     <>
       <Navbar />
@@ -78,6 +83,19 @@ export default function Home() {
             </div>
           ))}
         </section>
+
+        {tedenZdaj && (
+          <section className="mt-6">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-xl font-bold">Tedenski urnik · {tedenZdaj.od} – {tedenZdaj.do}</h2>
+                <p className="text-sm text-slate-400">{tedenZdaj.naslov}</p>
+              </div>
+              <Link href="/teden" className="text-sm text-blue-400 hover:underline">Pregled tedna →</Link>
+            </div>
+            <PregledTedna teden={tedenZdaj} kompakten />
+          </section>
+        )}
 
         <section className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
           <div className="rounded-2xl border border-slate-700 bg-slate-900 p-6">

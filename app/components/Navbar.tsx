@@ -21,6 +21,7 @@ const skupine = [
   {
     naslov: "Treningi",
     povezave: [
+      { href: "/teden", naslov: "Pregled tedna", ikona: "▥" },
       { href: "/treningi", naslov: "Treningi", ikona: "▦" },
       { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
       { href: "/priprave", naslov: "Priprave", ikona: "▤" },
