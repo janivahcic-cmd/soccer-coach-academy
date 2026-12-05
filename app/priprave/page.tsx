@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import {
   PRIPRAVE,
   mezocikli,
@@ -229,6 +230,20 @@ export default function PripravePage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="mt-12 rounded-xl border border-cyan-800/60 bg-slate-900 p-5">
+          <h2 className="text-2xl font-semibold">{RAZVOJNI_CIKEL.naslov}</h2>
+          <p className="text-sm text-cyan-300">{RAZVOJNI_CIKEL.obdobje}</p>
+          <ol className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {razvojniCikel.map((t) => (
+              <li key={t.teden} className="rounded-lg border border-slate-700 p-3 text-sm">
+                <span className="font-bold">{t.teden}</span> <span className="text-slate-400">{t.datumi}</span>
+                <span className="block font-semibold">{t.naslov}</span>
+              </li>
+            ))}
+          </ol>
+          <Link href="/moduli#razvojni-cikel" className="mt-3 inline-block text-sm text-blue-400 hover:underline">Cikel in moduli →</Link>
         </section>
 
         <section className="mt-12">

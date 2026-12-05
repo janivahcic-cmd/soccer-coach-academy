@@ -31,7 +31,7 @@ function potIzDatoteke(f) {
 
 function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
-    if (sidro && (!pot || pot === "/game-model" || sidro === "#kopija")) return `href="${sidro}"`;
+    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
     return `href="#${oznaka(pot)}"`;
   });

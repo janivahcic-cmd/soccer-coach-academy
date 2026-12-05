@@ -7,6 +7,8 @@ import VajaKartica, { Seznam } from "../../components/VajaKartica";
 import { najdiTrening, treningi, DELI_TRENINGA } from "@/lib/treningi";
 import { prioritete } from "@/lib/prioritete";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
+import { tedenCiklaZaTrening } from "@/lib/razvojni-cikel";
+import { moduli } from "@/lib/moduli";
 import PdfGumb from "../../components/PdfGumb";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
 
@@ -38,6 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/treningi/[id]">):
 export default async function TreningPage({ params }: PageProps<"/treningi/[id]">) {
   const t = najdiTrening((await params).id);
   if (!t) notFound();
+  const cikel = tedenCiklaZaTrening(t.id);
   const prio = prioritete.find((p) => p.rang === t.prioriteta);
   const rz = razvojTreningov[t.id];
   const gp = glavniProblem(t);
@@ -51,6 +54,17 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         </p>
         <h1 className="mt-2 text-4xl font-bold">Trening – {t.datum}</h1>
         <p className="mt-2 text-lg text-slate-300">{t.tema}</p>
+        {cikel && (
+          <a
+            href={`/moduli#${cikel.modul ?? "razvojni-cikel"}`}
+            className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg border border-cyan-700/70 bg-cyan-950/40 px-3 py-1.5 text-sm hover:border-cyan-400"
+          >
+            <span className="font-bold text-cyan-300">Razvojni cikel · {cikel.teden}</span>
+            <span className="text-slate-200">
+              {cikel.modul ? `Modul ${moduli.findIndex((m) => m.id === cikel.modul) + 1}: ${moduli.find((m) => m.id === cikel.modul)?.naslov}` : "Integracija modulov 1–3"}
+            </span>
+          </a>
+        )}
         <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" />
 
         <dl className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">

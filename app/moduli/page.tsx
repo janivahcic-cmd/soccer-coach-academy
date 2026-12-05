@@ -4,6 +4,8 @@ import Navbar from "../components/Navbar";
 import VajaKartica from "../components/VajaKartica";
 import { IME_STRANI } from "@/lib/sistem";
 import { moduli } from "@/lib/moduli";
+import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
+import { treningi } from "@/lib/treningi";
 import { principiPoKodi } from "@/lib/game-model";
 import { PODROCJA } from "@/lib/razvoj";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
@@ -45,6 +47,52 @@ export default function ModuliPage() {
           <p className="mt-4 text-sm text-slate-400">
             Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2).
           </p>
+        </section>
+
+        <section id="razvojni-cikel" className="mt-8 rounded-2xl border border-cyan-800/60 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">{RAZVOJNI_CIKEL.naslov}</h2>
+          <p className="text-sm font-semibold text-cyan-300">{RAZVOJNI_CIKEL.obdobje}</p>
+          <p className="mt-2 text-slate-300">{RAZVOJNI_CIKEL.logika}</p>
+          <div className="mt-5 grid gap-4 lg:grid-cols-4 sm:grid-cols-2">
+            {razvojniCikel.map((t) => {
+              const i = moduli.findIndex((m) => m.id === t.modul);
+              return (
+                <article key={t.teden} className="ploscica flex flex-col rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+                  <p className="text-xs font-bold tracking-widest text-slate-400">
+                    {t.teden} · {t.datumi}
+                  </p>
+                  <p className="mt-1 text-lg font-bold">{t.naslov}</p>
+                  {i >= 0 ? (
+                    <a href={`#${moduli[i].id}`} className="mt-1 text-sm font-semibold text-blue-400 hover:underline">
+                      Modul {i + 1}: {moduli[i].naslov}
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-sm font-semibold text-cyan-300">Moduli 1–3 skupaj</p>
+                  )}
+                  <p className="mt-2 text-sm text-slate-400">{t.zakaj}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-300">
+                    {t.vkljucitev.map((v) => (
+                      <li key={v}>{v}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 rounded-lg border border-slate-700 p-2 text-xs text-slate-300">
+                    <span className="font-bold text-cyan-300">Merilo: </span>
+                    {t.merilo}
+                  </p>
+                  <p className="mt-auto flex flex-wrap gap-x-2 pt-3 text-xs">
+                    {t.treningi
+                      .filter((id) => treningi.some((x) => x.id === id))
+                      .map((id) => (
+                        <a key={id} href={`/treningi/${id}`} className="text-blue-400 hover:underline">
+                          {Number(id.slice(8, 10))}. {Number(id.slice(5, 7))}.
+                        </a>
+                      ))}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">{RAZVOJNI_CIKEL.po}</p>
         </section>
 
         {moduli.map((m) => (
