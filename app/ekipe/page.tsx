@@ -138,6 +138,7 @@ export default function EkipePage() {
 
           <section className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5">
             <h2 className="text-xl font-semibold">Varnostna kopija</h2>
+            <p className="mt-1 text-sm text-slate-400">Vse v enem: ekipe, tekme, obremenitev, moji treningi in razvojni zapisi. Kopija vsebuje imena – hrani jo zasebno.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" id="ek-izvozi" className={`${gumb} bg-slate-700 hover:bg-slate-600`}>💾 Izvozi</button>
               <button type="button" id="ek-obnovi" className={`${gumb} border border-slate-600 hover:bg-slate-800`}>Obnovi</button>

@@ -4,7 +4,10 @@ import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "@/app/components/ZaganjalnikSkripte";
 import { skriptaShramba } from "@/app/components/shramba";
 import { skriptaRazvoj } from "./skripta";
-import { IME_STRANI, VERZIJA } from "@/lib/sistem";
+import { skriptaRazvojZapisi } from "./zapisi";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { IME_STRANI, VERZIJA, razvojnaPodrocja, elementiOcene } from "@/lib/sistem";
 import { treningi } from "@/lib/treningi";
 import { kazalniki } from "@/lib/vrednotenje";
 import { EKIPE_TEKME } from "@/lib/ekipe";
@@ -25,6 +28,14 @@ const BARVA: Record<number, string> = {
 };
 
 const BARVA_DOKAZOV = { močni: "border-green-600 text-green-300", zmerni: "border-amber-600 text-amber-300", nastajajoči: "border-slate-500 text-slate-300" };
+
+function zacetniSeznam(): string {
+  const pot = join(process.cwd(), "podatki", "ekipe.json");
+  return existsSync(pot) ? JSON.stringify(JSON.parse(readFileSync(pot, "utf8"))) : '{"verzija":"","igralci":[]}';
+}
+
+const polje = "mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100";
+const oz = "block text-xs text-slate-400";
 
 export default function RazvojPage() {
   const sklopi = [...new Set(treningi.map((t) => t.sklop ?? "Ostalo"))];
@@ -70,6 +81,42 @@ export default function RazvojPage() {
             <div id="rz-igralci" className="mt-3 text-sm text-slate-400">Nalagam …</div>
           </section>
         </div>
+
+        <section id="rz-zapisi" data-zacetni={zacetniSeznam()} data-podrocja={JSON.stringify(razvojnaPodrocja)} className="mt-12">
+          <h2 className="text-2xl font-semibold">Razvojni zapisi posameznikov (IDP)</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            {VERZIJA}, pogl. 14 – vsak zapis ima: {elementiOcene.join(" · ").toLowerCase()}. Opažanje ločimo od razlage; razlaga je hipoteza. Zapisi so v
+            tvoji zasebni shrambi in v varnostni kopiji (Ekipe).
+          </p>
+          <form id="rz-z-obrazec" className="mt-4 grid gap-3 rounded-xl border border-purple-800 bg-purple-950/20 p-5 md:grid-cols-3 print:hidden">
+            <label className={oz}>Igralec<select name="pid" className={polje} /></label>
+            <label className={oz}>
+              Področje
+              <select name="podrocje" className={polje}>
+                {razvojnaPodrocja.map((p) => (
+                  <option key={p.koda} value={p.koda}>{p.koda} – {p.naslov}</option>
+                ))}
+              </select>
+            </label>
+            <label className={oz}>Datum ocene<input name="datum" type="date" className={polje} /></label>
+            <label className={oz}>Kaj ocenjujemo (definicija)<input name="definicija" className={polje} placeholder="npr. pregled pred sprejemom v gradnji" /></label>
+            <label className={oz}>Metoda<input name="metoda" className={polje} placeholder="npr. posnetek 2 tekem, štetje" /></label>
+            <label className={oz}>Datum ponovne ocene<input name="ponovno" type="date" className={polje} /></label>
+            <label className={`${oz} md:col-span-3`}>Opažanje / dokaz – kaj se je dejansko zgodilo (začetno stanje)<textarea name="dokaz" rows={2} className={polje} /></label>
+            <label className={oz}>Razlaga – hipoteza<textarea name="razlaga" rows={2} className={polje} /></label>
+            <label className={oz}>Razvojni cilj (kadar je smiseln)<textarea name="cilj" rows={2} className={polje} /></label>
+            <label className={oz}>Priporočilo / naslednji korak<textarea name="korak" rows={2} className={polje} /></label>
+            <div className="flex gap-3 md:col-span-3">
+              <button id="rz-z-shrani" type="submit" className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-500">Shrani zapis</button>
+              <button id="rz-z-preklici" type="button" className="text-sm text-slate-400 hover:underline">Počisti</button>
+            </div>
+          </form>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <select id="rz-z-filter" aria-label="Filter" className="rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sm text-slate-100" />
+            <span id="rz-z-povzetek" className="text-sm text-slate-400" />
+          </div>
+          <div id="rz-z-seznam" className="mt-3 grid gap-3 md:grid-cols-2 text-sm text-slate-400">Nalagam …</div>
+        </section>
 
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">3 · Razvojna pokritost treningov</h2>
@@ -194,7 +241,7 @@ export default function RazvojPage() {
           </table>
         </section>
 
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj + skriptaRazvojZapisi} />
       </main>
     </>
   );

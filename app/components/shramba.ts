@@ -128,7 +128,7 @@ window.U15Shramba = window.U15Shramba || (function () {
   }
 
   // Varnostna kopija vseh podatkov.
-  var KLJUCI = ["ekipe", "tekme", "dnevnik"];
+  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi"];
   function izvozi() {
     return Promise.all(KLJUCI.map(nalozi)).then(function (r) { var o = { verzija: 2 }; KLJUCI.forEach(function (k, i) { o[k] = r[i]; }); return o; });
   }
