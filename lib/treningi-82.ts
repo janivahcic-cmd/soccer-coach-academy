@@ -172,18 +172,9 @@ const standardne = (vsebina: string): Dopolnitev => ({
   merila: ["Vsi igralci zavzamejo mesto v < 10 s.", "V 4 izvedbah največ 1 nepokrit nasprotnik."],
 });
 
-// Ohlajanje v treningih 8.–11. 12. (že po 8.2) – manjkajo le položaji, vloge in napake.
-const ohlajanjeOrg: Dopolnitev = {
-  zacetniPolozaji: "Krog ob igrišču, trener med igralci.",
-  vloge: "2–3 igralci odgovorijo, ostali dopolnijo.",
-  napake: [{ napaka: "Trener govori več kot igralci.", popravek: "Vprašanje, 10 s tišine, odgovor pove igralec." }],
-};
-
 // --- Dopolnitve po treningih ------------------------------------------------
 
 export const dopolnitve82: Record<string, Dopolnitve82> = {
-  // 8. 12.: brez napak pri ohlajanju – sicer PDF preseže 4 strani (vaja 3 ne more začeti na novi strani).
-  "2026-12-11": { vaje: { 5: ohlajanjeOrg } },
   "2026-12-04": {
     ucniIzidi: {
       kaj: "Povratna in dvojna podaja ter tretji igralec kot rešitev, ko je podaja naprej zaprta.",

@@ -5,6 +5,7 @@
 import { dopolnitve82, prehodi82, type Dopolnitev } from "./treningi-82.ts";
 import { treningiModelIgre } from "./treningi-model-igre.ts";
 import { trening20261208 } from "./trening-2026-12-08.ts";
+import { trening20261211 } from "./trening-2026-12-11.ts";
 import { trening20261209 } from "./trening-2026-12-09.ts";
 
 export type Tocka = { x: number; y: number };
@@ -110,6 +111,10 @@ export type Trening = {
   vratarji?: string[];
   /** Trije učni izidi (8.2, pogl. 24). */
   ucniIzidi?: UcniIzidi;
+  /** Trenerjeva formulacija glavnega igralnega problema (8.3, korak 2) – nadomesti samodejno izpeljavo. */
+  problem?: string;
+  /** Ocena izvedbe principov po treningu (1 = nezadostno, 2 = v razvoju, 3 = dobro). */
+  ocenjevanje?: string[];
 };
 
 /** Kontrola časa (8.2, pogl. 8 in 26): vaje si sledijo brez lukenj in se seštejejo v trajanje treninga. */
@@ -1095,241 +1100,7 @@ export const treningi: Trening[] = [
   // Teden 7.–13. 12. po dejanskem urniku: tor 16:50–18:00 (MD-4), sre 19:45–21:00 (MD-3), pet 18:00–19:00 (MD-1), sob 13:00 NK Opatija – NK Ljubljana U-15 Jani Vahčič (ni zimska liga).
   trening20261208,
   trening20261209,
-  {
-    id: "2026-12-11",
-    sklop: "December · prioriteta 1",
-    datum: "Petek, 11. 12. 2026",
-    ura: "18:00–19:00",
-    trajanje: 60,
-    lokacija: "VU, 1/2 igrišča",
-    vreme: "Hladno (predvidoma)",
-    igralci: "36 igralcev + 3 vratarji (A 16 + 2, B 14 + 1, C 6)",
-    prioriteta: 1,
-    tema: "Tretji igralec do igralca med linijami + standardne situacije (MD-1 – aktivacija pred tekmo)",
-    ciljTreninga:
-      "Ko je direktna podaja naprej zaprta, ekipa pride do prostega igralca prek tretjega igralca (A → B → C); igralci odidejo na tekmo spočiti, hitri in z jasnimi nalogami pri standardnih situacijah.",
-    ucniIzidi: {
-      kaj: "Igra prek tretjega igralca: navpična podaja, povratna na obrnjenega soigralca in podaja v tek tretjega igralca med linije.",
-      odlocitev: "Ko je direktna podaja naprej zaprta, igralec prepozna prostega igralca, ki ga doseže prek tretjega, namesto dolge žoge ali duela.",
-      prenos: "Na tekmi z NK Opatija štejemo prejeme 8-ke med linijami in dolga izbijanja pod pritiskom v gradnji (opazovalec ali video); vsak igralec ekipe za tekmo pozna svojo nalogo pri standardnih situacijah (preverjeno v petek).",
-    },
-    predpostavke: [
-      "MD-1 pred tekmo NK Opatija – NK Ljubljana U-15 Jani Vahčič (sob 12. 12. ob 13:00, gostovanje; ni tekma zimske lige): nizek obseg, kratki intervali, hitrost brez utrujenosti. Glavna igra 3 × 3 min.",
-      "Igralci, ki ne potujejo na tekmo, imajo v vaji 4 svoj program (igra 6v6) namesto standardnih situacij.",
-      "O nasprotniku nimamo preverjenih podatkov – poudarek je na naši igri, ne na prilagoditvi nasprotniku.",
-      "3 trenerji + trener vratarjev; oprema: 40 žog, ~60 stožcev, majice v 4 barvah (po 10). Lokacija je predpostavka – preveri.",
-    ],
-    posebnosti: [
-      "Skupine po ravneh (MASTER PROMPT 8.2): A 16 + 2 vratarja, B 14 + 1, C 6.",
-      "Na koncu treninga: zbor, odhod in oprema za gostovanje (trener pove ob 18:57).",
-      "Brez preizkušanja novih vsebin – samo utrjevanje tedna.",
-    ],
-    vaje: [
-      {
-        st: 1,
-        naslov: "Aktivacija, reakcijska hitrost in vzorec tretjega igralca (Y)",
-        del: "uvodni",
-        zacetniPolozaji: "V sektorju 20 × 20 m po diagramu: 1 s žogo spodaj na sredini, 2 v sredini sektorja (s hrbtom proti smeri), 3 levo od 2 ≈ 5 m nižje, 4 desno zgoraj; branilec za hrbtom 2; 6. igralec v vrsti za 1. Šprintni koridor 10 m ob sektorju.",
-        vloge: "1 – navpična podaja; 2 – igralec s hrbtom (povratna); 3 – obrnjen igralec, podaja v tek; 4 – tretji igralec v globino; branilec – pritisk na 2.",
-        napake: [
-          { napaka: "4 steče prezgodaj (pred podajo 2 → 3) in čaka.", popravek: "»Tek začneš, ko 2 poda na 3 – ne prej.«" },
-          { napaka: "3 sprejme z zaprtim telesom in igra v noge 4.", popravek: "»Odprto telo in podaja v tek – pred njega.«" },
-        ],
-        zacetek: "18:00",
-        konec: "18:13",
-        cilj: "Ogrevanje, živčno-mišična aktivacija pred tekmo in tehnika tretjega igralca.",
-        kognitivniCilj: "Tretji igralec steče, ko vidi, da bo soigralec obrnjen – ne prej, ne pozneje (časovni usklad).",
-        prostor: "6 sektorjev 20 × 20 m; ob strani 2 šprintna koridorja 10 m.",
-        igralci: "6 skupin po 6 po ravneh: A 2, B 2, C 1, mešana (4 A + 2 B); 4 na postajah + pasivni branilec + 1 v vrsti.",
-        oprema: ["24 stožcev", "8 žog"],
-        intervali: "3 min mobilnost + 4 × 10 m reakcijski šprint (polni odmor 45 s) + 2 × 3 min vzorec Y.",
-        rotacije: "Po vsaki ponovitvi en položaj naprej; branilec se zamenja vsake 1,5 min.",
-        potek: [
-          "3 min: lahek tek, mobilnost in kratke podaje.",
-          "3 min: 4 × 10 m šprint na znak trenerja (vizualni znak – dvignjena barva).",
-          "6 min: vzorec Y po diagramu, po 3 min zrcalno; zadnjo minuto branilec polaktiven.",
-        ],
-        pravila: ["4 začne tek šele ob podaji 2 → 3 (ne prej).", "Šprint maksimalen, a samo 4 ponovitve."],
-        poudarki: [
-          "3 sprejme z odprtim telesom in igra v tek, ne v noge.",
-          "Komunikacija: 2 dobi informacijo »sam« ali »nazaj«.",
-        ],
-        principi: ["N3", "N6"],
-        progresija: ["Polaktivni branilec cel čas; 2 sme obrat, če je sam."],
-        regresija: ["Brez branilca; 2 dotika."],
-        abc: {
-          A: "2 in 3 igrata z enim dotikom; branilec polaktiven celo drugo serijo.",
-          B: "1–2 dotika; branilec polaktiven zadnjo minuto.",
-          C: "2 dotika; brez branilca; trener poudarja odprto telo pri 3.",
-        },
-        merila: ["Podaja v tek tretjega igralca (brez ustavljanja): A ≥ 8/10, B ≥ 7/10, C ≥ 5/10."],
-        povezavaSTekmo: "CB → 8 s hrbtom → 6 obrnjen → krilo/8 v globino: tipičen vzorec 1-4-3-3.",
-        diagram: diagramTretji,
-      },
-      {
-        st: 2,
-        naslov: "Rondo – točka za tretjega igralca",
-        del: "uvodni",
-        zacetniPolozaji: "Napadalci po robu mreže (A z igralcem v sredini), branilca v sredini; žoga pri igralcu na robu.",
-        vloge: "Igralci na robu – posest in iskanje igralca prek tretjega; branilca – zapirata podajne linije.",
-        napake: [
-          { napaka: "Igralec poda soigralcu, ki je v senci branilca.", popravek: "»Poglej pred sprejemom – kdo je prost, ki ga ne vidiš direktno?«" },
-        ],
-        zacetek: "18:13",
-        konec: "18:23",
-        cilj: "Prepoznati prostega igralca, ki ni neposredno dosegljiv (N6).",
-        kognitivniCilj: "Pogled pred sprejemom: kje je prost igralec, ki ga podajalec ne vidi?",
-        prostor: "5 mrež: A 2 × 12 × 12 m, B 2 × 12 × 12 m, C 1 × 14 × 14 m.",
-        igralci: "A 2 mreži po 8 (6v2), B 2 mreži po 7 (5v2), C 1 mreža po 6 (4v2).",
-        oprema: ["20 stožcev", "10 žog", "Majice za branilce"],
-        intervali: "3 serije × 2 min, 40 s odmora (MD-1: kratko in ostro).",
-        rotacije: "Po vsaki seriji nova branilca.",
-        potek: ["Serije po 2 min; trener presodi točko 2 na glas."],
-        pravila: [
-          "Razcepna podaja = 1 točka.",
-          "Podaja na igralca prek tretjega, ki igra naprej = 2 točki.",
-        ],
-        poudarki: ["Podpora pod kotom – ne v senci branilca.", "Hitro kroženje žoge, ne hitro tekanje."],
-        principi: ["N3", "N6"],
-        progresija: ["En dotik za točko 2."],
-        regresija: ["Večji prostor."],
-        abc: {
-          A: "6v2 z igralcem v sredini; 1–2 dotika kot usmeritev.",
-          B: "5v2; 2 dotika kot usmeritev.",
-          C: "4v2 na 14 × 14 m; brez omejitve dotikov; točka 2 tudi za povratno podajo + razcepno.",
-        },
-        merila: ["Točke 2 na serijo: A ≥ 2, B ≥ 1, C ≥ 1."],
-        povezavaSTekmo: "Iskanje prostega igralca prek tretjega.",
-        diagram: diagramRondo,
-      },
-      {
-        st: 3,
-        naslov: "Sektorski trening: gradnja do 8-ke med linijami",
-        del: "glavni",
-        zacetniPolozaji: "Po diagramu: ekipa v gradnji v 1-4-3 (vratar, 4 branilci, 6, dva 8), joker 9 v ciljni coni pri sredinski črti; 6 igralcev v pritisku na položajih napadalcev in veznih; žoga pri vratarju.",
-        vloge: "Ekipa v gradnji – izhod do 8 med linijami prek tretjega igralca; ekipa v pritisku – zapira sredino, po osvojitvi zaključek v 8 s; joker 9 – cilj in podpora.",
-        napake: [
-          { napaka: "CB pod pritiskom takoj izbije dolgo.", popravek: "»Prvi pogled na 6 – če je obrnjen, kratko; dolgo samo, ko so vsi zaprti.«" },
-          { napaka: "6 in 8 v isti liniji – ni trikotnika.", popravek: "»6 in 8: trikotnik z žogo, dve podajni liniji.«" },
-          { napaka: "8 med linijami z zaprtim telesom.", popravek: "»Odprto telo – vidiš žogo in gol hkrati.«" },
-        ],
-        zacetek: "18:23",
-        konec: "18:39",
-        cilj: "Gradnja 1-4-3 proti pritisku 6 igralcev do igralca med linijami prek tretjega igralca.",
-        kognitivniCilj: "Ko je 8 zaprt: prepoznati, da je izhod na drugi strani prek 6 / CB.",
-        prostor: "Polovica VU; ciljna cona 6 m pri sredinski črti.",
-        igralci: "3 ekipe po 12 (A, B, mešana). Gradnja: vratar + 4 branilci + 6 + 2 × 8; pritisk: 6 igralcev; joker 9 v ciljni coni. Tretja ekipa 2 ronda 4v2 ob strani.",
-        oprema: ["1 velik gol", "8 stožcev", "15 žog pri vratarju", "Majice v 3 barvah"],
-        intervali: "3 serije × 3 min (MD-1), 2 × 1,5 min menjave + 4 min postavitev in navodila = 16 min.",
-        rotacije: "Ekipe rotirajo: gradnja – pritisk – rondo; vsaka ekipa 1× gradi, 1× pritiska.",
-        potek: ["Vsaka akcija od vratarja.", "Trener ne ustavlja; korekcija med menjavo ekip (do 30 s)."],
-        pravila: [
-          "Gradnja: točka za podajo jokerju 9 v ciljni coni ali vodenje čez sredinsko črto.",
-          "Dvojna točka: 8 prejel žogo med linijami prek tretjega igralca.",
-          "Pritisk: po osvojitvi žoge zaključek na gol v 8 s.",
-        ],
-        poudarki: [
-          "6 in 8 se postavita v trikotnik z žogo – vedno 2 podajni liniji.",
-          "8 med linijami: telo odprto, pogled na žogo in gol.",
-        ],
-        principi: ["N1", "N2", "N4", "N6"],
-        progresija: ["Pritisk s 7."],
-        regresija: ["Pritisk s 5."],
-        abc: {
-          A: "Pritisk s 7 igralci; 2–3 dotiki kot usmeritev.",
-          B: "Pritisk s 6; osnovna pravila.",
-          C: "V mešani ekipi C na bočnih branilcih in krilih; pritisk s 5, ko gradi mešana ekipa.",
-        },
-        merila: ["Dvojne točke na serijo: A ≥ 2, B ≥ 1, mešana ≥ 1.", "Dolgih izbijanj pod pritiskom ≤ 1 na serijo."],
-        povezavaSTekmo: "Gradnja proti pritisku nasprotnika – izhod prek tretjega igralca namesto dolge žoge (jutri na tekmi).",
-        diagram: diagramSektor,
-      },
-      {
-        st: 4,
-        naslov: "Standardne situacije za tekmo / igra 6v6 za ostale",
-        del: "glavni",
-        zacetniPolozaji: "Standardne: ekipa za tekmo v kazenskem prostoru velikega gola (izvajalec pri kotni zastavici, ostali na izhodiščnih položajih po dogovoru); 6v6: igrišče 30 × 25 m z 2 malima goloma na vsaki strani.",
-        vloge: "Standardne: izvajalec, napad na prvo in drugo vratnico, igralec pred vratarjem, 2 igralca za zavarovanje protinapada; obramba: pokrivanje prve vratnice, cona, igralec za protinapad. 6v6: prosta igra.",
-        napake: [
-          { napaka: "Igralci ne vedo, kam gredo, ko izvajalec dvigne roko.", popravek: "Hoja na položaje in en signal – ponovi, dokler vsak ne zasede položaja brez navodila." },
-          { napaka: "Pri kotu v napadu vsi v kazenski prostor, nihče ne zavaruje.", popravek: "»Dva ostaneta – vedno, pri vsakem kotu.«" },
-        ],
-        zacetek: "18:39",
-        konec: "18:53",
-        cilj: "Ekipa za tekmo pozna naloge pri kotih in prostih strelih v napadu in obrambi; ostali igrajo kratko igro.",
-        kognitivniCilj: "Vsak igralec ekipe za tekmo zna povedati svojo nalogo pri kotu v napadu in obrambi.",
-        prostor: "Kazenski prostor z velikim golom (ekipa za tekmo); 30 × 25 m z malimi goli (ostali).",
-        igralci: "Ekipa za tekmo (izbor trenerja) + vratar: standardne situacije. Ostali igralci: 6v6 (ali 5v5 + joker) na male gole s trenerjem.",
-        oprema: ["1 velik gol", "4 mali goli", "15 žog", "Majice"],
-        intervali: "Standardne: 2 × 5 min (napad, obramba) + 1 min navodil; 6v6: 3 × 3 min, 2 × 1 min odmora; + 3 min prehod in postavitev = 14 min.",
-        rotacije: "Pri standardnih: izvajalec se menja; pri 6v6: ekipe ostanejo, menjava vratarja v mali gol ni potrebna.",
-        potek: [
-          "5 min: koti v napadu – 2 dogovorjeni različici, vsaka 3×, hoja na položaje, nato izvedba v polni hitrosti.",
-          "5 min: obramba kotov in prostih strelov – postavitev (mešano ali consko, po dogovoru trenerja), kdo pokriva prvo vratnico, kdo ostane za protinapad.",
-          "6v6: prosta igra na male gole, gol po dvojni podaji ali tretjem igralcu = 2.",
-        ],
-        pravila: ["Pri standardnih brez kontakta v polni moči (MD-1).", "Ena izvedba = en dogovorjen signal izvajalca."],
-        poudarki: [
-          "Jasno, kratko, ponovljivo: vsak igralec ve, kam gre in kdaj.",
-          "Po kotu v napadu: 2 igralca vedno zavarujeta protinapad (PO1).",
-        ],
-        principi: ["PO1", "PN1"],
-        progresija: [],
-        regresija: [],
-        abc: {
-          A: "Pri standardnih nosilci nalog (izvajalec, napad na prvo/drugo vratnico, zavarovanje); 6v6: 2 dotika kot usmeritev.",
-          B: "Pri standardnih: drugi val in zavarovanje; 6v6: osnovna pravila.",
-          C: "6v6 brez omejitev; trener poudarja odprto telo in iskanje soigralca pred driblingom.",
-        },
-        merila: ["Ekipa za tekmo: vsak igralec pravilno zasede položaj pri obeh različicah (trener preveri 1× brez navodil).", "6v6: ≥ 2 gola po kombinaciji na ekipo."],
-        povezavaSTekmo: "Standardne situacije odločajo izenačene tekme – naloge morajo biti jasne pred odhodom na gostovanje.",
-      },
-      {
-        st: 5,
-        naslov: "Ohlajanje in navodila za tekmo",
-        del: "zakljucni",
-        zacetek: "18:53",
-        konec: "19:00",
-        cilj: "Umiritev in jasna sporočila za tekmo (igra + organizacija).",
-        kognitivniCilj: "Igralec ponovi 1 ključno sporočilo tedna (povratna podaja / stena / tretji igralec) za tekmo.",
-        prostor: "Ob igrišču.",
-        igralci: "Vsi.",
-        oprema: ["—"],
-        intervali: "7 min: 3 min ohlajanje, 4 min pogovor in organizacija.",
-        rotacije: "Pogovor skupno (sporočilo tedna), nato organizacija za ekipo za tekmo.",
-        potek: [
-          "3 min lahek tek in hoja.",
-          "2 min: sporočilo tedna – »Ko je naprej zaprto, nazaj ali prek tretjega; ko je soigralec blizu, stena.«",
-          "2 min: zbor, odhod, oprema, prehrana pred tekmo (zajtrk, obrok 3 h pred tekmo).",
-        ],
-        pravila: ["Igralci takoj oblečejo dodatne sloje."],
-        poudarki: ["Spanje ≥ 9 h pred tekmo."],
-        principi: [],
-        progresija: [],
-        regresija: [],
-        abc: {
-          A: "»Kaj boš jutri naredil, ko te bodo pritisnili s hrbta?«",
-          B: "»Kdaj boš igral steno in kdaj šel sam?«",
-          C: "»Kam pogledaš, preden dobiš žogo?«",
-        },
-        merila: ["Vsak igralec ekipe za tekmo zna ponoviti svojo nalogo pri standardnih situacijah."],
-        povezavaSTekmo: "Ista sporočila uporabimo v garderobi pred tekmo – kontinuiteta treninga in tekme.",
-      },
-    ],
-    vratarji: [
-      "18:00–18:13: aktivacija, igra z nogo (kratke podaje s trenerjem vratarjev), kratke reakcije.",
-      "18:13–18:23: rondo z igralci (vratar kot igralec na robu).",
-      "18:23–18:39: izhodiščna točka gradnje – odločitev kratko/dolgo glede na pritisk.",
-      "18:39–18:53: vratar ekipe za tekmo pri standardnih situacijah (postavitev zidu, kot v obrambi); ostala vratarja z igralci 6v6 ali s trenerjem vratarjev (lovljenje visokih žog).",
-    ],
-    kontrolaKakovosti: [
-      { kriterij: "Povezanost s ciljem", cilj: "Vaje 1–3 vodijo do igralca med linijami prek tretjega; vaja 4 pripravi tekmo." },
-      { kriterij: "Obremenitev MD-1", cilj: "Nizek obseg, ostra kratka hitrost; sRPE ekipe pričakovano 3–4." },
-      { kriterij: "Kakovost odločanja", cilj: "Vaja 3: dvojne točke prek tretjega igralca." },
-      { kriterij: "Pripravljenost na tekmo", cilj: "Vsak igralec ekipe za tekmo pozna naloge pri standardnih situacijah." },
-      { kriterij: "Prenos v tekmo", cilj: "Na tekmi štej: povratne podaje z namenom, dvojne podaje, prejeme 8-ke med linijami." },
-    ],
-  },
+  trening20261211,
   {
     id: "2026-12-15",
     sklop: "December · prioriteta 1",

@@ -197,11 +197,11 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     trendi: ["cla", "pregled", "obremenitev"],
   },
   "2026-12-09": {
-    fokus: { TAC: 3, TEAM: 3, COG: 2, PHY: 2, PSY: 1 },
-    izziv: "V prvi sekundi po izgubi vem, ali sem prvi, drugi ali tretji igralec.",
-    opazuj: ["Reakcija v ≤ 1 s po izgubi (da/ne).", "Drugi igralec zapre podajo naprej namesto da teče na žogo (da/ne)."],
-    glasIgralca: "Ob ohlajanju igralci sami povedo primer, ko so bili drugi ali tretji igralec.",
-    trendi: ["cla", "obremenitev", "avtonomija"],
+    fokus: { TAC: 3, COG: 3, TECH: 2, TEAM: 2, PHY: 1 },
+    izziv: "Pred sprejemom imej pripravljeni dve možnosti.",
+    opazuj: ["Pogled pred sprejemom med linijami (da/ne).", "Tretji igralec steče pravočasno – ko soigralec sprejema (da/ne)."],
+    glasIgralca: "Ob umiritvi igralci odgovorijo na 4 vprašanja – trener samo vprašuje.",
+    trendi: ["pregled", "cla", "avtonomija"],
   },
   "2026-12-11": {
     fokus: { TAC: 2, TEAM: 2, PSY: 2, COG: 1, TECH: 1, PHY: 1 },

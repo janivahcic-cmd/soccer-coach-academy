@@ -371,6 +371,9 @@ export const modulVertikalno: Modul = {
     "Razporeditev 31: vaja 2 – 4v4 + 3, 4v4 + 3, 3v3 + 3 (11 + 11 + 9); vaja 4 – 7v7 + 3 in 6v6 + 2 (17 + 14); vaja 5 – 8v8 + 3 in 5v5 + 2 (19 + 12). Tvoj predlog postaj 4v4 + 3, 5v5 + 3, 3v3 + 1 (11 + 13 + 7) je enakovredna različica za vajo 2.",
     "Vaji 4 in 5 skupaj 38 min visoke metabolične obremenitve: modul sodi na MD-4 ali MD-3, ne na MD-1.",
   ],
-  povezaniTreningi: [{ id: "2027-01-27", opis: "Vzorec tretjega igralca in sektorska gradnja do 8-ke med linijami" }],
+  povezaniTreningi: [
+    { id: "2026-12-09", opis: "Integrirani trening Positional Play & Vertical Progression (moduli 1–3)" },
+    { id: "2027-01-27", opis: "Vzorec tretjega igralca in sektorska gradnja do 8-ke med linijami" },
+  ],
   vaje,
 };

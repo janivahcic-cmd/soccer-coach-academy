@@ -449,6 +449,7 @@ export const moduli: Modul[] = [
       "Igra je skrajšana z 20 na 15 min, da ostane 5 min za ohlajanje in refleksijo (75 min skupaj).",
       "Uporaben kot MD-3 ali MD-4 (zmerna do visoka intenzivnost); pred tekmo (MD-1) samo vaji 1 in 2.",
     ],
+    povezaniTreningi: [{ id: "2026-12-09", opis: "Integrirani trening – vaja 3 Sprejem med linijami" }],
     vaje,
   },
   modulVertikalno,

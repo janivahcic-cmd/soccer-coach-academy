@@ -360,7 +360,7 @@ export const modulObramba: Modul = {
     "Protinapadi po osvojitvi v naši tretjini, ki se končajo s podajo naprej (ne izbijanje).",
   ],
   opombe: [
-    "Gegenpressing in obrambna organizacija sta ena celota: če ponovna osvojitev v 5 s ne uspe, preidemo v umik (PO3) in organizirano obrambo (O3–O6). Gegenpressing je izveden v treningu 9. 12. (reakcija 1–2–3); vaje spodaj razvijajo obrambno organizacijo.",
+    "Gegenpressing in obrambna organizacija sta ena celota: če ponovna osvojitev v 5 s ne uspe, preidemo v umik (PO3) in organizirano obrambo (O3–O6). Gegenpressing je pravilo po izgubi v integriranem treningu 9. 12.; samostojen gegenpressing trening (aktivacija »IZGUBA!«, rondo z vlogami 1–2–3, usmerjena igra) je v zgodovini sprememb in ga lahko kadarkoli obnovimo. Vaje spodaj razvijajo obrambno organizacijo.",
     "Zadnja linija ne sme samodejno držati višine roba kazenskega prostora. Njeno gibanje je povezano s pritiskom na žogo, položajem napadalcev in možnostjo globinske podaje (O5).",
     "Branilci ne samo spremljajo igralcev, ampak prepoznajo, kdo prevzame nasprotnika in kdo zavaruje – individualno branjenje → kolektivno branjenje.",
   ],
@@ -370,6 +370,6 @@ export const modulObramba: Modul = {
     "Bloki 12 + 12 + 20 min iz predloga so združeni v rotacijo 3 × 14 min (8′–52′, s prehodi); na postaji A so zato 3 serije po 4 min z 1 min odmora namesto 4 × 4 min z 2 min.",
     "V enotah so lahko tudi vezisti in napadalci – razumevanje obrambne linije je del razvoja vseh igralcev.",
   ],
-  povezaniTreningi: [{ id: "2026-12-09", opis: "Gegenpressing – reakcija 1–2–3 po izgubi (75 min)" }],
+  povezaniTreningi: [{ id: "2026-12-09", opis: "Integrirani trening – gegenpressing in povratek v strukturo po izgubi (vaji 2 in 5)" }],
   vaje,
 };

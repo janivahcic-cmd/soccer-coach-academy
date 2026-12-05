@@ -184,7 +184,7 @@ function treningHtml(t) {
   const gp = glavniProblem(t);
   const problem = `<div class="gp"><div class="gpg"><span>Glavni problem</span><b>Faza:</b> ${esc(gp.faza)} · <b>Problem:</b> ${esc(gp.problem)}</div><div class="gpt"><div><span>Opažanje</span>${esc(gp.opazanje)}</div><div><span>Dokaz</span>${esc(gp.dokaz)}</div><div><span>Razlaga</span>${esc(gp.razlaga)}</div></div></div>`;
   const kontekst = `<p class="ktx"><b>POTRDI KONTEKST PRED TRENINGOM:</b> ${kontekstKratko.map((x) => `☐ ${esc(x)}`).join(" &nbsp;")}</p>`;
-  const evalv = `<div class="ev"><h2>Evalvacija po treningu</h2><div class="evi">${evalvacijaIzidi(t).map((x, i) => `<div><b>Izid ${i + 1}</b> ☐ doseženo ☐ delno ☐ ne</div>`).join("")}</div><div class="evp">${["Prisotnih", "RPE ekipe (1–10)", "Poškodbe", ...evalvacijaPolja.map((x) => x.kratko)].map((x) => `<div>${esc(x)}:</div>`).join("")}</div></div>`;
+  const evalv = `<div class="ev"><h2>Evalvacija po treningu</h2><div class="evi">${evalvacijaIzidi(t).map((x, i) => `<div><b>Izid ${i + 1}</b> ☐ doseženo ☐ delno ☐ ne</div>`).join("")}</div><div class="evp">${["Prisotnih", "RPE ekipe (1–10)", "Poškodbe", ...evalvacijaPolja.map((x) => x.kratko)].map((x) => `<div>${esc(x)}:</div>`).join("")}</div>${t.ocenjevanje ? `<div class="evo"><b>Ocena principov (1 nezadostno · 2 v razvoju · 3 dobro)</b>${t.ocenjevanje.map((x, i) => `<div>${i + 1}. ${esc(x)} <span>1 ☐ 2 ☐ 3 ☐</span></div>`).join("")}</div>` : ""}</div>`;
   const kontrola = t.kontrolaKakovosti
     .map((k) => `<div class="kki"><div><b>${esc(k.kriterij)}</b> – ${esc(k.cilj)}</div><div class="ocena">1 2 3 4 5</div></div>`)
     .join("");
@@ -283,6 +283,9 @@ figure svg { width: 100%; height: auto; max-height: 80mm; display: block; }
 .ev { margin-top: 1.6mm; break-inside: avoid; }
 .ev h2 { margin-bottom: .6mm; }
 .evi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 7.2pt; }
+.evo { display: grid; grid-template-columns: 1fr 1fr; gap: .4mm 4mm; font-size: 7pt; margin-top: 1mm; }
+.evo b { grid-column: 1 / -1; font-size: 7pt; }
+.evo span { float: right; white-space: nowrap; }
 .evp { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr; gap: 0 3mm; font-size: 7pt; }
 .evp div { border-bottom: .5pt solid #000; padding-top: .6mm; height: 7.5mm; }
 .opombe { margin-top: 1.5mm; height: 7mm; border: .5pt solid #000; padding: 1mm 1.6mm; font-size: 7pt; color: #444; }

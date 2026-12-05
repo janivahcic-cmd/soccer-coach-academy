@@ -67,7 +67,7 @@ export function glavniProblem(t: Trening): GlavniProblem {
   const p = prioritete.find((x) => x.rang === t.prioriteta);
   return {
     faza: fazaTreninga(t),
-    problem: `${t.tema.split(":")[0].trim()}${p ? ` (prioriteta ${p.rang} – ${p.naslov})` : ""}`,
+    problem: t.problem ?? `${t.tema.split(":")[0].trim()}${p ? ` (prioriteta ${p.rang} – ${p.naslov})` : ""}`,
     opazanje: `Trenerjeva ocena (prioriteta ${t.prioriteta}) – ${p ? p.vsebine.map((v) => v[0].toLowerCase() + v.slice(1)).join(", ") : t.tema} še ni zanesljivo v igri.`,
     dokaz: p
       ? `Še ni izhodiščne meritve v sistemu. Izhodišče zberi na 2 tekmah s kazalnikom: ${p.kazalniki[0]}`

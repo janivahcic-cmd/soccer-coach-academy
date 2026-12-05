@@ -8,6 +8,17 @@ import { najdiTrening, treningi, DELI_TRENINGA } from "@/lib/treningi";
 import { prioritete } from "@/lib/prioritete";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
 import PdfGumb from "../../components/PdfGumb";
+import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
+
+const skriptaOcena = `document.querySelectorAll("[data-ocena-pr]").forEach(function (s) {
+  var stevec = s.querySelector("[data-ocena-stevec]");
+  var imena = {}; s.querySelectorAll("input[type=radio]").forEach(function (r) { imena[r.name] = 1; });
+  var vseh = Object.keys(imena).length;
+  function osvezi() { stevec.textContent = s.querySelectorAll("input[type=radio]:checked").length + "/" + vseh; }
+  s.addEventListener("change", osvezi);
+  s.querySelector("[data-ocena-ponastavi]").addEventListener("click", function () { s.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; }); osvezi(); });
+  osvezi();
+});`;
 import { organizacijaSkupaj } from "@/lib/ekipe";
 import { PODROCJA, razvojTreningov, trendi } from "@/lib/razvoj";
 import { kontekstPreveri, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "@/lib/protokol83";
@@ -206,8 +217,35 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
               <li key={p.kratko}>{p.vprasanje}</li>
             ))}
           </ul>
+          {t.ocenjevanje && (
+            <div data-ocena-pr="" className="mt-5 rounded-lg border border-slate-700 bg-slate-950/50 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Ocena izvedbe principov (1 = nezadostno, 2 = v razvoju, 3 = dobro)</h3>
+                <span className="flex items-center gap-3 text-sm">
+                  Ocenjeni kriteriji <span data-ocena-stevec="" className="cip-datum text-sm">0/{t.ocenjevanje.length}</span>
+                  <button type="button" data-ocena-ponastavi="" className="rounded-lg border border-slate-600 px-3 py-1 text-xs hover:border-blue-400 print:hidden">Ponastavi ocenjevanje</button>
+                </span>
+              </div>
+              <ol className="mt-3 space-y-2 text-sm">
+                {t.ocenjevanje.map((k, i) => (
+                  <li key={k} className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2">
+                    <span>{i + 1}. {k}</span>
+                    <span className="flex gap-1">
+                      {[1, 2, 3].map((o) => (
+                        <label key={o} className="cursor-pointer">
+                          <input type="radio" name={`oc-${t.id}-${i}`} value={o} className="peer sr-only" />
+                          <span className="inline-block w-9 rounded-md border border-slate-600 py-1 text-center peer-checked:border-cyan-400 peer-checked:bg-cyan-900 peer-checked:text-white">{o}</span>
+                        </label>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
           <p className="mt-3 text-xs text-slate-400">Zapis ostane pri trenerju (dnevnik); brez imen igralcev v skupnih dokumentih.</p>
         </section>
+        {t.ocenjevanje && <ZaganjalnikSkripte koda={skriptaOcena} />}
       </main>
     </>
   );
