@@ -57,6 +57,11 @@ export default function PregledTedna({ teden, kompakten = false }: { teden: Tede
                     <Link href={`/treningi/${t.id}`} className="hover:text-blue-300 hover:underline">
                       ⚽ Trening{kompakten ? "" : ` · ${t.trajanje} min`}
                     </Link>
+                  ) : d.vrsta === "trening" ? (
+                    <>
+                      ⚽ Trening{" "}
+                      <span className="ml-1 rounded border border-amber-500/60 px-1.5 text-[10px] font-bold tracking-wider text-amber-300">NAČRT ŠE NI PRIPRAVLJEN</span>
+                    </>
                   ) : tekma ? (
                     `🤝 ${tekma.domaci} – ${tekma.gostje}`
                   ) : (

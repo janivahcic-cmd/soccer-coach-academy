@@ -1,4 +1,5 @@
-// Tedenski urniki (trenerjev urnik ekipe). Vsebina treningov in tekem se vzame iz treningi.ts in tekme.ts.
+// Tedenski urniki (trenerjev urnik ekipe) – zavihek Urnik. Trener vsak teden pošlje urnik (slika ali besedilo);
+// iz njega določimo MD-oznake in obremenitev ter oblikujemo treninge in priprave. Vsebina treningov in tekem se vzame iz treningi.ts in tekme.ts.
 // Brez imen igralcev.
 
 export type Obremenitev = "prosto" | "nizka" | "srednja" | "visoka" | "tekma";
@@ -49,3 +50,8 @@ export const tedni: Teden[] = [
     ],
   },
 ];
+
+/** Teden, ki na dan `danes` (ISO) še traja ali je naslednji; sicer zadnji vneseni. */
+export function aktualniTeden(danes: string): Teden | undefined {
+  return tedni.find((t) => t.dnevi[t.dnevi.length - 1].datum >= danes) ?? tedni[tedni.length - 1];
+}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "./components/Navbar";
 import { EKIPA, VERZIJA, razvojniProces } from "@/lib/sistem";
 import { treningi } from "@/lib/treningi";
-import { tedni } from "@/lib/tedni";
+import { aktualniTeden } from "@/lib/tedni";
 import PregledTedna from "./components/PregledTedna";
 import { principiPoKodi, identiteta } from "@/lib/game-model";
 
@@ -38,8 +38,7 @@ import { MOTO, casovnica, motoRazlaga, standardIgralcev, standardTrenerjev, steb
 
 export default function Home() {
   // Statični izvoz: teden, ki ob gradnji še traja ali je naslednji.
-  const danes = new Date().toISOString().slice(0, 10);
-  const tedenZdaj = tedni.find((t) => t.dnevi[t.dnevi.length - 1].datum >= danes) ?? tedni[tedni.length - 1];
+  const tedenZdaj = aktualniTeden(new Date().toISOString().slice(0, 10));
   return (
     <>
       <Navbar />
@@ -91,7 +90,7 @@ export default function Home() {
                 <h2 className="text-xl font-bold">Tedenski urnik · {tedenZdaj.od} – {tedenZdaj.do}</h2>
                 <p className="text-sm text-slate-400">{tedenZdaj.naslov}</p>
               </div>
-              <Link href="/teden" className="text-sm text-blue-400 hover:underline">Pregled tedna →</Link>
+              <Link href="/urnik" className="text-sm text-blue-400 hover:underline">Urnik →</Link>
             </div>
             <PregledTedna teden={tedenZdaj} kompakten />
           </section>

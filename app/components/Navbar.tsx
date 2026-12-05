@@ -8,6 +8,7 @@ const skupine = [
     naslov: "Pregled",
     povezave: [
       { href: "/", naslov: "Domov", ikona: "◆" },
+      { href: "/urnik", naslov: "Urnik", ikona: "▥" },
       { href: "/sistem", naslov: `Sistem ${VERZIJA}`, ikona: "⌘" },
     ],
   },
@@ -21,7 +22,6 @@ const skupine = [
   {
     naslov: "Treningi",
     povezave: [
-      { href: "/teden", naslov: "Pregled tedna", ikona: "▥" },
       { href: "/treningi", naslov: "Treningi", ikona: "▦" },
       { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
       { href: "/priprave", naslov: "Priprave", ikona: "▤" },
