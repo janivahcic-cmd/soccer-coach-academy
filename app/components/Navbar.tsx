@@ -13,6 +13,7 @@ const povezave = [
   { href: "/analiza-tekme", naslov: "Analiza tekme" },
   { href: "/tekme", naslov: "Tekme" },
   { href: "/obremenitev", naslov: "Obremenitev" },
+  { href: "/uefa-pro", naslov: "UEFA Pro" },
 ];
 
 export default function Navbar() {
