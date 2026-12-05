@@ -1,6 +1,6 @@
 # GAME MODEL – NK Ljubljana U-15
 
-**Verzija:** 0.2 (odločitev o presingu, 3. 12. 2026)  
+**Verzija:** 0.3 (prehod v obrambo, 5. 12. 2026)  
 **Del sistema:** [MASTER PROMPT 4.1](./master-prompt-4.1.md), poglavje 1  
 **Uporablja:** [MATCH ANALYSIS 4.1](./moduli/match-analysis-4.1.md) – igro ocenjuje po kodah principov (N1, O3, PN2 …)
 
@@ -243,42 +243,46 @@ Ključna vedenja:
 
 ## Prehod iz napada v obrambo
 
-**Cilj:** Žogo takoj osvojiti nazaj ali preprečiti nevaren protinapad.
+**Cilj:** Glavni princip: žogo poskušamo osvojiti nazaj v 5 sekundah blizu mesta izgube. Ko to ni mogoče, preklopimo na umik in zaščito sredine.
 
-### Priprava pred izgubo in prve sekunde po njej
+**Struktura:** Predpogoj v napadu: vsaj 3 + 1 igralci varujejo za žogo (npr. 2 centralna branilca + bočni branilec šibke strani v notranjosti + 6).
 
-#### PO1 – Zavarovanje med napadom (rest defence)
+### Predpogoj (v napadu)
 
-Med napadom je za žogo vedno dovolj igralcev, da nadzorujejo nasprotnikove napadalce.
+#### PO1 – Zavarovanje med napadom 3 + 1 (rest defence)
+
+Med napadom vsaj 3 + 1 igralci varujejo za žogo – brez tega protipritisk ni varen in nasprotnik ima odprt protinapad.
 
 Ključna vedenja:
-- Za žogo vedno vsaj 2 centralna branilca + 6 (številčno: nasprotnikovi napadalci + 1).
-- Bočni branilec na šibki strani se pomakne v notranjost.
-- Igralci zavarovanja pokrivajo prostor in nasprotnike, ki ostanejo spredaj.
+- Za žogo vedno vsaj 3 + 1: 2 centralna branilca + bočni branilec šibke strani v notranjosti + 6 pred njimi.
+- Varovalci stojijo tako, da pokrijejo nasprotnikove napadalce in sredino (nasprotnikovi napadalci + 1).
+- 6 in centralni branilec nikoli v isti liniji z žogo; ko eden od 3 + 1 napade, ga drug nadomesti.
 
 *Kazalnik:* Število nasprotnikovih protinapadov, ki pridejo do naše tretjine.
 
-#### PO2 – Takojšen protipritisk (5 sekund)
+### Po izgubi žoge
 
-Po izgubi žoge najbližji igralci takoj napadejo žogo in zaprejo podajne opcije.
+#### PO2 – Protipritisk 5 sekund blizu mesta izgube
 
-Ključna vedenja:
-- Najbližji igralec napade žogo v manj kot 2 s.
-- 2–3 igralci zaprejo najbližje podajne linije.
-- Ekipa ostane kompaktna okoli žoge (kratke razdalje v napadu omogočajo protipritisk).
-
-*Kazalnik:* % izgubljenih žog, ki jih osvojimo nazaj v 5 s.
-
-#### PO3 – Umik in reorganizacija
-
-Ko protipritisk ni mogoč, se ekipa hitro umakne za žogo in zapre sredino.
+Žogo poskušamo osvojiti nazaj v 5 sekundah blizu mesta izgube, preden se nasprotnik obrne in organizira.
 
 Ključna vedenja:
-- Igralci tečejo po najkrajši poti proti svojemu golu, za linijo žoge.
-- Najbližji igralec upočasni nasprotnika z žogo, ne gre v tveganje.
-- Glasna komunikacija: kdo pokriva koga.
+- Najbližji igralec takoj napade žogo in ji zapre pot naprej (telo med žogo in našim golom).
+- Druga in tretja linija se strneta proti žogi in zapreta najbližje podajne poti.
+- Pritisk ostane blizu mesta izgube – ne lovimo žoge čez celo igrišče.
 
-*Kazalnik:* Čas do vzpostavitve srednjega bloka po izgubi (opazovanje).
+*Kazalnik:* Osvojene žoge v 5 s po izgubi (blizu mesta izgube).
+
+#### PO3 – Preklop na umik in zaščito sredine
+
+Če nosilec žoge ni pod pritiskom ali smo v manjšini (ali po 5 s brez osvojitve), preklopimo na umik in zaščito sredine.
+
+Ključna vedenja:
+- Sprožilci umika: nosilec žoge ni pod pritiskom (obrnjen, ima čas) ali smo v številčni manjšini okoli žoge.
+- Igralci tečejo po najkrajši poti proti svojemu golu, za linijo žoge, najprej zaprejo sredino.
+- Najbližji igralec upočasni nasprotnika (ne gre v tveganje); glasna komunikacija: kdo pokriva koga.
+
+*Kazalnik:* Čas do vzpostavitve srednjega bloka po izgubi (opazovanje); nasprotnikovi protinapadi skozi sredino.
 
 ## Vloge v 1-4-3-3
 

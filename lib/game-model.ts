@@ -2,7 +2,7 @@
 // Edini vir resnice: iz te datoteke se generira prompts/game-model.md
 // (npm run gen:game-model) in prikazuje stran /game-model.
 
-export const GAME_MODEL_VERZIJA = "0.2 (odločitev o presingu, 3. 12. 2026)";
+export const GAME_MODEL_VERZIJA = "0.3 (prehod v obrambo, 5. 12. 2026)";
 
 export type Princip = {
   /** Koda principa, npr. "N4". Uporablja se v analizi tekme in IDP. */
@@ -295,43 +295,49 @@ export const fazeIgre: FazaIgre[] = [
   {
     id: "prehod-obramba",
     naslov: "Prehod iz napada v obrambo",
-    cilj: "Žogo takoj osvojiti nazaj ali preprečiti nevaren protinapad.",
+    cilj: "Glavni princip: žogo poskušamo osvojiti nazaj v 5 sekundah blizu mesta izgube. Ko to ni mogoče, preklopimo na umik in zaščito sredine.",
+    struktura: "Predpogoj v napadu: vsaj 3 + 1 igralci varujejo za žogo (npr. 2 centralna branilca + bočni branilec šibke strani v notranjosti + 6).",
     podfaze: [
       {
-        naslov: "Priprava pred izgubo in prve sekunde po njej",
+        naslov: "Predpogoj (v napadu)",
         principi: [
           {
             koda: "PO1",
-            naslov: "Zavarovanje med napadom (rest defence)",
-            opis: "Med napadom je za žogo vedno dovolj igralcev, da nadzorujejo nasprotnikove napadalce.",
+            naslov: "Zavarovanje med napadom 3 + 1 (rest defence)",
+            opis: "Med napadom vsaj 3 + 1 igralci varujejo za žogo – brez tega protipritisk ni varen in nasprotnik ima odprt protinapad.",
             vedenja: [
-              "Za žogo vedno vsaj 2 centralna branilca + 6 (številčno: nasprotnikovi napadalci + 1).",
-              "Bočni branilec na šibki strani se pomakne v notranjost.",
-              "Igralci zavarovanja pokrivajo prostor in nasprotnike, ki ostanejo spredaj.",
+              "Za žogo vedno vsaj 3 + 1: 2 centralna branilca + bočni branilec šibke strani v notranjosti + 6 pred njimi.",
+              "Varovalci stojijo tako, da pokrijejo nasprotnikove napadalce in sredino (nasprotnikovi napadalci + 1).",
+              "6 in centralni branilec nikoli v isti liniji z žogo; ko eden od 3 + 1 napade, ga drug nadomesti.",
             ],
             kazalnik: "Število nasprotnikovih protinapadov, ki pridejo do naše tretjine.",
           },
+        ],
+      },
+      {
+        naslov: "Po izgubi žoge",
+        principi: [
           {
             koda: "PO2",
-            naslov: "Takojšen protipritisk (5 sekund)",
-            opis: "Po izgubi žoge najbližji igralci takoj napadejo žogo in zaprejo podajne opcije.",
+            naslov: "Protipritisk 5 sekund blizu mesta izgube",
+            opis: "Žogo poskušamo osvojiti nazaj v 5 sekundah blizu mesta izgube, preden se nasprotnik obrne in organizira.",
             vedenja: [
-              "Najbližji igralec napade žogo v manj kot 2 s.",
-              "2–3 igralci zaprejo najbližje podajne linije.",
-              "Ekipa ostane kompaktna okoli žoge (kratke razdalje v napadu omogočajo protipritisk).",
+              "Najbližji igralec takoj napade žogo in ji zapre pot naprej (telo med žogo in našim golom).",
+              "Druga in tretja linija se strneta proti žogi in zapreta najbližje podajne poti.",
+              "Pritisk ostane blizu mesta izgube – ne lovimo žoge čez celo igrišče.",
             ],
-            kazalnik: "% izgubljenih žog, ki jih osvojimo nazaj v 5 s.",
+            kazalnik: "Osvojene žoge v 5 s po izgubi (blizu mesta izgube).",
           },
           {
             koda: "PO3",
-            naslov: "Umik in reorganizacija",
-            opis: "Ko protipritisk ni mogoč, se ekipa hitro umakne za žogo in zapre sredino.",
+            naslov: "Preklop na umik in zaščito sredine",
+            opis: "Če nosilec žoge ni pod pritiskom ali smo v manjšini (ali po 5 s brez osvojitve), preklopimo na umik in zaščito sredine.",
             vedenja: [
-              "Igralci tečejo po najkrajši poti proti svojemu golu, za linijo žoge.",
-              "Najbližji igralec upočasni nasprotnika z žogo, ne gre v tveganje.",
-              "Glasna komunikacija: kdo pokriva koga.",
+              "Sprožilci umika: nosilec žoge ni pod pritiskom (obrnjen, ima čas) ali smo v številčni manjšini okoli žoge.",
+              "Igralci tečejo po najkrajši poti proti svojemu golu, za linijo žoge, najprej zaprejo sredino.",
+              "Najbližji igralec upočasni nasprotnika (ne gre v tveganje); glasna komunikacija: kdo pokriva koga.",
             ],
-            kazalnik: "Čas do vzpostavitve srednjega bloka po izgubi (opazovanje).",
+            kazalnik: "Čas do vzpostavitve srednjega bloka po izgubi (opazovanje); nasprotnikovi protinapadi skozi sredino.",
           },
         ],
       },

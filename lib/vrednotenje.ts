@@ -70,6 +70,24 @@ export const kazalniki: Kazalnik[] = [
     principi: ["O4", "O5"],
   },
   {
+    id: "protipritisk",
+    prioriteta: 2,
+    naslov: "Osvojitve v 5 s po izgubi",
+    kako: "Žogo osvojimo nazaj v 5 s po izgubi, blizu mesta izgube (protipritisk, PO2).",
+    smer: "vec",
+    vrsta: "stetje",
+    principi: ["PO2"],
+  },
+  {
+    id: "protinapadi",
+    prioriteta: 2,
+    naslov: "Nasprotnikovi protinapadi do naše tretjine",
+    kako: "Po naši izgubi žoge nasprotnik v hitrem napadu pride do naše zadnje tretjine (zavarovanje 3 + 1 in umik, PO1/PO3).",
+    smer: "manj",
+    vrsta: "stetje",
+    principi: ["PO1", "PO3"],
+  },
+  {
     id: "podaje-pritisk",
     prioriteta: 3,
     naslov: "Natančne podaje pod pritiskom",
@@ -105,6 +123,10 @@ export const prilagoditve = [
   {
     ce: "Veliko podaj med naše linije ali za našo obrambno linijo",
     potem: "Prioriteta 2: kompaktnost in usklajen premik linij; odločitev o višini pritiska (odprto vprašanje Game Modela).",
+  },
+  {
+    ce: "Malo osvojitev v 5 s ali več nasprotnikovih protinapadov",
+    potem: "Prehod v obrambo: 4v4 + 4 s protipritiskom 5 s (trening 25. 1. kot vzorec), v igri pravilo »3 + 1 za žogo«; po seriji vprašanje »kdaj smo morali preklopiti na umik?«.",
   },
   {
     ce: "Natančnost podaj pod pritiskom < 65 %",

@@ -841,7 +841,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         rotacije: "Jokerji se zamenjajo z eno ekipo po vsaki seriji.",
         napake: [
           { napaka: "Po izgubi vsi na žogo.", popravek: "Najbližji na žogo, ostali zaprejo najbližje podaje (PO2)." },
-          { napaka: "Protipritisk predolgo.", popravek: "Po 5 s umik in kompaktnost (PO3)." },
+          { napaka: "Protipritisk, ko nosilec žoge ni pod pritiskom ali smo v manjšini.", popravek: "Preklop na umik in zaščito sredine (PO3) – tudi pred 5 s." },
         ],
         abc: { A: "2 dotika.", B: "3 dotiki.", C: "Brez omejitve." },
         merila: ["≥ 50 % protipritiskov z osvojitvijo v 5 s.", "≥ 2 kombinaciji s tretjim igralcem na serijo."],
@@ -895,7 +895,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         rotacije: "2 menjavi na ekipo vsake 3 min; A–B, B–C, A–C.",
         napake: [
           { napaka: "Duel pred prosto podajo.", popravek: "Kratko vprašanje po akciji." },
-          { napaka: "Po 5 s še vedno pritisk.", popravek: "Umik in kompaktnost (PO3)." },
+          { napaka: "Po 5 s še vedno pritisk ali pritisk v manjšini.", popravek: "Umik in zaščita sredine (PO3)." },
         ],
         abc: { A: "Polna igra.", B: "Polna igra.", C: "Jasna pozicija v mešani ekipi." },
         merila: ["≥ 3 kombinacije do obrnjenega igralca na igro.", "≥ 2 osvojitvi v 5 s po izgubi na igro."],

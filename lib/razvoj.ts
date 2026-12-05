@@ -432,6 +432,20 @@ export const pravilaAnalize: PraviloAnalize[] = [
     vzorec: "2027-02-10",
   },
   {
+    kazalnik: "protipritisk",
+    sprozi: "slabse",
+    prilagoditev: "4v4 + 4 jokerji s protipritiskom: točka za osvojitev v 5 s blizu mesta izgube; najbližji napade žogo in ji zapre pot naprej, druga in tretja linija se strneta (PO2).",
+    razvoj: "Najbližji igralec ob izgubi: reakcija v < 2 s (izziv dneva). Opazuj 3–4 igralce, ki po izgubi obstanejo – pogosto je vzrok utrujenost ali odziv na napako (5C), ne volja.",
+    vzorec: "2027-01-25",
+  },
+  {
+    kazalnik: "protinapadi",
+    sprozi: "slabse",
+    prilagoditev: "Zavarovanje 3 + 1 v igri na velika gola (prekršek = prosti strel nasprotniku, če je za žogo manj kot 3 + 1) in preklop na umik, ko nosilec ni pod pritiskom ali smo v manjšini (PO1, PO3).",
+    razvoj: "6, centralna branilca in bočni šibke strani: kdo kliče zavarovanje (»3 + 1!«) – odgovornost se menja po igrah (vodenje, komunikacija).",
+    vzorec: "2027-01-27",
+  },
+  {
     kazalnik: "podaje-pritisk",
     sprozi: "prag",
     prag: 65,

@@ -11,9 +11,9 @@ export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {
-  "2026-12-04": drive("1i5gOIxKXHcERMTEIoH-wrge2GVR8xJ_j"),
+  "2026-12-04": drive("1I-jco8Zzdgsr7Y_FEZjlbslZeWplglNt"),
   "2026-12-08": drive("1o5HFSqdlxicwOAvMkAWDrzvuYaD2aUev"),
-  "2026-12-09": drive("1oFXgaAXVrMpx1XAuXgtXY0YVnIEyFYll"),
+  "2026-12-09": drive("1Mlu8f-p5zlUlDkz5bB2dTBaKr_NxS6Gu"),
   "2026-12-11": drive("1STvSAmF5NXDenFA-zM7ITcEPtDD8P9cE"),
   "2026-12-15": drive("1BbBytbWtHaCa4de-qHCe1tszm5f8RviC"),
   "2026-12-17": drive("1tNE_p-KUJkDQubynX0CZFI-fSwsxv0YB"),
@@ -26,8 +26,8 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2027-01-20": drive("1JBa9A14cuR3eu3TYl7dK62RFqqUNGCDn"),
   "2027-01-22": drive("1ycPepEkvgxpS9sgpmL-u3-JLyuGdtsw3"),
   "2027-01-23": drive("1mKQhRsiJaptYaya_WIf9gxNDI0nkFN8v"),
-  "2027-01-25": drive("1xzPdq7BbdkrW6CSxgHELLVmTxTOzyWLn"),
-  "2027-01-27": drive("19piCayR-6sk3pJqHBwadxoQNQvQqX99Z"),
+  "2027-01-25": drive("1i8NK_va1wG4HThPPmSFhyJeNtjz9T3la"),
+  "2027-01-27": drive("1NxIM0AAzBalYjzCZJwsEQpPrDsMX3avA"),
   "2027-01-28": drive("16-s4n8wFciqpLOaeZ-UXPf9OjLgBwI_c"),
   "2027-01-29": drive("1wSDfYaelopgZYJ5mgn8ZACfmheGap9PK"),
   "2027-02-01": drive("1ME19eaNtiQ4ykFZMYOef_RVaggHaoZLo"),
