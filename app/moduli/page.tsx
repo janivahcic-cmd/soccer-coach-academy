@@ -35,7 +35,7 @@ export default function ModuliPage() {
         </p>
         <section className="mt-8 rounded-2xl border border-slate-700 bg-slate-900 p-6">
           <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Dolgoročni razvojni program U-15 · povezani principi istega igralnega modela</h2>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {moduli.map((m, i) => (
               <a key={m.id} href={`#${m.id}`} className="ploscica block rounded-xl border border-slate-700 bg-slate-950/60 p-4 hover:border-blue-400">
                 <span className="text-xs font-bold tracking-widest text-slate-400">MODUL {i + 1}</span>
@@ -45,7 +45,7 @@ export default function ModuliPage() {
             ))}
           </div>
           <p className="mt-4 text-sm text-slate-400">
-            Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2).
+            Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2). Ko je sredina zaprta, ekipa z menjavo strani premakne nasprotnika in odpre prostor (4).
           </p>
         </section>
 
