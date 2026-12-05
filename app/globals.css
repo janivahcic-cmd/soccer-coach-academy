@@ -1,10 +1,237 @@
 @import "tailwindcss";
 
+/* Videz: temna klubska modra, stekleni paneli, cian poudarki (elite youth performance). */
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-slate-950: #061021;
+  --color-slate-900: #0e1d33;
+  --color-slate-800: #172c47;
+  --color-slate-700: #243c5a;
+  --color-slate-600: #33506f;
+  --color-slate-500: #6c84a2;
+  --color-slate-400: #9cb0c8;
+  --color-slate-300: #c2d0e1;
+  --color-slate-200: #dce6f2;
+  --color-slate-100: #eef3fa;
+  --color-blue-950: #0a2340;
+  --color-blue-900: #0f3560;
+  --color-blue-800: #1a4f86;
+  --color-blue-700: #1f65aa;
+  --color-blue-600: #2580d8;
+  --color-blue-500: #3d9cf5;
+  --color-blue-400: #5db3ff;
+  --color-blue-300: #8fcbff;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+
+:root {
+  --nav-sirina: 264px;
+  --cian: #5ce1d2;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  background: #0b172a;
-  color: white;
-  font-family: Arial, Helvetica, sans-serif;
+  color: #eaf1fa;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  background:
+    radial-gradient(ellipse 70% 45% at 20% -5%, #15365b 0, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, #0f3a4a55 0, transparent 70%),
+    #081426;
+  background-attachment: fixed;
+}
+
+h1 {
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+h2 {
+  letter-spacing: -0.01em;
+}
+::selection {
+  background: #3d9cf555;
+}
+
+/* Paneli: rahel prelivni sij in senca. */
+main .rounded-xl.border,
+main .rounded-2xl.border {
+  background-image: linear-gradient(160deg, #ffffff08, #ffffff00 45%);
+  box-shadow: 0 14px 40px -18px #000a;
+}
+main a.rounded-2xl.border:hover,
+main a.rounded-xl.border:hover {
+  transform: translateY(-1px);
+  transition: transform 0.15s, border-color 0.15s;
+}
+main input:focus,
+main select:focus,
+main textarea:focus {
+  outline: 2px solid #3d9cf5aa;
+  outline-offset: 1px;
+}
+
+/* --- Stranski meni ------------------------------------------------------ */
+.stranska {
+  background: #07142aee;
+  border-bottom: 1px solid #1f3654;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+.stranska a {
+  color: inherit;
+  text-decoration: none;
+}
+.znamka {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.znamka .znak {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 13px;
+  color: #061629;
+  background: linear-gradient(145deg, #2c8ce4, #50d4cb);
+  box-shadow: 0 8px 24px #2c8ce455;
+}
+.znamka strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.znamka small {
+  display: block;
+  color: #8ba2bf;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.skupine {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-top: 10px;
+  scrollbar-width: none;
+}
+.skupina {
+  display: contents;
+}
+.skupina .oznaka,
+.stranska .cikel {
+  display: none;
+}
+.skupina a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #c2d0e1;
+  border: 1px solid transparent;
+}
+.skupina a:hover {
+  background: #ffffff0a;
+  color: #fff;
+}
+.skupina a[aria-current="page"] {
+  background: linear-gradient(90deg, #1f4c7d, #15325a);
+  border-color: #3d9cf555;
+  color: #fff;
+  font-weight: 600;
+}
+.ikona {
+  width: 18px;
+  text-align: center;
+  color: #5db3ff;
+  font-size: 13px;
+}
+.skupina a[aria-current="page"] .ikona {
+  color: var(--cian);
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-left: var(--nav-sirina);
+  }
+  .stranska {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--nav-sirina);
+    padding: 22px 14px;
+    border-bottom: 0;
+    border-right: 1px solid #1f3654;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+  }
+  .znamka {
+    padding: 2px 8px 16px;
+    border-bottom: 1px solid #1f3654;
+  }
+  .skupine {
+    display: block;
+    margin: 0;
+    overflow: visible;
+  }
+  .skupina {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .skupina .oznaka {
+    display: block;
+    margin: 6px 12px 4px;
+    color: #6c84a2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .skupina a {
+    padding: 8px 12px;
+    margin: 1px 0;
+  }
+  .skupina a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--cian);
+  }
+  .stranska .cikel {
+    display: block;
+    margin-top: auto;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #1f3654;
+    background: #0e1d33;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #9cb0c8;
+  }
+  .stranska .cikel strong {
+    display: block;
+    color: var(--cian);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media print {
+  body {
+    padding-left: 0;
+    background: #fff;
+  }
 }

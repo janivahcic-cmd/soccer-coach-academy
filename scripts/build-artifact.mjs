@@ -82,8 +82,8 @@ const html = `<!DOCTYPE html>
 /* VOICE: delovni priročnik trenerja – jasen, strokoven, brez okraskov.
    IDEA: trenerjeva mapa z zavihki (sistem, model igre, analiza, treningi, priprave).
    PICTURE: taktični diagrami igrišča v treningih.
-   COLOUR and TYPE: temno modra podlaga, klubsko modri poudarki; sistemska pisava.
-   LAYOUT: ena stran naenkrat, navigacija zgoraj, vsebina do 1150 px. */
+   COLOUR and TYPE: temna klubska modra s steklenimi paneli, modri in cian poudarki; Inter/sistemska pisava.
+   LAYOUT: ena stran naenkrat, stranski meni (na telefonu vrstica zgoraj), vsebina do 1150 px. */
 ${css}
 html{scroll-padding-top:16px}
 body{overflow-x:clip}
@@ -102,6 +102,10 @@ ${strani}
     if (!stran) { stran = document.getElementById("domov"); cilj = null; }
     for (const s of strani) s.hidden = s !== stran;
     document.title = stran.dataset.naslov || "U-15 Jani Vahčič";
+    const kljuc = "#" + (stran.id.startsWith("trening-") ? "treningi" : stran.id);
+    for (const a of document.querySelectorAll(".stranska .skupina a")) {
+      if (a.getAttribute("href") === kljuc) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }
