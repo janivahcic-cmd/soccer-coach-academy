@@ -3,22 +3,32 @@
 // Vaje so po MASTER PROMPT 8.2; čas je relativen (minute od začetka modula). Brez imen igralcev.
 import type { Diagram, Vaja } from "./treningi.ts";
 import type { KodaPodrocja } from "./razvoj.ts";
+import { modulObramba } from "./modul-obramba.ts";
 
 export type Modul = {
   id: string;
   naslov: string;
+  /** Oznaka v glavi modula, npr. »vezisti 6 / 8 / 10«. */
+  za: string;
   izvirnik: string;
   cilj: string;
   bistvo: string;
   faze: { kdaj: string; kaj: string }[];
+  /** Naslov razdelka s ključnimi principi. */
+  principiNaslov: string;
   principi: { kljuc: string; naslov: string; tocke: string[] }[];
   pozicije: { poz: string; naloga: string }[];
   napake: { napaka: string; popravek: string; kriterij: string }[];
   opazovanje: { kriterij: string; vprasanje: string; koda: string }[];
+  opazovanjeNavodilo: string;
+  /** Vrstice opazovalnega lista (položaji). */
+  opazovanjeVrstice: string[];
+  /** Interaktivni kontrolni seznam izvedbe (odkljukaš med treningom). */
+  kontrolniSeznam?: string[];
   podrocja: { naslov: string; izvirnik: string; kode: KodaPodrocja[]; opis: string }[];
   principiGM: string[];
   kazalniki: string[];
-  opomba: string;
+  opombe: string[];
   organizacija: string[];
   vaje: Vaja[];
 };
@@ -372,6 +382,7 @@ export const moduli: Modul[] = [
   {
     id: "med-linijami",
     naslov: "Sprejem med linijami",
+    za: "vezisti 6 / 8 / 10",
     izvirnik: "Receiving between the lines (gradivo Pro Academy Drills, trenerjeva priredba)",
     cilj: "Razviti veziste, ki znajo prostor prepoznati, se pravočasno odkriti, kakovostno sprejeti žogo in z naslednjo odločitvijo napredovati v igri.",
     bistvo:
@@ -381,6 +392,7 @@ export const moduli: Modul[] = [
       { kdaj: "Med sprejemom", kaj: "Odprta drža, prvi dotik v smer nadaljevanja, stran od pritiska." },
       { kdaj: "Po sprejemu", kaj: "Odločitev: obrat, odložitev, vodenje ali podaja v globino." },
     ],
+    principiNaslov: "Štirje ključni principi",
     principi: [
       { kljuc: "RECOGNITION", naslov: "Prepoznavanje", tocke: ["Kdaj se odpre prostor?", "Kdaj se sprosti podajna linija?", "Kdaj se premakniti v prostor?"] },
       { kljuc: "MOVEMENT", naslov: "Gibanje", tocke: ["Pravilen čas odkrivanja.", "Ustvarjanje podajnega kota.", "Odkrivanje iz nasprotnikovega vidnega polja."] },
@@ -409,6 +421,8 @@ export const moduli: Modul[] = [
       { kriterij: "Decision", vprasanje: "Ali pravilno izbere nadaljevanje?", koda: "N2" },
       { kriterij: "Support", vprasanje: "Ali soigralci ustvarijo naslednjo možnost?", koda: "N6" },
     ],
+    opazovanjeNavodilo: "Med vajama 4 in 5 opazuj 4 veziste; za vsak sprejem med linijami zapiši ✓ ali ✗.",
+    opazovanjeVrstice: ["6", "8", "8", "10 / višji 8"],
     podrocja: [
       { naslov: "Kakovost posesti", izvirnik: "Possession Quality", kode: ["TECH", "TAC"], opis: "Kakovost sprejema in ohranjanje posesti." },
       { naslov: "Hitrost igre", izvirnik: "Playing Speed", kode: ["COG"], opis: "Hitrejše odločanje in igra z 1–3 dotiki, kadar situacija to omogoča." },
@@ -420,8 +434,9 @@ export const moduli: Modul[] = [
       "Delež sprejemov med linijami, ki jim sledi napredovanje (obrat, podaja naprej, vodenje v prostor).",
       "Izgube žoge v 3 s po sprejemu med linijami.",
     ],
-    opomba:
+    opombe: [
       "Igralca ne učimo, da se mora vedno obrniti naprej. Če je nasprotnik blizu ali je prostor zaprt, je pravilna rešitev lahko odložitev žoge. Kakovostna odločitev je pomembnejša od obveznega obrata.",
+    ],
     organizacija: [
       "Modul traja 75 min in je pripravljen za 31 igralcev (28 + 3 vratarji) na 65 × 30 m; vratarji so v vajah 1–3 s trenerjem vratarjev, v vajah 4–5 jokerji oz. v vratih.",
       "Igra je skrajšana z 20 na 15 min, da ostane 5 min za ohlajanje in refleksijo (75 min skupaj).",
@@ -429,6 +444,7 @@ export const moduli: Modul[] = [
     ],
     vaje,
   },
+  modulObramba,
 ];
 
 export function najdiModul(id: string) {

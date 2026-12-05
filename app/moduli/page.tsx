@@ -6,6 +6,16 @@ import { IME_STRANI } from "@/lib/sistem";
 import { moduli } from "@/lib/moduli";
 import { principiPoKodi } from "@/lib/game-model";
 import { PODROCJA } from "@/lib/razvoj";
+import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+
+const skriptaKontrola = `document.querySelectorAll("[data-kontrola]").forEach(function (s) {
+  var polja = s.querySelectorAll("input[type=checkbox]");
+  var st = s.querySelector("[data-kontrola-stevec]");
+  function osvezi() { var n = 0; polja.forEach(function (p) { if (p.checked) n++; }); st.textContent = n + "/" + polja.length; }
+  polja.forEach(function (p) { p.addEventListener("change", osvezi); });
+  s.querySelector("[data-kontrola-ponastavi]").addEventListener("click", function () { polja.forEach(function (p) { p.checked = false; }); osvezi(); });
+  osvezi();
+});`;
 
 export const metadata: Metadata = { title: `Razvojni moduli – ${IME_STRANI}` };
 
@@ -21,11 +31,16 @@ export default function ModuliPage() {
         <p className="mt-2 text-slate-300">
           Modul je zaokrožena tema za razvoj določenih položajev: principi, napake, progresija vaj in opazovanje. Ni vezan na datum – v trening ga vključimo, ko ga potrebujemo.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {moduli.map((m, i) => (
+            <a key={m.id} href={`#${m.id}`} className="rounded-full border border-slate-600 px-3 py-1 text-sm hover:border-blue-400">{i + 1}. {m.naslov}</a>
+          ))}
+        </div>
 
         {moduli.map((m) => (
           <article key={m.id} id={m.id} className="mt-10">
             <section className="junak rounded-2xl border border-slate-700 bg-slate-900 p-8">
-              <span className="cip-oznaka">Modul · vezisti 6 / 8 / 10</span>
+              <span className="cip-oznaka">Modul · {m.za}</span>
               <h2 className="mt-3 text-3xl font-extrabold">{m.naslov}</h2>
               <p className="mt-1 text-sm text-slate-400">{m.izvirnik}</p>
               <p className="mt-4 text-lg text-slate-100">🎯 {m.cilj}</p>
@@ -40,8 +55,8 @@ export default function ModuliPage() {
               </div>
             </section>
 
-            <h3 className="mt-10 text-2xl font-bold">Štirje ključni principi</h3>
-            <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <h3 className="mt-10 text-2xl font-bold">{m.principiNaslov}</h3>
+            <div className={`mt-4 grid gap-4 md:grid-cols-2 ${m.principi.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
               {m.principi.map((p, i) => (
                 <div key={p.kljuc} className="princip rounded-xl border border-slate-700 bg-slate-900 p-5">
                   <p className="text-xs font-bold tracking-widest text-slate-400">{i + 1} · {p.kljuc}</p>
@@ -53,9 +68,11 @@ export default function ModuliPage() {
               ))}
             </div>
 
-            <div className="mt-8 rounded-xl border border-amber-700 bg-amber-950/30 p-5 text-amber-100">
-              <strong>Strokovna opomba:</strong> {m.opomba}
-            </div>
+            {m.opombe.map((o) => (
+              <div key={o} className="mt-4 rounded-xl border border-amber-700 bg-amber-950/30 p-5 text-amber-100">
+                <strong>Strokovna opomba:</strong> {o}
+              </div>
+            ))}
 
             <div className="mt-10 grid gap-8 lg:grid-cols-2">
               <section>
@@ -73,7 +90,7 @@ export default function ModuliPage() {
                 </table>
               </section>
               <section>
-                <h3 className="text-2xl font-bold">Pet napak, ki jih odpravljamo</h3>
+                <h3 className="text-2xl font-bold">Napake, ki jih odpravljamo ({m.napake.length})</h3>
                 <ul className="mt-4 space-y-3 text-sm">
                   {m.napake.map((n) => (
                     <li key={n.napaka} className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-3">
@@ -121,10 +138,32 @@ export default function ModuliPage() {
             </ul>
             {m.vaje.map((v) => <VajaKartica key={v.st} v={v} predpona={`m-${m.id}-`} />)}
 
+            {m.kontrolniSeznam && (
+              <section data-kontrola="" className="mt-12 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-900 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-2xl font-bold">Kontrolni seznam – evalvacija izvedbe</h3>
+                  <span className="flex items-center gap-3">
+                    <span data-kontrola-stevec="" className="cip-datum text-base">0/{m.kontrolniSeznam.length}</span>
+                    <button type="button" data-kontrola-ponastavi="" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-blue-400 print:hidden">Ponastavi</button>
+                  </span>
+                </div>
+                <ul className="mt-4 space-y-2">
+                  {m.kontrolniSeznam.map((k) => (
+                    <li key={k}>
+                      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-800 bg-slate-950/50 px-4 py-3 hover:border-slate-600">
+                        <input type="checkbox" className="mt-1 h-4 w-4 accent-cyan-400" />
+                        <span>{k}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section className="mt-12 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-900 p-6">
               <h3 className="text-2xl font-bold">Opazovalni list trenerja</h3>
               <p className="mt-1 text-sm text-slate-400">
-                Med vajama 4 in 5 opazuj 4 veziste; za vsak sprejem med linijami zapiši ✓ ali ✗. Imena vpiši ročno na natisnjen list (Ctrl + P), v sistemu jih ne hranimo javno – razvojni zapis vneseš v Razvoj igralcev.
+                {m.opazovanjeNavodilo} Imena vpiši ročno na natisnjen list (Ctrl + P), v sistemu jih ne hranimo javno – razvojni zapis vneseš v Razvoj igralcev.
               </p>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left text-sm">
@@ -135,7 +174,7 @@ export default function ModuliPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {["6", "8", "8", "10 / višji 8"].map((p, i) => (
+                    {m.opazovanjeVrstice.map((p, i) => (
                       <tr key={i} className="border-t border-slate-800">
                         <td className="py-4 pr-4 font-bold text-blue-300">{p} <span className="font-normal text-slate-600">________</span></td>
                         {m.opazovanje.map((o) => <td key={o.kriterij} className="py-4 text-slate-600">✓ ___ ✗ ___</td>)}
@@ -155,6 +194,7 @@ export default function ModuliPage() {
             </section>
           </article>
         ))}
+        <ZaganjalnikSkripte koda={skriptaKontrola} />
       </main>
     </>
   );
