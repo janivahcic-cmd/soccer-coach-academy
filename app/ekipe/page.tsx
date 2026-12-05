@@ -73,6 +73,12 @@ export default function EkipePage() {
             </details>
           </section>
 
+          <p id="ek-prazno" hidden className="mt-6 rounded-xl border border-amber-600 bg-amber-950/30 p-4 text-amber-100">
+            Seznam igralcev je prazen. Javna različica imen ne vsebuje (mladoletni igralci) – naloži svojo datoteko s seznamom:{" "}
+            <a href="#kopija" className="font-semibold text-amber-300 underline">Varnostna kopija → 📂 Naloži datoteko</a>. Po nalaganju je seznam v tvoji
+            zasebni shrambi, enak na vseh napravah.
+          </p>
+
           <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["A", "Ekipa A", "Modri – zimska liga"],
@@ -156,7 +162,11 @@ export default function EkipePage() {
             <p className="mt-1 text-sm text-slate-400">Vse v enem: ekipe, tekme, obremenitev, moji treningi in razvojni zapisi. Kopija vsebuje imena – hrani jo zasebno.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" id="ek-izvozi" className={`${gumb} bg-slate-700 hover:bg-slate-600`}>💾 Izvozi</button>
-              <button type="button" id="ek-obnovi" className={`${gumb} border border-slate-600 hover:bg-slate-800`}>Obnovi</button>
+              <button type="button" id="ek-obnovi" className={`${gumb} border border-slate-600 hover:bg-slate-800`}>Obnovi (prilepi)</button>
+              <label className={`${gumb} cursor-pointer bg-blue-600 text-white hover:bg-blue-500`}>
+                📂 Naloži datoteko
+                <input id="ek-datoteka" type="file" accept=".json,application/json" className="sr-only" />
+              </label>
               <span id="ek-sporocilo" className="self-center text-sm text-green-300" />
             </div>
             <textarea id="ek-kopija" hidden rows={4} className={`${polje} mt-3 w-full font-mono text-xs`} />

@@ -89,6 +89,7 @@ export const skriptaEkip = String.raw`
       h += "</ul></div>";
     });
     document.getElementById("ek-seznam").innerHTML = h;
+    var pr = document.getElementById("ek-prazno"); if (pr) pr.hidden = d.igralci.length > 0;
     var vsi = d.igralci.length, pris = d.igralci.filter(function (x) { return x.status === "ok"; }).length;
     ["A", "B", "C", "GK"].forEach(function (k) {
       var v = d.igralci.filter(function (x) { return k === "GK" ? x.pol === "GK" : x.ekipa === k; });
@@ -194,16 +195,27 @@ export const skriptaEkip = String.raw`
       document.getElementById("ek-sporocilo").textContent = "Kopija (igralci + tekme) je v polju spodaj in v odložišču. Shrani jo ali pošlji sebi.";
     });
   });
+  function obnoviIz(besedilo) {
+    try {
+      var n = JSON.parse(besedilo), ek = n && (Array.isArray(n.igralci) ? n : n.ekipe);
+      if (!ek || !Array.isArray(ek.igralci)) throw 0;
+      if (Array.isArray(n.igralci) && n.tekme) n = { ekipe: n, tekme: { seznam: n.tekme.map(function (t) { t.v = t.v || {}; return t; }), izbrana: n.izbranaTekma || null } };
+      else if (Array.isArray(n.igralci)) n = { ekipe: n };
+      ek.igralci.forEach(function (x) { if (!x.id) x.id = S.nid(); if (!x.status) x.status = "ok"; });
+      if (d.igralci.length && !confirm("Zamenjam trenutne podatke (" + d.igralci.length + " igralcev) s kopijo (" + ek.igralci.length + " igralcev)?")) return;
+      S.uvozi(n); d = S.dobi("ekipe"); izrisiSeznam(); document.getElementById("ek-sporocilo").textContent = "Obnovljeno ✔ – " + ek.igralci.length + " igralcev.";
+    } catch (e) { document.getElementById("ek-sporocilo").textContent = "Kopija ni veljavna."; }
+  }
   document.getElementById("ek-obnovi").addEventListener("click", function () {
     var ta = document.getElementById("ek-kopija");
     if (ta.hidden || !ta.value.trim()) { ta.hidden = false; ta.value = ""; ta.focus(); document.getElementById("ek-sporocilo").textContent = "Prilepi kopijo v polje in znova pritisni »Obnovi«."; return; }
-    try {
-      var n = JSON.parse(ta.value), ek = n && (Array.isArray(n.igralci) ? n : n.ekipe);
-      if (!ek || !Array.isArray(ek.igralci)) throw 0;
-      if (Array.isArray(n.igralci) && n.tekme) n = { ekipe: n, tekme: { seznam: n.tekme.map(function (t) { t.v = t.v || {}; return t; }), izbrana: n.izbranaTekma || null } };
-      if (!confirm("Zamenjam trenutne podatke (" + d.igralci.length + " igralcev) s kopijo (" + ek.igralci.length + " igralcev)?")) return;
-      S.uvozi(n); d = S.dobi("ekipe"); izrisiSeznam(); document.getElementById("ek-sporocilo").textContent = "Obnovljeno ✔";
-    } catch (e) { document.getElementById("ek-sporocilo").textContent = "Kopija ni veljavna."; }
+    obnoviIz(ta.value);
+  });
+  document.getElementById("ek-datoteka").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { obnoviIz(String(r.result)); e.target.value = ""; };
+    r.readAsText(f);
   });
 
 
