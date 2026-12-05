@@ -190,10 +190,10 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     trendi: ["pregled", "cla", "avtonomija"],
   },
   "2026-12-08": {
-    fokus: { TAC: 3, COG: 3, TECH: 2, PHY: 2, PSY: 1 },
-    izziv: "Povratna podaja z namenom: po njej takoj ponudi novo rešitev naprej.",
-    opazuj: ["Ali igralec po povratni podaji steče v nov prostor (da/ne).", "Obrat v duel s hrbtom proti nasprotniku (število)."],
-    glasIgralca: "Po seriji pozicijske igre ekipa v 20 s sama dogovori, kdo bo tretji igralec.",
+    fokus: { TECH: 3, COG: 3, TAC: 2, PHY: 2, PSY: 1 },
+    izziv: "Pred 1v1 poglej: je branilec sam in prostor za njim prost? Če ni – kombiniraj.",
+    opazuj: ["Pravilna izbira 1v1 ali kombinacija glede na tretjino (da/ne).", "Pogled čez ramo pred sprejemom pri 6 in 8 v gradnji (da/ne)."],
+    glasIgralca: "Ekipa ob strani v igri sama pove, kdaj je bil 1v1 prava izbira – trener samo vpraša.",
     trendi: ["cla", "pregled", "obremenitev"],
   },
   "2026-12-09": {
