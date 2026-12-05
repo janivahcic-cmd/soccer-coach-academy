@@ -1,6 +1,6 @@
 # GAME MODEL – NK Ljubljana U-15
 
-**Verzija:** 0.3 (prehod v obrambo, 5. 12. 2026)  
+**Verzija:** 0.4 (usklajeno z osnutkom modela igre U-15 → člani, 5. 12. 2026)  
 **Del sistema:** [MASTER PROMPT 4.1](./master-prompt-4.1.md), poglavje 1  
 **Uporablja:** [MATCH ANALYSIS 4.1](./moduli/match-analysis-4.1.md) – igro ocenjuje po kodah principov (N1, O3, PN2 …)
 
@@ -154,7 +154,7 @@ Ključna vedenja:
 Ekipa je kratka in ozka; ni prostora med linijami.
 
 Ključna vedenja:
-- Razdalja od 9 do obrambne linije približno 30–35 m.
+- Največ 35 m med prvo in zadnjo linijo (od 9 do obrambne linije) – pravilo za vse selekcije od U-15 do članov.
 - Celotna ekipa se premika proti strani, kjer je žoga; šibka stran ostane pokrita le z enim igralcem.
 - 6 nikoli ne zapusti prostora pred obrambno linijo brez zamenjave.
 
@@ -180,7 +180,8 @@ Obrambna linija se premika glede na to, ali ima nasprotnik z žogo čas za podaj
 Ključna vedenja:
 - Zaprta žoga (pritisk na žogo): linija stopi naprej in skrajša prostor.
 - Odprta žoga (ni pritiska): linija se umakne in zaščiti prostor za seboj.
-- Linijo vodi en igralec (centralni branilec) z jasnimi glasnimi ukazi.
+- Linijo vodita vratar in centralna branilca z enotnimi kratkimi klici: »GOR« (linija naprej), »STOJ« (linija drži), »NAZAJ« (umik), »SKUPAJ« (strnitev).
+- Klici so enaki od U-15 do članov – glasno, kratko, ob vsaki podaji nasprotnika.
 
 *Kazalnik:* Število prejetih podaj za našo obrambno linijo.
 
@@ -268,7 +269,8 @@ Ključna vedenja:
 
 Ključna vedenja:
 - Najbližji igralec takoj napade žogo in ji zapre pot naprej (telo med žogo in našim golom).
-- Druga in tretja linija se strneta proti žogi in zapreta najbližje podajne poti.
+- Druga dva najbližja zapreta najbližji podaji – v presingu so najbližji trije igralci.
+- Druga in tretja linija se strneta proti žogi; kdor ni v presingu, zapre podajo naprej in skozi sredino.
 - Pritisk ostane blizu mesta izgube – ne lovimo žoge čez celo igrišče.
 
 *Kazalnik:* Osvojene žoge v 5 s po izgubi (blizu mesta izgube).
@@ -281,6 +283,7 @@ Ključna vedenja:
 - Sprožilci umika: nosilec žoge ni pod pritiskom (obrnjen, ima čas) ali smo v številčni manjšini okoli žoge.
 - Igralci tečejo po najkrajši poti proti svojemu golu, za linijo žoge, najprej zaprejo sredino.
 - Najbližji igralec upočasni nasprotnika (ne gre v tveganje); glasna komunikacija: kdo pokriva koga.
+- Taktični prekršek: pri U-15 ga ne treniramo in ne zahtevamo (fair play, razvoj obrambe brez prekrška); pri članih samo zrelo, nikoli v kazenskem prostoru.
 
 *Kazalnik:* Čas do vzpostavitve srednjega bloka po izgubi (opazovanje); nasprotnikovi protinapadi skozi sredino.
 

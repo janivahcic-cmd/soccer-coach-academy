@@ -1,8 +1,8 @@
-// GAME MODEL NK Ljubljana U-15 – OSNUTEK v0.1
+// GAME MODEL NK Ljubljana U-15
 // Edini vir resnice: iz te datoteke se generira prompts/game-model.md
 // (npm run gen:game-model) in prikazuje stran /game-model.
 
-export const GAME_MODEL_VERZIJA = "0.3 (prehod v obrambo, 5. 12. 2026)";
+export const GAME_MODEL_VERZIJA = "0.4 (usklajeno z osnutkom modela igre U-15 → člani, 5. 12. 2026)";
 
 export type Princip = {
   /** Koda principa, npr. "N4". Uporablja se v analizi tekme in IDP. */
@@ -192,7 +192,7 @@ export const fazeIgre: FazaIgre[] = [
             naslov: "Kompaktnost",
             opis: "Ekipa je kratka in ozka; ni prostora med linijami.",
             vedenja: [
-              "Razdalja od 9 do obrambne linije približno 30–35 m.",
+              "Največ 35 m med prvo in zadnjo linijo (od 9 do obrambne linije) – pravilo za vse selekcije od U-15 do članov.",
               "Celotna ekipa se premika proti strani, kjer je žoga; šibka stran ostane pokrita le z enim igralcem.",
               "6 nikoli ne zapusti prostora pred obrambno linijo brez zamenjave.",
             ],
@@ -221,7 +221,8 @@ export const fazeIgre: FazaIgre[] = [
             vedenja: [
               "Zaprta žoga (pritisk na žogo): linija stopi naprej in skrajša prostor.",
               "Odprta žoga (ni pritiska): linija se umakne in zaščiti prostor za seboj.",
-              "Linijo vodi en igralec (centralni branilec) z jasnimi glasnimi ukazi.",
+              "Linijo vodita vratar in centralna branilca z enotnimi kratkimi klici: »GOR« (linija naprej), »STOJ« (linija drži), »NAZAJ« (umik), »SKUPAJ« (strnitev).",
+              "Klici so enaki od U-15 do članov – glasno, kratko, ob vsaki podaji nasprotnika.",
             ],
             kazalnik: "Število prejetih podaj za našo obrambno linijo.",
           },
@@ -323,7 +324,8 @@ export const fazeIgre: FazaIgre[] = [
             opis: "Žogo poskušamo osvojiti nazaj v 5 sekundah blizu mesta izgube, preden se nasprotnik obrne in organizira.",
             vedenja: [
               "Najbližji igralec takoj napade žogo in ji zapre pot naprej (telo med žogo in našim golom).",
-              "Druga in tretja linija se strneta proti žogi in zapreta najbližje podajne poti.",
+              "Druga dva najbližja zapreta najbližji podaji – v presingu so najbližji trije igralci.",
+              "Druga in tretja linija se strneta proti žogi; kdor ni v presingu, zapre podajo naprej in skozi sredino.",
               "Pritisk ostane blizu mesta izgube – ne lovimo žoge čez celo igrišče.",
             ],
             kazalnik: "Osvojene žoge v 5 s po izgubi (blizu mesta izgube).",
@@ -336,6 +338,7 @@ export const fazeIgre: FazaIgre[] = [
               "Sprožilci umika: nosilec žoge ni pod pritiskom (obrnjen, ima čas) ali smo v številčni manjšini okoli žoge.",
               "Igralci tečejo po najkrajši poti proti svojemu golu, za linijo žoge, najprej zaprejo sredino.",
               "Najbližji igralec upočasni nasprotnika (ne gre v tveganje); glasna komunikacija: kdo pokriva koga.",
+              "Taktični prekršek: pri U-15 ga ne treniramo in ne zahtevamo (fair play, razvoj obrambe brez prekrška); pri članih samo zrelo, nikoli v kazenskem prostoru.",
             ],
             kazalnik: "Čas do vzpostavitve srednjega bloka po izgubi (opazovanje); nasprotnikovi protinapadi skozi sredino.",
           },
