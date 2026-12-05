@@ -11,6 +11,7 @@ import { PDF_TRENINGI } from "@/lib/dokumenti";
 import PdfGumb from "../../components/PdfGumb";
 import { organizacijaSkupaj } from "@/lib/ekipe";
 import { PODROCJA, razvojTreningov, trendi } from "@/lib/razvoj";
+import { kontekstPreveri, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "@/lib/protokol83";
 
 export const dynamicParams = false;
 
@@ -130,6 +131,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
   if (!t) notFound();
   const prio = prioritete.find((p) => p.rang === t.prioriteta);
   const rz = razvojTreningov[t.id];
+  const gp = glavniProblem(t);
 
   return (
     <>
@@ -177,6 +179,18 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </div>
         )}
 
+        <section className="mt-4 rounded-xl border border-orange-800 bg-orange-950/20 p-5">
+          <h2 className="text-lg font-semibold text-orange-200">🔎 Glavni problem</h2>
+          <p className="mt-1 text-sm">
+            <strong className="text-orange-200">Faza:</strong> {gp.faza} · <strong className="text-orange-200">Problem:</strong> {gp.problem}
+          </p>
+          <div className="mt-3 grid gap-3 text-sm md:grid-cols-3">
+            <p><strong className="text-orange-200">Opažanje:</strong> {gp.opazanje}</p>
+            <p><strong className="text-orange-200">Dokaz:</strong> {gp.dokaz}</p>
+            <p><strong className="text-orange-200">Razlaga:</strong> {gp.razlaga}</p>
+          </div>
+        </section>
+
         {rz && (
           <section className="mt-4 rounded-xl border border-purple-800 bg-purple-950/20 p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -214,7 +228,11 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </section>
         )}
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 rounded-xl border border-amber-500 bg-amber-950/20 p-5">
+          <Seznam naslov="✅ Potrditev konteksta pred treningom" items={kontekstPreveri(t)} />
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
             <Seznam naslov="Predpostavke (preveri)" items={t.predpostavke} />
           </div>
@@ -275,6 +293,22 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
               ))}
             </tbody>
           </table>
+        </section>
+
+        <section className="mt-10 rounded-xl border border-green-800 bg-green-950/20 p-5">
+          <h2 className="text-2xl font-semibold">Evalvacija po treningu</h2>
+          <h3 className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Učni izidi – doseženo / delno / ne</h3>
+          <ul className="mt-1 space-y-1 text-sm text-slate-200">
+            {evalvacijaIzidi(t).map((i) => (
+              <li key={i}>☐ ☐ ☐ &nbsp;{i}</li>
+            ))}
+          </ul>
+          <ul className="mt-3 list-disc space-y-0.5 pl-5 text-sm text-slate-200">
+            {evalvacijaPolja.map((p) => (
+              <li key={p.kratko}>{p.vprasanje}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-slate-400">Zapis ostane pri trenerju (dnevnik); brez imen igralcev v skupnih dokumentih.</p>
         </section>
       </main>
     </>

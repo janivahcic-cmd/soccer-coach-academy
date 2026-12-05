@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { treningi, DELI_TRENINGA } from "../lib/treningi.ts";
 import { principiPoKodi } from "../lib/game-model.ts";
 import { prioritete } from "../lib/prioritete.ts";
+import { kontekstKratko, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "../lib/protokol83.ts";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -180,6 +181,10 @@ function treningHtml(t) {
   const izidi = t.ucniIzidi
     ? `<div class="izidi"><div><span>1 · KAJ se naučimo</span>${esc(t.ucniIzidi.kaj)}</div><div><span>2 · KATERO ODLOČITEV izboljšamo</span>${esc(t.ucniIzidi.odlocitev)}</div><div><span>3 · KAKO preverimo prenos v tekmo</span>${esc(t.ucniIzidi.prenos)}</div></div>`
     : "";
+  const gp = glavniProblem(t);
+  const problem = `<div class="gp"><div class="gpg"><span>Glavni problem</span><b>Faza:</b> ${esc(gp.faza)} · <b>Problem:</b> ${esc(gp.problem)}</div><div class="gpt"><div><span>Opažanje</span>${esc(gp.opazanje)}</div><div><span>Dokaz</span>${esc(gp.dokaz)}</div><div><span>Razlaga</span>${esc(gp.razlaga)}</div></div></div>`;
+  const kontekst = `<p class="ktx"><b>POTRDI KONTEKST PRED TRENINGOM:</b> ${kontekstKratko.map((x) => `☐ ${esc(x)}`).join(" &nbsp;")}</p>`;
+  const evalv = `<div class="ev"><h2>Evalvacija po treningu</h2><div class="evi">${evalvacijaIzidi(t).map((x, i) => `<div><b>Izid ${i + 1}</b> ☐ doseženo ☐ delno ☐ ne</div>`).join("")}</div><div class="evp">${["Prisotnih", "RPE ekipe (1–10)", "Poškodbe", ...evalvacijaPolja.map((x) => x.kratko)].map((x) => `<div>${esc(x)}:</div>`).join("")}</div></div>`;
   const kontrola = t.kontrolaKakovosti
     .map((k) => `<div class="kki"><div><b>${esc(k.kriterij)}</b> – ${esc(k.cilj)}</div><div class="ocena">1 2 3 4 5</div></div>`)
     .join("");
@@ -250,7 +255,8 @@ figure svg { width: 100%; height: auto; max-height: 80mm; display: block; }
 .abc .sk { display: inline-block; background: #000; color: #fff; font-weight: 700; padding: 0 1.2mm; margin-right: 1.2mm; }
 .mer { margin-top: .6mm; }
 .tag { display: inline-block; border: .5pt solid #000; padding: 0 1mm; font-weight: 700; font-size: 6.6pt; }
-.po { margin-top: 2mm; break-inside: avoid; }
+.po { margin-top: 2mm; }
+.po > h2 + .kk { break-before: avoid; }
 .po h2 { break-after: avoid; }
 .kk { columns: 2; column-gap: 6mm; font-size: 7.4pt; }
 .kki { display: flex; gap: 2mm; justify-content: space-between; border-bottom: .4pt solid #bbb; padding: .5mm 0; break-inside: avoid; }
@@ -267,6 +273,18 @@ figure svg { width: 100%; height: auto; max-height: 80mm; display: block; }
 .nap { list-style: none; padding-left: 0; }
 .nap li { padding-left: 3mm; text-indent: -3mm; }
 .nap li::before { content: "✗ "; }
+.gp { margin-top: 2mm; border: .6pt solid #000; }
+.gpg { padding: 1.1mm 2mm; border-bottom: .4pt solid #000; font-size: 7.8pt; }
+.gp span { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .3mm; }
+.gpt { display: grid; grid-template-columns: 1fr 1.3fr 1.2fr; font-size: 7.4pt; }
+.gpt div { padding: 1mm 2mm; }
+.gpt div + div { border-left: .4pt solid #000; }
+.ktx { margin-top: 2mm; font-size: 7.4pt; border-top: .6pt solid #000; padding-top: .8mm; }
+.ev { margin-top: 1.6mm; break-inside: avoid; }
+.ev h2 { margin-bottom: .6mm; }
+.evi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 7.2pt; }
+.evp { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr; gap: 0 3mm; font-size: 7pt; }
+.evp div { border-bottom: .5pt solid #000; padding-top: .6mm; height: 7.5mm; }
 .opombe { margin-top: 1.5mm; height: 7mm; border: .5pt solid #000; padding: 1mm 1.6mm; font-size: 7pt; color: #444; }
 </style></head><body>
 <div class="glava"><div><div class="klub">NK Ljubljana · U-15 · Trening</div><h1>${esc(t.datum.replace(/\s*\(.*\)$/, ""))}</h1></div>
@@ -275,16 +293,17 @@ figure svg { width: 100%; height: auto; max-height: 80mm; display: block; }
 <p class="tema">${esc(t.tema)}</p>
 <p class="ciljt"><b>Cilj treninga:</b> ${esc(t.ciljTreninga)}</p>
 ${izidi}
+${problem}
 <div class="dvo">
 <div><h2>Časovnica</h2><table class="cas-t">${casovnica}</table></div>
 <div class="preveri"><h2>Pred treningom preveri</h2>${seznamHtml([...t.predpostavke, ...t.posebnosti])}</div>
 </div>
+${kontekst}
 ${t.vratarji?.length ? `<div class="vr"><h2>Vratarji – trener vratarjev</h2>${seznamHtml(t.vratarji)}</div>` : ""}
 ${t.vaje.map((v) => vajaHtml(v, t)).join("")}
 <div class="po"><h2>Po treningu – kontrola kakovosti</h2>
 <div class="kk">${kontrola}</div>
-<div class="zapis"><div>Prisotnih: </div><div>RPE ekipe (1–10): </div><div>Poškodbe: </div></div>
-<div class="opombe">Opombe:</div></div>
+${evalv}</div>
 </body></html>`;
 }
 
@@ -335,12 +354,12 @@ try {
       headerTemplate: "<span></span>",
       footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:7px;width:100%;padding:0 12mm;display:flex;justify-content:space-between;color:#000"><span>NK Ljubljana U-15 · trening ${t.id}</span><span>Rezultat sledi programu.</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     });
-    // 1) Pomanjšaj (največ do 90 %), dokler trening ni na NAJVEC_STRANI straneh (8.2, pogl. 23: berljivost pred številom strani).
+    // 1) Pomanjšaj (največ do 86 %), dokler trening ni na NAJVEC_STRANI straneh (8.2, pogl. 23: berljivost pred številom strani).
     for (;;) {
       buf = await narediPdf();
       strani = (buf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
-      if (strani <= NAJVEC_STRANI || scale <= 0.9) break;
-      scale = Math.max(0.9, Math.round((scale - 0.04) * 100) / 100);
+      if (strani <= NAJVEC_STRANI || scale <= 0.86) break;
+      scale = Math.max(0.86, Math.round((scale - 0.04) * 100) / 100);
     }
     // 2) Osirotel naslov vaje na dnu strani -> vaja se začne na novi strani (pdftotext, če je na voljo).
     //    Prelom, ki bi dokument podaljšal čez dovoljeno (8.2, pogl. 23: največ 4 strani), se razveljavi – prejšnji ostanejo.
