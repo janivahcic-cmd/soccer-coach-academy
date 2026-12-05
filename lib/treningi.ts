@@ -3,6 +3,7 @@
 // Diagrami so podatki (enote = metri), izriše jih komponenta TaktičniDiagram.
 
 import { dopolnitve82, prehodi82, type Dopolnitev } from "./treningi-82.ts";
+import { treningiModelIgre } from "./treningi-model-igre.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -4942,6 +4943,9 @@ export const treningi: Trening[] = [
     ],
   },
 ];
+
+// Treningi iz modela igre (T7–T8).
+treningi.push(...treningiModelIgre);
 
 // MASTER PROMPT 8.2 za starejše treninge: učni izidi, deli, položaji, vloge, napake, A/B/C, prehodi.
 for (const t of treningi) {

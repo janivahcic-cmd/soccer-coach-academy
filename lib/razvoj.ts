@@ -371,6 +371,62 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Kapetana povesta ključno sporočilo za tekmo.",
     trendi: ["5c", "glava", "avtonomija"],
   },
+  "2027-02-22": {
+    fokus: { TAC: 3, PHY: 3, TEAM: 2, COG: 2, PSY: 1 },
+    izziv: "Izgubil sem žogo? Prvi korak proti njej v 1 sekundi.",
+    opazuj: ["Odziv po lastni izgubi (takoj napade / obstane).", "Kdo kliče »NAZAJ!« in »3 + 1!«."],
+    glasIgralca: "Branilci sami vodijo klic »3 + 1!«; po seriji ekipa pove, kdaj je bil presing smiseln.",
+    trendi: ["cla", "moc", "5c"],
+  },
+  "2027-02-24": {
+    fokus: { TAC: 3, COG: 3, TECH: 2, TEAM: 1 },
+    izziv: "Prva misel naprej – preden dobiš žogo, poišči linijo, skozi katero lahko igraš.",
+    opazuj: ["Pogum pri podaji skozi linijo (poskus šteje).", "Razgled pred sprejemom pri stoperjih in 6."],
+    glasIgralca: "Stoperja sama izbereta, kdaj privabiti pritisk in kdaj igrati skozi; trener samo vpraša »zakaj?«.",
+    trendi: ["pregled", "cla", "avtonomija"],
+  },
+  "2027-02-25": {
+    fokus: { PHY: 3, COG: 2, TAC: 2, TECH: 1 },
+    izziv: "Po osvojitvi najprej pogled naprej – šele nato podaja.",
+    opazuj: ["Odločitev hiter napad / varovanje žoge.", "Kdo se vključi v 3 teke v prvih 5 s."],
+    glasIgralca: "Po vsakem prehodu igralec, ki je osvojil žogo, pove, zakaj je izbral hiter napad ali varovanje.",
+    trendi: ["moc", "pregled", "zrelost"],
+  },
+  "2027-02-26": {
+    fokus: { TAC: 2, TEAM: 2, COG: 2, PSY: 1 },
+    izziv: "Poznaj svojo vlogo pri vseh treh različicah – brez vprašanja trenerju.",
+    opazuj: ["Kdo pozna vloge brez lista.", "Odločitev za hitro izvajanje."],
+    glasIgralca: "Kapetan izbere različico z znakom; igralci sami predlagajo četrto različico za naslednji teden.",
+    trendi: ["avtonomija", "glava", "5c"],
+  },
+  "2027-03-01": {
+    fokus: { TAC: 3, TEAM: 3, COG: 2, PHY: 1 },
+    izziv: "Govori! Vsaka podaja nasprotnika = en kratek klic.",
+    opazuj: ["Komunikacija v liniji (kdo vodi, kdo molči).", "Prepoznavanje sprožilca skupaj z ekipo."],
+    glasIgralca: "Vodja klicev se menja po seriji; linija sama pove, kje se je razvlekla čez 35 m.",
+    trendi: ["cla", "5c", "vsestranskost"],
+  },
+  "2027-03-03": {
+    fokus: { TAC: 3, COG: 3, PHY: 2, TEAM: 2, PSY: 1 },
+    izziv: "V vsakem trenutku vedi prvo odločitev – SKOZI, ZDAJ, NAZAJ, SKUPAJ, VEN.",
+    opazuj: ["Hitrost prepoznavanja trenutka po izgubi ali osvojitvi.", "Vodje: ali popravljajo s klici brez trenerja."],
+    glasIgralca: "V odmoru 11v11 vodje povedo trenutek z največ napakami in en popravek; trener samo dopolni.",
+    trendi: ["cla", "obremenitev", "avtonomija"],
+  },
+  "2027-03-04": {
+    fokus: { TAC: 2, TECH: 2, PHY: 2, PSY: 2, TEAM: 1 },
+    izziv: "Napadi žogo v najvišji točki – brez strahu pred dvobojem v zraku.",
+    opazuj: ["Pogum pri igri z glavo (pri mlajših/manjših igralcih po zrelosti).", "Prvi tek v protinapad po izbiti žogi."],
+    glasIgralca: "Igralci v coni sami določijo, kdo izstopi ob kratki izvedbi.",
+    trendi: ["zrelost", "preventiva", "glava"],
+  },
+  "2027-03-05": {
+    fokus: { TAC: 2, TEAM: 2, PSY: 2, PHY: 1 },
+    izziv: "Tri sporočila za generalko – povej jih s svojimi besedami.",
+    opazuj: ["Reakcija na klic trenutka (v 1 s).", "Samozavest pred generalko (govorica telesa)."],
+    glasIgralca: "Vodje povedo fokus za generalko; vsak igralec pove svojo vlogo pri kotu.",
+    trendi: ["5c", "glava", "spanje"],
+  },
 };
 
 // --- Analiza tekme → naslednji trening ------------------------------------------
