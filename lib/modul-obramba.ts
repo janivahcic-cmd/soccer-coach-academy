@@ -1,4 +1,4 @@
-// Razvojni modul: Obrambna organizacija – zadnja četverica + zaščita pred obrambo (1-4-3-3).
+// Razvojni modul 3: Gegenpressing in obrambna organizacija – zadnja četverica + zaščita pred obrambo (1-4-3-3).
 // Trenerjeva priredba vaje »Defending exercise: 5v6 + 1 with Counter« za 31 igralcev na 65 × 30 m.
 // Brez imen igralcev. Rdeča ekipa (B) v diagramih brani, kot v izvirni objavi.
 import type { Diagram, Vaja } from "./treningi.ts";
@@ -290,20 +290,23 @@ const vaje: Vaja[] = [
 ];
 
 export const modulObramba: Modul = {
-  id: "obrambna-organizacija",
-  naslov: "Obrambna organizacija – zadnja četverica + zaščita pred obrambo",
-  za: "zadnja linija, 6, bočni branilci",
-  izvirnik: "Defensive organization – back four + midfield protection (izhodišče: »Defending exercise: 5v6 + 1 with Counter«, trenerjeva priredba)",
-  cilj: "Razviti kolektivno branjenje v 1-4-3-3: usklajena zadnja linija, zaščita 6 pred njo, usmerjanje na bok, spremljanje tekov, preprečevanje predložkov in organiziran protinapad po osvojitvi.",
+  id: "gegenpressing-obramba",
+  naslov: "Gegenpressing in obrambna organizacija",
+  za: "cela ekipa · zadnja linija, 6, bočni",
+  kratko: "Takojšnja reakcija po izgubi, kolektivno branjenje in prehod v napad.",
+  izvirnik: "Gegenpressing & Defensive Organization – back four + midfield protection (izhodišče: »Defending exercise: 5v6 + 1 with Counter«, trenerjeva priredba)",
+  cilj: "Takojšnja reakcija po izgubi; ko ponovna osvojitev ne uspe, kolektivno branjenje v 1-4-3-3: usklajena zadnja linija, zaščita 6 pred njo, usmerjanje na bok, spremljanje tekov, preprečevanje predložkov in organiziran protinapad po osvojitvi.",
   bistvo:
     "Branilci ne smejo samo spremljati igralcev, ampak morajo prepoznati, kdo prevzame nasprotnika in kdo zagotavlja zavarovanje. To je razlika med individualnim branjenjem in kakovostnim kolektivnim branjenjem.",
   faze: [
+    { kdaj: "Trenutek izgube", kaj: "Gegenpressing 5 s: prvi pritisne na žogo, drugi zapre podajo naprej, tretji zavaruje, ostali skrajšajo razdalje." },
     { kdaj: "Žoga v sredini", kaj: "Kompaktnost: linija in 6 skupaj, sredina zaprta, nasprotnik usmerjen na bok." },
     { kdaj: "Žoga na boku", kaj: "Bočni zapre predložek, krilo pomaga, vezist zapre notranjost, oddaljena stran v sredino." },
     { kdaj: "Po osvojitvi", kaj: "Prva kakovostna podaja naprej in protinapad – ne nekontrolirano izbijanje." },
   ],
-  principiNaslov: "Pet ključnih poudarkov",
+  principiNaslov: "Šest ključnih poudarkov",
   principi: [
+    { kljuc: "COUNTER-PRESS", naslov: "Gegenpressing", tocke: ["Reakcija takoj po izgubi.", "Vloge 1–2–3, ostali skrajšajo.", "Ne uspe v 5 s → umik in organizacija."] },
     { kljuc: "COMPACTNESS", naslov: "Kompaktnost", tocke: ["Majhne razdalje med branilci.", "Zadnja in vezna linija se premikata skupaj."] },
     { kljuc: "FORCE WIDE", naslov: "Usmerjanje na bok", tocke: ["Zapremo centralni prostor.", "Nasprotnika usmerimo proti bočni liniji."] },
     { kljuc: "TRACK RUNNERS", naslov: "Spremljanje tekov", tocke: ["Diagonalni teki kril.", "Teki napadalca za hrbet linije.", "Kdo prevzame, kdo zavaruje."] },
@@ -350,13 +353,14 @@ export const modulObramba: Modul = {
     { naslov: "Ekipna organizacija", izvirnik: "Team Organization", kode: ["TEAM", "TAC"], opis: "Skupen jezik zadnje linije in usklajeni premiki." },
     { naslov: "Obrambni dvoboj", izvirnik: "1v1 Defending", kode: ["TECH", "PHY"], opis: "Bočna drža, zapiranje predložka, spremljanje teka." },
   ],
-  principiGM: ["O3", "O2", "O4", "O5", "O6", "PN1"],
+  principiGM: ["PO2", "PO3", "O3", "O2", "O4", "O5", "O6", "PN1"],
   kazalniki: [
     "Prejete podaje za našo obrambno linijo (globinske) na polčas.",
     "Predložki nasprotnika brez pritiska bočnega branilca.",
     "Protinapadi po osvojitvi v naši tretjini, ki se končajo s podajo naprej (ne izbijanje).",
   ],
   opombe: [
+    "Gegenpressing in obrambna organizacija sta ena celota: če ponovna osvojitev v 5 s ne uspe, preidemo v umik (PO3) in organizirano obrambo (O3–O6). Gegenpressing je izveden v treningu 9. 12. (reakcija 1–2–3); vaje spodaj razvijajo obrambno organizacijo.",
     "Zadnja linija ne sme samodejno držati višine roba kazenskega prostora. Njeno gibanje je povezano s pritiskom na žogo, položajem napadalcev in možnostjo globinske podaje (O5).",
     "Branilci ne samo spremljajo igralcev, ampak prepoznajo, kdo prevzame nasprotnika in kdo zavaruje – individualno branjenje → kolektivno branjenje.",
   ],
@@ -366,5 +370,6 @@ export const modulObramba: Modul = {
     "Bloki 12 + 12 + 20 min iz predloga so združeni v rotacijo 3 × 14 min (8′–52′, s prehodi); na postaji A so zato 3 serije po 4 min z 1 min odmora namesto 4 × 4 min z 2 min.",
     "V enotah so lahko tudi vezisti in napadalci – razumevanje obrambne linije je del razvoja vseh igralcev.",
   ],
+  povezaniTreningi: [{ id: "2026-12-09", opis: "Gegenpressing – reakcija 1–2–3 po izgubi (75 min)" }],
   vaje,
 };

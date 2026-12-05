@@ -31,21 +31,31 @@ export default function ModuliPage() {
         <p className="mt-2 text-slate-300">
           Modul je zaokrožena tema za razvoj določenih položajev: principi, napake, progresija vaj in opazovanje. Ni vezan na datum – v trening ga vključimo, ko ga potrebujemo.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {moduli.map((m, i) => (
-            <a key={m.id} href={`#${m.id}`} className="rounded-full border border-slate-600 px-3 py-1 text-sm hover:border-blue-400">{i + 1}. {m.naslov}</a>
-          ))}
-        </div>
+        <section className="mt-8 rounded-2xl border border-slate-700 bg-slate-900 p-6">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Dolgoročni razvojni program U-15 · povezani principi istega igralnega modela</h2>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {moduli.map((m, i) => (
+              <a key={m.id} href={`#${m.id}`} className="ploscica block rounded-xl border border-slate-700 bg-slate-950/60 p-4 hover:border-blue-400">
+                <span className="text-xs font-bold tracking-widest text-slate-400">MODUL {i + 1}</span>
+                <span className="mt-1 block text-lg font-bold">{m.naslov}</span>
+                <span className="mt-1 block text-sm text-slate-300">{m.kratko}</span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2).
+          </p>
+        </section>
 
         {moduli.map((m) => (
           <article key={m.id} id={m.id} className="mt-10">
             <section className="junak rounded-2xl border border-slate-700 bg-slate-900 p-8">
-              <span className="cip-oznaka">Modul · {m.za}</span>
+              <span className="cip-oznaka">Modul {moduli.indexOf(m) + 1} · {m.za}</span>
               <h2 className="mt-3 text-3xl font-extrabold">{m.naslov}</h2>
               <p className="mt-1 text-sm text-slate-400">{m.izvirnik}</p>
               <p className="mt-4 text-lg text-slate-100">🎯 {m.cilj}</p>
               <p className="mt-3 max-w-3xl text-slate-300">{m.bistvo}</p>
-              <div className="mt-6 grid gap-3 md:grid-cols-3">
+              <div className={`mt-6 grid gap-3 md:grid-cols-3 ${m.faze.length === 4 ? "lg:grid-cols-4" : ""}`}>
                 {m.faze.map((f, i) => (
                   <div key={f.kdaj} className="ploscica rounded-xl border border-slate-700 bg-slate-950/60 p-4">
                     <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">{i + 1}. {f.kdaj}</p>
@@ -56,7 +66,7 @@ export default function ModuliPage() {
             </section>
 
             <h3 className="mt-10 text-2xl font-bold">{m.principiNaslov}</h3>
-            <div className={`mt-4 grid gap-4 md:grid-cols-2 ${m.principi.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+            <div className={`mt-4 grid gap-4 md:grid-cols-2 ${({ 5: "lg:grid-cols-5", 6: "lg:grid-cols-3" } as Record<number, string>)[m.principi.length] ?? "lg:grid-cols-4"}`}>
               {m.principi.map((p, i) => (
                 <div key={p.kljuc} className="princip rounded-xl border border-slate-700 bg-slate-900 p-5">
                   <p className="text-xs font-bold tracking-widest text-slate-400">{i + 1} · {p.kljuc}</p>
@@ -111,6 +121,16 @@ export default function ModuliPage() {
                     <li key={k}><Link href={`/game-model#${k}`} className="text-blue-300 hover:underline">{k} – {principiPoKodi[k]?.naslov}</Link></li>
                   ))}
                 </ul>
+                {m.povezaniTreningi && (
+                  <>
+                    <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Povezani treningi</h3>
+                    <ul className="mt-2 space-y-1 text-sm">
+                      {m.povezaniTreningi.map((t) => (
+                        <li key={t.id}><Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{t.id}</Link> – {t.opis}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Razvojna področja (IDP)</h3>

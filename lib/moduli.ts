@@ -1,15 +1,19 @@
 // Razvojni moduli: samostojne teme za razvoj posameznih položajev (ne vezane na datum).
+// Trije povezani moduli istega igralnega modela: 1 sprejem med linijami, 2 pozicijska igra in vertikalno, 3 gegenpressing in obramba.
 // Prvi modul: Sprejem med linijami (trenerjev predlog po gradivu »Receiving between the lines«).
 // Vaje so po MASTER PROMPT 8.2; čas je relativen (minute od začetka modula). Brez imen igralcev.
 import type { Diagram, Vaja } from "./treningi.ts";
 import type { KodaPodrocja } from "./razvoj.ts";
 import { modulObramba } from "./modul-obramba.ts";
+import { modulVertikalno } from "./modul-vertikalno.ts";
 
 export type Modul = {
   id: string;
   naslov: string;
   /** Oznaka v glavi modula, npr. »vezisti 6 / 8 / 10«. */
   za: string;
+  /** Ena vrstica za pregled povezanih modulov. */
+  kratko: string;
   izvirnik: string;
   cilj: string;
   bistvo: string;
@@ -30,6 +34,8 @@ export type Modul = {
   kazalniki: string[];
   opombe: string[];
   organizacija: string[];
+  /** Treningi v sistemu, ki vsebino modula že uporabljajo. */
+  povezaniTreningi?: { id: string; opis: string }[];
   vaje: Vaja[];
 };
 
@@ -383,6 +389,7 @@ export const moduli: Modul[] = [
     id: "med-linijami",
     naslov: "Sprejem med linijami",
     za: "vezisti 6 / 8 / 10",
+    kratko: "Sprejem, skeniranje, odprta telesna drža in odločanje.",
     izvirnik: "Receiving between the lines (gradivo Pro Academy Drills, trenerjeva priredba)",
     cilj: "Razviti veziste, ki znajo prostor prepoznati, se pravočasno odkriti, kakovostno sprejeti žogo in z naslednjo odločitvijo napredovati v igri.",
     bistvo:
@@ -444,6 +451,7 @@ export const moduli: Modul[] = [
     ],
     vaje,
   },
+  modulVertikalno,
   modulObramba,
 ];
 
