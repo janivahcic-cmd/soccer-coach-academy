@@ -4,7 +4,7 @@ import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { treningi } from "@/lib/treningi";
 import { prioritete } from "@/lib/prioritete";
-import { DRIVE_MAPA } from "@/lib/dokumenti";
+import { DRIVE_MAPA, PDF_PRIROCNIK_TRIKOTNIKI } from "@/lib/dokumenti";
 import PdfGumb from "../components/PdfGumb";
 import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
@@ -89,6 +89,9 @@ export default function TreningiPage() {
                   </ul>
                 </div>
                 <p className="mt-3 text-amber-200">{programTrikotniki.poudarek}</p>
+                <div className="mt-3">
+                  <PdfGumb href={PDF_PRIROCNIK_TRIKOTNIKI} oznaka="Priročnik PDF (uvod + 4 treningi)" />
+                </div>
               </details>
             )}
             <ul className="mt-4 grid gap-4 md:grid-cols-2">

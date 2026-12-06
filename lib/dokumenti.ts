@@ -8,6 +8,8 @@ const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 export const DRIVE_MAPA = "https://drive.google.com/drive/folders/1ghZMsJ5efmM7fDyQLKSW-0j-k-ujRsU3";
 
 export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
+/** Priročnik programa Third Man & Triangle Play (uvod + 4 treningi), npm run gen:prirocnik-pdf. */
+export const PDF_PRIROCNIK_TRIKOTNIKI = drive("1m8amQrGJCV3SrXaPnFUpvvNekHCoBli4");
 
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {
