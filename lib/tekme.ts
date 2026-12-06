@@ -14,6 +14,8 @@ export type TekmaKoledar = {
   sklop: string;
   /** Končni rezultat (domači:gostje), ko je tekma odigrana. */
   rezultat?: string;
+  /** Kratka analiza po tekmi (trenerjevi podatki) in priporočila. Brez imen igralcev. */
+  analiza?: { goli: string; dobro: string; popraviti: string; priporocila: string[] };
 };
 
 export const EKIPA_U15 = "NK Ljubljana U-15 Jani Vahčič";
@@ -29,6 +31,16 @@ export const koledarTekem: TekmaKoledar[] = [
     tekmovanje: "Zimska liga – Modri (A ekipa)",
     sklop: "December · prioriteta 1",
     rezultat: "6:0",
+    analiza: {
+      goli: "2 po kombinaciji, 2 po odvzemu žoge, 2 iz standardnih situacij.",
+      dobro: "Uravnotežen napad: presing in prvi pogled naprej po osvojitvi delujeta, standardne situacije so prednost; rotacije igralcev.",
+      popraviti: "Le tretjina golov iz igre v posesti (prioriteta 1). Proti močnejšemu nasprotniku moramo igrati bolj disciplinirano in zaprto.",
+      priporocila: [
+        "Sreda 9. 12.: integriran pozicijski trening ostane – več golov iz igre v posesti.",
+        "Petek 11. 12.: standardne situacije ponovimo (različice, ki delujejo); kratka igra s kompaktnim blokom in protinapadom.",
+        "Sobota z NK Opatija: disciplinirano in zaprto – pritiskamo skupaj ali se umaknemo skupaj, po osvojitvi prvi pogled naprej.",
+      ],
+    },
   },
   {
     datum: "2026-12-12",

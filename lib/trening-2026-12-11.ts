@@ -66,7 +66,7 @@ const dKot: Diagram = {
 };
 
 const dIgra: Diagram = {
-  naslov: "Kratka igra 9v9 + 2 vratarja, 3 ekipe (65 × 30 m)",
+  naslov: "Kratka igra 9v9 + 2 vratarja – kompakten blok in protinapad (65 × 30 m)",
   sirina: 65,
   visina: 30,
   goli: [
@@ -98,7 +98,7 @@ const dIgra: Diagram = {
   ],
   legenda: [
     "Prikazan del igralcev; tretja ekipa ob igrišču (aktivni počitek s podajami), menjava po vsaki seriji",
-    "Gol = 1; gol v 8 s po osvojitvi žoge (prvi pogled naprej) = 2",
+    "Brez žoge: 5 s pritisk, nato kompakten srednji blok. Gol = 1; gol v 8 s po osvojitvi v lastni polovici = 2",
   ],
 };
 
@@ -114,12 +114,12 @@ export const trening20261211: Trening = {
   vreme: "Hladno (predvidoma)",
   igralci: "31 igralcev: 28 v polju + 3 vratarji (ekipa za tekmo po izboru trenerja, ostali v vaji 3 igrajo 6v6)",
   prioriteta: 1,
-  tema: "Svežina, hitrost in standardne situacije pred tekmo (MD-1 – brez težke pozicijske vsebine)",
+  tema: "Svežina, kompakten blok in standardne situacije pred tekmo (MD-1 – brez težke pozicijske vsebine)",
   ciljTreninga:
     "Igralci odidejo na tekmo spočiti, ostri in z jasnimi nalogami pri standardnih situacijah; vsebino tedna (sprejem med linijami, tretji igralec) samo spomnimo, ne treniramo znova.",
   ucniIzidi: {
     kaj: "Hitri kratki napori z žogo in jasne naloge pri kotih in prostih strelih v napadu in obrambi.",
-    odlocitev: "Po osvojitvi žoge prvi pogled naprej (PN1); pri standardni situaciji vsak sam zasede svoj položaj brez navodila.",
+    odlocitev: "Brez žoge: pritiskamo skupaj ali se umaknemo skupaj v kompakten blok; po osvojitvi prvi pogled naprej (PN1); pri standardni situaciji vsak sam zasede svoj položaj.",
     prenos: "Tekma z NK Opatija: vsak igralec ekipe za tekmo pozna svojo nalogo pri standardnih situacijah; štejemo prejeme med linijami in akcije prek tretjega igralca (izhodišče iz srede).",
   },
   predpostavke: [
@@ -249,36 +249,37 @@ export const trening20261211: Trening = {
     },
     {
       st: 4,
-      naslov: "Kratka hitra igra 9v9 + 2 vratarja – 3 ekipe",
+      naslov: "Kratka igra 9v9 + 2 vratarja – kompakten blok in protinapad (3 ekipe)",
       del: "glavni",
       zacetniPolozaji: "Celoten prostor 65 × 30 m z dvema velikima goloma; 2 ekipi po 9 v igri v osnovni postavitvi 1-4-3-3 (skrajšani), tretja ekipa (10) ob igrišču s podajami.",
-      vloge: "Ekipa v posesti – hiter prvi pogled naprej po osvojitvi; ekipa brez žoge – kompaktnost, takojšen pritisk na žogo; tretja ekipa – aktivni počitek in navijanje.",
+      vloge: "Ekipa brez žoge – po izgubi 5 s pritisk, nato umik v kompakten srednji blok (linije skupaj, sredina zaprta); ekipa v posesti – po osvojitvi prvi pogled naprej; tretja ekipa – aktivni počitek.",
       napake: [
         { napaka: "Po osvojitvi žoge prva podaja nazaj, čeprav je naprej prosto.", popravek: "»Najprej pogled naprej – nazaj šele, ko je zaprto.«" },
-        { napaka: "Igralci hodijo – igra izgubi hitrost.", popravek: "Krajše serije, ne daljše: »2,5 min na polno, nato počitek.«" },
+        { napaka: "Posamezen igralec pritiska sam, ostali stojijo – blok se raztrga.", popravek: "»Pritiskamo skupaj ali pa se umaknemo skupaj.«" },
+        { napaka: "Razdalja med zadnjo in vezno linijo prevelika.", popravek: "»Linije skupaj – med njimi ne sme biti prostora za sprejem.«" },
       ],
       zacetek: "18:38",
       konec: "18:52",
-      cilj: "Hitrost igre in prehodov v kratkih serijah, brez utrujenosti.",
-      kognitivniCilj: "Po osvojitvi žoge igralec v prvem pogledu preveri, ali je prosto naprej (PN1).",
+      cilj: "Disciplinirana in kompaktna obramba (srednji blok) ter hiter protinapad po osvojitvi – v kratkih serijah, brez utrujenosti.",
+      kognitivniCilj: "Igralec prepozna, kdaj pritisk po izgubi ni uspel, in se takoj vrne v blok; po osvojitvi preveri, ali je prosto naprej (PN1).",
       prostor: "65 × 30 m, 2 velika gola.",
       igralci: "3 ekipe: 9, 9, 10 (+ vratarja; tretji vratar se menja po 2 serijah).",
       oprema: ["2 velika gola", "Majice v 3 barvah", "Žoge za goloma"],
       intervali: "5 serij × 2 min, 45 s odmora (vsaka ekipa igra 3–4 serije).",
       rotacije: "Ekipa, ki je igrala 2 seriji zapored, gre ven.",
       potek: ["Vsaka žoga v igro pri vratarju.", "Trener ne ustavlja; korekcija le med serijami."],
-      pravila: ["Gol = 1.", "Gol v 8 s po osvojitvi žoge = 2.", "Brez omejitve dotikov."],
-      poudarki: ["Prvi pogled naprej po osvojitvi.", "Po izgubi takojšen pritisk na žogo (5 s)."],
-      principi: ["PN1", "PO2", "N4"],
-      progresija: ["Gol po prejemu med linijami = 2."],
+      pravila: ["Gol = 1.", "Gol v 8 s po osvojitvi žoge v lastni polovici (iz bloka) = 2.", "Ekipa brez žoge: po 5 s neuspešnega pritiska vsi za črto žoge.", "Brez omejitve dotikov."],
+      poudarki: ["Disciplina: pritiskamo skupaj ali se umaknemo skupaj.", "Kompaktnost: linije skupaj, sredina zaprta, usmerjanje na bok.", "Po osvojitvi prvi pogled naprej."],
+      principi: ["O3", "O2", "PO3", "PN1"],
+      progresija: ["Ekipa v posesti dobi točko za prejem med linijami – blok mora biti še bolj zaprt."],
       regresija: ["Serije po 1,5 min."],
       abc: {
         A: "Ekipa A brez omejitev, vodja pritiska po izgubi.",
         B: "Osnovna pravila.",
         C: "Mešano v ekipe; poudarek na pogledu naprej.",
       },
-      merila: ["Vsaj 1 gol v 8 s po osvojitvi na ekipo.", "Tempo ostaja visok do zadnje serije."],
-      povezavaSTekmo: "Hitrost prehodov in prvi pogled naprej – kar želimo videti v soboto.",
+      merila: ["Nasprotnik ne prejme žoge med linijami v sredini več kot 2× na serijo.", "Vsaj 1 protinapad z zaključkom po osvojitvi v bloku na ekipo."],
+      povezavaSTekmo: "Proti močnejšemu nasprotniku (NK Opatija): disciplinirano in zaprto, nato hiter protinapad – trenerjev načrt za soboto.",
       diagram: dIgra,
     },
     {
@@ -299,7 +300,7 @@ export const trening20261211: Trening = {
       rotacije: "Brez rotacij.",
       potek: [
         "3 min lahek tek in hoja.",
-        "3 min: sporočilo tedna – »Pred sprejemom imej dve možnosti; ko je naprej zaprto, prek tretjega; po izgubi takoj pritisk.«",
+        "3 min: sporočilo tedna – »Brez žoge disciplinirano in zaprto – pritiskamo skupaj ali se umaknemo skupaj; po osvojitvi prvi pogled naprej; standardne situacije so naša prednost.«",
         "2 min: zbor, odhod, oprema, prehrana pred tekmo (obrok 3 h pred tekmo), spanje ≥ 9 h.",
       ],
       pravila: ["Igralci takoj oblečejo dodatne sloje."],

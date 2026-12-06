@@ -79,7 +79,21 @@ export default function TreningiPage() {
                         <h3 className="mt-3 text-lg font-bold">
                           {tekma.domaci} {tekma.rezultat ? <span className="text-amber-300">{tekma.rezultat}</span> : "–"} {tekma.gostje}
                         </h3>
-                        <p className="mt-1 flex-1 text-sm text-slate-300">{tekma.dan} · {tekma.tekmovanje}</p>
+                        <p className="mt-1 text-sm text-slate-300">{tekma.dan} · {tekma.tekmovanje}</p>
+                        {tekma.analiza ? (
+                          <div className="mt-2 flex-1 space-y-1 text-xs text-slate-300">
+                            <p><span className="font-bold text-amber-300">Goli: </span>{tekma.analiza.goli}</p>
+                            <p><span className="font-bold text-green-300">Dobro: </span>{tekma.analiza.dobro}</p>
+                            <p><span className="font-bold text-red-300">Popraviti: </span>{tekma.analiza.popraviti}</p>
+                            <ul className="list-disc pl-4 text-slate-400">
+                              {tekma.analiza.priporocila.map((x) => (
+                                <li key={x}>{x}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : (
+                          <span className="flex-1" />
+                        )}
                         <span className="mt-4 self-start rounded-xl border border-amber-700/70 px-3 py-1.5 text-sm font-semibold">Vnos kazalnikov in ocen →</span>
                       </Link>
                     </li>
