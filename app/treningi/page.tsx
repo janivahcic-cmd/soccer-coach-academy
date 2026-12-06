@@ -9,6 +9,7 @@ import PdfGumb from "../components/PdfGumb";
 import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
 const skriptaIskanje = String.raw`
 (function () {
@@ -63,6 +64,33 @@ export default function TreningiPage() {
               {sklop}
               <span className="h-px flex-1 bg-slate-800" />
             </h2>
+            {sklop === SKLOP_PROGRAM && (
+              <details className="mt-4 rounded-2xl border border-cyan-800/60 bg-cyan-950/20 p-5 text-sm text-slate-300">
+                <summary className="cursor-pointer font-bold text-cyan-300">Cilj programa, zaporedje in principi (predloge brez datuma – termin po Urniku)</summary>
+                <p className="mt-3">{programTrikotniki.cilj}</p>
+                <p className="mt-2 text-slate-400">{programTrikotniki.zahteva}</p>
+                <ol className="mt-3 flex flex-wrap gap-2">
+                  {programTrikotniki.zaporedje.map((z, i) => (
+                    <li key={z} className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1">
+                      <span className="font-bold text-cyan-300">{i + 1}.</span> {z}
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  <ul className="space-y-1">
+                    {programTrikotniki.principi.map(([n, o]) => (
+                      <li key={n}><span className="font-semibold text-slate-100">{n}:</span> {o}</li>
+                    ))}
+                  </ul>
+                  <ul className="space-y-1">
+                    {programTrikotniki.pozicije.map(([n, o]) => (
+                      <li key={n}><span className="font-semibold text-slate-100">{n}:</span> {o}</li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="mt-3 text-amber-200">{programTrikotniki.poudarek}</p>
+              </details>
+            )}
             <ul className="mt-4 grid gap-4 md:grid-cols-2">
               {[
                 ...treningi.filter((t) => (t.sklop ?? "Ostalo") === sklop).map((t) => ({ kljuc: t.id, t, tekma: undefined })),

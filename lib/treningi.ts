@@ -7,6 +7,7 @@ import { treningiModelIgre } from "./treningi-model-igre.ts";
 import { trening20261208 } from "./trening-2026-12-08.ts";
 import { trening20261211 } from "./trening-2026-12-11.ts";
 import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
+import { treningiProgram } from "./program-trikotniki.ts";
 import { trening20261209 } from "./trening-2026-12-09.ts";
 
 export type Tocka = { x: number; y: number };
@@ -4146,6 +4147,7 @@ export const treningi: Trening[] = [
   },
   // Predloge treningov brez datuma – termin določimo po tedenskem urniku.
   treningTretjiIgralec,
+  ...treningiProgram,
 ];
 
 // Treningi iz modela igre (T7–T8).

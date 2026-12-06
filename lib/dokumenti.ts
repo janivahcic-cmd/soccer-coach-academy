@@ -47,4 +47,8 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2027-03-04": drive("1zymHsnr2Seol13aAsqQ5ndDary-X4X1T"),
   "2027-03-05": drive("12UZ6dPq_lWvryQ1PEPe4G3Sl0RYRR-Cc"),
   "predloga-tretji-igralec": drive("17WzWTS2IvXiW5e4SWYx1-IMmkkBxgrpF"),
+  "program-trikotniki-1": drive("1y_0J_yKzq2CsPI_RZCATZN0WCP9bhpuN"),
+  "program-trikotniki-2": drive("1LduXz6MrqxB1iyiqjgzxJGCyCbqdXy4O"),
+  "program-trikotniki-3": drive("1OMSsNZRAMSBb1EFl8GVnEb2skoEcwrMU"),
+  "program-trikotniki-4": drive("1dshou___zxFSmF1hoAM2XLT-uBqD_RTf"),
 };
