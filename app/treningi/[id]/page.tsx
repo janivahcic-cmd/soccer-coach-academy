@@ -234,7 +234,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           {t.ocenjevanje && (
             <div data-ocena-pr="" className="mt-5 rounded-lg border border-slate-700 bg-slate-950/50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Ocena izvedbe principov (1 = nezadostno, 2 = v razvoju, 3 = dobro)</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Ocena izvedbe principov ({t.ocenaDo === 5 ? "1 = nezadostno, 3 = delno uspešno, 5 = dosledno in kakovostno" : "1 = nezadostno, 2 = v razvoju, 3 = dobro"})</h3>
                 <span className="flex items-center gap-3 text-sm">
                   Ocenjeni kriteriji <span data-ocena-stevec="" className="cip-datum text-sm">0/{t.ocenjevanje.length}</span>
                   <button type="button" data-ocena-ponastavi="" className="rounded-lg border border-slate-600 px-3 py-1 text-xs hover:border-blue-400 print:hidden">Ponastavi ocenjevanje</button>
@@ -245,7 +245,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
                   <li key={k} className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2">
                     <span>{i + 1}. {k}</span>
                     <span className="flex gap-1">
-                      {[1, 2, 3].map((o) => (
+                      {(t.ocenaDo === 5 ? [1, 2, 3, 4, 5] : [1, 2, 3]).map((o) => (
                         <label key={o} className="cursor-pointer">
                           <input type="radio" name={`oc-${t.id}-${i}`} value={o} className="peer sr-only" />
                           <span className="inline-block w-9 rounded-md border border-slate-600 py-1 text-center peer-checked:border-cyan-400 peer-checked:bg-cyan-900 peer-checked:text-white">{o}</span>

@@ -8,6 +8,7 @@ import { trening20261208 } from "./trening-2026-12-08.ts";
 import { trening20261211 } from "./trening-2026-12-11.ts";
 import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
+import { treningCentralOverload } from "./trening-central-overload.ts";
 import { trening20261209 } from "./trening-2026-12-09.ts";
 
 export type Tocka = { x: number; y: number };
@@ -117,6 +118,8 @@ export type Trening = {
   problem?: string;
   /** Ocena izvedbe principov po treningu (1 = nezadostno, 2 = v razvoju, 3 = dobro). */
   ocenjevanje?: string[];
+  /** Lestvica ocenjevanja: 3 (privzeto, 1–3) ali 5 (1 nezadostno, 3 delno uspešno, 5 dosledno in kakovostno). */
+  ocenaDo?: 3 | 5;
 };
 
 /** Kontrola časa (8.2, pogl. 8 in 26): vaje si sledijo brez lukenj in se seštejejo v trajanje treninga. */
@@ -4148,6 +4151,7 @@ export const treningi: Trening[] = [
   // Predloge treningov brez datuma – termin določimo po tedenskem urniku.
   treningTretjiIgralec,
   ...treningiProgram,
+  treningCentralOverload,
 ];
 
 // Treningi iz modela igre (T7–T8).

@@ -45,7 +45,7 @@ const PREDPOSTAVKE = [
 
 // --- Diagrami -------------------------------------------------------------------
 
-const dTrikotnik: Diagram = {
+export const dTrikotnik: Diagram = {
   naslov: "Trikotnik: podaja – povratna – globina (razdalje 8–12 m)",
   sirina: 14,
   visina: 12,
@@ -156,7 +156,7 @@ const dZakljucekB: Diagram = {
   ],
 };
 
-const dCone: Diagram = {
+export const dCone: Diagram = {
   naslov: "8v8 + 5 skozi tretjine (50 × 30 m) + postaja 10 igralcev (15 × 30 m)",
   sirina: 65,
   visina: 30,

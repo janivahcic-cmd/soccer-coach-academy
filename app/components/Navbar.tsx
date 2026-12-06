@@ -21,6 +21,7 @@ const skupine = [
       { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
       { href: "/priprave", naslov: "Priprave", ikona: "▤" },
       { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
+      { href: "/central-overload", naslov: "Central Overload", ikona: "◉" },
       { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
       { href: "/game-model", naslov: "Game Model", ikona: "◎" },
     ],

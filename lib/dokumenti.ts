@@ -10,6 +10,8 @@ export const DRIVE_MAPA = "https://drive.google.com/drive/folders/1ghZMsJ5efmM7f
 export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 /** Priročnik programa Third Man & Triangle Play (uvod + 4 treningi), npm run gen:prirocnik-pdf. */
 export const PDF_PRIROCNIK_TRIKOTNIKI = drive("1m8amQrGJCV3SrXaPnFUpvvNekHCoBli4");
+/** Priročnik Central Overload & Third Man Development U-15 (npm run gen:prirocnik-co-pdf); povezava po nalaganju na Drive. */
+export const PDF_PRIROCNIK_CO = drive("1iYsNReuTYb-r9BdcfD79phh6uGWmNMG6");
 
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {
@@ -53,4 +55,5 @@ export const PDF_TRENINGI: Record<string, string> = {
   "program-trikotniki-2": drive("1LduXz6MrqxB1iyiqjgzxJGCyCbqdXy4O"),
   "program-trikotniki-3": drive("1OMSsNZRAMSBb1EFl8GVnEb2skoEcwrMU"),
   "program-trikotniki-4": drive("1dshou___zxFSmF1hoAM2XLT-uBqD_RTf"),
+  "predloga-central-overload": drive("1ArUImRWtvc1e1C6SjFll2kmmqWLj5dK9"),
 };
