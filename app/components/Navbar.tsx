@@ -1,30 +1,28 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { IME_STRANI, VERZIJA } from "@/lib/sistem";
 
 const skupine = [
   {
-    naslov: "Pregled",
+    naslov: "Ta teden",
+    glavna: true,
     povezave: [
       { href: "/", naslov: "Domov", ikona: "◆" },
       { href: "/urnik", naslov: "Urnik", ikona: "▥" },
-      { href: "/sistem", naslov: `Sistem ${VERZIJA}`, ikona: "⌘" },
-    ],
-  },
-  {
-    naslov: "Igra",
-    povezave: [
-      { href: "/game-model", naslov: "Game Model", ikona: "◎" },
-      { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
-    ],
-  },
-  {
-    naslov: "Treningi",
-    povezave: [
       { href: "/treningi", naslov: "Treningi", ikona: "▦" },
+      { href: "/tekme", naslov: "Tekme", ikona: "⚑" },
+    ],
+  },
+  {
+    naslov: "Načrtovanje",
+    povezave: [
       { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
       { href: "/priprave", naslov: "Priprave", ikona: "▤" },
+      { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
+      { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
+      { href: "/game-model", naslov: "Game Model", ikona: "◎" },
     ],
   },
   {
@@ -33,31 +31,28 @@ const skupine = [
       { href: "/ekipe", naslov: "Ekipe A / B / C", ikona: "♟" },
       { href: "/obremenitev", naslov: "Obremenitev", ikona: "⌁" },
       { href: "/razvoj", naslov: "Razvoj igralcev", ikona: "↗" },
-      { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
     ],
   },
   {
-    naslov: "Tekma",
+    naslov: "Več",
     povezave: [
-      { href: "/tekme", naslov: "Tekme", ikona: "⚑" },
       { href: "/analiza-tekme", naslov: "Analiza tekme", ikona: "◷" },
+      { href: "/sistem", naslov: `Sistem ${VERZIJA}`, ikona: "⌘" },
+      { href: "/uefa-pro", naslov: "UEFA Pro", ikona: "★" },
     ],
-  },
-  {
-    naslov: "Izobraževanje",
-    povezave: [{ href: "/uefa-pro", naslov: "UEFA Pro", ikona: "★" }],
   },
 ];
 
 /** Stranski meni (na telefonu vrstica na vrhu). V artifaktu aktivno povezavo nastavi skripta ob menjavi strani. */
 export default function Navbar() {
   const pot = usePathname() ?? "/";
+  const [odprto, setOdprto] = useState(false);
   const aktivna = (href: string) => (href === "/" ? pot === "/" : pot === href || (href === "/treningi" && pot.startsWith("/treningi/")));
   const naslovStrani = pot.startsWith("/treningi/")
     ? "Trening"
-    : (skupine.flatMap((s) => s.povezave).find((p) => p.href === pot)?.naslov ?? "Pregled").replace(/^Domov$/, "Pregled ekipe");
+    : (skupine.flatMap((s) => s.povezave).find((p) => p.href === pot)?.naslov ?? "Pregled").replace(/^Domov$/, "Ta teden");
   return (
-    <nav className="stranska print:hidden" aria-label="Glavni meni">
+    <nav className={`stranska print:hidden${odprto ? " odprto" : ""}`} aria-label="Glavni meni">
       <Link href="/" className="znamka">
         <span className="znak">SCA</span>
         <span>
@@ -67,7 +62,7 @@ export default function Navbar() {
       </Link>
       <div className="skupine">
         {skupine.map((s) => (
-          <div key={s.naslov} className="skupina">
+          <div key={s.naslov} className={s.glavna ? "skupina" : "skupina dodatna"}>
             <p className="oznaka">{s.naslov}</p>
             {s.povezave.map((p) => (
               <Link key={p.href} href={p.href} aria-current={aktivna(p.href) ? "page" : undefined}>
@@ -77,6 +72,9 @@ export default function Navbar() {
             ))}
           </div>
         ))}
+        <button type="button" className="vec" data-vec="" aria-expanded={odprto} onClick={() => setOdprto(!odprto)}>
+          {odprto ? "Manj ▴" : "Več ▾"}
+        </button>
       </div>
       <div className="zgornja">
         <div>
@@ -88,10 +86,6 @@ export default function Navbar() {
           <Link href="/ekipe#kopija" className="gumb">↓ Varnostna kopija</Link>
           <Link href="/nov-trening" className="gumb glavni">＋ Nov trening</Link>
         </div>
-      </div>
-      <div className="cikel">
-        <strong>MASTER PROMPT {VERZIJA}</strong>
-        <span>OBSERVE → DIAGNOSE → PRIORITIZE → DESIGN → COACH → EVALUATE → ADAPT</span>
       </div>
     </nav>
   );

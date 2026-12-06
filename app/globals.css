@@ -133,6 +133,26 @@ main textarea:focus {
 .stranska .cikel {
   display: none;
 }
+/* Telefon: vidna samo »Ta teden«, ostalo pod »Več«. */
+.skupina.dodatna {
+  display: none;
+}
+.skupine {
+  flex-wrap: wrap;
+}
+.stranska.odprto .skupina.dodatna {
+  display: contents;
+}
+.vec {
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5ce1d2;
+  border: 1px solid #1f3654;
+  background: transparent;
+}
 .skupina a {
   display: flex;
   align-items: center;
@@ -189,9 +209,13 @@ main textarea:focus {
     margin: 0;
     overflow: visible;
   }
-  .skupina {
+  .skupina,
+  .skupina.dodatna {
     display: block;
     margin-bottom: 10px;
+  }
+  .vec {
+    display: none;
   }
   .skupina .oznaka {
     display: block;

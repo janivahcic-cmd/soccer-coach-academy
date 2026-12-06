@@ -12,6 +12,8 @@ import { EKIPE_TEKME, LESTVICA_OCEN, POLOZAJI, kriterijiOcene } from "@/lib/ekip
 import { skriptaShramba } from "@/app/components/shramba";
 import { OMEJITVE_MINUT } from "@/lib/obremenitev";
 import { skriptaTekme } from "./skripta";
+import { koledarTekem } from "@/lib/tekme";
+import TekmaKartica from "../components/TekmaKartica";
 
 export const metadata: Metadata = {
   title: `Tekme – ${IME_STRANI}`,
@@ -82,9 +84,18 @@ export default function TekmePage() {
       <main className="mx-auto max-w-6xl px-6 py-12">
         <p className="text-sm text-slate-400">Razvojni cikel: EVALUATE → ADAPT</p>
         <h1 className="mt-2 text-4xl font-bold">Tekme</h1>
-        <p className="mt-2 text-lg text-slate-300">
-          Ena tekma = en vnos: kazalniki razvojnih prioritet za ekipo in ocene igralcev. Prva tekma zimske lige (16./17. 1.)
-          je izhodišče, nato primerjava vsakih 14 dni.
+        <section className="mt-6">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Tekme v koledarju · rezultat in analiza</h2>
+          <div className="mt-3 grid gap-4 md:grid-cols-2">
+            {[...koledarTekem].reverse().map((k) => (
+              <TekmaKartica key={k.datum + k.ekipa} tekma={k} />
+            ))}
+          </div>
+        </section>
+
+        <h2 className="mt-10 text-2xl font-bold">Vnos tekme</h2>
+        <p className="mt-1 text-slate-300">
+          Ena tekma = en vnos: kazalniki prioritet za ekipo ter minute in ocene igralcev. Shrani se v tem brskalniku.
         </p>
         <p data-shramba-stanje="" className="mt-2 text-sm text-slate-400 print:hidden" />
 
