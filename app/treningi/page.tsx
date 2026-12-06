@@ -74,9 +74,11 @@ export default function TreningiPage() {
                       <Link href="/tekme" className="flex h-full flex-col rounded-2xl border border-amber-500/60 bg-amber-950/25 p-5 hover:border-amber-400">
                         <div className="flex items-center justify-between gap-2">
                           <span className="cip-datum">{tekma.datum}</span>
-                          <span className="cip-oznaka border-amber-600 text-amber-300">TEKMA · {tekma.ura}</span>
+                          <span className="cip-oznaka border-amber-600 text-amber-300">{tekma.rezultat ? "ODIGRANO" : `TEKMA · ${tekma.ura}`}</span>
                         </div>
-                        <h3 className="mt-3 text-lg font-bold">{tekma.domaci} – {tekma.gostje}</h3>
+                        <h3 className="mt-3 text-lg font-bold">
+                          {tekma.domaci} {tekma.rezultat ? <span className="text-amber-300">{tekma.rezultat}</span> : "–"} {tekma.gostje}
+                        </h3>
                         <p className="mt-1 flex-1 text-sm text-slate-300">{tekma.dan} · {tekma.tekmovanje}</p>
                         <span className="mt-4 self-start rounded-xl border border-amber-700/70 px-3 py-1.5 text-sm font-semibold">Vnos kazalnikov in ocen →</span>
                       </Link>

@@ -12,11 +12,24 @@ export type TekmaKoledar = {
   tekmovanje: string;
   /** Sklop na strani Treningi. */
   sklop: string;
+  /** Končni rezultat (domači:gostje), ko je tekma odigrana. */
+  rezultat?: string;
 };
 
 export const EKIPA_U15 = "NK Ljubljana U-15 Jani Vahčič";
 
 export const koledarTekem: TekmaKoledar[] = [
+  {
+    datum: "2026-12-06",
+    dan: "Nedelja, 6. 12. 2026",
+    ura: "—",
+    domaci: EKIPA_U15,
+    gostje: "NK Ihan",
+    ekipa: "U15",
+    tekmovanje: "Zimska liga",
+    sklop: "December · prioriteta 1",
+    rezultat: "6:0",
+  },
   {
     datum: "2026-12-12",
     dan: "Sobota, 12. 12. 2026",
