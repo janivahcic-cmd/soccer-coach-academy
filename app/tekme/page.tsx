@@ -169,7 +169,7 @@ export default function TekmePage() {
             <p className="mt-1 text-sm text-slate-400 print:hidden">Štej sproti ob igrišču ali z videoposnetka. Vsak klik se shrani.</p>
             {prioritete.map((p) => (
               <div key={p.rang} className="mt-6">
-                <h3 className="text-lg font-semibold text-blue-300">Prioriteta {p.rang}: {p.naslov}</h3>
+                <h3 className="text-lg font-semibold text-blue-300">{p.oznaka ?? `Prioriteta ${p.rang}`}: {p.naslov}</h3>
                 <div className="mt-3 space-y-3">
                   {kazalniki
                     .filter((k) => k.prioriteta === p.rang)

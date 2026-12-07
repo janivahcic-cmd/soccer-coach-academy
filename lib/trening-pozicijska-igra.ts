@@ -42,7 +42,7 @@ export const dGradnja: Diagram = {
   ],
 };
 
-const d8v6: Diagram = {
+export const d8v6: Diagram = {
   naslov: "Vaja 3: 8v6 + vratar – struktura 3-5 v petih koridorjih (eno od 2 polj, 32 × 30 m)",
   sirina: 32,
   visina: 30,
@@ -122,7 +122,7 @@ const dCone: Diagram = {
   ],
 };
 
-const dIgra: Diagram = {
+export const dIgraBlok: Diagram = {
   naslov: "Vaja 5: igra 8v8 + vratar proti nizkemu bloku 4-4 (48 × 30 m) + postaja ob strani",
   sirina: 65,
   visina: 30,
@@ -318,7 +318,7 @@ const vaje: Vaja[] = [
     abc: { A: "Največ 3 dotiki ves čas.", B: "Osnovna pravila.", C: "Rdeči 4-3." },
     merila: ["Goli iz polprostora ali po podaji iz polprostora ≥ 1 na ekipo v 2 serijah.", "Prejeti goli iz protinapada ≤ 1 na 2 seriji."],
     povezavaSTekmo: "Tekma proti nizkemu bloku: polprostori, potrpežljivost in zaščita za žogo.",
-    diagram: dIgra,
+    diagram: dIgraBlok,
   },
   {
     st: 6,

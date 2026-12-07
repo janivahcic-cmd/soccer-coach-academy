@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "../components/Navbar";
 import {
   nacrtovanjeBlokov,
+  razvojniPoudarek,
   CILJ_EKIPE,
   EKIPA,
   VERZIJA,
@@ -199,6 +200,24 @@ export default function SistemPage() {
             {" "}· povezan modul:{" "}
             <Link href="/moduli#lazna-9" className="text-blue-400 hover:underline">Lažna 9</Link>.
           </p>
+        </section>
+
+        <section id="razvojni-poudarek" className="mt-12 rounded-2xl border border-amber-700/60 bg-slate-900 p-6">
+          <h2 className="text-2xl font-semibold">Priloga D – Glavni razvojni poudarek</h2>
+          <p className="mt-2 text-slate-300">Določil trener 7. 12. 2026: vsak teden torek – zadnja linija, sreda – vezna trojka; prioritete 1–3 se vgrajujejo vanju.</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {razvojniPoudarek.map((r) => (
+              <div key={r.modul} className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+                <h3 className="font-semibold text-amber-300">{r.naslov}</h3>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                  {r.tocke.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <Link href={`/moduli#${r.modul}`} className="mt-2 inline-block text-sm text-blue-400 hover:underline">Razvojni modul →</Link>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="nacrtovanje-blokov" className="mt-12 rounded-2xl border border-emerald-800/60 bg-slate-900 p-6">

@@ -150,6 +150,30 @@ export const nacrtovanjeBlokov = {
   predloga: "predloga-visok-pritisk",
 };
 
+/** Priloga D – glavni razvojni poudarek (trener, 7. 12. 2026). */
+export const razvojniPoudarek = [
+  {
+    naslov: "Zadnja linija",
+    modul: "zadnja-linija",
+    tocke: [
+      "Pokrivanje in odvzem ob pravem času; drsni start le od strani, v žogo.",
+      "Izbijanje pred napadalcem z nogo in glavo – visoko, široko, daleč.",
+      "Faza branjenja: ena linija, klici, pritisk–kritje–ravnotežje.",
+      "Faza napadanja: rest defence 3 + 1, pokrit napadalec.",
+    ],
+  },
+  {
+    naslov: "Vezna trojka 6-8-8",
+    modul: "vezna-trojka",
+    tocke: [
+      "Vedno trikotnik na treh višinah – nikoli dva v isti liniji.",
+      "Napad: širina (krila, bočna), globina (9), 8 v polprostorih, 6 varuje.",
+      "Obramba: bližji pritisne, 6 pokrije, drugi 8 zoži; ≤ 10 m do linije.",
+      "Po izgubi trojka v 3 s zapre sredino.",
+    ],
+  },
+];
+
 /** Razvojni program U-15 – šest področij (8.3, pogl. 5) in oznake ocenjevanja (pogl. 14). */
 export const razvojnaPodrocja = [
   { koda: "TECH", naslov: "Tehnika", opis: "Podaja, sprejem, vodenje, zaključek, igra 1 : 1." },

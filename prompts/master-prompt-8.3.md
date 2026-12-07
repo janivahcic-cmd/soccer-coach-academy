@@ -341,3 +341,24 @@ ali kratka ponovitev z majhnim obsegom v petek. Petek (MD-1, 60 min) je priprava
 - Reaktivni del: kar pokaže ANALIZA TEKME (najšibkejši blok), dobi prostor v torkovem treningu naslednjega tedna.
 - Ob vsakem novem treningu preveri matriko: če ima blok 0 vaj več kot 4 tedne, ga uvrsti v naslednji mikrocikel.
 - Prvi protiblok k A1: `predloga-visok-pritisk` (D3, torek 70 min).
+
+## PRILOGA D – GLAVNI RAZVOJNI POUDAREK: ZADNJA LINIJA IN VEZNA TROJKA
+
+Določil trener 7. 12. 2026. Velja za vse nove treninge, dokler trener ne odloči drugače; prioritete 1–3 se vgrajujejo vanju.
+
+**D.1 Zadnja linija (Poudarek 1, modul 6 `zadnja-linija`).**
+- Individualno: pokrivanje (pristop, bočna drža, usmerjanje k robu), odvzemanje žoge ob pravem času, izbijanje žoge pred napadalcem z nogo in glavo (visoko, široko, daleč – nikoli v sredino), drsni start (le od strani, z eno nogo, v žogo, kot zadnja rešitev).
+- Faza branjenja: ena linija, klici GOR / STOJ / NAZAJ / SKUPAJ (kliče centralni), zaprta žoga → gor, odprta → nazaj, pritisk–kritje–ravnotežje, razdalje 8–10 m (O3–O6).
+- Faza napadanja: postavitev obrambne linije za žogo – rest defence 3 + 1, napadalec pokrit na 5 m na strani gola, višina linije ≤ 35 m od veznih (PO1, O3).
+- Varnost U-15: igra z glavo največ ~16 udarcev na igralca na trening in ne vsak dan; drsni start postopno (hoja → tek → 1v1), z majhnim obsegom na umetni travi.
+
+**D.2 Vezna trojka 6-8-8 (Poudarek 2, modul 7 `vezna-trojka`).**
+- Pozicioniranje: vedno trikotnik na treh višinah (6 nizko, 8 vsak v svojem polprostoru, različni višini); nikoli dva vezista v isti liniji.
+- Faza napadanja: širino dajejo krila in bočna, globino 9; trojka igra skozi linijo, ko je odprta; 6 ostane za žogo.
+- Faza branjenja: bližji pritisne, 6 pokrije in zapre sredino, drugi 8 zoži (pritisk–kritje–ravnotežje); razdalja do zadnje linije ≤ 10 m.
+- Prehod: po izgubi trojka v 3 s zapre sredino (PO2).
+
+**D.3 Načrtovanje.**
+- Vsak teden vsebuje oba poudarka: torek (MD-4) – zadnja linija (dueli, izbijanje, intenzivno), sreda (MD-3) – vezna trojka (pozicioniranje, taktično).
+- Vsaka glavna vaja ima pri vlogah posebej navedeno nalogo zadnje linije in vezne trojke (tudi ko je tema drugje).
+- Na tekmi merimo kazalnike Poudarka 1 in 2 (obrazec Tekme): odvzemi 1v1, branilec pred napadalcem, podaje za linijo, protinapadi, akcije z vsemi tremi vezisti, dva vezista v isti liniji, podaje med linijami.

@@ -78,12 +78,12 @@ export default function PrioritetePage() {
           </div>
         </section>
 
-        {prioritete.map((p) => {
+        {[...prioritete].sort((a, b) => Number(!a.oznaka) - Number(!b.oznaka)).map((p) => {
           const t = treningi.filter((x) => x.prioriteta === p.rang);
           return (
             <section key={p.rang} className="mt-10 rounded-2xl border border-slate-700 bg-slate-900 p-6">
               <h2 className="text-2xl font-bold">
-                <span className="mr-2 text-blue-400">{p.rang}.</span>
+                <span className="mr-2 text-blue-400">{p.oznaka ? `${p.oznaka} ·` : `${p.rang}.`}</span>
                 {p.naslov}
               </h2>
               <p className="mt-1 text-slate-300">🎯 {p.cilj}</p>
@@ -118,6 +118,11 @@ export default function PrioritetePage() {
                 </div>
               </div>
               {p.opomba && <p className="mt-4 text-sm text-slate-400">ℹ️ {p.opomba}</p>}
+              {p.modul && (
+                <Link href={`/moduli#${p.modul}`} className="mt-3 inline-block rounded-lg border border-blue-700 px-3 py-1 text-sm text-blue-300 hover:border-blue-400">
+                  Razvojni modul s celotnim treningom →
+                </Link>
+              )}
               {t.length > 0 && (
                 <div className="mt-4">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Treningi s to prioriteto ({t.length})</h3>

@@ -45,7 +45,7 @@ export default function ModuliPage() {
             ))}
           </div>
           <p className="mt-4 text-sm text-slate-400">
-            Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2). Ko je sredina zaprta, ekipa z menjavo strani premakne nasprotnika in odpre prostor (4); proti nizkemu bloku lažna 9 potegne centralnega branilca iz linije ali izstopi v polprostor, soigralci pa napadejo sproščeni prostor (5).
+            Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2). Ko je sredina zaprta, ekipa z menjavo strani premakne nasprotnika in odpre prostor (4); proti nizkemu bloku lažna 9 potegne centralnega branilca iz linije ali izstopi v polprostor, soigralci pa napadejo sproščeni prostor (5). Glavni razvojni poudarek sta zadnja linija (6) – pokrivanje, odvzem, izbijanje, linija v obrambi in v napadu – in vezna trojka (7) – trikotniki, širina, globina, zapiranje sredine.
           </p>
         </section>
 
