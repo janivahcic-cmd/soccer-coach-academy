@@ -1,0 +1,44 @@
+import { MODES, runMode, type Mode, type StepEvent } from "@/lib/ai/dual";
+import { errorMessage } from "@/lib/ai/providers";
+
+const MAX_PROMPT_CHARS = 4000;
+
+/**
+ * Vrne tok NDJSON (ena JSON vrstica na dogodek), da brskalnik sproti prikaže
+ * osnutek, pregled in končno različico.
+ */
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  const mode = body?.mode as Mode | undefined;
+  const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
+
+  if (!mode || !MODES.includes(mode)) {
+    return Response.json({ error: "Neznan način dela." }, { status: 400 });
+  }
+  if (!prompt) {
+    return Response.json({ error: "Vprašanje je prazno." }, { status: 400 });
+  }
+  if (prompt.length > MAX_PROMPT_CHARS) {
+    return Response.json(
+      { error: `Vprašanje je predolgo (največ ${MAX_PROMPT_CHARS} znakov).` },
+      { status: 400 },
+    );
+  }
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      const emit = (event: StepEvent) =>
+        controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+      await runMode(mode, prompt, emit, (e) => errorMessage(e, `ai-trener/${mode}`));
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-cache",
+    },
+  });
+}

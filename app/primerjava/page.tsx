@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 
-type Provider = "claude" | "gemini" | "openrouter";
+type Provider = "openai" | "claude" | "gemini" | "openrouter";
 
 type Answer =
   | { status: "idle" }
@@ -12,6 +12,7 @@ type Answer =
   | { status: "error"; error: string };
 
 const PROVIDERS: { id: Provider; name: string; color: string; note: string }[] = [
+  { id: "openai", name: "ChatGPT", color: "#10a37f", note: "OpenAI" },
   { id: "claude", name: "Claude", color: "#d97757", note: "Anthropic" },
   { id: "gemini", name: "Gemini", color: "#4f8ff7", note: "Google · brezplačni paket" },
   { id: "openrouter", name: "OpenRouter", color: "#a78bfa", note: "brezplačen odprtokodni model" },
@@ -24,6 +25,7 @@ const EXAMPLES = [
 ];
 
 const initialAnswers = (): Record<Provider, Answer> => ({
+  openai: { status: "idle" },
   claude: { status: "idle" },
   gemini: { status: "idle" },
   openrouter: { status: "idle" },
@@ -62,7 +64,7 @@ export default function PrimerjavaPage() {
     e.preventDefault();
     const question = prompt.trim();
     if (!question || isLoading) return;
-    // Vse tri zahteve gredo hkrati; vsaka kartica se izpolni, ko pride njen odgovor.
+    // Vse zahteve gredo hkrati; vsaka kartica se izpolni, ko pride njen odgovor.
     PROVIDERS.forEach((p) => ask(p.id, question));
   }
 
@@ -72,7 +74,7 @@ export default function PrimerjavaPage() {
       <main style={{ maxWidth: 1400, margin: "0 auto", padding: "32px 24px 64px" }}>
         <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>Primerjava AI trenerjev</h1>
         <p style={{ color: "#94a3b8", fontSize: 18, marginBottom: 24 }}>
-          Isto vprašanje pošlji trem modelom in primerjaj odgovore.
+          Isto vprašanje pošlji vsem modelom in primerjaj odgovore.
         </p>
 
         <form onSubmit={compare}>
@@ -137,7 +139,7 @@ export default function PrimerjavaPage() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
             gap: 20,
             marginTop: 32,
           }}

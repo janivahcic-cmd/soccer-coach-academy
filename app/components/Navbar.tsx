@@ -27,7 +27,7 @@ export default function Navbar() {
         <Link href="/">Domov</Link>
         <span>Treningi</span>
         <span>Video</span>
-        <Link href="/primerjava">AI Trener</Link>
+        <Link href="/ai-trener">AI Trener</Link>
         <span>Kontakt</span>
       </div>
     </nav>
