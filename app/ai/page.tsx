@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
+import RichText from "../components/RichText";
 
 type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini";
 type StepKind = "final" | "intermediate";
@@ -24,7 +25,7 @@ const MODES: { id: Mode; title: string; desc: string }[] = [
   {
     id: "dual",
     title: "Dual AI",
-    desc: "ChatGPT pripravi osnutek, Claude ga kritično pregleda, ChatGPT pripravi končno različico.",
+    desc: "Standard JANI AI: ChatGPT analizira, Claude neodvisno pregleda, sledi končna strokovna sinteza.",
   },
   { id: "openai", title: "ChatGPT", desc: "Odgovori samo ChatGPT." },
   { id: "claude", title: "Claude", desc: "Odgovori samo Claude." },
@@ -114,7 +115,7 @@ export default function AiPage() {
     <>
       <Navbar />
       <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px 64px" }}>
-        <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>AI Asistent</h1>
+        <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>JANI AI</h1>
         <p style={{ color: "#94a3b8", fontSize: 18, marginBottom: 8 }}>
           Vprašaj karkoli – vsi AI delajo po istih pravilih izbranega področja.{" "}
           <Link href="/primerjava" style={{ color: "#60a5fa" }}>
@@ -284,9 +285,7 @@ function StepCard({
 
   const body =
     s.status === "done" ? (
-      <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, fontSize: 15, color: "#e2e8f0" }}>
-        {s.text}
-      </div>
+      <RichText text={s.text} />
     ) : s.status === "error" ? (
       <p style={{ color: "#f87171", lineHeight: 1.5 }}>{s.error}</p>
     ) : open ? (

@@ -1,4 +1,5 @@
 import { PROFILES, type ProfileId } from "./profiles";
+import { PROTOCOL } from "./protocol";
 import {
   askModel,
   askParticipant,
@@ -6,12 +7,14 @@ import {
   pickSynthesizer,
   ProviderError,
   type AskResult,
+  type Participant,
 } from "./providers";
 
 /**
  * Načini dela AI asistenta:
  * - vsi:    VSI razpoložljivi AI odgovorijo hkrati → en model odgovore primerja in združi v najboljši odgovor.
- * - dual:   ChatGPT pripravi osnutek → Claude ga kritično pregleda → ChatGPT pripravi končno različico.
+ * - dual:   standard JANI AI (lib/ai/protocol.ts): glavni analitik (ChatGPT) → neodvisni recenzent (Claude)
+ *           → končna strokovna sinteza.
  * - openai / claude / gemini: odgovori samo izbrani AI.
  */
 export type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini";
@@ -32,20 +35,7 @@ export type StepEvent =
 // Vloge so splošne; strokovna pravila pridejo iz izbranega področja.
 const AUTHOR_ROLE = `Tvoja vloga: pripraviš čim boljši, praktično uporaben odgovor na uporabnikovo zahtevo.`;
 
-const REVIEWER_ROLE = `Tvoja vloga: NEODVISNI STROKOVNI PREGLEDNIK. Dobiš uporabnikovo zahtevo in odgovor drugega strokovnjaka.
-Odgovora ne prepisuj. Kritično ga oceni glede na zgornja pravila in uporabnikovo zahtevo.
 
-Odgovori v tej obliki:
-## Ocena (1–10)
-## Kaj je dobro
-## Napake, pomanjkljivosti in tveganja
-(vsebinske napake, zastarela ali nepreverjena dejstva, manjkajoči pomembni vidiki, nejasnosti)
-## Konkretni predlogi izboljšav
-(oštevilčeni, vsak izvedljiv)`;
-
-const REVISER_ROLE = `Tvoja vloga: pripraviš KONČNO RAZLIČICO. Dobiš uporabnikovo zahtevo, svoj osnutek in kritični pregled
-neodvisnega strokovnjaka. Upoštevaj utemeljene pripombe, neutemeljene pa lahko zavrneš.
-Najprej vrni celoten izboljšan odgovor. Na koncu dodaj kratek razdelek "## Kaj sem spremenil po pregledu".`;
 
 const SYNTHESIZER_ROLE = `Tvoja vloga: GLAVNI UREDNIK. Na isto uporabnikovo vprašanje je neodvisno odgovorilo več različnih AI modelov.
 Kritično jih primerjaj in pripravi EN najboljši končni odgovor:
@@ -148,35 +138,64 @@ async function runAll(profile: ProfileId, prompt: string, emit: Emit, onError: O
   );
 }
 
+/**
+ * Izbere model za vlogo. Če želeni model ni povezan, vzame drugega – in to jasno zapiše v oznako,
+ * da drugega mnenja nikoli ne predstavimo kot analizo modela, ki je dejansko ni pripravil.
+ */
+function pickForRole(
+  participants: Participant[],
+  preferred: "openai" | "claude",
+  avoid?: Participant,
+): { who: Participant; label: string } | undefined {
+  const preferredName = preferred === "openai" ? "ChatGPT" : "Claude";
+  const exact = participants.find((p) => p.provider === preferred && p.id !== avoid?.id);
+  if (exact) return { who: exact, label: exact.name };
+  const other = participants.find((p) => p.id !== avoid?.id) ?? avoid;
+  if (!other) return undefined;
+  const separate = avoid && other.id === avoid.id ? "ločen kritični pregled, " : "";
+  return { who: other, label: `${other.name} (${separate}${preferredName} ni povezan)` };
+}
+
 async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: OnError) {
+  const participants = await availableParticipants();
+  const analyst = pickForRole(participants, "openai");
+  if (!analyst) {
+    throw new ProviderError(
+      "Ni nastavljenega nobenega API ključa. Poženi npm run ai:nastavi ali vpiši ključe v .env.local.",
+    );
+  }
+  const reviewer = pickForRole(participants, "claude", analyst.who)!;
+  const roles = PROTOCOL[profile];
+  const system = PROFILES[profile].system;
+
   emit({
     type: "plan",
     steps: [
-      { id: "final", label: "3. Končna različica · ChatGPT po pregledu", kind: "final" },
-      { id: "review", label: "2. Strokovni pregled · Claude", kind: "intermediate" },
-      { id: "draft", label: "1. Osnutek · ChatGPT", kind: "intermediate" },
+      { id: "final", label: `3. Končna strokovna sinteza · ${analyst.label}`, kind: "final" },
+      { id: "review", label: `2. Neodvisni recenzent · ${reviewer.label}`, kind: "intermediate" },
+      { id: "draft", label: `1. Glavni analitik · ${analyst.label}`, kind: "intermediate" },
     ],
   });
 
   const draft = await runStep("draft", emit, onError, () =>
-    askModel("openai", { system: withRole(profile, AUTHOR_ROLE), prompt }),
+    ask(analyst.who, { system: `${system}\n\n${roles.analyst}`, prompt }),
   );
   if (!draft) return;
 
   const review = await runStep("review", emit, onError, () =>
-    askModel("claude", {
-      system: withRole(profile, REVIEWER_ROLE),
-      prompt: `# Zahteva uporabnika\n${prompt}\n\n# Odgovor v pregled\n${draft.text}`,
+    ask(reviewer.who, {
+      system: `${system}\n\n${roles.reviewer}`,
+      prompt: `# Zahteva uporabnika\n${prompt}\n\n# Analiza glavnega analitika\n${draft.text}`,
     }),
   );
   if (!review) return;
 
   await runStep("final", emit, onError, () =>
-    askModel("openai", {
-      system: withRole(profile, REVISER_ROLE),
+    ask(analyst.who, {
+      system: `${system}\n\n${roles.synthesis}`,
       prompt:
-        `# Zahteva uporabnika\n${prompt}\n\n# Tvoj osnutek\n${draft.text}\n\n` +
-        `# Kritični pregled (Claude)\n${review.text}`,
+        `# Zahteva uporabnika\n${prompt}\n\n# Analiza glavnega analitika\n${draft.text}\n\n` +
+        `# Neodvisni pregled (${reviewer.label})\n${review.text}`,
     }),
   );
 }

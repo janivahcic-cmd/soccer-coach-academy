@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Navbar from "../components/Navbar";
+import RichText from "../components/RichText";
 import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
 
 type Provider = "openai" | "claude" | "gemini" | "openrouter";
@@ -189,9 +190,7 @@ function AnswerCard({
           <p style={{ color: "#f87171", lineHeight: 1.5 }}>{answer.error}</p>
         )}
         {answer.status === "done" && (
-          <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, fontSize: 15, color: "#e2e8f0" }}>
-            {answer.text}
-          </div>
+          <RichText text={answer.text} />
         )}
       </div>
     </section>
