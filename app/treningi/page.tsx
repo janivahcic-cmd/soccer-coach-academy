@@ -3,8 +3,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { treningi } from "@/lib/treningi";
-import { prioritete } from "@/lib/prioritete";
-import { DRIVE_MAPA, PDF_PRIROCNIK_TRIKOTNIKI } from "@/lib/dokumenti";
+import { DRIVE_MAPA, PDF_PRIROCNIK_TRIKOTNIKI, PDF_TRENINGI } from "@/lib/dokumenti";
 import PdfGumb from "../components/PdfGumb";
 import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
@@ -12,6 +11,15 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
 const skriptaIskanje = String.raw`
+(function () {
+  // Hitri dostop: prikaži naslednjih 5 datiranih treningov od danes naprej.
+  var d = new Date();
+  var danes = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var vrste = Array.prototype.slice.call(document.querySelectorAll("[data-hitri]"));
+  var prihodnji = vrste.filter(function (x) { return x.getAttribute("data-hitri") >= danes; }).slice(0, 5);
+  vrste.forEach(function (x) { x.hidden = prihodnji.indexOf(x) < 0; });
+  var ni = document.getElementById("tr-ni-prihodnjih"); if (ni) ni.hidden = prihodnji.length > 0;
+})();
 (function () {
   var v = document.getElementById("tr-isci"), f = document.getElementById("tr-sklop");
   if (!v || v.dataset.zagnano) return; v.dataset.zagnano = "1";
@@ -30,11 +38,20 @@ const skriptaIskanje = String.raw`
 })();
 `;
 
+const KRATKO: Record<string, string> = {
+  "predloga-tretji-igralec": "Third Man & Positional Play",
+  "predloga-central-overload": "Central Overload + Third Man + zaključek",
+  "predloga-pozicijska-igra": "Pozicijska igra – gradnja A1, koridorji",
+  "predloga-visok-pritisk": "Visok pritisk D3 – 3 podteme",
+};
+
 export const metadata: Metadata = {
   title: `Treningi – ${IME_STRANI}`,
 };
 
 export default function TreningiPage() {
+  const datirani = treningi.filter((t) => /^\d/.test(t.id)).sort((a, b) => a.id.localeCompare(b.id));
+  const predloge = treningi.filter((t) => t.id.startsWith("predloga-"));
   return (
     <>
       <Navbar />
@@ -42,13 +59,48 @@ export default function TreningiPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-extrabold">Treningi in načrtovanje</h1>
-            <p className="mt-1 text-sm text-slate-400">Faza DESIGN – {treningi.length} treningov, izpeljanih iz razvojnih prioritet. Vsak ima diagrame, časovnico in PDF.</p>
+            <p className="mt-1 text-sm text-slate-400">{treningi.length} treningov – vsak z diagrami, časovnico in PDF.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <PdfGumb href={DRIVE_MAPA} oznaka="Vsi PDF-ji (mapa)" />
             <Link href="/nov-trening" className="mt-4 rounded-xl bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-500">＋ Nov trening</Link>
           </div>
         </div>
+        <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="min-w-0 rounded-2xl border border-blue-700/70 bg-blue-950/30 p-4">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Naslednji treningi</h2>
+            <ul className="mt-2 divide-y divide-slate-800">
+              {datirani.map((t, i) => (
+                <li key={t.id} data-hitri={t.id} hidden={i >= 5} className="flex items-center gap-3 py-2">
+                  <Link href={`/treningi/${t.id}`} className="min-w-0 flex-1 hover:text-blue-300">
+                    <span className="block text-sm font-semibold">{t.datum.replace(/ 20\d\d.*$/, "")} · {t.ura}</span>
+                    <span className="block truncate text-xs text-slate-400">{t.tema}</span>
+                  </Link>
+                  <Link href={`/treningi/${t.id}`} className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500">Načrt</Link>
+                  {PDF_TRENINGI[t.id] && (
+                    <a href={PDF_TRENINGI[t.id]} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">PDF</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p id="tr-ni-prihodnjih" hidden className="text-sm text-slate-400">Ni načrtovanih treningov – pošlji tedenski urnik.</p>
+          </div>
+          <div className="min-w-0 rounded-2xl border border-slate-700 bg-slate-900 p-4">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Predloge (brez datuma)</h2>
+            <ul className="mt-2 space-y-1.5">
+              {predloge.map((t) => (
+                <li key={t.id} className="flex items-center gap-2">
+                  <Link href={`/treningi/${t.id}`} className="min-w-0 flex-1 truncate text-sm hover:text-blue-300 hover:underline">
+                    {KRATKO[t.id] ?? t.datum.replace(/^Predloga – /, "")}
+                  </Link>
+                  <span className="shrink-0 text-xs text-slate-500">{t.trajanje} min</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/central-overload" className="mt-3 inline-block text-xs text-blue-400 hover:underline">Program 8 treningov (Central Overload) →</Link>
+            <Link href="/moduli" className="mt-1 block text-xs text-blue-400 hover:underline">Razvojni moduli (zadnja linija, vezna trojka …) →</Link>
+          </div>
+        </section>
         <div className="mt-6 flex flex-wrap gap-3 print:hidden">
           <input id="tr-isci" type="search" placeholder="Išči datum, temo ali vsebino …" className="min-w-64 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100" />
           <select id="tr-sklop" aria-label="Sklop" className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100">
@@ -94,7 +146,7 @@ export default function TreningiPage() {
                 </div>
               </details>
             )}
-            <ul className="mt-4 grid gap-4 md:grid-cols-2">
+            <ul className="mt-4 grid gap-3 md:grid-cols-2">
               {[
                 ...treningi.filter((t) => (t.sklop ?? "Ostalo") === sklop).map((t) => ({ kljuc: t.id, t, tekma: undefined })),
                 ...koledarTekem.filter((k) => k.sklop === sklop).map((k) => ({ kljuc: k.datum, t: undefined, tekma: k })),
@@ -107,18 +159,9 @@ export default function TreningiPage() {
                     </li>
                   ) : t ? (
                     <li key={t.id} data-tr-besedilo={`${t.id} ${t.datum} ${t.tema} ${t.ciljTreninga} ${t.sklop ?? ""}`.toLowerCase()}>
-                      <Link href={`/treningi/${t.id}`} className="flex h-full flex-col rounded-2xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="cip-datum">{t.id}</span>
-                          <span className="cip-oznaka">Prioriteta {t.prioriteta}</span>
-                        </div>
-                        <h3 className="mt-3 text-lg font-bold leading-snug">{t.tema}</h3>
-                        <p className="mt-2 flex-1 text-sm text-slate-400">
-                          {t.datum} · {t.trajanje} min · {t.lokacija}
-                          <br />
-                          <span className="text-blue-300">{prioritete.find((p) => p.rang === t.prioriteta)?.naslov}</span>
-                        </p>
-                        <span className="mt-4 self-start rounded-xl border border-slate-600 bg-slate-800/60 px-3 py-1.5 text-sm font-semibold">Odpri podrobnosti →</span>
+                      <Link href={`/treningi/${t.id}`} className="flex h-full flex-col rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-blue-500">
+                        <span className="text-xs font-semibold text-slate-400">{t.datum} · {t.trajanje} min</span>
+                        <span className="mt-1 font-semibold leading-snug">{t.tema}</span>
                       </Link>
                     </li>
                   ) : null,

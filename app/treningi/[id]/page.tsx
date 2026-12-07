@@ -44,6 +44,12 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
   const prio = prioritete.find((p) => p.rang === t.prioriteta);
   const rz = razvojTreningov[t.id];
   const gp = glavniProblem(t);
+  // Prejšnji / naslednji: datirani po datumu, predloge znotraj svojega sklopa.
+  const niz = /^\d/.test(t.id) ? treningi.filter((x) => /^\d/.test(x.id)).sort((a, b) => a.id.localeCompare(b.id)) : treningi.filter((x) => x.sklop === t.sklop);
+  const ix = niz.findIndex((x) => x.id === t.id);
+  const prej = niz[ix - 1];
+  const nasl = niz[ix + 1];
+  const sidroVaje = (st: number) => `${t.id}-vaja-${st}`;
 
   return (
     <>
@@ -66,6 +72,17 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </a>
         )}
         <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" />
+        <nav aria-label="Vaje" className="mt-4 flex flex-wrap gap-2 print:hidden">
+          {t.vaje.map((v) => (
+            <a key={v.st} href={`#${sidroVaje(v.st)}`} className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-sm hover:border-blue-500">
+              <span className="font-mono text-xs text-slate-400">{v.zacetek}</span> {v.st}. {v.naslov.split(" – ")[0].split(":")[0]}
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="Sosednja treninga" className="mt-3 flex flex-wrap justify-between gap-2 text-sm print:hidden">
+          {prej ? <Link href={`/treningi/${prej.id}`} className="text-blue-400 hover:underline">← {prej.datum}</Link> : <span />}
+          {nasl && <Link href={`/treningi/${nasl.id}`} className="text-blue-400 hover:underline">{nasl.datum} →</Link>}
+        </nav>
 
         <dl className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {[
@@ -175,14 +192,16 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
               <li key={v.st} className="flex gap-4 px-4 py-2 text-sm">
                 <span className="w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
                 <span className="w-28 shrink-0 text-xs text-blue-300">{v.del && v.del !== t.vaje[i - 1]?.del ? DELI_TRENINGA[v.del] : ""}</span>
-                <span>{v.naslov}</span>
+                <a href={`#${sidroVaje(v.st)}`} className="hover:text-blue-300 hover:underline">{v.naslov}</a>
               </li>
             ))}
           </ol>
         </section>
 
         {t.vaje.map((v) => (
-          <VajaKartica key={v.st} v={v} />
+          <div key={v.st} id={sidroVaje(v.st)} className="scroll-mt-4">
+            <VajaKartica v={v} />
+          </div>
         ))}
 
         {t.vratarji && (
