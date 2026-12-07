@@ -98,6 +98,37 @@ export const igralniModel = [
 /** Proces nogometne inteligence (8.3, pogl. 3). */
 export const osrednjeVodilo = ["ZAZNAVA", "PREGLED IGRE", "RAZUMEVANJE", "ODLOČITEV", "IZVEDBA", "NOVA ZAZNAVA"];
 
+/** Priloga B – Pozicijska igra (prompts/master-prompt-8.3.md): stalna pravila za načrtovanje in analizo. */
+export const pozicijskaIgra = {
+  bistvo:
+    "Nadzor tekme z organiziranim postavljanjem in gibanjem igralcev. Cilj je ustvariti prednost in najti prostega igralca – igralca s časom in prostorom, da sprejme, se obrne in igra naprej: gradnja → progresija skozi sredino → zaključna cona.",
+  prednosti: [
+    { naslov: "Številčna", opis: "+1 v coni žoge; vratar aktiven v gradnji. Iz nje izhajata tretji in prosti igralec." },
+    { naslov: "Kakovostna", opis: "Igralec močnejši od neposrednega nasprotnika (npr. krilo 1v1); preobremeni eno stran, izoliraj 1v1 na drugi." },
+    { naslov: "Pozicijska", opis: "Različne vodoravne in navpične linije, podajni koti, trikotniki in rombi." },
+    { naslov: "Socialno-afektivna", opis: "Povezanost in zaupanje kot temelj kolektivne igre." },
+  ],
+  pravila: [
+    "5 navpičnih koridorjev; v istem koridorju največ 2 igralca.",
+    "Vodoravna linija: velja Game Model N5 (nikoli trije v isti liniji); gradivo dopušča največ 3 – odloči trener.",
+    "Vsak igralec z žogo ima vsaj dve podajni možnosti (trikotnik, romb); igralci med linijami in v polprostorih.",
+    "»La pausa«: počakaj, da se soigralec odkrije – hitrost ni vedno pravilna rešitev.",
+  ],
+  gradnja: [
+    "+1 v prvi liniji; vratar igra kombinacije in srednje dolge podaje za linijo pritiska.",
+    "Centralni in bočni branilci z vodenjem privabijo nasprotnika iz položaja.",
+    "»Salida«: proti pritisku z dvema se 6 spusti med centralna branilca, bočna visoko in široko.",
+    "Proti trem: štirje zadaj, ob 6 se spusti 8 ali krilo iz notranjosti.",
+    "Proti poševnemu pritisku: rotacije – bočni v polprostor, podaja prostemu 6.",
+  ],
+  nacrtovanje: [
+    "Pogoj koridorjev (največ 2) ali con (v zadnjo cono s podajo, omejen čas za zaključek).",
+    "Dvojna točka za gol iz polprostora ali z 1 dotikom po podaji iz polprostora v sredino.",
+    "Nizek blok 4-4: obramba ima po osvojitvi 8–10 s za protinapad na male gole (PO1/PO2).",
+  ],
+  predloga: "predloga-pozicijska-igra",
+};
+
 /** Razvojni program U-15 – šest področij (8.3, pogl. 5) in oznake ocenjevanja (pogl. 14). */
 export const razvojnaPodrocja = [
   { koda: "TECH", naslov: "Tehnika", opis: "Podaja, sprejem, vodenje, zaključek, igra 1 : 1." },

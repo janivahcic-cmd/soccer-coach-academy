@@ -271,3 +271,40 @@ Merjenje:
 * Ločuj kakovost treninga (aktivni čas, število ponovitev, ujemanje s ciljem) od napredka igralca.
 * Merila treninga povezuj s kazalniki tekme (MATCH ANALYSIS 4.1), da je prenos viden.
 * Ciljne vrednosti meril so na začetku interpretacija; po 2–3 meritvah jih umeri na dejanske podatke.
+---
+
+## PRILOGA B – POZICIJSKA IGRA (stalna pravila za načrtovanje in analizo)
+
+Dodano 7. 12. 2026 po trenerjevem gradivu »Positional Play« (Phase of Play). Povzeto z lastnimi besedami;
+dopolnjuje pogl. 4 (igralni model) in Game Model (N1–N8). Ob neskladju z Game Modelom velja Game Model, dokler trener ne odloči drugače.
+
+### B.1 Bistvo
+Pozicijska igra nadzoruje tekmo z organiziranim postavljanjem in gibanjem igralcev – v posesti in brez nje.
+Cilj je ustvariti prednost in najti prostega igralca: igralca, ki ima čas in prostor, da sprejme, se obrne in igra naprej.
+Napredovanje: gradnja → progresija skozi sredino → zaključna cona.
+
+### B.2 Štiri prednosti (vsak trening v posesti pove, katero ustvarjamo)
+- **Številčna:** več igralcev od nasprotnika v coni žoge (+1); vratar je aktiven igralec v gradnji. Iz nje izhajata tretji in prosti igralec.
+- **Kakovostna:** igralec ima prednost pred neposrednim nasprotnikom (npr. hitro krilo 1v1 proti bočnemu). Preobremenitev ene strani, da izoliramo 1v1 na drugi.
+- **Pozicijska:** bolje postavljena ekipa ima čas in prostor – različne vodoravne in navpične linije, podajni koti, trikotniki in rombi.
+- **Socialno-afektivna:** povezanost in zaupanje med igralci kot temelj kolektivne igre (ekipna kultura, TEAM).
+
+### B.3 Pozicijska pravila
+- 5 navpičnih koridorjev (2 krilna, 2 polprostora, sredina); v istem koridorju največ 2 igralca.
+- Vodoravna linija: gradivo dovoljuje največ 3 igralce v isti vodoravni liniji; Game Model (N5) je strožji – »nikoli trije v isti vodoravni liniji«. Velja N5, dokler trener ne odloči drugače.
+- Igralci med linijami in v polprostorih; vsak igralec z žogo ima vsaj dve podajni možnosti (trikotnik, romb).
+- »La pausa«: igralec z žogo zadrži igro, dokler se soigralec ne odkrije – hitrost ni vedno pravilna rešitev.
+
+### B.4 Gradnja od zadaj (N1, N2)
+- +1 v prvi liniji proti pritisku; vratar sodeluje v kombinacijah in igra srednje dolge podaje v prostor za linijo pritiska.
+- Centralni in bočni branilci z vodenjem privabijo nasprotnika iz položaja – za njim nastane prostor (posebej proti globokemu, pasivnemu bloku).
+- »Salida« (po R. La Volpeju): proti pritisku z dvema se 6 spusti med centralna branilca, ki se razmakneta; bočna visoko in široko. Različica: en bočni ostane zadaj (trije), drugi gre naprej.
+- Proti pritisku s tremi: štirje zadaj ostanejo, ob 6 se spusti 8 ali krilo iz notranjosti in napada prostore med tremi napadalci.
+- Proti pritisku s poševnimi teki (en napadalec zapira dva): rotacije – npr. bočni se umakne v polprostor in poda prostemu 6.
+
+### B.5 Uporaba v načrtovanju
+- Vaje v posesti imajo pogoj koridorjev (največ 2 v koridorju) ali con (vstop v zadnjo cono s podajo, omejen čas za zaključek).
+- Igra skozi polprostore: dvojna točka za gol iz polprostora ali z 1 dotikom po podaji iz polprostora v sredino.
+- Proti nizkemu bloku (4-4) ima obramba ob osvojitvi omejen čas (8–10 s) za protinapad na male gole – prenos v PO1/PO2.
+- Velikost prostora prilagodi sposobnostim in cilju; za 31 igralcev na 65 × 30 m vzporedna polja 32 × 30 m ali igra 48 × 30 m s postajo ob strani.
+- Predloga treninga: `predloga-pozicijska-igra` (sreda, 75 min); povezan modul: Lažna 9 (modul 5).

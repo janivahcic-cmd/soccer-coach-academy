@@ -11,6 +11,7 @@ import {
   nacinSodelovanja,
   osrednjeVodilo,
   igralniModel,
+  pozicijskaIgra,
   razvojnaPodrocja,
   elementiOcene,
   ucniIzidiVprasanja,
@@ -161,6 +162,41 @@ export default function SistemPage() {
             Podrobni principi (N1–N8, O1–O6, prehodi) so na strani{" "}
             <Link href="/game-model" className="text-blue-400 hover:underline">Game Model</Link>; trenutni poudarek na strani{" "}
             <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>.
+          </p>
+        </section>
+
+        <section id="pozicijska-igra" className="mt-12 rounded-2xl border border-cyan-800/60 bg-slate-900 p-6">
+          <h2 className="text-2xl font-semibold">Priloga B – Pozicijska igra</h2>
+          <p className="mt-2 text-slate-300">{pozicijskaIgra.bistvo}</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {pozicijskaIgra.prednosti.map((p) => (
+              <div key={p.naslov} className="rounded-xl border border-slate-700 bg-slate-950/60 p-3">
+                <p className="font-semibold text-cyan-300">{p.naslov} prednost</p>
+                <p className="mt-1 text-sm text-slate-300">{p.opis}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {([
+              ["Pozicijska pravila", pozicijskaIgra.pravila],
+              ["Gradnja od zadaj", pozicijskaIgra.gradnja],
+              ["Uporaba v načrtovanju", pozicijskaIgra.nacrtovanje],
+            ] as [string, string[]][]).map(([n, t]) => (
+              <div key={n}>
+                <h3 className="font-semibold text-blue-300">{n}</h3>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                  {t.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            Predloga treninga:{" "}
+            <Link href={`/treningi/${pozicijskaIgra.predloga}`} className="text-blue-400 hover:underline">Pozicijska igra – gradnja, pet koridorjev, polprostori (75 min)</Link>
+            {" "}· povezan modul:{" "}
+            <Link href="/moduli#lazna-9" className="text-blue-400 hover:underline">Lažna 9</Link>.
           </p>
         </section>
 

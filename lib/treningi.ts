@@ -7,6 +7,7 @@ import { treningiModelIgre } from "./treningi-model-igre.ts";
 import { trening20261208 } from "./trening-2026-12-08.ts";
 import { trening20261211 } from "./trening-2026-12-11.ts";
 import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
+import { treningPozicijskaIgra } from "./trening-pozicijska-igra.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
 import { treningiCO } from "./treningi-co.ts";
@@ -4151,6 +4152,7 @@ export const treningi: Trening[] = [
   },
   // Predloge treningov brez datuma – termin določimo po tedenskem urniku.
   treningTretjiIgralec,
+  treningPozicijskaIgra,
   ...treningiProgram,
   treningCentralOverload,
   ...treningiCO,
