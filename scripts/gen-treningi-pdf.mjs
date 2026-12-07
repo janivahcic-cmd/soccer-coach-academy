@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { treningi, DELI_TRENINGA } from "../lib/treningi.ts";
 import { esc, minut, seznamHtml, vajaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
-import { prioritete } from "../lib/prioritete.ts";
+import { prioritete, oznakaPrioritete } from "../lib/prioritete.ts";
 import { kontekstKratko, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "../lib/protokol83.ts";
 
 const require = createRequire(import.meta.url);
@@ -29,7 +29,7 @@ function treningHtml(t) {
     ["Trajanje", `${t.trajanje} min`],
     ["Lokacija", t.lokacija],
     ["Igralci", t.igralci],
-    ["Prioriteta", `${t.prioriteta}${prio ? ` – ${prio.naslov}` : ""}`],
+    ["Prioriteta", `${oznakaPrioritete(t.prioriteta)}${prio ? ` – ${prio.naslov}` : ""}`],
   ];
   const casovnica = t.vaje
     .map((v, i) => {

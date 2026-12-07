@@ -110,3 +110,9 @@ export const usmeritveZaMikrocikel = [
   "Predlog: 2 tedna poudarek na prioriteti 1, 1 teden na prioriteti 2, prioriteta 3 je vgrajena v vsak trening.",
   "Pred začetkom izmeri izhodiščne vrednosti kazalnikov na naslednji tekmi – brez njih napredka ni mogoče oceniti.",
 ];
+
+/** Enotna oznaka prioritete povsod (»Poudarek 1/2« za glavna poudarka, sicer »Prioriteta N«). */
+export function oznakaPrioritete(rang: number): string {
+  const p = prioritete.find((x) => x.rang === rang);
+  return p?.oznaka ?? `Prioriteta ${rang}`;
+}

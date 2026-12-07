@@ -23,7 +23,6 @@ const skupine = [
       { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
       { href: "/priprave", naslov: "Priprave", ikona: "▤" },
       { href: "/game-model", naslov: "Game Model", ikona: "◎" },
-      { href: "/central-overload", naslov: "Central Overload", ikona: "◉" },
     ],
   },
   {
@@ -39,6 +38,12 @@ const skupine = [
     naslov: "Sistem",
     povezave: [
       { href: "/sistem", naslov: `Sistem ${VERZIJA}`, ikona: "⌘" },
+    ],
+  },
+  {
+    naslov: "Arhiv",
+    povezave: [
+      { href: "/central-overload", naslov: "Central Overload", ikona: "◉" },
       { href: "/uefa-pro", naslov: "UEFA Pro", ikona: "★" },
     ],
   },

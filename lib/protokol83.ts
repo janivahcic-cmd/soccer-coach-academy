@@ -3,7 +3,7 @@
 // Vse je izpeljano iz podatkov treninga – brez imen igralcev in brez izmišljenih meritev.
 
 import type { Trening } from "./treningi.ts";
-import { prioritete } from "./prioritete.ts";
+import { prioritete, oznakaPrioritete } from "./prioritete.ts";
 
 /** Korak 1 – pred treningom potrdi dejansko stanje (ne kopiraj starih predpostavk). */
 export function kontekstPreveri(t: Trening): string[] {
@@ -67,8 +67,8 @@ export function glavniProblem(t: Trening): GlavniProblem {
   const p = prioritete.find((x) => x.rang === t.prioriteta);
   return {
     faza: fazaTreninga(t),
-    problem: t.problem ?? `${t.tema.split(":")[0].trim()}${p ? ` (prioriteta ${p.rang} – ${p.naslov})` : ""}`,
-    opazanje: `Trenerjeva ocena (prioriteta ${t.prioriteta}) – ${p ? p.vsebine.map((v) => v[0].toLowerCase() + v.slice(1)).join(", ") : t.tema} še ni zanesljivo v igri.`,
+    problem: t.problem ?? `${t.tema.split(":")[0].trim()}${p ? ` (${p.oznaka ?? `prioriteta ${p.rang}`} – ${p.naslov})` : ""}`,
+    opazanje: `Trenerjeva ocena (${oznakaPrioritete(t.prioriteta).replace(/^Prioriteta/, "prioriteta")}) – ${p ? p.vsebine.map((v) => v[0].toLowerCase() + v.slice(1)).join(", ") : t.tema} še ni zanesljivo v igri.`,
     dokaz: p
       ? `Še ni izhodiščne meritve v sistemu. Izhodišče zberi na 2 tekmah s kazalnikom: ${p.kazalniki[0]}`
       : "Še ni izhodiščne meritve v sistemu – do takrat je to opažanje, ne dokaz.",

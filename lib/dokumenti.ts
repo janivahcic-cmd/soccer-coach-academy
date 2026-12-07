@@ -14,6 +14,17 @@ export const PDF_PRIROCNIK_TRIKOTNIKI = drive("1F7cNthSZEHXjrv0u7O2P8w1goItEL0sG
 export const PDF_PRIROCNIK_CO = drive("1FzgpU1wfWf23RAPkBdEeBP-YZZMaPfh-");
 
 /** PDF za posamezen trening (ključ = id treninga). */
+/** Kartice za igrišče (1 list A4 na trening), po delih zaradi omejitve velikosti. Datumi: prvi in zadnji vključeni trening. */
+export const PDF_KARTICE: { oznaka: string; href: string; od: string; do: string }[] = [
+  { oznaka: "Kartice 1 – december in priprave T1–T3", href: drive("1HEKJsp6NAVWdGiVaxFOac5zib2Yjqf33"), od: "2026-12-07", do: "2027-01-31" },
+];
+
+/** Del kartic, ki vsebuje trening (predloge so v zadnjem delu). */
+export function karticaZa(id: string) {
+  const datum = /^\d{4}-\d{2}-\d{2}$/.test(id) ? id : "predloga";
+  return PDF_KARTICE.find((k) => (datum === "predloga" ? k.do === "9999" : datum >= k.od && datum <= k.do));
+}
+
 export const PDF_TRENINGI: Record<string, string> = {
   "2026-12-04": drive("1mdfIelhZkFIXRsioHMFpV1jQTR4eIf14"),
   "2026-12-08": drive("1OXgrYpegl4qDi58pk0ETRt8y9cOfDxsf"),
@@ -23,37 +34,37 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2026-12-16": drive("1b5fCHx9LPeNSgaVv-b60wigMYkzgecS1"),
   "2026-12-18": drive("1OUSgCCj2g6mqQ-BIaJwAqNv3JcXPFbKW"),
   "2027-01-11": drive("1ohrv1DtMtXw6ZEnDhz80BiNcMZhdAI5_"),
-  "2027-01-13": drive("1bHkR82MbZ2rUbsWx5-GqjNdInZQQddBb"),
-  "2027-01-14": drive("17N2wpd6JZ9tk6c_Gt_r63Rj3FxnmWI1w"),
+  "2027-01-13": drive("1M0-ZUQE14Dl9-xfZCQMLvj7LJ99NWDL7"),
+  "2027-01-14": drive("1UmFppcfhYYWjWv9W0QAvG8_gGGFdbt5d"),
   "2027-01-15": drive("1i7tvuif_UIl1y8uq8cAyroL_WhJ0Sftr"),
-  "2027-01-18": drive("1naiwiJTohI70gGrYGhyo7qnN43a9f_xm"),
-  "2027-01-20": drive("1QvexELgivDv9QdXFKq_rLMiegcKPEalI"),
+  "2027-01-18": drive("1zTRuof7kMmYWy-D3EhC7-NFoY35RVpM6"),
+  "2027-01-20": drive("1yxVnKgwoFEqZ055BA4q17rIEOXuNSYdW"),
   "2027-01-22": drive("1UmEtyxYHi_SsGTR3HABho5tdAm7aAG8Q"),
   "2027-01-23": drive("1FVLLb3q7nZhcJJ2g6jxFPhNkAxruOHUD"),
-  "2027-01-25": drive("1x0aUtiymYo_RdmM1uHna8DTWQxTZWqUF"),
-  "2027-01-27": drive("1YRZ8TwwDcP_VrmDBSOMj8tUqzY-lHtRe"),
+  "2027-01-25": drive("1msOx1Khalac3hMHBhM6UViYimciJXzQZ"),
+  "2027-01-27": drive("1auPTBgwhNiZzeRRGEuHUDlJw6Q9WlReC"),
   "2027-01-28": drive("1piQYG1FNi9cTQ6yGcQ3CQ5Mrk8yAxULK"),
   "2027-01-29": drive("1iUbOa_xJdcoqVS9S9srA6lXlGQawkLPz"),
-  "2027-02-01": drive("1F8RSPVMMCzjxFqPpLR6P0WTqDVtuogbq"),
-  "2027-02-03": drive("1uObAW2a9l-EgSSwKy0Z1vGHDzErRiP2g"),
+  "2027-02-01": drive("1-Du77JAsphMOzmMl37_TVMCsbI56yltM"),
+  "2027-02-03": drive("1pWhgl5h-5JkToXd7UWVICfrNe9aUD3KZ"),
   "2027-02-05": drive("1bLKlLWs-d9OZ3XszixEBy0JWVCnnVOmg"),
   "2027-02-06": drive("1OmzlXJWWulkc94NRdCzGeuMejtzCbqxx"),
-  "2027-02-08": drive("1AHp3EF-fTwhdN5pYPMioYTeAhj1lQh2R"),
-  "2027-02-10": drive("1w4RdK-aPwxNgnbyNKKCy_8w_zdqfhRBF"),
+  "2027-02-08": drive("1QFw8LV19KKHzrhkOZYKirofUV2eh3ecJ"),
+  "2027-02-10": drive("1M09uvd8PQ0dnioEkBeMHUWfQFvAARDzm"),
   "2027-02-11": drive("1hna1niKXhp_5qdt4XKjgqUv6LNL4FDw5"),
   "2027-02-12": drive("1_gNvaV_kXtV62aQsVFTv0jqdXJkUOVck"),
-  "2027-02-22": drive("1grmOlNHjMGOUfwHYa7cIYmfksFnNVe0M"),
-  "2027-02-24": drive("11_3OrQvSVSLJl7ZGTqVqDwsw2GAYSgeA"),
+  "2027-02-22": drive("1TC4p2AMo-Q7fmisM9wQlFxNVkXEO060P"),
+  "2027-02-24": drive("1nMPN1wRkFpkpHtAngg-oWNcHkSs3jQQK"),
   "2027-02-25": drive("1ATXrmmRV2fuSFDcu8uSm4WrSyVed4pKt"),
   "2027-02-26": drive("1ozWLU9P-EKDywGP12UsmoVArWytLUiJB"),
-  "2027-03-01": drive("1skKEUJhoqzxOOAh5x5tOBJ4ifSXQk4_2"),
-  "2027-03-03": drive("1LgcJzbeNlN7gXf490PkbQsGkUYWJwbzx"),
+  "2027-03-01": drive("1xmbMeL5FsJ4Gavza6GGnzl5izvIS2lWE"),
+  "2027-03-03": drive("1acmWNKAIEHYUE32mxZdRaNMm7YFpmnD0"),
   "2027-03-04": drive("1zymHsnr2Seol13aAsqQ5ndDary-X4X1T"),
   "2027-03-05": drive("12UZ6dPq_lWvryQ1PEPe4G3Sl0RYRR-Cc"),
   "predloga-tretji-igralec": drive("1YmUIfYwZO-8wZNzOTA8luLX-NQKYC89n"),
   "predloga-pozicijska-igra": drive("1wLSCqsEmlSgGEg6oaDU3ZLf5NMc4_ACY"),
   "predloga-visok-pritisk": drive("1WNUQFyD_aUEOAmNlSyVTMJqpyT-IWrWY"),
-  "predloga-hitrost": drive("1eTkTz9nSpMZ1BAPMcz_ZXifxgSAEbXEi"),
+  "predloga-hitrost": drive("1q-2I7Z_GXjK9VGEMJmovFrAIb1tELDV4"),
   "program-trikotniki-1": drive("1zeRQqAjUIhZVnF9gCK_OUHUye0w7hyMo"),
   "program-trikotniki-2": drive("1oqBMYX1GpBpslY9QOw3rQlQm5E7Ld2LQ"),
   "program-trikotniki-3": drive("1Qb3gYp4HkuTStwRuCanbKApuNVuYSqn0"),

@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import VajaKartica, { Seznam } from "../../components/VajaKartica";
 import { najdiTrening, treningi, DELI_TRENINGA } from "@/lib/treningi";
-import { prioritete } from "@/lib/prioritete";
-import { PDF_TRENINGI } from "@/lib/dokumenti";
+import { prioritete, oznakaPrioritete } from "@/lib/prioritete";
+import { PDF_TRENINGI, karticaZa } from "@/lib/dokumenti";
 import { tedenCiklaZaTrening } from "@/lib/razvojni-cikel";
 import { moduli } from "@/lib/moduli";
 import PdfGumb from "../../components/PdfGumb";
@@ -71,7 +71,10 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
             </span>
           </a>
         )}
-        <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" />
+        <div className="flex flex-wrap gap-2">
+          <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" />
+          <PdfGumb href={karticaZa(t.id)?.href} oznaka="Kartica za igrišče (1 list)" />
+        </div>
         <nav aria-label="Vaje" className="mt-4 flex flex-wrap gap-2 print:hidden">
           {t.vaje.map((v) => (
             <a key={v.st} href={`#${sidroVaje(v.st)}`} className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-sm hover:border-blue-500">
@@ -91,7 +94,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
             ["Lokacija", t.lokacija],
             ["Vreme", t.vreme],
             ["Igralci", t.igralci],
-            ["Prioriteta", `${t.prioriteta} – ${prio?.naslov ?? ""}`],
+            ["Prioriteta", `${oznakaPrioritete(t.prioriteta)} – ${prio?.naslov ?? ""}`],
           ].map(([o, v]) => (
             <div key={o} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2">
               <dt className="text-xs uppercase text-slate-400">{o}</dt>

@@ -169,10 +169,10 @@ export const testi: Test[] = [
     opomba: "Aplikacija za merjenje skoka na telefonu (posnetek v počasnem posnetku). 3 skoki, šteje najboljši.",
   },
   {
-    test: "Šprint 30 m",
+    test: "Šprint 30 m (z vmesnim časom 10 m)",
     kaj: "Pospešek in hitrost",
     kdaj: "T1 (drugi trening, po popolnem ogrevanju) in T8",
-    opomba: "Brez fotocelic: počasni posnetek s telefona na cilju, start iz mirovanja 0,5 m za črto. Štoparica je prenenatančna za primerjavo med testiranji.",
+    opomba: "Brez fotocelic: počasni posnetek z dveh telefonov – na 10 m (vmesni čas, pospešek 0–10 m je prednostno območje) in na cilju 30 m; start iz mirovanja 0,5 m za črto. Štoparica je prenenatančna za primerjavo med testiranji.",
   },
 ];
 

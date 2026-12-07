@@ -3,7 +3,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { treningi } from "@/lib/treningi";
-import { DRIVE_MAPA, PDF_PRIROCNIK_TRIKOTNIKI, PDF_TRENINGI } from "@/lib/dokumenti";
+import { DRIVE_MAPA, PDF_KARTICE, PDF_PRIROCNIK_TRIKOTNIKI, PDF_TRENINGI } from "@/lib/dokumenti";
 import PdfGumb from "../components/PdfGumb";
 import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
@@ -46,72 +46,13 @@ const KRATKO: Record<string, string> = {
   "predloga-hitrost": "Hitrost v pripravah – MD-2",
 };
 
-export const metadata: Metadata = {
-  title: `Treningi – ${IME_STRANI}`,
-};
+/** Zaključeni programi – na dnu strani v arhivu (ostanejo dosegljivi). */
+const ARHIV_SKLOPI = [SKLOP_PROGRAM, "Elite Tactical Development · Central Overload & Third Man"];
+const ARHIV_PREDLOGE = ["predloga-tretji-igralec", "predloga-central-overload"];
+const SKLOPI = [...new Set(treningi.map((t) => t.sklop ?? "Ostalo"))];
 
-export default function TreningiPage() {
-  const datirani = treningi.filter((t) => /^\d/.test(t.id)).sort((a, b) => a.id.localeCompare(b.id));
-  const predloge = treningi.filter((t) => t.id.startsWith("predloga-"));
+function SklopSekcija({ sklop }: { sklop: string }) {
   return (
-    <>
-      <Navbar />
-      <main className="mx-auto max-w-6xl px-6 py-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-extrabold">Treningi in načrtovanje</h1>
-            <p className="mt-1 text-sm text-slate-400">{treningi.length} treningov – vsak z diagrami, časovnico in PDF.</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <PdfGumb href={DRIVE_MAPA} oznaka="Vsi PDF-ji (mapa)" />
-            <Link href="/nov-trening" className="mt-4 rounded-xl bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-500">＋ Nov trening</Link>
-          </div>
-        </div>
-        <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div className="min-w-0 rounded-2xl border border-blue-700/70 bg-blue-950/30 p-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Naslednji treningi</h2>
-            <ul className="mt-2 divide-y divide-slate-800">
-              {datirani.map((t, i) => (
-                <li key={t.id} data-hitri={t.id} hidden={i >= 5} className="flex items-center gap-3 py-2">
-                  <Link href={`/treningi/${t.id}`} className="min-w-0 flex-1 hover:text-blue-300">
-                    <span className="block text-sm font-semibold">{t.datum.replace(/ 20\d\d.*$/, "")} · {t.ura}</span>
-                    <span className="block truncate text-xs text-slate-400">{t.tema}</span>
-                  </Link>
-                  <Link href={`/treningi/${t.id}`} className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500">Načrt</Link>
-                  {PDF_TRENINGI[t.id] && (
-                    <a href={PDF_TRENINGI[t.id]} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">PDF</a>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <p id="tr-ni-prihodnjih" hidden className="text-sm text-slate-400">Ni načrtovanih treningov – pošlji tedenski urnik.</p>
-          </div>
-          <div className="min-w-0 rounded-2xl border border-slate-700 bg-slate-900 p-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Predloge (brez datuma)</h2>
-            <ul className="mt-2 space-y-1.5">
-              {predloge.map((t) => (
-                <li key={t.id} className="flex items-center gap-2">
-                  <Link href={`/treningi/${t.id}`} className="min-w-0 flex-1 truncate text-sm hover:text-blue-300 hover:underline">
-                    {KRATKO[t.id] ?? t.datum.replace(/^Predloga – /, "")}
-                  </Link>
-                  <span className="shrink-0 text-xs text-slate-500">{t.trajanje} min</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/central-overload" className="mt-3 inline-block text-xs text-blue-400 hover:underline">Program 8 treningov (Central Overload) →</Link>
-            <Link href="/moduli" className="mt-1 block text-xs text-blue-400 hover:underline">Razvojni moduli (zadnja linija, vezna trojka …) →</Link>
-          </div>
-        </section>
-        <div className="mt-6 flex flex-wrap gap-3 print:hidden">
-          <input id="tr-isci" type="search" placeholder="Išči datum, temo ali vsebino …" className="min-w-64 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100" />
-          <select id="tr-sklop" aria-label="Sklop" className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100">
-            <option value="">Vsi treningi</option>
-            {[...new Set(treningi.map((t) => t.sklop ?? "Ostalo"))].map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-        {[...new Set(treningi.map((t) => t.sklop ?? "Ostalo"))].map((sklop) => (
           <section key={sklop} data-tr-sklop={sklop} className="mt-10">
             <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
               {sklop}
@@ -169,7 +110,86 @@ export default function TreningiPage() {
                 )}
             </ul>
           </section>
-        ))}
+  );
+}
+
+export const metadata: Metadata = {
+  title: `Treningi – ${IME_STRANI}`,
+};
+
+export default function TreningiPage() {
+  const datirani = treningi.filter((t) => /^\d/.test(t.id)).sort((a, b) => a.id.localeCompare(b.id));
+  const predloge = treningi.filter((t) => t.id.startsWith("predloga-") && !ARHIV_PREDLOGE.includes(t.id));
+  return (
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-extrabold">Treningi in načrtovanje</h1>
+            <p className="mt-1 text-sm text-slate-400">{treningi.length} treningov – vsak z diagrami, časovnico in PDF.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <PdfGumb href={DRIVE_MAPA} oznaka="Vsi PDF-ji (mapa)" />
+            {PDF_KARTICE.map((k) => <PdfGumb key={k.href} href={k.href} oznaka={k.oznaka} />)}
+            <Link href="/nov-trening" className="mt-4 rounded-xl bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-500">＋ Nov trening</Link>
+          </div>
+        </div>
+        <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="min-w-0 rounded-2xl border border-blue-700/70 bg-blue-950/30 p-4">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Naslednji treningi</h2>
+            <ul className="mt-2 divide-y divide-slate-800">
+              {datirani.map((t, i) => (
+                <li key={t.id} data-hitri={t.id} hidden={i >= 5} className="flex items-center gap-3 py-2">
+                  <Link href={`/treningi/${t.id}`} className="min-w-0 flex-1 hover:text-blue-300">
+                    <span className="block text-sm font-semibold">{t.datum.replace(/ 20\d\d.*$/, "")} · {t.ura}</span>
+                    <span className="block truncate text-xs text-slate-400">{t.tema}</span>
+                  </Link>
+                  <Link href={`/treningi/${t.id}`} className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500">Načrt</Link>
+                  {PDF_TRENINGI[t.id] && (
+                    <a href={PDF_TRENINGI[t.id]} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">PDF</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p id="tr-ni-prihodnjih" hidden className="text-sm text-slate-400">Ni načrtovanih treningov – pošlji tedenski urnik.</p>
+          </div>
+          <div className="min-w-0 rounded-2xl border border-slate-700 bg-slate-900 p-4">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Predloge (brez datuma)</h2>
+            <ul className="mt-2 space-y-1.5">
+              {predloge.map((t) => (
+                <li key={t.id} className="flex items-center gap-2">
+                  <Link href={`/treningi/${t.id}`} className="min-w-0 flex-1 truncate text-sm hover:text-blue-300 hover:underline">
+                    {KRATKO[t.id] ?? t.datum.replace(/^Predloga – /, "")}
+                  </Link>
+                  <span className="shrink-0 text-xs text-slate-500">{t.trajanje} min</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/moduli" className="mt-3 block text-xs text-blue-400 hover:underline">Razvojni moduli (zadnja linija, vezna trojka …) →</Link>
+          </div>
+        </section>
+        <div className="mt-6 flex flex-wrap gap-3 print:hidden">
+          <input id="tr-isci" type="search" placeholder="Išči datum, temo ali vsebino …" className="min-w-64 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100" />
+          <select id="tr-sklop" aria-label="Sklop" className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100">
+            <option value="">Vsi treningi</option>
+            {SKLOPI.filter((s) => !ARHIV_SKLOPI.includes(s)).map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+        {SKLOPI.filter((s) => !ARHIV_SKLOPI.includes(s)).map((sklop) => <SklopSekcija key={sklop} sklop={sklop} />)}
+        <details id="arhiv" className="mt-12 rounded-2xl border border-slate-700 bg-slate-900/60 p-5">
+          <summary className="cursor-pointer text-sm font-bold uppercase tracking-widest text-slate-400">Arhiv – zaključeni programi in starejše predloge</summary>
+          <p className="mt-2 text-sm text-slate-400">Vsebino zdaj pokrivajo razvojni moduli in aktualne predloge. Treningi ostanejo dosegljivi za ponovno uporabo.</p>
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {ARHIV_PREDLOGE.map((id) => (
+              <li key={id}><Link href={`/treningi/${id}`} className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">{KRATKO[id] ?? id}</Link></li>
+            ))}
+            <li><Link href="/central-overload" className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">Central Overload – program</Link></li>
+          </ul>
+          {SKLOPI.filter((s) => ARHIV_SKLOPI.includes(s)).map((sklop) => <SklopSekcija key={sklop} sklop={sklop} />)}
+        </details>
         <ZaganjalnikSkripte koda={skriptaIskanje} />
       </main>
     </>

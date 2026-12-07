@@ -10,6 +10,7 @@ import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
 import { treningPozicijskaIgra } from "./trening-pozicijska-igra.ts";
 import { treningVisokPritisk } from "./trening-visok-pritisk.ts";
 import { treningHitrost, uskladitevHitrosti } from "./hitrost-priprave.ts";
+import { uporabiPoudarke } from "./poudarki-priprave.ts";
 import { trening20261215, trening20261216, trening20261218 } from "./teden-2026-12-14.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
@@ -282,7 +283,7 @@ const diagramTesti: Diagram = {
     { od: { x: 33.6, y: 25.4 }, do: { x: 38.4, y: 19.6 }, vrsta: "podaja" },
   ],
   legenda: [
-    "Rumena cona: šprint 30 m + 5 m za ustavljanje. T na cilju šprinta snema s telefonom v počasnem posnetku (pravokotno na ciljno črto)",
+    "Rumena cona: šprint 30 m + 5 m za ustavljanje. Telefona v počasnem posnetku pravokotno na črto na 10 m (pospešek) in na cilju 30 m",
     "T pri CMJ snema skok z aplikacijo; roke na bokih ali z nihanjem – vedno enako kot v T8",
     "3 skupine po 12, menjava postaj vsakih 7 min; nihče ne čaka pri miru",
   ],
@@ -1456,9 +1457,9 @@ export const treningi: Trening[] = [
         cilj: "Izhodiščne vrednosti hitrosti in eksplozivne moči.",
         prostor: "VU1/2: proga 35 m, prostor za CMJ, trikotniki za podaje (glej diagram).",
         igralci: "3 skupine po 12, menjava vsakih 7 min.",
-        oprema: ["2 telefona", "6 stožcev", "10 žog", "Seznam igralcev"],
+        oprema: ["3 telefoni (10 m, 30 m, CMJ)", "6 stožcev", "10 žog", "Seznam igralcev"],
         potek: [
-          "Šprint: 2 poskusa, start iz mirovanja 0,5 m za črto, vmes 2 min odmora (aktivna postaja).",
+          "Šprint: 2 poskusa, start iz mirovanja 0,5 m za črto, vmes 2 min odmora (aktivna postaja). Vmesni čas na 10 m (pospešek) in končni čas na 30 m.",
           "CMJ: 3 skoki, vmes 30 s; šteje najboljši.",
           "Aktivna postaja: podaje v trikotniku z dvojno podajo.",
         ],
@@ -3917,6 +3918,9 @@ for (const t of treningi) {
     if (v) Object.assign(v, sprememba);
   }
 }
+
+// Razvojna poudarka (zadnja linija, vezna trojka) v pripravah – lib/poudarki-priprave.ts.
+uporabiPoudarke(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);
