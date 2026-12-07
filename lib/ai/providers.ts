@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- odgovori zunanjih API-jev nimajo tipov */
 import Anthropic from "@anthropic-ai/sdk";
 import { CATALOG, envList, resolveModels } from "./catalog.mjs";
 
@@ -8,7 +9,7 @@ import { CATALOG, envList, resolveModels } from "./catalog.mjs";
  * API ključi se berejo samo na strežniku iz okoljskih spremenljivk.
  */
 
-export type ProviderId = "openai" | "claude" | "gemini" | "openrouter";
+export type ProviderId = "openai" | "claude" | "gemini" | "openrouter" | "perplexity";
 
 /** `model` po želji zamenja privzeti model ponudnika. */
 export type AskInput = { system: string; prompt: string; model?: string };
@@ -22,6 +23,7 @@ export const PROVIDER_NAMES: Record<ProviderId, string> = {
   claude: "Claude",
   gemini: "Gemini",
   openrouter: "OpenRouter",
+  perplexity: "Perplexity",
 };
 
 async function askClaude({ system, prompt, model: modelOverride }: AskInput): Promise<AskResult> {
@@ -154,11 +156,88 @@ async function askGemini({ system, prompt, model: modelOverride }: AskInput): Pr
   return { text, model: data?.modelVersion ?? model };
 }
 
+/**
+ * PERPLEXITY – AI s spletnim iskanjem in viri.
+ * Uporablja Perplexity Agent API (naslednik Sonar API), obliko, združljivo z OpenAI Responses.
+ * Opomba: oblika odgovora je razbrana iz javnih opisov API-ja; branje je zato namenoma prilagodljivo.
+ */
+const PERPLEXITY_URL = "https://api.perplexity.ai/v1/responses";
+
+type Source = { url: string; title?: string };
+
+function collectPerplexity(data: any): { text: string; sources: Source[] } {
+  let text: string = typeof data?.output_text === "string" ? data.output_text : "";
+  const sources: Source[] = [];
+  for (const item of Array.isArray(data?.output) ? data.output : []) {
+    for (const part of Array.isArray(item?.content) ? item.content : []) {
+      if (!data?.output_text && typeof part?.text === "string") text += part.text;
+      for (const a of Array.isArray(part?.annotations) ? part.annotations : []) {
+        if (a?.url) sources.push({ url: a.url, title: a.title });
+      }
+    }
+  }
+  for (const r of Array.isArray(data?.search_results) ? data.search_results : []) {
+    if (r?.url) sources.push({ url: r.url, title: r.title });
+  }
+  for (const c of Array.isArray(data?.citations) ? data.citations : []) {
+    if (typeof c === "string") sources.push({ url: c });
+    else if (c?.url) sources.push({ url: c.url, title: c.title });
+  }
+  const unique = [...new Map(sources.map((s) => [s.url, s])).values()];
+  return { text: text.trim(), sources: unique };
+}
+
+async function askPerplexity({ system, prompt, model: modelOverride }: AskInput): Promise<AskResult> {
+  const key = process.env.PERPLEXITY_API_KEY;
+  if (!key) throw new ProviderError("Manjka PERPLEXITY_API_KEY v .env.local");
+  const model = modelOverride || process.env.PERPLEXITY_MODEL || "sonar-pro";
+  const headers = { "Content-Type": "application/json", Authorization: `Bearer ${key}` };
+
+  const res = await fetch(PERPLEXITY_URL, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      model,
+      instructions: system,
+      input: prompt,
+      tools: [{ type: "web_search" }],
+    }),
+  });
+  let data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const msg = data?.error?.message ?? data?.detail ?? res.statusText;
+    const hint = res.status === 400 || res.status === 404 ? " (preveri PERPLEXITY_MODEL v .env.local)" : "";
+    throw new ProviderError(`Perplexity napaka ${res.status}: ${typeof msg === "string" ? msg : JSON.stringify(msg)}${hint}`);
+  }
+
+  // Če je odgovor še v obdelavi, počakaj nanj (največ 3 minute).
+  const deadline = Date.now() + 180_000;
+  while (["queued", "in_progress"].includes(data?.status) && data?.id && Date.now() < deadline) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const poll = await fetch(`${PERPLEXITY_URL}/${encodeURIComponent(data.id)}`, { headers });
+    data = await poll.json().catch(() => null);
+    if (!poll.ok) throw new ProviderError(`Perplexity napaka ${poll.status} pri čakanju na odgovor.`);
+  }
+  if (data?.status === "failed") {
+    throw new ProviderError(`Perplexity: ${data?.error?.message ?? "odgovor ni uspel."}`);
+  }
+
+  const { text, sources } = collectPerplexity(data);
+  if (!text) throw new ProviderError("Perplexity ni vrnil besedila.");
+  const sourceList = sources.length
+    ? `\n\n## Viri (Perplexity, spletno iskanje)\n${sources
+        .map((s, i) => `${i + 1}. ${s.title ? `${s.title} – ` : ""}${s.url}`)
+        .join("\n")}`
+    : "";
+  return { text: text + sourceList, model: data?.model ?? model };
+}
+
 const ASK: Record<ProviderId, (input: AskInput) => Promise<AskResult>> = {
   openai: askOpenAI,
   claude: askClaude,
   gemini: askGemini,
   openrouter: askOpenRouter,
+  perplexity: askPerplexity,
 };
 
 export function isProviderId(value: unknown): value is ProviderId {
@@ -241,6 +320,9 @@ export async function availableParticipants(): Promise<Participant[]> {
   if (process.env.OPENAI_API_KEY) list.push({ id: "openai", name: "ChatGPT", provider: "openai" });
   if (process.env.ANTHROPIC_API_KEY) list.push({ id: "claude", name: "Claude", provider: "claude" });
   if (process.env.GEMINI_API_KEY) list.push({ id: "gemini", name: "Gemini", provider: "gemini" });
+  if (process.env.PERPLEXITY_API_KEY) {
+    list.push({ id: "perplexity", name: "Perplexity", provider: "perplexity" });
+  }
   if (process.env.OPENROUTER_API_KEY) {
     for (const model of await openRouterModels()) {
       list.push({
@@ -288,8 +370,8 @@ export function askParticipant(p: Participant, input: Omit<AskInput, "model">): 
 export function pickSynthesizer(participants: Participant[]): Participant | undefined {
   const wanted = process.env.SYNTHESIZER;
   const order: ProviderId[] = isProviderId(wanted)
-    ? [wanted, "claude", "openai", "gemini", "openrouter"]
-    : ["claude", "openai", "gemini", "openrouter"];
+    ? [wanted, "claude", "openai", "gemini", "openrouter", "perplexity"]
+    : ["claude", "openai", "gemini", "openrouter", "perplexity"];
   for (const provider of order) {
     const found = participants.find((p) => p.provider === provider);
     if (found) return found;

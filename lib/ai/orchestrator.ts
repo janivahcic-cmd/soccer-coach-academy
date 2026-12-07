@@ -15,10 +15,10 @@ import {
  * - vsi:    VSI razpoložljivi AI odgovorijo hkrati → en model odgovore primerja in združi v najboljši odgovor.
  * - dual:   standard JANI AI (lib/ai/protocol.ts): glavni analitik (ChatGPT) → neodvisni recenzent (Claude)
  *           → končna strokovna sinteza.
- * - openai / claude / gemini: odgovori samo izbrani AI.
+ * - openai / claude / gemini / perplexity: odgovori samo izbrani AI.
  */
-export type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini";
-export const MODES: Mode[] = ["vsi", "dual", "openai", "claude", "gemini"];
+export type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini" | "perplexity";
+export const MODES: Mode[] = ["vsi", "dual", "openai", "claude", "gemini", "perplexity"];
 
 /**
  * Dogodki, ki jih strežnik sproti pošilja brskalniku.
@@ -48,6 +48,11 @@ Na koncu dodaj kratka razdelka:
 ## Kje so se modeli razlikovali
 ## Zanesljivost odgovora
 (visoka / srednja / nizka, z enim stavkom razloga)`;
+
+const SOURCE_CHECK_ROLE = `VLOGA: PREVERJANJE STROKOVNIH VIROV. S spletnim iskanjem preveri ključne strokovne trditve iz analize.
+Za vsako pomembno trditev (največ 8) zapiši: trditev – ali jo viri potrjujejo (da / delno / ne / ni podatka) – kratka utemeljitev.
+Prednost imajo uradni in strokovni viri (npr. UEFA, FIFA, nacionalne zveze, univerze, recenzirane raziskave).
+Analize ne prepisuj in ne dodajaj novih vaj.`;
 
 const withRole = (profile: ProfileId, role: string) => `${PROFILES[profile].system}\n\n${role}`;
 
@@ -168,10 +173,16 @@ async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: 
   const roles = PROTOCOL[profile];
   const system = PROFILES[profile].system;
 
+  // Perplexity (če je povezan) s spletnim iskanjem preveri strokovne vire za končno sintezo.
+  const sourceChecker = participants.find((p) => p.provider === "perplexity");
+
   emit({
     type: "plan",
     steps: [
       { id: "final", label: `3. Končna strokovna sinteza · ${analyst.label}`, kind: "final" },
+      ...(sourceChecker
+        ? [{ id: "sources", label: "Preverjanje strokovnih virov · Perplexity (spletno iskanje)", kind: "intermediate" as const }]
+        : []),
       { id: "review", label: `2. Neodvisni recenzent · ${reviewer.label}`, kind: "intermediate" },
       { id: "draft", label: `1. Glavni analitik · ${analyst.label}`, kind: "intermediate" },
     ],
@@ -190,17 +201,36 @@ async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: 
   );
   if (!review) return;
 
+  // Preverjanje virov ni obvezno: če ne uspe, sinteza vseeno nadaljuje (in to ve).
+  const sources = sourceChecker
+    ? await runStep("sources", emit, onError, () =>
+        ask(sourceChecker, {
+          system: `${system}\n\n${SOURCE_CHECK_ROLE}`,
+          prompt: `# Zahteva uporabnika\n${prompt}\n\n# Analiza za preverjanje\n${draft.text}`,
+        }),
+      )
+    : null;
+  const sourcesSection = sources
+    ? `\n\n# Preverjeni strokovni viri (Perplexity, spletno iskanje)\n${sources.text}`
+    : "\n\n# Preverjeni strokovni viri\nSpletno preverjanje virov ni bilo izvedeno – vire navajaj samo, če jih zanesljivo poznaš.";
+
   await runStep("final", emit, onError, () =>
     ask(analyst.who, {
       system: `${system}\n\n${roles.synthesis}`,
       prompt:
         `# Zahteva uporabnika\n${prompt}\n\n# Analiza glavnega analitika\n${draft.text}\n\n` +
-        `# Neodvisni pregled (${reviewer.label})\n${review.text}`,
+        `# Neodvisni pregled (${reviewer.label})\n${review.text}` +
+        sourcesSection,
     }),
   );
 }
 
-const SINGLE_NAMES = { openai: "ChatGPT", claude: "Claude", gemini: "Gemini" } as const;
+const SINGLE_NAMES = {
+  openai: "ChatGPT",
+  claude: "Claude",
+  gemini: "Gemini",
+  perplexity: "Perplexity (s spletnimi viri)",
+} as const;
 
 /** Izvede izbrani način in sproti sporoča korake prek `emit`. */
 export async function runMode(

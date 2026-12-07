@@ -59,7 +59,8 @@ Oštevilčeni, konkretni in izvedljivi.`,
   synthesis: `VLOGA: KONČNA STROKOVNA SINTEZA. Dobiš trenerjevo zahtevo, analizo glavnega analitika in neodvisni pregled.
 1. Primerjaj obe analizi: kje se strinjata, kje ne – in presodi, kdo ima prav.
 2. Preveri strokovne vire: uskladi trditve s splošno sprejeto metodiko (npr. smernice UEFA in nacionalnih zvez,
-   priznana trenerska literatura). ${SOURCES_RULE}
+   priznana trenerska literatura). Če je priložen razdelek »Preverjeni strokovni viri«, uporabi te vire in njihove
+   povezave. ${SOURCES_RULE}
 3. Odpravi vse utemeljene pomanjkljivosti.
 4. Pripravi KONČNI NAČRT ZA TRENERJA – celoten, z učnimi cilji, taktiko, treningom ter organizacijo in diagrami
    (diagrami v blokih kode \`\`\`).
@@ -88,7 +89,8 @@ Odgovori v tej obliki:
 
   synthesis: `VLOGA: KONČNA STROKOVNA SINTEZA. Dobiš uporabnikovo zahtevo, analizo glavnega analitika in neodvisni pregled.
 1. Primerjaj obe analizi in presodi, kjer se razlikujeta.
-2. Preveri trditve glede na zanesljive, splošno sprejete vire. ${SOURCES_RULE}
+2. Preveri trditve glede na zanesljive, splošno sprejete vire. Če je priložen razdelek »Preverjeni strokovni viri«,
+   uporabi te vire in njihove povezave. ${SOURCES_RULE}
 3. Odpravi vse utemeljene pomanjkljivosti.
 4. Pripravi KONČNI ODGOVOR – celoten in neposredno uporaben.
 

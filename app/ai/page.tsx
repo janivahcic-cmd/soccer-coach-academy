@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar";
 import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
 import RichText from "../components/RichText";
 
-type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini";
+type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini" | "perplexity";
 type StepKind = "final" | "intermediate";
 type PlanStep = { id: string; label: string; kind: StepKind };
 
@@ -25,11 +25,12 @@ const MODES: { id: Mode; title: string; desc: string }[] = [
   {
     id: "dual",
     title: "Dual AI",
-    desc: "Standard JANI AI: ChatGPT analizira, Claude neodvisno pregleda, sledi končna strokovna sinteza.",
+    desc: "Standard JANI AI: ChatGPT analizira, Claude neodvisno pregleda, Perplexity preveri vire, sledi končna sinteza.",
   },
   { id: "openai", title: "ChatGPT", desc: "Odgovori samo ChatGPT." },
   { id: "claude", title: "Claude", desc: "Odgovori samo Claude." },
   { id: "gemini", title: "Gemini", desc: "Odgovori samo Gemini." },
+  { id: "perplexity", title: "Perplexity", desc: "Išče po spletu in navede vire." },
 ];
 
 const COLORS = ["#60a5fa", "#10a37f", "#d97757", "#4f8ff7", "#a78bfa", "#f59e0b", "#ec4899", "#14b8a6"];
@@ -135,7 +136,7 @@ export default function AiPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
               gap: 12,
               marginBottom: 16,
             }}

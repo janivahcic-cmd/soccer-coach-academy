@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 import RichText from "../components/RichText";
 import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
 
-type Provider = "openai" | "claude" | "gemini" | "openrouter";
+type Provider = "openai" | "claude" | "gemini" | "openrouter" | "perplexity";
 
 type Answer =
   | { status: "idle" }
@@ -18,6 +18,7 @@ const PROVIDERS: { id: Provider; name: string; color: string; note: string }[] =
   { id: "claude", name: "Claude", color: "#d97757", note: "Anthropic" },
   { id: "gemini", name: "Gemini", color: "#4f8ff7", note: "Google · brezplačni paket" },
   { id: "openrouter", name: "OpenRouter", color: "#a78bfa", note: "brezplačen odprtokodni model" },
+  { id: "perplexity", name: "Perplexity", color: "#22d3ee", note: "spletno iskanje z viri" },
 ];
 
 
@@ -26,6 +27,7 @@ const initialAnswers = (): Record<Provider, Answer> => ({
   claude: { status: "idle" },
   gemini: { status: "idle" },
   openrouter: { status: "idle" },
+  perplexity: { status: "idle" },
 });
 
 export default function PrimerjavaPage() {

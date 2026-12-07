@@ -154,6 +154,7 @@ async function main() {
     if (entry.kind === "openai") models = [env.OPENAI_MODEL || "gpt-6.2-astra"];
     else if (entry.kind === "anthropic") models = [env.CLAUDE_MODEL || "claude-opus-5-5"];
     else if (entry.kind === "gemini") models = [env.GEMINI_MODEL || "gemini-flash-latest"];
+    else if (entry.kind === "perplexity") models = [env.PERPLEXITY_MODEL || "sonar-pro"];
     else models = await resolveModels(entry, env);
     console.log(`  ${entry.name}: ${models.join(", ")}`);
   }
