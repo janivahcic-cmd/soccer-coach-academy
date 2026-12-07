@@ -3,6 +3,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
+import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } from "@/lib/ogrevanje";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
@@ -265,6 +266,76 @@ export default function PripravePage() {
             <TabelaProgresije naslov="Moč in pliometrija (MD-4)" data={progresijaMoci} />
             <TabelaProgresije naslov="Hitrost in eksplozivnost (MD-2)" data={progresijaHitrosti} />
             <TabelaProgresije naslov="Vzdržljivost in specialna vzdržljivost" data={progresijaVzdrzljivosti} />
+          </div>
+        </section>
+
+        <section id="ogrevanje" className="mt-12 scroll-mt-20">
+          <h2 className="text-2xl font-semibold">Ogrevanje – sistem A / B / C (U-15)</h2>
+          <p className="mt-1 text-sm text-slate-400">Štirje deli od vrha navzdol: segrevanje → mobilnost → aktivacija → priprava. Vsak dan eno zaporedje (stolpec A, B ali C) in priprava po tipu treninga; ~15 min.</p>
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[820px] text-left text-sm">
+              <thead className="text-slate-400">
+                <tr>
+                  <th className="py-2 pr-3">Gibanje</th>
+                  <th className="py-2 pr-3">A</th>
+                  <th className="py-2 pr-3">B</th>
+                  <th className="py-2">C</th>
+                </tr>
+              </thead>
+              {ogrevanjeDeli.map((d) => (
+                <tbody key={d.del}>
+                  <tr className="border-t-2 border-slate-600 bg-slate-900">
+                    <td colSpan={4} className="py-2">
+                      <span className="font-semibold text-blue-300">{d.del}</span> <span className="text-slate-400">· {d.cas} · {d.namen}</span>
+                      <span className="block text-xs text-emerald-300">{d.odmerek}</span>
+                    </td>
+                  </tr>
+                  {d.vrstice.map(([g, a, b, c]) => (
+                    <tr key={g} className="border-t border-slate-800 align-top">
+                      <td className="py-1.5 pr-3 font-medium text-slate-300">{g}</td>
+                      <td className="py-1.5 pr-3">{a}</td>
+                      <td className="py-1.5 pr-3">{b}</td>
+                      <td className="py-1.5">{c}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+
+          <h3 className="mt-8 text-lg font-semibold">4 · Priprava po tipu treninga</h3>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ogrevanjePriprava.map((p) => (
+              <article key={p.tip} className="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                <p className="font-semibold">{p.tip}</p>
+                <p className="text-xs text-slate-400">{p.kdaj}</p>
+                <ul className="mt-1 list-disc pl-5 text-sm text-slate-300">
+                  {p.vsebina.map((v) => <li key={v}>{v}</li>)}
+                </ul>
+                <p className="mt-1 text-xs text-emerald-300">{p.odmerek}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <article className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+              <h3 className="font-semibold">Razpored v tednu</h3>
+              <ul className="mt-2 space-y-2 text-sm">
+                {ogrevanjeTeden.map((t) => (
+                  <li key={t.dan}>
+                    <span className="font-medium">{t.dan}:</span> zaporedje <b className="text-blue-300">{t.zaporedje}</b> + {t.priprava.toLowerCase()}
+                    <span className="block text-xs text-slate-400">{t.opomba}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="rounded-xl border border-amber-700/60 bg-amber-950/20 p-4">
+              <h3 className="font-semibold text-amber-300">Pravila</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+                {ogrevanjePravila.map((v) => <li key={v}>{v}</li>)}
+              </ul>
+            </article>
           </div>
         </section>
 

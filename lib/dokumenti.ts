@@ -64,7 +64,7 @@ export const PDF_TRENINGI: Record<string, string> = {
   "predloga-tretji-igralec": drive("1YmUIfYwZO-8wZNzOTA8luLX-NQKYC89n"),
   "predloga-pozicijska-igra": drive("1wLSCqsEmlSgGEg6oaDU3ZLf5NMc4_ACY"),
   "predloga-visok-pritisk": drive("1WNUQFyD_aUEOAmNlSyVTMJqpyT-IWrWY"),
-  "predloga-hitrost": drive("1q-2I7Z_GXjK9VGEMJmovFrAIb1tELDV4"),
+  "predloga-hitrost": drive("17a8Cu0eDSWImFxTpIgrvgaWDJ0L2QPle"),
   "program-trikotniki-1": drive("1zeRQqAjUIhZVnF9gCK_OUHUye0w7hyMo"),
   "program-trikotniki-2": drive("1oqBMYX1GpBpslY9QOw3rQlQm5E7Ld2LQ"),
   "program-trikotniki-3": drive("1Qb3gYp4HkuTStwRuCanbKApuNVuYSqn0"),
