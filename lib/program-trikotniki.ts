@@ -234,7 +234,7 @@ const dBox: Diagram = {
   ],
 };
 
-const dIgra9: Diagram = {
+export const dIgra9: Diagram = {
   naslov: "9v9 + 5: srednja in zaključna cona (50 × 30 m) + zaključna postaja (15 × 30 m)",
   sirina: 65,
   visina: 30,

@@ -930,7 +930,7 @@ export const PROGRAM_8: { teden: string; tema: string; treningi: { n: number; na
     tema: "Razumevanje prostora",
     treningi: [
       { n: 3, naslov: "Številčna premoč v sredini", vsebine: ["4v3 + 2", "6v4 + 4", "Central Overload to Wide Overload", "Igra 7v7 + jokerji", "Zaključek po menjavi strani"], vaje: [5, 6, 7], id: "predloga-central-overload" },
-      { n: 4, naslov: "Povezava sredine in napada", vsebine: ["6 in osmici", "9 kot povezovalni igralec", "6v5 skozi tri cone", "8v8 + 5", "Zaključek po tretjem igralcu"], vaje: [10, 11, 8, 12] },
+      { n: 4, naslov: "Povezava sredine in napada", vsebine: ["6 in osmici", "9 kot povezovalni igralec", "6v5 skozi tri cone", "8v8 + 5", "Zaključek po tretjem igralcu"], vaje: [10, 11, 8, 12], id: "program-co-4" },
     ],
   },
   {
@@ -938,14 +938,14 @@ export const PROGRAM_8: { teden: string; tema: string; treningi: { n: number; na
     tema: "Pritisk in odločanje",
     treningi: [
       { n: 5, naslov: "Box Midfield", vsebine: ["4v4 + 4", "Povezava 6–8–10", "Prebijanje linij", "8v8 na dva gola", "Zaključki iz medprostora"], vaje: [9, 10, 11], id: "program-trikotniki-3" },
-      { n: 6, naslov: "Hitrost igre", vsebine: ["Rondo 6v3", "Igra na največ 2 dotika", "Third Man pod pritiskom", "Menjava strani", "3v2 in 4v3 zaključevanje"], vaje: [4, 7, 14] },
+      { n: 6, naslov: "Hitrost igre", vsebine: ["Rondo 6v3", "Igra na največ 2 dotika", "Third Man pod pritiskom", "Menjava strani", "3v2 in 4v3 zaključevanje"], vaje: [4, 7, 14], id: "program-co-6" },
     ],
   },
   {
     teden: "4. teden – prenos v tekmovalno igro",
     tema: "Utrjevanje",
     treningi: [
-      { n: 7, naslov: "Centralna premoč in napad", vsebine: ["6v4 + 4", "9v9 + 5", "Prehod v 2-3-5", "Napadanje zadnje linije", "Zaključevanje po kombinaciji"], vaje: [6, 15, 13] },
+      { n: 7, naslov: "Centralna premoč in napad", vsebine: ["6v4 + 4", "9v9 + 5", "Prehod v 2-3-5", "Napadanje zadnje linije", "Zaključevanje po kombinaciji"], vaje: [6, 15, 13], id: "program-co-7" },
       { n: 8, naslov: "Celovit model igre", vsebine: ["Aktivacija s trikotniki", "5v2", "8v8 + 5", "Prilagojena igra 8v8 + 6v6 (namesto 11v11)", "Zaključevanje", "Analiza izvedbe"], vaje: [1, 4, 8], id: "program-trikotniki-4" },
     ],
   },

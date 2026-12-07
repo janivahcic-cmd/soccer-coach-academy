@@ -1,7 +1,8 @@
 // Priročnik »Central Overload & Third Man Development U-15« (Elite Tactical Development Program):
 // model igre, 8 principov, 15 vaj (vsaka na svoji strani z diagramom), 4-tedenski program, kombinacije, korekcije,
-// individualni razvoj, merjenje, opozorilo in standard + celovit primer treninga (dokumenti/treningi/predloga-central-overload.pdf).
-// Zagon: npm run gen:treningi-pdf -- predloga-central-overload && npm run gen:prirocnik-co-pdf
+// individualni razvoj, merjenje, opozorilo in standard + treningi 3 (celovit primer), 4, 6 in 7 iz dokumenti/treningi/.
+// Treningi 1, 2, 5, 8 so v priročniku Third Man & Triangle Play (npm run gen:prirocnik-pdf).
+// Zagon: npm run gen:treningi-pdf -- predloga-central-overload program-co-4 program-co-6 program-co-7 && npm run gen:prirocnik-co-pdf
 // Izhod: dokumenti/prirocnik-central-overload.pdf. Brez imen igralcev.
 import { createRequire } from "node:module";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -19,8 +20,8 @@ const { chromium } = require("playwright");
 
 const KOREN = new URL("../", import.meta.url).pathname;
 const IZHOD = join(KOREN, "dokumenti/prirocnik-central-overload.pdf");
-const PRIMER = join(KOREN, "dokumenti/treningi/predloga-central-overload.pdf");
-if (!existsSync(PRIMER)) throw new Error("Manjka PDF primera – najprej npm run gen:treningi-pdf -- predloga-central-overload");
+const PRILOGE = ["predloga-central-overload", "program-co-4", "program-co-6", "program-co-7"].map((id) => join(KOREN, `dokumenti/treningi/${id}.pdf`));
+for (const f of PRILOGE) if (!existsSync(f)) throw new Error(`Manjka ${f} – najprej npm run gen:treningi-pdf -- <id>`);
 const strani = (f) => Number(execFileSync("pdfinfo", [f]).toString().match(/Pages:\s+(\d+)/)[1]);
 
 const slika = (d, id) => `<figure><figcaption>${esc(d.naslov)}</figcaption>${diagramSvg(d, id)}${legenda(d)}</figure>`;
@@ -105,7 +106,7 @@ ${tabela(
   PROGRAM_8.flatMap((t) => t.treningi.map((tr) => [t.teden, `${tr.n}. ${tr.naslov}`, tr.vsebine.join(" · "), tr.vaje.join(", "), tr.id ? `načrt: ${tr.id}` : "še ni pripravljen"])),
   ["Teden", "Trening", "Vsebine", "Vaje", "Načrt 90 min"],
 )}
-<p class="mala">V. Celovit primer treninga (Central Overload + Third Man + Finishing, 90 min) je priložen na koncu priročnika.</p>
+<p class="mala">Na koncu priročnika so priloženi celotni načrti treningov 3 (V. celovit primer: Central Overload + Third Man + Finishing), 4, 6 in 7. Treningi 1, 2, 5 in 8 so v priročniku Third Man &amp; Triangle Play.</p>
 <h2>VI. 10 kombinacij za igro v napadu</h2>
 ${tabela(KOMBINACIJE.map(([en, sl, kdo], i) => [`${i + 1}. ${en}`, sl, kdo]), ["Kombinacija", "Opis", "Kdo"])}
 <p class="opo">${esc(KOMBINACIJE_OPOMBA)}</p>
@@ -152,8 +153,8 @@ try {
   );
   if (process.argv.includes("--html")) writeFileSync(join(KOREN, "dokumenti/prirocnik-central-overload.html"), html);
   await brskalnik.close();
-  execFileSync("pdfunite", [glavni, PRIMER, IZHOD]);
-  console.log(`Zapisano: ${IZHOD.replace(KOREN, "")} · ${strani(IZHOD)} str. (priročnik ${strani(glavni)} + primer treninga ${strani(PRIMER)})`);
+  execFileSync("pdfunite", [glavni, ...PRILOGE, IZHOD]);
+  console.log(`Zapisano: ${IZHOD.replace(KOREN, "")} · ${strani(IZHOD)} str. (priročnik ${strani(glavni)} + treningi ${PRILOGE.map(strani).join(" + ")})`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

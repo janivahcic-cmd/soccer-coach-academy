@@ -9,6 +9,7 @@ import { trening20261211 } from "./trening-2026-12-11.ts";
 import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
+import { treningiCO } from "./treningi-co.ts";
 import { trening20261209 } from "./trening-2026-12-09.ts";
 
 export type Tocka = { x: number; y: number };
@@ -4152,6 +4153,7 @@ export const treningi: Trening[] = [
   treningTretjiIgralec,
   ...treningiProgram,
   treningCentralOverload,
+  ...treningiCO,
 ];
 
 // Treningi iz modela igre (T7–T8).
