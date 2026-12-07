@@ -8,6 +8,7 @@ import { MASTER_PROMPT } from "./master-prompt";
  * Nov profil: dodaj vnos tukaj in v app/components/ProfilePicker.tsx (ime, primeri).
  */
 export type ProfileId =
+  | "auto"
   | "splosno"
   | "nogomet"
   | "zdravje"
@@ -26,6 +27,12 @@ const BASE = `Odgovarjaj v slovenščini, razen če uporabnik piše v drugem jez
 - Kjer je smiselno, upoštevaj slovenske razmere (zakonodaja, ustanove, cene v EUR).`;
 
 export const PROFILES: Record<ProfileId, Profile> = {
+  // Samodejno: strokovnjaka za vsako vprašanje določi AI (lib/ai/expert.ts).
+  auto: {
+    name: "Samodejno",
+    system: BASE,
+    sources: "uradne ustanove, strokovne smernice in recenzirani viri tega področja",
+  },
   splosno: {
     name: "Splošno",
     system: `Si strokoven, natančen in iskren asistent.\n${BASE}

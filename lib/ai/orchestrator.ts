@@ -1,4 +1,5 @@
 import { PROFILES, type ProfileId } from "./profiles";
+import { describeExpert, determineExpert, expertPersona, pickSelector } from "./expert";
 import { protocolFor, sourceCheckRole } from "./protocol";
 import {
   askModel,
@@ -24,7 +25,7 @@ export const MODES: Mode[] = ["vsi", "dual", "openai", "claude", "gemini", "perp
  * Dogodki, ki jih strežnik sproti pošilja brskalniku.
  * `kind` pove, kam v vmesniku sodi korak: končni odgovor ali vmesni korak.
  */
-export type StepKind = "final" | "intermediate";
+export type StepKind = "info" | "final" | "intermediate";
 export type StepEvent =
   | { type: "plan"; steps: { id: string; label: string; kind: StepKind }[] }
   | { type: "step-start"; step: string }
@@ -49,8 +50,13 @@ Na koncu dodaj kratka razdelka:
 ## Zanesljivost odgovora
 (visoka / srednja / nizka, z enim stavkom razloga)`;
 
+/**
+ * Kontekst enega vprašanja: pravila (izbrani strokovnjak + področje) in prednostni viri.
+ * Vsi modeli v vseh načinih dobijo isti kontekst.
+ */
+type Ctx = { profile: ProfileId; system: string; sources: string; participants: Participant[] };
 
-const withRole = (profile: ProfileId, role: string) => `${PROFILES[profile].system}\n\n${role}`;
+const withRole = (ctx: Ctx, role: string) => `${ctx.system}\n\n${role}`;
 
 async function timed(fn: () => Promise<AskResult>) {
   const started = Date.now();
@@ -81,13 +87,8 @@ async function runStep(
 
 const ask = askParticipant;
 
-async function runAll(profile: ProfileId, prompt: string, emit: Emit, onError: OnError) {
-  const participants = await availableParticipants();
-  if (participants.length === 0) {
-    throw new ProviderError(
-      "Ni nastavljenega nobenega API ključa. Vpiši vsaj enega v .env.local (glej .env.example).",
-    );
-  }
+async function runAll(ctx: Ctx, prompt: string, emit: Emit, onError: OnError) {
+  const { participants } = ctx;
   const synthesizer = participants.length > 1 ? pickSynthesizer(participants) : undefined;
 
   emit({
@@ -105,7 +106,7 @@ async function runAll(profile: ProfileId, prompt: string, emit: Emit, onError: O
   });
 
   // Vsi AI odgovarjajo hkrati; če kateri odpove, ostali nadaljujejo.
-  const system = withRole(profile, AUTHOR_ROLE);
+  const system = withRole(ctx, AUTHOR_ROLE);
   const results = await Promise.all(
     participants.map((p) => runStep(p.id, emit, onError, () => ask(p, { system, prompt }))),
   );
@@ -133,7 +134,7 @@ async function runAll(profile: ProfileId, prompt: string, emit: Emit, onError: O
     .join("\n\n");
   await runStep("synthesis", emit, onError, () =>
     ask(synthesizer, {
-      system: withRole(profile, SYNTHESIZER_ROLE),
+      system: withRole(ctx, SYNTHESIZER_ROLE),
       prompt: `# Vprašanje uporabnika\n${prompt}\n\n${combined}`,
     }),
   );
@@ -157,17 +158,11 @@ function pickForRole(
   return { who: other, label: `${other.name} (${separate}${preferredName} ni povezan)` };
 }
 
-async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: OnError) {
-  const participants = await availableParticipants();
-  const analyst = pickForRole(participants, "openai");
-  if (!analyst) {
-    throw new ProviderError(
-      "Ni nastavljenega nobenega API ključa. Poženi npm run ai:nastavi ali vpiši ključe v .env.local.",
-    );
-  }
+async function runDual(ctx: Ctx, prompt: string, emit: Emit, onError: OnError) {
+  const { participants, system } = ctx;
+  const analyst = pickForRole(participants, "openai")!;
   const reviewer = pickForRole(participants, "claude", analyst.who)!;
-  const roles = protocolFor(profile);
-  const system = PROFILES[profile].system;
+  const roles = protocolFor(ctx.profile);
 
   // Perplexity (če je povezan) s spletnim iskanjem preveri strokovne vire za končno sintezo.
   const sourceChecker = participants.find((p) => p.provider === "perplexity");
@@ -201,7 +196,7 @@ async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: 
   const sources = sourceChecker
     ? await runStep("sources", emit, onError, () =>
         ask(sourceChecker, {
-          system: `${system}\n\n${sourceCheckRole(PROFILES[profile].sources)}`,
+          system: `${system}\n\n${sourceCheckRole(ctx.sources)}`,
           prompt: `# Zahteva uporabnika\n${prompt}\n\n# Analiza za preverjanje\n${draft.text}`,
         }),
       )
@@ -228,6 +223,51 @@ const SINGLE_NAMES = {
   perplexity: "Perplexity (s spletnimi viri)",
 } as const;
 
+/**
+ * Pripravi kontekst: samodejno določi najprimernejšega strokovnjaka za vprašanje
+ * in ga doda pravilom izbranega področja. Če izbor ne uspe, nadaljuje s pravili področja.
+ */
+async function buildContext(
+  profile: ProfileId,
+  prompt: string,
+  participants: Participant[],
+  emit: Emit,
+  onError: OnError,
+): Promise<Ctx> {
+  const base: Ctx = {
+    profile,
+    system: PROFILES[profile].system,
+    sources: PROFILES[profile].sources,
+    participants,
+  };
+  if (process.env.EXPERT_AUTO === "off") return base;
+  const selector = pickSelector(participants);
+  if (!selector) return base;
+
+  emit({
+    type: "plan",
+    steps: [{ id: "expert", label: `Izbrani strokovnjak · določil ${selector.name}`, kind: "info" }],
+  });
+  emit({ type: "step-start", step: "expert" });
+  const started = Date.now();
+  try {
+    const { expert, model } = await determineExpert(selector, profile, prompt);
+    if (!expert) {
+      emit({ type: "error", step: "expert", error: "Strokovnjaka ni bilo mogoče določiti – nadaljujem s pravili področja." });
+      return base;
+    }
+    emit({ type: "step-done", step: "expert", text: describeExpert(expert), model, ms: Date.now() - started });
+    return {
+      ...base,
+      system: `${expertPersona(expert)}\n\n${base.system}`,
+      sources: expert.viri ? `${expert.viri}; ${base.sources}` : base.sources,
+    };
+  } catch (error) {
+    emit({ type: "error", step: "expert", error: `${onError(error)} – nadaljujem s pravili področja.` });
+    return base;
+  }
+}
+
 /** Izvede izbrani način in sproti sporoča korake prek `emit`. */
 export async function runMode(
   mode: Mode,
@@ -237,14 +277,22 @@ export async function runMode(
   onError: OnError,
 ) {
   try {
+    const participants = await availableParticipants();
+    if (participants.length === 0) {
+      throw new ProviderError(
+        "Ni nastavljenega nobenega API ključa. Poženi npm run ai:nastavi ali vpiši ključe v .env.local.",
+      );
+    }
+    const ctx = await buildContext(profile, prompt, participants, emit, onError);
+
     if (mode === "vsi") {
-      await runAll(profile, prompt, emit, onError);
+      await runAll(ctx, prompt, emit, onError);
     } else if (mode === "dual") {
-      await runDual(profile, prompt, emit, onError);
+      await runDual(ctx, prompt, emit, onError);
     } else {
       emit({ type: "plan", steps: [{ id: "answer", label: SINGLE_NAMES[mode], kind: "final" }] });
       await runStep("answer", emit, onError, () =>
-        askModel(mode, { system: withRole(profile, AUTHOR_ROLE), prompt }),
+        askModel(mode, { system: withRole(ctx, AUTHOR_ROLE), prompt }),
       );
     }
   } catch (error) {

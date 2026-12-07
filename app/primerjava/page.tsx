@@ -32,7 +32,7 @@ const initialAnswers = (): Record<Provider, Answer> => ({
 
 export default function PrimerjavaPage() {
   const [prompt, setPrompt] = useState("");
-  const [profile, setProfile] = useState<Profile>("splosno");
+  const [profile, setProfile] = useState<Profile>("auto");
   const current = PROFILES.find((p) => p.id === profile)!;
   const [answers, setAnswers] = useState<Record<Provider, Answer>>(initialAnswers);
 

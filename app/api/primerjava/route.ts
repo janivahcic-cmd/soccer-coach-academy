@@ -28,7 +28,10 @@ export async function POST(request: Request) {
   const started = Date.now();
   try {
     // Vsi ponudniki dobijo isto sistemsko navodilo izbranega področja, da je primerjava poštena.
-    const result = await askModel(provider, { system: PROFILES[profile].system, prompt });
+    const expertRule =
+      "Najprej ugotovi, kateri strokovnjak bi na to vprašanje odgovoril najbolje (čim bolj specifično), " +
+      "in odgovori v njegovi vlogi – na ravni vodilnih strokovnjakov v tej stroki, z utemeljitvami.";
+    const result = await askModel(provider, { system: `${expertRule}\n\n${PROFILES[profile].system}`, prompt });
     return Response.json({ ...result, ms: Date.now() - started });
   } catch (error) {
     return Response.json(

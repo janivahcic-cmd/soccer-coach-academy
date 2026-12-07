@@ -2,6 +2,7 @@
 
 /** Področja AI asistenta (morajo se ujemati s profili v lib/ai/profiles.ts). */
 export type Profile =
+  | "auto"
   | "splosno"
   | "nogomet"
   | "zdravje"
@@ -12,6 +13,16 @@ export type Profile =
   | "ucenje";
 
 export const PROFILES: { id: Profile; name: string; placeholder: string; examples: string[] }[] = [
+  {
+    id: "auto",
+    name: "Samodejno",
+    placeholder: "Vprašaj karkoli – JANI AI sam izbere najboljšega strokovnjaka za tvoje vprašanje…",
+    examples: [
+      "Kako naj 45-letni rekreativec varno začne trenirati za polmaraton?",
+      "Ali se mi splača sončna elektrarna na strehi hiše v Sloveniji?",
+      "Pripravi trening za vratarje U14: igra z nogo pod pritiskom.",
+    ],
+  },
   {
     id: "splosno",
     name: "Splošno",

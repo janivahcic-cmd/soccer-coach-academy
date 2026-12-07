@@ -7,7 +7,7 @@ import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePick
 import RichText from "../components/RichText";
 
 type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini" | "perplexity";
-type StepKind = "final" | "intermediate";
+type StepKind = "info" | "final" | "intermediate";
 type PlanStep = { id: string; label: string; kind: StepKind };
 
 type Step =
@@ -37,7 +37,7 @@ const COLORS = ["#60a5fa", "#10a37f", "#d97757", "#4f8ff7", "#a78bfa", "#f59e0b"
 
 export default function AiPage() {
   const [mode, setMode] = useState<Mode>("vsi");
-  const [profile, setProfile] = useState<Profile>("splosno");
+  const [profile, setProfile] = useState<Profile>("auto");
   const current = PROFILES.find((p) => p.id === profile)!;
   const [prompt, setPrompt] = useState("");
   const [plan, setPlan] = useState<PlanStep[]>([]);
@@ -87,8 +87,12 @@ export default function AiPage() {
           if (!line.trim()) continue;
           const ev = JSON.parse(line);
           if (ev.type === "plan") {
-            setPlan(ev.steps);
-            setSteps(Object.fromEntries(ev.steps.map((s: PlanStep) => [s.id, { status: "waiting" }])));
+            // Načrt lahko pride v več delih (najprej izbor strokovnjaka, nato koraki načina).
+            setPlan((p) => [...p, ...ev.steps]);
+            setSteps((s) => ({
+              ...s,
+              ...Object.fromEntries(ev.steps.map((st: PlanStep) => [st.id, { status: "waiting" }])),
+            }));
           } else if (ev.type === "step-start") {
             setSteps((s) => ({ ...s, [ev.step]: { status: "loading" } }));
           } else if (ev.type === "step-done") {
@@ -227,6 +231,11 @@ export default function AiPage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 32 }}>
           {plan
+            .filter((p) => p.kind === "info")
+            .map((p) => (
+              <ExpertCard key={p.id} label={p.label} step={steps[p.id]} />
+            ))}
+          {plan
             .filter((p) => p.kind === "final")
             .map((p) => (
               <StepCard key={p.id} label={p.label} step={steps[p.id]} color={COLORS[0]} open />
@@ -316,6 +325,28 @@ function StepCard({
     <section style={style}>
       {header}
       {body && <div style={{ marginTop: 12 }}>{body}</div>}
+    </section>
+  );
+}
+
+/** Kompaktna kartica z izbranim strokovnjakom, ki odgovarja na vprašanje. */
+function ExpertCard({ label, step }: { label: string; step: Step | undefined }) {
+  const s = step ?? { status: "waiting" };
+  return (
+    <section
+      style={{
+        background: "#0b1324",
+        border: "1px dashed #334155",
+        borderRadius: 12,
+        padding: "12px 20px",
+        fontSize: 14,
+        color: "#cbd5e1",
+      }}
+    >
+      <div style={{ color: "#94a3b8", marginBottom: 4 }}>🎓 {label}</div>
+      {s.status === "done" && <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.5 }}>{s.text}</div>}
+      {(s.status === "loading" || s.status === "waiting") && <div>Izbiram najprimernejšega strokovnjaka…</div>}
+      {s.status === "error" && <div style={{ color: "#fbbf24" }}>{s.error}</div>}
     </section>
   );
 }
