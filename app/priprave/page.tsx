@@ -65,6 +65,11 @@ export default function PripravePage() {
         <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · spomladanski del 2027</p>
         <h1 className="mt-2 text-4xl font-bold">Zimske priprave</h1>
 
+        <nav aria-label="Kazalo priprav" className="mt-4 flex flex-wrap gap-2 text-sm">
+          <a href="#ogrevanje" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">↻ Ogrevanje A/B/C</a>
+          <a href="#hitrost" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">➚ Hitrost</a>
+          <Link href="/treningi/2027-01-18" className="rounded-lg border border-slate-600 px-3 py-1.5 hover:border-blue-500">Primer v treningu: 18. 1. (vaja 1) →</Link>
+        </nav>
         <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Začetek priprav", PRIPRAVE.zacetek],
