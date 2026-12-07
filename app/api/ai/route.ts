@@ -1,12 +1,17 @@
-import { MODES, runMode, type Mode, type StepEvent } from "@/lib/ai/dual";
+import { MODES, participantNames, runMode, type Mode, type StepEvent } from "@/lib/ai/orchestrator";
 import { isProfileId } from "@/lib/ai/profiles";
 import { errorMessage } from "@/lib/ai/providers";
 
 const MAX_PROMPT_CHARS = 4000;
 
+/** Seznam AI, ki imajo nastavljen ključ (sami ključi se nikoli ne pošljejo brskalniku). */
+export async function GET() {
+  return Response.json({ participants: participantNames() });
+}
+
 /**
  * Vrne tok NDJSON (ena JSON vrstica na dogodek), da brskalnik sproti prikaže
- * osnutek, pregled in končno različico.
+ * odgovore posameznih AI in na koncu skupni odgovor.
  */
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);

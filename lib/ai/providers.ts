@@ -9,7 +9,8 @@ import Anthropic from "@anthropic-ai/sdk";
 
 export type ProviderId = "openai" | "claude" | "gemini" | "openrouter";
 
-export type AskInput = { system: string; prompt: string };
+/** `model` po želji zamenja privzeti model ponudnika. */
+export type AskInput = { system: string; prompt: string; model?: string };
 export type AskResult = { text: string; model: string };
 
 /** Napaka, katere sporočilo je varno pokazati uporabniku. */
@@ -22,12 +23,12 @@ export const PROVIDER_NAMES: Record<ProviderId, string> = {
   openrouter: "OpenRouter",
 };
 
-async function askClaude({ system, prompt }: AskInput): Promise<AskResult> {
+async function askClaude({ system, prompt, model: modelOverride }: AskInput): Promise<AskResult> {
   if (!process.env.ANTHROPIC_API_KEY) {
     throw new ProviderError("Manjka ANTHROPIC_API_KEY v .env.local");
   }
   const client = new Anthropic();
-  const model = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+  const model = modelOverride || process.env.CLAUDE_MODEL || "claude-opus-5-5";
 
   try {
     // Pretakanje (stream) prepreči časovne omejitve pri daljših odgovorih.
@@ -107,7 +108,7 @@ async function askOpenAI(input: AskInput): Promise<AskResult> {
     "ChatGPT",
     "https://api.openai.com/v1/chat/completions",
     key,
-    process.env.OPENAI_MODEL || "gpt-6.2-astra",
+    input.model || process.env.OPENAI_MODEL || "gpt-6.2-astra",
     input,
   );
 }
@@ -119,16 +120,16 @@ async function askOpenRouter(input: AskInput): Promise<AskResult> {
     "OpenRouter",
     "https://openrouter.ai/api/v1/chat/completions",
     key,
-    process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b:free",
+    input.model || openRouterModels()[0],
     input,
     { "X-Title": "Soccer Coach Academy" },
   );
 }
 
-async function askGemini({ system, prompt }: AskInput): Promise<AskResult> {
+async function askGemini({ system, prompt, model: modelOverride }: AskInput): Promise<AskResult> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new ProviderError("Manjka GEMINI_API_KEY v .env.local");
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
+  const model = modelOverride || process.env.GEMINI_MODEL || "gemini-flash-latest";
 
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
@@ -171,4 +172,56 @@ export function errorMessage(error: unknown, context: string): string {
   if (error instanceof ProviderError) return error.message;
   console.error(`[${context}]`, error);
   return "Nepričakovana napaka strežnika.";
+}
+
+/** Modeli, ki jih uporabljamo prek OpenRouterja (en ključ → veliko različnih AI). */
+export function openRouterModels(): string[] {
+  const list = (process.env.OPENROUTER_MODELS || process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b:free")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+  return [...new Set(list)];
+}
+
+/** En "udeleženec" = en AI model, ki odgovarja v načinu Vsi AI. */
+export type Participant = { id: string; name: string; provider: ProviderId; model?: string };
+
+/** Lepše ime za model z OpenRouterja, npr. "deepseek/deepseek-chat:free" → "deepseek-chat". */
+function shortModelName(model: string): string {
+  return (model.split("/").pop() ?? model).replace(/:free$/, "");
+}
+
+/** Vrne vse AI, za katere je nastavljen API ključ. */
+export function availableParticipants(): Participant[] {
+  const list: Participant[] = [];
+  if (process.env.OPENAI_API_KEY) list.push({ id: "openai", name: "ChatGPT", provider: "openai" });
+  if (process.env.ANTHROPIC_API_KEY) list.push({ id: "claude", name: "Claude", provider: "claude" });
+  if (process.env.GEMINI_API_KEY) list.push({ id: "gemini", name: "Gemini", provider: "gemini" });
+  if (process.env.OPENROUTER_API_KEY) {
+    for (const model of openRouterModels()) {
+      list.push({
+        id: `openrouter:${model}`,
+        name: `${shortModelName(model)} (OpenRouter)`,
+        provider: "openrouter",
+        model,
+      });
+    }
+  }
+  return list;
+}
+
+/**
+ * Kateri model združi odgovore vseh AI. Privzeto Claude (neodvisna strokovna presoja),
+ * sicer prvi razpoložljivi. Zamenjaš ga z SYNTHESIZER=openai|claude|gemini|openrouter.
+ */
+export function pickSynthesizer(participants: Participant[]): Participant | undefined {
+  const wanted = process.env.SYNTHESIZER;
+  const order: ProviderId[] = isProviderId(wanted)
+    ? [wanted, "claude", "openai", "gemini", "openrouter"]
+    : ["claude", "openai", "gemini", "openrouter"];
+  for (const provider of order) {
+    const found = participants.find((p) => p.provider === provider);
+    if (found) return found;
+  }
+  return undefined;
 }

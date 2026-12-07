@@ -1,52 +1,64 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
 
-type Mode = "openai" | "claude" | "dual";
-type StepId = "answer" | "draft" | "review" | "final";
+type Mode = "vsi" | "dual" | "openai" | "claude" | "gemini";
+type StepKind = "final" | "intermediate";
+type PlanStep = { id: string; label: string; kind: StepKind };
 
 type Step =
+  | { status: "waiting" }
   | { status: "loading" }
   | { status: "done"; text: string; model: string; ms: number }
   | { status: "error"; error: string };
 
 const MODES: { id: Mode; title: string; desc: string }[] = [
-  { id: "openai", title: "ChatGPT", desc: "Samostojno odgovori na vprašanje." },
-  { id: "claude", title: "Claude", desc: "Samostojno odgovori na vprašanje." },
+  {
+    id: "vsi",
+    title: "Vsi AI",
+    desc: "Vprašanje dobijo vsi AI hkrati, nato en model odgovore primerja in združi v najboljši odgovor.",
+  },
   {
     id: "dual",
     title: "Dual AI",
     desc: "ChatGPT pripravi osnutek, Claude ga kritično pregleda, ChatGPT pripravi končno različico.",
   },
+  { id: "openai", title: "ChatGPT", desc: "Odgovori samo ChatGPT." },
+  { id: "claude", title: "Claude", desc: "Odgovori samo Claude." },
+  { id: "gemini", title: "Gemini", desc: "Odgovori samo Gemini." },
 ];
 
-const STEP_INFO: Record<StepId, { title: string; who: string; color: string }> = {
-  answer: { title: "Odgovor", who: "", color: "#60a5fa" },
-  draft: { title: "1. Osnutek", who: "ChatGPT", color: "#10a37f" },
-  review: { title: "2. Strokovni pregled", who: "Claude", color: "#d97757" },
-  final: { title: "3. Končna različica", who: "ChatGPT po pregledu", color: "#60a5fa" },
-};
-
+const COLORS = ["#60a5fa", "#10a37f", "#d97757", "#4f8ff7", "#a78bfa", "#f59e0b", "#ec4899", "#14b8a6"];
 
 export default function AiPage() {
-  const [mode, setMode] = useState<Mode>("dual");
+  const [mode, setMode] = useState<Mode>("vsi");
   const [profile, setProfile] = useState<Profile>("splosno");
   const current = PROFILES.find((p) => p.id === profile)!;
   const [prompt, setPrompt] = useState("");
-  const [steps, setSteps] = useState<Partial<Record<StepId, Step>>>({});
+  const [plan, setPlan] = useState<PlanStep[]>([]);
+  const [steps, setSteps] = useState<Record<string, Step>>({});
   const [running, setRunning] = useState(false);
-  const [requestError, setRequestError] = useState<string | null>(null);
+  const [generalError, setGeneralError] = useState<string | null>(null);
+  const [available, setAvailable] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    fetch("/api/ai")
+      .then((r) => r.json())
+      .then((d) => setAvailable(d.participants ?? []))
+      .catch(() => setAvailable([]));
+  }, []);
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
     const question = prompt.trim();
     if (!question || running) return;
 
+    setPlan([]);
     setSteps({});
-    setRequestError(null);
+    setGeneralError(null);
     setRunning(true);
     try {
       const res = await fetch("/api/ai", {
@@ -56,7 +68,7 @@ export default function AiPage() {
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => null);
-        setRequestError(data?.error ?? `Napaka ${res.status}`);
+        setGeneralError(data?.error ?? `Napaka ${res.status}`);
         return;
       }
 
@@ -72,7 +84,10 @@ export default function AiPage() {
         for (const line of lines) {
           if (!line.trim()) continue;
           const ev = JSON.parse(line);
-          if (ev.type === "step-start") {
+          if (ev.type === "plan") {
+            setPlan(ev.steps);
+            setSteps(Object.fromEntries(ev.steps.map((s: PlanStep) => [s.id, { status: "waiting" }])));
+          } else if (ev.type === "step-start") {
             setSteps((s) => ({ ...s, [ev.step]: { status: "loading" } }));
           } else if (ev.type === "step-done") {
             setSteps((s) => ({
@@ -80,30 +95,38 @@ export default function AiPage() {
               [ev.step]: { status: "done", text: ev.text, model: ev.model, ms: ev.ms },
             }));
           } else if (ev.type === "error") {
-            setSteps((s) => ({ ...s, [ev.step]: { status: "error", error: ev.error } }));
+            if (ev.step === "general") setGeneralError(ev.error);
+            else setSteps((s) => ({ ...s, [ev.step]: { status: "error", error: ev.error } }));
           }
         }
       }
     } catch {
-      setRequestError("Povezava s strežnikom ni uspela.");
+      setGeneralError("Povezava s strežnikom ni uspela.");
     } finally {
       setRunning(false);
     }
   }
 
-  const order: StepId[] = mode === "dual" ? ["final", "review", "draft"] : ["answer"];
-  const visible = order.filter((id) => steps[id]);
+  const finished = plan.filter((p) => p.kind === "intermediate" && steps[p.id]?.status === "done").length;
+  const intermediates = plan.filter((p) => p.kind === "intermediate").length;
 
   return (
     <>
       <Navbar />
       <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px 64px" }}>
         <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>AI Asistent</h1>
-        <p style={{ color: "#94a3b8", fontSize: 18, marginBottom: 24 }}>
-          ChatGPT in Claude delata po istih pravilih izbranega področja.{" "}
+        <p style={{ color: "#94a3b8", fontSize: 18, marginBottom: 8 }}>
+          Vprašaj karkoli – vsi AI delajo po istih pravilih izbranega področja.{" "}
           <Link href="/primerjava" style={{ color: "#60a5fa" }}>
-            Primerjaj vse modele →
+            Primerjava drug ob drugem →
           </Link>
+        </p>
+        <p style={{ color: "#64748b", fontSize: 15, marginBottom: 24 }}>
+          {available === null
+            ? "Preverjam, kateri AI so na voljo…"
+            : available.length === 0
+              ? "Noben AI še ni povezan – vpiši API ključe v .env.local (glej .env.example)."
+              : `Povezani AI (${available.length}): ${available.join(", ")}`}
         </p>
 
         <form onSubmit={run}>
@@ -111,7 +134,7 @@ export default function AiPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
               gap: 12,
               marginBottom: 16,
             }}
@@ -133,7 +156,7 @@ export default function AiPage() {
                 }}
               >
                 <div style={{ fontSize: 18, fontWeight: 700 }}>{m.title}</div>
-                <div style={{ fontSize: 14, color: "#94a3b8", marginTop: 4, lineHeight: 1.4 }}>
+                <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 4, lineHeight: 1.4 }}>
                   {m.desc}
                 </div>
               </button>
@@ -194,27 +217,35 @@ export default function AiPage() {
               cursor: !prompt.trim() || running ? "not-allowed" : "pointer",
             }}
           >
-            {running ? "Delam…" : "Pripravi"}
+            {running ? "Delam…" : "Vprašaj"}
           </button>
         </form>
 
-        {requestError && (
-          <p style={{ color: "#f87171", marginTop: 24 }}>{requestError}</p>
-        )}
+        {generalError && <p style={{ color: "#f87171", marginTop: 24 }}>{generalError}</p>}
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 32 }}>
-          {visible.map((id) => (
-            <StepCard
-              key={id}
-              info={
-                id === "answer"
-                  ? { ...STEP_INFO.answer, who: mode === "claude" ? "Claude" : "ChatGPT" }
-                  : STEP_INFO[id]
-              }
-              step={steps[id]!}
-              collapsible={mode === "dual" && id !== "final"}
-            />
-          ))}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 32 }}>
+          {plan
+            .filter((p) => p.kind === "final")
+            .map((p) => (
+              <StepCard key={p.id} label={p.label} step={steps[p.id]} color={COLORS[0]} open />
+            ))}
+
+          {intermediates > 0 && (
+            <h3 style={{ color: "#94a3b8", fontSize: 16, marginTop: 8 }}>
+              {mode === "vsi" ? "Odgovori posameznih AI" : "Vmesni koraki"} ({finished}/{intermediates})
+            </h3>
+          )}
+          {plan
+            .filter((p) => p.kind === "intermediate")
+            .map((p, i) => (
+              <StepCard
+                key={p.id}
+                label={p.label}
+                step={steps[p.id]}
+                color={COLORS[(i + 1) % COLORS.length]}
+                open={false}
+              />
+            ))}
         </div>
       </main>
     </>
@@ -222,49 +253,58 @@ export default function AiPage() {
 }
 
 function StepCard({
-  info,
+  label,
   step,
-  collapsible,
+  color,
+  open,
 }: {
-  info: { title: string; who: string; color: string };
-  step: Step;
-  collapsible: boolean;
+  label: string;
+  step: Step | undefined;
+  color: string;
+  open: boolean;
 }) {
+  const s = step ?? { status: "waiting" };
+  const status =
+    s.status === "waiting"
+      ? "čaka"
+      : s.status === "loading"
+        ? "razmišlja…"
+        : s.status === "error"
+          ? "napaka"
+          : `${s.model} · ${(s.ms / 1000).toFixed(1)} s`;
+
   const header = (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: info.color }}>
-        {info.title}
-        {info.who && <span style={{ color: "#94a3b8", fontWeight: 400 }}> · {info.who}</span>}
-      </h2>
-      {step.status === "done" && (
-        <span style={{ fontSize: 13, color: "#64748b" }}>
-          {step.model} · {(step.ms / 1000).toFixed(1)} s
-        </span>
-      )}
+      <h2 style={{ fontSize: open ? 20 : 17, fontWeight: 700, color }}>{label}</h2>
+      <span style={{ fontSize: 13, color: s.status === "error" ? "#f87171" : "#64748b" }}>
+        {status}
+      </span>
     </div>
   );
 
   const body =
-    step.status === "loading" ? (
-      <p style={{ color: "#94a3b8" }}>Razmišlja…</p>
-    ) : step.status === "error" ? (
-      <p style={{ color: "#f87171", lineHeight: 1.5 }}>{step.error}</p>
-    ) : (
+    s.status === "done" ? (
       <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, fontSize: 15, color: "#e2e8f0" }}>
-        {step.text}
+        {s.text}
       </div>
-    );
+    ) : s.status === "error" ? (
+      <p style={{ color: "#f87171", lineHeight: 1.5 }}>{s.error}</p>
+    ) : open ? (
+      <p style={{ color: "#94a3b8" }}>
+        {s.status === "loading" ? "Razmišlja…" : "Čaka na odgovore ostalih AI…"}
+      </p>
+    ) : null;
 
   const style: React.CSSProperties = {
     background: "#0f172a",
     border: "1px solid #1e293b",
-    borderLeft: `4px solid ${info.color}`,
+    borderLeft: `4px solid ${color}`,
     borderRadius: 12,
-    padding: 20,
+    padding: open ? 20 : "14px 20px",
   };
 
-  // Osnutek in pregled sta po privzetem zložena, ko sta gotova; končna različica je vedno odprta.
-  if (collapsible && step.status === "done") {
+  // Glavni odgovor je vedno odprt; posamezni odgovori so zloženi in se razprejo s klikom.
+  if (!open && (s.status === "done" || s.status === "error")) {
     return (
       <details style={style}>
         <summary style={{ cursor: "pointer", listStyle: "none" }}>{header}</summary>
@@ -275,7 +315,7 @@ function StepCard({
   return (
     <section style={style}>
       {header}
-      <div style={{ marginTop: 12 }}>{body}</div>
+      {body && <div style={{ marginTop: 12 }}>{body}</div>}
     </section>
   );
 }
