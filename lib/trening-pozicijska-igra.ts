@@ -7,7 +7,7 @@ import { TERMIN_SREDA } from "./program-urnik.ts";
 
 // --- Diagrami -------------------------------------------------------------------
 
-const dGradnja: Diagram = {
+export const dGradnja: Diagram = {
   naslov: "Vaja 2: gradnja 7 + vratar proti 5 – »salida« 6 med centralna branilca (eno od 2 polj, 32 × 30 m)",
   sirina: 32,
   visina: 30,

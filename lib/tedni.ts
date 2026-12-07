@@ -50,6 +50,27 @@ export const tedni: Teden[] = [
       "NK Opatija je močnejši nasprotnik (po zmagi Modrih 6:0 z NK Ihan): igramo disciplinirano in zaprto – pritiskamo skupaj ali se umaknemo skupaj v kompakten blok, po osvojitvi hiter protinapad.",
     ],
   },
+  {
+    id: "2026-12-14",
+    od: "14. 12.",
+    do: "20. 12. 2026",
+    naslov: "Zadnji teden pred odmorom – tema A1 (gradnja) ↔ protitema D3 (visok pritisk)",
+    dnevi: [
+      { datum: "2026-12-14", dan: "Ponedeljek, 14. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Prost dan." },
+      { datum: "2026-12-15", dan: "Torek, 15. 12.", vrsta: "trening", ura: "16:50–18:00", md: "MD-4", obremenitev: "visoka", namen: "Podtema 1: nasprotnik gradi z dvema centralnima branilcema – sprožilci, lok 9, prehod po osvojitvi, igra 8v8." },
+      { datum: "2026-12-16", dan: "Sreda, 16. 12.", vrsta: "trening", ura: "19:45–21:00", md: "MD-3", obremenitev: "srednja", namen: "Podtema 2: 6 med centralnima branilcema – »salida« in trojka na trojko; kontrolna igra z meritvijo." },
+      { datum: "2026-12-17", dan: "Četrtek, 17. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Prost dan – regeneracija po večernem treningu." },
+      { datum: "2026-12-18", dan: "Petek, 18. 12.", vrsta: "trening", ura: "18:00–19:00", obremenitev: "nizka", namen: "Tehnični izzivi, podtema 3 (dolga in druga žoga) z majhnim obsegom, turnir; program med odmorom." },
+      { datum: "2026-12-19", dan: "Sobota, 19. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Začetek odmora (do 10. 1.) – ni tekme." },
+      { datum: "2026-12-20", dan: "Nedelja, 20. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Odmor." },
+    ],
+    poudarki: [
+      "Načrt po Prilogi C: ko ena ekipa gradi (A1), druga pritiska (D3) – vlogi se menjata po 2 serijah.",
+      "Matrika 12 blokov je pokazala vrzel v obrambi in prehodih – ta teden jih zapolnimo.",
+      "Sreda 16. 12.: kontrolna igra z meritvijo (preigravanja prve linije, osvojitve v napadalni tretjini, nepotrebni dueli) – primerjava po pripravah.",
+      "Petek: tehnični izzivi se ponovijo 11. 1.; vsi prejmejo program med odmorom.",
+    ],
+  },
 ];
 
 /** Teden, ki na dan `danes` (ISO) še traja ali je naslednji; sicer zadnji vneseni. */

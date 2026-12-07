@@ -71,7 +71,7 @@ export const standardIgralcev = [
 ];
 
 export const casovnica = [
-  { obdobje: "December 2026", vsebina: "Prioriteta 1 – racionalnost v posesti; kontrolni trening 17. 12.", href: "/treningi" },
+  { obdobje: "December 2026", vsebina: "Prioriteta 1 – racionalnost v posesti; kontrolna igra z meritvijo 16. 12.", href: "/treningi" },
   { obdobje: "19. 12. – 10. 1.", vsebina: "Program med odmorom (počitek, nato 3 treningi na teden)", href: "/priprave/odmor" },
   { obdobje: "11. 1. – 12. 3. 2027", vsebina: "Zimske priprave: testi, 3 mezocikli, zimska liga vsakih 14 dni", href: "/priprave" },
   { obdobje: "13. 3. 2027", vsebina: "Prva prvenstvena tekma – pripravljeni po programu", href: "/tekme" },

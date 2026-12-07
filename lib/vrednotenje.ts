@@ -120,7 +120,7 @@ export const prilagoditve = [
   },
   {
     ce: "Zasedenost kanalov ≤ 3",
-    potem: "Igra s 5 kanali in dvojna točka za gol po menjavi strani (trening 15. 12. kot vzorec).",
+    potem: "Igra s 5 kanali in dvojna točka za gol po menjavi strani (predloga Pozicijska igra kot vzorec).",
   },
   {
     ce: "Veliko podaj med naše linije ali za našo obrambno linijo",

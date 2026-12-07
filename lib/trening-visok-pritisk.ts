@@ -7,7 +7,7 @@ import { TERMIN_TOREK } from "./program-urnik.ts";
 
 // --- Diagrami -------------------------------------------------------------------
 
-const dPodtema1: Diagram = {
+export const dPodtema1: Diagram = {
   naslov: "Vaja 2 (podtema 1): pritisk 5 proti 7 + vratar – nasprotnik gradi z dvema centralnima branilcema (eno od 2 polj, 32 × 30 m)",
   sirina: 32,
   visina: 30,
@@ -41,7 +41,7 @@ const dPodtema1: Diagram = {
   ],
 };
 
-const dPodtema2: Diagram = {
+export const dPodtema2: Diagram = {
   naslov: "Vaja 3 (podtema 2): pritisk 6 proti 8 + vratar – 6 se spusti med centralna branilca (eno od 2 polj, 32 × 30 m)",
   sirina: 32,
   visina: 30,
@@ -78,7 +78,7 @@ const dPodtema2: Diagram = {
   ],
 };
 
-const dDolga: Diagram = {
+export const dDolga: Diagram = {
   naslov: "Vaja 4 (podtema 3): nasprotnik igra dolgo – klici zadnje linije in druga žoga, 6v6 + vratar (eno od 2 polj, 32 × 30 m)",
   sirina: 32,
   visina: 30,
@@ -113,7 +113,7 @@ const dDolga: Diagram = {
   ],
 };
 
-const dIgra: Diagram = {
+export const dIgraPritisk: Diagram = {
   naslov: "Vaja 5: igra 8v8 + vratar – visok pritisk; gol po osvojitvi v napadalni polovici šteje dvojno (48 × 30 m) + postaja",
   sirina: 65,
   visina: 30,
@@ -308,7 +308,7 @@ const vaje: Vaja[] = [
     abc: { A: "Rdeči +1, 6 s.", B: "Osnovna pravila.", C: "Rdeči 7, 10 s." },
     merila: ["Osvojitve v napadalni tretjini ≥ 3 na ekipo v 2 serijah.", "Goli po osvojitvi (8 s) ≥ 1 na ekipo v 2 serijah."],
     povezavaSTekmo: "Tekma: visok pritisk kot stalna izbira proti gradnji od vratarja – merimo osvojitve v napadalni tretjini.",
-    diagram: dIgra,
+    diagram: dIgraPritisk,
   },
   {
     st: 6,

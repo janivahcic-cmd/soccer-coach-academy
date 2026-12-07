@@ -211,18 +211,18 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     trendi: ["5c", "glava", "avtonomija"],
   },
   "2026-12-15": {
-    fokus: { TAC: 3, COG: 2, TECH: 2, PHY: 1, TEAM: 1 },
-    izziv: "Ko je ena stran zaprta, poišči drugo – v največ 3 podajah.",
-    opazuj: ["Dolga podaja po tleh (natančna / nenatančna).", "Ali igralec na nasprotni strani drži širino (da/ne)."],
-    glasIgralca: "Igralci v igri 9v9 sami kličejo kanale (»kanal!«) namesto trenerja.",
-    trendi: ["cla", "pregled", "vsestranskost"],
+    fokus: { TAC: 3, COG: 2, TEAM: 2, PHY: 2, PSY: 1 },
+    izziv: "Ko slišiš GOR, gremo vsi – ne prvi sam.",
+    opazuj: ["Ali igralec čaka sprožilec ali pritiska vsako podajo.", "Prvi pogled naprej po osvojitvi (da/ne)."],
+    glasIgralca: "Igralci v igri sami kličejo GOR / STOJ – trener le ob prekinitvi.",
+    trendi: ["cla", "pregled", "5c"],
   },
-  "2026-12-17": {
-    fokus: { COG: 3, TAC: 2, PSY: 2, TEAM: 1, TECH: 1 },
-    izziv: "Danes trener molči – odločaš ti.",
-    opazuj: ["Samostojna kombinacija brez opozorila trenerja.", "Odziv na napako (takoj nazaj v igro / spušča glavo)."],
-    glasIgralca: "Trener ne korigira med igro; ekipa po seriji sama pove, kaj bo spremenila.",
-    trendi: ["avtonomija", "5c", "cla"],
+  "2026-12-16": {
+    fokus: { COG: 3, TAC: 3, PSY: 1, TEAM: 1, TECH: 1 },
+    izziv: "Preden vratar poda, preštej: koliko jih pritiska – in se postavi.",
+    opazuj: ["Pravilen spust 6 ali 8 glede na pritisk.", "Samostojna odločitev v kontrolni igri brez opozorila trenerja."],
+    glasIgralca: "Trener v kontrolni igri molči; kapetan po tekmi pove eno spremembo.",
+    trendi: ["avtonomija", "pregled", "cla"],
   },
   "2026-12-18": {
     fokus: { TECH: 3, PSY: 3, TEAM: 2, COG: 1 },
@@ -464,7 +464,7 @@ export const pravilaAnalize: PraviloAnalize[] = [
     prag: 3,
     prilagoditev: "Igra s 5 kanali, dvojna točka za gol po menjavi strani; igralci sami kličejo kanale.",
     razvoj: "Bočni branilci in krila: dolga podaja po tleh z obema nogama (tehnični blok 10 min).",
-    vzorec: "2026-12-15",
+    vzorec: "predloga-pozicijska-igra",
   },
   {
     kazalnik: "med-linijami",
