@@ -1,8 +1,8 @@
-import { MASTER_PROMPT } from "./master-prompt";
+import { PROFILES, type ProfileId } from "./profiles";
 import { askModel, type AskResult } from "./providers";
 
 /**
- * Načini dela AI trenerja:
+ * Načini dela AI asistenta:
  * - openai: ChatGPT pripravi odgovor sam.
  * - claude: Claude pripravi odgovor sam.
  * - dual:   ChatGPT pripravi osnutek → Claude ga kritično pregleda → ChatGPT pripravi končno različico.
@@ -19,28 +19,25 @@ export type StepEvent =
 
 export const MODES: Mode[] = ["openai", "claude", "dual"];
 
-const AUTHOR_SYSTEM = `${MASTER_PROMPT}
+// Vloge so splošne; strokovna pravila pridejo iz izbranega profila (področja).
+const AUTHOR_ROLE = `Tvoja vloga: pripraviš čim boljši, praktično uporaben odgovor na uporabnikovo zahtevo.`;
 
-Tvoja vloga: pripraviš strokovni predlog (trening, analizo ali odgovor), ki ga bo trener uporabil v praksi.`;
-
-const REVIEWER_SYSTEM = `${MASTER_PROMPT}
-
-Tvoja vloga: NEODVISNI STROKOVNI PREGLEDNIK. Dobiš trenerjevo zahtevo in predlog drugega strokovnjaka.
-Predloga ne prepisuj. Kritično ga oceni glede na zgornje standarde in zahtevo trenerja.
+const REVIEWER_ROLE = `Tvoja vloga: NEODVISNI STROKOVNI PREGLEDNIK. Dobiš uporabnikovo zahtevo in odgovor drugega strokovnjaka.
+Odgovora ne prepisuj. Kritično ga oceni glede na zgornja pravila in uporabnikovo zahtevo.
 
 Odgovori v tej obliki:
 ## Ocena (1–10)
 ## Kaj je dobro
-## Pomanjkljivosti in tveganja
-(npr. neprimerna obremenitev za starost, napačen seštevek časov, nejasna organizacija, manjkajoči trenerski poudarki)
+## Napake, pomanjkljivosti in tveganja
+(vsebinske napake, zastarela ali nepreverjena dejstva, manjkajoči pomembni vidiki, nejasnosti)
 ## Konkretni predlogi izboljšav
 (oštevilčeni, vsak izvedljiv)`;
 
-const REVISER_SYSTEM = `${MASTER_PROMPT}
-
-Tvoja vloga: pripraviš KONČNO RAZLIČICO. Dobiš trenerjevo zahtevo, svoj osnutek in kritični pregled
+const REVISER_ROLE = `Tvoja vloga: pripraviš KONČNO RAZLIČICO. Dobiš uporabnikovo zahtevo, svoj osnutek in kritični pregled
 neodvisnega strokovnjaka. Upoštevaj utemeljene pripombe, neutemeljene pa lahko zavrneš.
-Najprej vrni celoten izboljšan predlog. Na koncu dodaj kratek razdelek "## Kaj sem spremenil po pregledu".`;
+Najprej vrni celoten izboljšan odgovor. Na koncu dodaj kratek razdelek "## Kaj sem spremenil po pregledu".`;
+
+const withRole = (profile: ProfileId, role: string) => `${PROFILES[profile].system}\n\n${role}`;
 
 async function timed(fn: () => Promise<AskResult>) {
   const started = Date.now();
@@ -54,6 +51,7 @@ async function timed(fn: () => Promise<AskResult>) {
  */
 export async function runMode(
   mode: Mode,
+  profile: ProfileId,
   prompt: string,
   emit: (event: StepEvent) => void,
   onError: (error: unknown) => string,
@@ -62,21 +60,21 @@ export async function runMode(
   try {
     if (mode !== "dual") {
       emit({ type: "step-start", step });
-      const r = await timed(() => askModel(mode, { system: AUTHOR_SYSTEM, prompt }));
+      const r = await timed(() => askModel(mode, { system: withRole(profile, AUTHOR_ROLE), prompt }));
       emit({ type: "step-done", step, ...r });
       return;
     }
 
     emit({ type: "step-start", step: "draft" });
-    const draft = await timed(() => askModel("openai", { system: AUTHOR_SYSTEM, prompt }));
+    const draft = await timed(() => askModel("openai", { system: withRole(profile, AUTHOR_ROLE), prompt }));
     emit({ type: "step-done", step: "draft", ...draft });
 
     step = "review";
     emit({ type: "step-start", step });
     const review = await timed(() =>
       askModel("claude", {
-        system: REVIEWER_SYSTEM,
-        prompt: `# Zahteva trenerja\n${prompt}\n\n# Predlog v pregled\n${draft.text}`,
+        system: withRole(profile, REVIEWER_ROLE),
+        prompt: `# Zahteva uporabnika\n${prompt}\n\n# Odgovor v pregled\n${draft.text}`,
       }),
     );
     emit({ type: "step-done", step, ...review });
@@ -85,9 +83,9 @@ export async function runMode(
     emit({ type: "step-start", step });
     const final = await timed(() =>
       askModel("openai", {
-        system: REVISER_SYSTEM,
+        system: withRole(profile, REVISER_ROLE),
         prompt:
-          `# Zahteva trenerja\n${prompt}\n\n# Tvoj osnutek\n${draft.text}\n\n` +
+          `# Zahteva uporabnika\n${prompt}\n\n# Tvoj osnutek\n${draft.text}\n\n` +
           `# Kritični pregled (Claude)\n${review.text}`,
       }),
     );

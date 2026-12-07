@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Navbar from "../components/Navbar";
+import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
 
 type Mode = "openai" | "claude" | "dual";
 type StepId = "answer" | "draft" | "review" | "final";
@@ -13,8 +14,8 @@ type Step =
   | { status: "error"; error: string };
 
 const MODES: { id: Mode; title: string; desc: string }[] = [
-  { id: "openai", title: "ChatGPT", desc: "Samostojno pripravi trening ali analizo." },
-  { id: "claude", title: "Claude", desc: "Samostojno pripravi trening ali analizo." },
+  { id: "openai", title: "ChatGPT", desc: "Samostojno odgovori na vprašanje." },
+  { id: "claude", title: "Claude", desc: "Samostojno odgovori na vprašanje." },
   {
     id: "dual",
     title: "Dual AI",
@@ -29,14 +30,11 @@ const STEP_INFO: Record<StepId, { title: string; who: string; color: string }> =
   final: { title: "3. Končna različica", who: "ChatGPT po pregledu", color: "#60a5fa" },
 };
 
-const EXAMPLES = [
-  "Pripravi 75-minutni trening za U12 (14 igralcev), poudarek na presingu.",
-  "Pripravi trening za U15 za izgradnjo igre od vratarja proti visokemu presingu.",
-  "Kako razvijati igralca na poziciji 6 v starosti 14–16 let?",
-];
 
-export default function AiTrenerPage() {
+export default function AiPage() {
   const [mode, setMode] = useState<Mode>("dual");
+  const [profile, setProfile] = useState<Profile>("splosno");
+  const current = PROFILES.find((p) => p.id === profile)!;
   const [prompt, setPrompt] = useState("");
   const [steps, setSteps] = useState<Partial<Record<StepId, Step>>>({});
   const [running, setRunning] = useState(false);
@@ -51,10 +49,10 @@ export default function AiTrenerPage() {
     setRequestError(null);
     setRunning(true);
     try {
-      const res = await fetch("/api/ai-trener", {
+      const res = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, prompt: question }),
+        body: JSON.stringify({ mode, profile, prompt: question }),
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => null);
@@ -100,15 +98,16 @@ export default function AiTrenerPage() {
     <>
       <Navbar />
       <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px 64px" }}>
-        <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>AI Trener</h1>
+        <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>AI Asistent</h1>
         <p style={{ color: "#94a3b8", fontSize: 18, marginBottom: 24 }}>
-          Oba modela delata po istih strokovnih standardih Soccer Coach Academy.{" "}
+          ChatGPT in Claude delata po istih pravilih izbranega področja.{" "}
           <Link href="/primerjava" style={{ color: "#60a5fa" }}>
             Primerjaj vse modele →
           </Link>
         </p>
 
         <form onSubmit={run}>
+          <ProfilePicker value={profile} onChange={setProfile} disabled={running} />
           <div
             style={{
               display: "grid",
@@ -147,7 +146,7 @@ export default function AiTrenerPage() {
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(e);
             }}
-            placeholder="Opiši, kaj potrebuješ: starost, število igralcev, trajanje, cilj treninga…"
+            placeholder={current.placeholder}
             rows={4}
             maxLength={4000}
             style={{
@@ -163,7 +162,7 @@ export default function AiTrenerPage() {
             }}
           />
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0" }}>
-            {EXAMPLES.map((ex) => (
+            {current.examples.map((ex) => (
               <button
                 key={ex}
                 type="button"

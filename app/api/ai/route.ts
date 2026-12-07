@@ -1,4 +1,5 @@
 import { MODES, runMode, type Mode, type StepEvent } from "@/lib/ai/dual";
+import { isProfileId } from "@/lib/ai/profiles";
 import { errorMessage } from "@/lib/ai/providers";
 
 const MAX_PROMPT_CHARS = 4000;
@@ -11,9 +12,13 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const mode = body?.mode as Mode | undefined;
   const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
+  const profile = body?.profile ?? "splosno";
 
   if (!mode || !MODES.includes(mode)) {
     return Response.json({ error: "Neznan način dela." }, { status: 400 });
+  }
+  if (!isProfileId(profile)) {
+    return Response.json({ error: "Neznano področje." }, { status: 400 });
   }
   if (!prompt) {
     return Response.json({ error: "Vprašanje je prazno." }, { status: 400 });
@@ -30,7 +35,7 @@ export async function POST(request: Request) {
     async start(controller) {
       const emit = (event: StepEvent) =>
         controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
-      await runMode(mode, prompt, emit, (e) => errorMessage(e, `ai-trener/${mode}`));
+      await runMode(mode, profile, prompt, emit, (e) => errorMessage(e, `ai/${mode}`));
       controller.close();
     },
   });

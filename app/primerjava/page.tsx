@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Navbar from "../components/Navbar";
+import { PROFILES, ProfilePicker, type Profile } from "../components/ProfilePicker";
 
 type Provider = "openai" | "claude" | "gemini" | "openrouter";
 
@@ -18,11 +19,6 @@ const PROVIDERS: { id: Provider; name: string; color: string; note: string }[] =
   { id: "openrouter", name: "OpenRouter", color: "#a78bfa", note: "brezplačen odprtokodni model" },
 ];
 
-const EXAMPLES = [
-  "Pripravi 75-minutni trening za U12 (14 igralcev), poudarek na presingu.",
-  "Kako naučim mlade igralce izgradnje igre od vratarja?",
-  "Predlagaj 3 vaje za izboljšanje prvega dotika za U10.",
-];
 
 const initialAnswers = (): Record<Provider, Answer> => ({
   openai: { status: "idle" },
@@ -33,6 +29,8 @@ const initialAnswers = (): Record<Provider, Answer> => ({
 
 export default function PrimerjavaPage() {
   const [prompt, setPrompt] = useState("");
+  const [profile, setProfile] = useState<Profile>("splosno");
+  const current = PROFILES.find((p) => p.id === profile)!;
   const [answers, setAnswers] = useState<Record<Provider, Answer>>(initialAnswers);
 
   const isLoading = Object.values(answers).some((a) => a.status === "loading");
@@ -43,7 +41,7 @@ export default function PrimerjavaPage() {
       const res = await fetch("/api/primerjava", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ provider, prompt: question }),
+        body: JSON.stringify({ provider, profile, prompt: question }),
       });
       const data = await res.json();
       setAnswers((prev) => ({
@@ -72,19 +70,20 @@ export default function PrimerjavaPage() {
     <>
       <Navbar />
       <main style={{ maxWidth: 1400, margin: "0 auto", padding: "32px 24px 64px" }}>
-        <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>Primerjava AI trenerjev</h1>
+        <h1 style={{ fontSize: 40, fontWeight: 700, marginBottom: 8 }}>Primerjava AI modelov</h1>
         <p style={{ color: "#94a3b8", fontSize: 18, marginBottom: 24 }}>
           Isto vprašanje pošlji vsem modelom in primerjaj odgovore.
         </p>
 
         <form onSubmit={compare}>
+          <ProfilePicker value={profile} onChange={setProfile} disabled={isLoading} />
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) compare(e);
             }}
-            placeholder="Npr. Pripravi trening za U12, poudarek na presingu…"
+            placeholder={current.placeholder}
             rows={4}
             maxLength={4000}
             style={{
@@ -100,7 +99,7 @@ export default function PrimerjavaPage() {
             }}
           />
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0" }}>
-            {EXAMPLES.map((ex) => (
+            {current.examples.map((ex) => (
               <button
                 key={ex}
                 type="button"
