@@ -12,7 +12,24 @@ export const TERMIN_SREDA: Termin = { dan: "sreda", ura: "19:45–21:00", md: "M
 /** Za vsako vajo: trajanje v minutah in (po potrebi) novi intervali / rotacije. */
 type Vaja = [minute: number, intervali?: string, rotacije?: string];
 
-const NACRT: Record<string, { termin: Termin; vaje: Vaja[]; zamenjave?: [RegExp, string][] }> = {
+const NACRT: Record<string, { termin: Termin; vaje: Vaja[]; zamenjave?: [RegExp, string][]; brezOpombe?: boolean }> = {
+  // Samostojna predloga »Third Man & Positional Play« (5. 12.): prilagojena najkrajšemu glavnemu terminu (torek, 70 min).
+  "predloga-tretji-igralec": {
+    termin: TERMIN_TOREK,
+    brezOpombe: true, // opomba je v posebnostih namesto »popravka časa« – PDF ostane na 4 straneh
+    vaje: [
+      [12, "2 min razlaga + 3 × 3 min, 30 s aktivnega odmora (12 min)."],
+      [11, "1 min razlaga + 4 × 2 min, 30 s odmora (11 min z menjavami)."],
+      [17, "1 min razlaga + 3 × 4 min, 1 min odmora z vprašanji (17 min z menjavami)."],
+      [18, "3 × 5 min, 1 min odmora (18 min z menjavami)."],
+      [9, "2 × 4 min, 1 min odmora (9 min)."],
+      [3, "3 min: lahek tek in hoja, kratek pogovor."],
+    ],
+    zamenjave: [
+      [/Popravek časa: v načrtu je vsota 80 min[^"]*/g, "Po urniku 70 min (torek, MD-4); izvorno 90 min. Vaji 3 in 4 ostaneta glavni del (35 min). Sreda (75 min): zaključni igri +5 min."],
+      [/Termin določimo po tedenskem urniku \(zavihek Urnik\)\. 90 min z vajama 3 in 4 \(42 min visoke intenzivnosti\) sodi na MD-4 ali MD-3, ne na MD-1\./g, "Termin po tedenskem urniku: torek 16:50–18:00 (MD-4, 70 min) ali sreda 19:45–21:00 (MD-3, 75 min), nikoli petek (MD-1)."],
+    ],
+  },
   "program-trikotniki-1": {
     termin: TERMIN_TOREK,
     vaje: [
@@ -143,7 +160,7 @@ export function poUrniku(t: Trening): Trening {
     trajanje: termin.trajanje,
     vaje,
     predpostavke: t.predpostavke.map((p) => p.replace(/Predloga brez datuma – termin po Urniku; MD-4 ali MD-3 \(ne MD-1\)\./, `Termin po tedenskem urniku: ${termin.dan} ${termin.ura} (${termin.md}).`)),
-    posebnosti: [
+    posebnosti: n.brezOpombe ? posebnosti : [
       `Po urniku: ${termin.dan} ${termin.ura} (${termin.md}, ${termin.trajanje} min). Izvorni program predvideva 90 min – vaje so skrajšane (manj serij), vsebine in vrstni red ostanejo.`,
       ...posebnosti,
     ],

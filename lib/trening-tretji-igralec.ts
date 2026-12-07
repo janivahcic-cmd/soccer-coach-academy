@@ -2,6 +2,7 @@
 // Prirejeno za 31 igralcev (28 + 3 vratarji) na 65 × 30 m; popravki organizacije so navedeni v »posebnostih«.
 // Napisano po MASTER PROMPT 8.2/8.3. Brez imen igralcev.
 import type { Diagram, Trening } from "./treningi.ts";
+import { poUrniku } from "./program-urnik.ts";
 
 // --- Diagrami -------------------------------------------------------------------
 
@@ -173,7 +174,7 @@ const dIgra: Diagram = {
 
 // --- Trening ---------------------------------------------------------------------
 
-export const treningTretjiIgralec: Trening = {
+const izvorni: Trening = {
   id: "predloga-tretji-igralec",
   sklop: "Predloge treningov · termin po urniku",
   datum: "Predloga – termin po tedenskem urniku",
@@ -416,3 +417,6 @@ export const treningTretjiIgralec: Trening = {
     "Odločanje: pravilna izbira 2–3 dotikov.",
   ],
 };
+
+/** Prilagojen terminu v urniku (lib/program-urnik.ts). */
+export const treningTretjiIgralec: Trening = poUrniku(izvorni);
