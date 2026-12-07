@@ -91,7 +91,7 @@ async function runStep(
 const ask = askParticipant;
 
 async function runAll(profile: ProfileId, prompt: string, emit: Emit, onError: OnError) {
-  const participants = availableParticipants();
+  const participants = await availableParticipants();
   if (participants.length === 0) {
     throw new ProviderError(
       "Ni nastavljenega nobenega API ključa. Vpiši vsaj enega v .env.local (glej .env.example).",
@@ -210,6 +210,6 @@ export async function runMode(
 }
 
 /** Imena AI, ki so trenutno na voljo (za prikaz v vmesniku; brez ključev). */
-export function participantNames(): string[] {
-  return availableParticipants().map((p) => p.name);
+export async function participantNames(): Promise<string[]> {
+  return (await availableParticipants()).map((p) => p.name);
 }

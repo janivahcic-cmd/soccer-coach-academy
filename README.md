@@ -1,3 +1,21 @@
+# ⚽ Soccer Coach Academy
+
+## AI Asistent – hitra nastavitev
+
+```bash
+npm install
+npm run ai:nastavi   # vodi te skozi ponudnike, preveri ključe in jih shrani v .env.local
+npm run dev          # odpri http://localhost:3000/ai
+```
+
+- **Vsi AI**: vprašanje dobijo vsi povezani AI hkrati, en model odgovore združi v najboljši odgovor.
+- Brezplačni ponudniki (brez kartice): Gemini, Groq, OpenRouter, NVIDIA, Mistral.
+- Modeli se poiščejo **samodejno** (brezplačni modeli na OpenRouterju se osvežijo vsakih 6 ur).
+- `npm run ai:preveri` preveri, ali vsi ključi še delujejo.
+- Ključi ostanejo samo v `.env.local` na tvojem računalniku in se nikoli ne pošljejo brskalniku.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

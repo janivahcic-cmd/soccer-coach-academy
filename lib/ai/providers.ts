@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { CATALOG, envList, resolveModels } from "./catalog.mjs";
 
 /**
  * Skupni sloj za komunikacijo z vsemi AI ponudniki.
@@ -121,7 +122,7 @@ async function askOpenRouter(input: AskInput): Promise<AskResult> {
     "OpenRouter",
     "https://openrouter.ai/api/v1/chat/completions",
     key,
-    input.model || openRouterModels()[0],
+    input.model || (await openRouterModels())[0],
     input,
     { "X-Title": "Soccer Coach Academy" },
   );
@@ -175,19 +176,17 @@ export function errorMessage(error: unknown, context: string): string {
   return "Nepričakovana napaka strežnika.";
 }
 
-/** Modeli, ki jih uporabljamo prek OpenRouterja (en ključ → veliko različnih AI). */
-export function openRouterModels(): string[] {
-  const list = (process.env.OPENROUTER_MODELS || process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b:free")
-    .split(",")
-    .map((m) => m.trim())
-    .filter(Boolean);
-  return [...new Set(list)];
+const OPENROUTER_ENTRY = CATALOG.find((e) => e.id === "openrouter")!;
+
+/** Modeli prek OpenRouterja: vpisani v OPENROUTER_MODELS ali samodejno najdeni brezplačni. */
+export function openRouterModels(): Promise<string[]> {
+  return resolveModels(OPENROUTER_ENTRY, process.env);
 }
 
 /**
- * Dodatni brezplačni ponudniki z OpenAI-združljivim API-jem.
+ * Dodatni ponudniki z OpenAI-združljivim API-jem (Groq, NVIDIA, Mistral … iz lib/ai/catalog.mjs)
+ * in prosto mesto CUSTOM_AI_* za katerikoli drug ponudnik.
  * Seznam brezplačnih ponudnikov: https://github.com/open-free-llm-api/awesome-freellm-apis
- * Ponudnik se vključi samo, če je v .env.local nastavljen njegov ključ.
  */
 type CompatProvider = {
   id: string;
@@ -197,44 +196,25 @@ type CompatProvider = {
   models: string[];
 };
 
-function envList(name: string, fallback: string[]): string[] {
-  const raw = process.env[name];
-  if (!raw) return fallback;
-  return [...new Set(raw.split(",").map((m) => m.trim()).filter(Boolean))];
-}
-
-function compatProviders(): CompatProvider[] {
-  const list: CompatProvider[] = [
-    {
-      id: "groq",
-      name: "Groq",
-      baseUrl: "https://api.groq.com/openai/v1",
-      key: process.env.GROQ_API_KEY,
-      models: envList("GROQ_MODELS", ["openai/gpt-oss-120b"]),
-    },
-    {
-      id: "nvidia",
-      name: "NVIDIA",
-      baseUrl: "https://integrate.api.nvidia.com/v1",
-      key: process.env.NVIDIA_API_KEY,
-      models: envList("NVIDIA_MODELS", ["moonshotai/kimi-k2.6"]),
-    },
-    {
-      id: "mistral",
-      name: "Mistral",
-      baseUrl: "https://api.mistral.ai/v1",
-      key: process.env.MISTRAL_API_KEY,
-      models: envList("MISTRAL_MODELS", ["mistral-small-latest"]),
-    },
-  ];
-  // Prosto mesto za katerikoli drug OpenAI-združljiv ponudnik (npr. s seznama zgoraj).
+async function compatProviders(): Promise<CompatProvider[]> {
+  const entries = CATALOG.filter((e) => e.kind === "compat" && process.env[e.envKey]);
+  const list: CompatProvider[] = await Promise.all(
+    entries.map(async (e) => ({
+      id: e.id,
+      name: e.name,
+      baseUrl: e.baseUrl!,
+      key: process.env[e.envKey],
+      models: await resolveModels(e, process.env),
+    })),
+  );
+  // Prosto mesto za katerikoli drug OpenAI-združljiv ponudnik (deluje tudi brez ključa).
   if (process.env.CUSTOM_AI_BASE_URL) {
     list.push({
       id: "custom",
       name: process.env.CUSTOM_AI_NAME || "Dodatni AI",
       baseUrl: process.env.CUSTOM_AI_BASE_URL.replace(/\/+$/, ""),
       key: process.env.CUSTOM_AI_API_KEY,
-      models: envList("CUSTOM_AI_MODELS", []),
+      models: envList(process.env.CUSTOM_AI_MODELS),
     });
   }
   return list;
@@ -255,14 +235,14 @@ function shortModelName(model: string): string {
   return (model.split("/").pop() ?? model).replace(/:free$/, "");
 }
 
-/** Vrne vse AI, za katere je nastavljen API ključ. */
-export function availableParticipants(): Participant[] {
+/** Vrne vse AI, za katere je nastavljen API ključ (modeli se po potrebi poiščejo samodejno). */
+export async function availableParticipants(): Promise<Participant[]> {
   const list: Participant[] = [];
   if (process.env.OPENAI_API_KEY) list.push({ id: "openai", name: "ChatGPT", provider: "openai" });
   if (process.env.ANTHROPIC_API_KEY) list.push({ id: "claude", name: "Claude", provider: "claude" });
   if (process.env.GEMINI_API_KEY) list.push({ id: "gemini", name: "Gemini", provider: "gemini" });
   if (process.env.OPENROUTER_API_KEY) {
-    for (const model of openRouterModels()) {
+    for (const model of await openRouterModels()) {
       list.push({
         id: `openrouter:${model}`,
         name: `${shortModelName(model)} (OpenRouter)`,
@@ -271,9 +251,7 @@ export function availableParticipants(): Participant[] {
       });
     }
   }
-  for (const c of compatProviders()) {
-    // Prosto mesto (custom) lahko deluje tudi brez ključa; prednastavljeni ponudniki ga potrebujejo.
-    if (!c.key && c.id !== "custom") continue;
+  for (const c of await compatProviders()) {
     for (const model of c.models) {
       list.push({
         id: `${c.id}:${model}`,
@@ -284,7 +262,14 @@ export function availableParticipants(): Participant[] {
       });
     }
   }
-  return list;
+  // Če imata dva modela enako kratko ime, pokaži polno ime modela.
+  const counts = new Map<string, number>();
+  for (const p of list) counts.set(p.name, (counts.get(p.name) ?? 0) + 1);
+  return list.map((p) =>
+    (counts.get(p.name) ?? 0) > 1 && p.model
+      ? { ...p, name: p.name.replace(/^[^(]+/, `${p.model.replace(/:free$/, "")} `) }
+      : p,
+  );
 }
 
 /** Pokliče enega udeleženca, ne glede na to, pri katerem ponudniku je. */

@@ -6,7 +6,7 @@ const MAX_PROMPT_CHARS = 4000;
 
 /** Seznam AI, ki imajo nastavljen ključ (sami ključi se nikoli ne pošljejo brskalniku). */
 export async function GET() {
-  return Response.json({ participants: participantNames() });
+  return Response.json({ participants: await participantNames() });
 }
 
 /**
