@@ -80,7 +80,7 @@ li { margin: 0.4mm 0; }
 </style></head><body>
 <div class="nad">NK Ljubljana U-15 · razvojni trening program</div>
 <h1>Third Man &amp; Triangle Play</h1>
-<div>4 progresivni treningi × 90 min · 31 igralcev (28 + 3 vratarji) · 65 × 30 m · 3 trenerji + trener vratarjev</div>
+<div>4 progresivni treningi po urniku (torek 70 min, sreda 75 min) · 31 igralcev (28 + 3 vratarji) · 65 × 30 m · 3 trenerji + trener vratarjev</div>
 <div class="cilj">${esc(P.cilj)}</div>
 <p>${esc(P.zahteva)}</p>
 
@@ -117,9 +117,9 @@ ${treningiProgram
 <div class="nova"></div>
 <h2 style="margin-top:0">Umestitev v tedenski urnik</h2>
 <ul>
-<li>Vsak trening traja 90 min z več kot 35 min visoke intenzivnosti: <b>MD-4 ali MD-3</b>, nikoli MD-1.</li>
+<li>Termini po tedenskem urniku: <b>torek 16:50–18:00 (MD-4, 70 min)</b> in <b>sreda 19:45–21:00 (MD-3, 75 min)</b>, nikoli petek (MD-1). Izvorni program predvideva 90 min – vaje imajo manj serij, vsebine in vrstni red ostanejo.</li>
 <li>Vrstni red 1 → 2 → 3 → 4 je obvezen; razmik največ 7 dni med treningoma (en trening programa na teden ali dva v tednu brez tekme).</li>
-<li>Termine določimo iz tedenskega urnika (zavihek Urnik). Dan po treningu programa ne sledi še en dan visoke obremenitve.</li>
+<li>Treningi 1 in 3 sta na torek, 2 in 4 na sredo (v štiritedenskem programu Elite Tactical Development so to treningi 1, 2, 5 in 8).</li>
 <li>2 dotika nista sama sebi namen: 3. dotik je dovoljen za izhod iz pritiska ali prodor.</li>
 </ul>
 

@@ -1,6 +1,7 @@
 // Celovit primer treninga 90 min iz Elite Tactical Development Program: Central Overload + Third Man + Finishing.
 // Predloga brez datuma (termin po Urniku). 31 igralcev (28 + 3 vratarji), 65 × 30 m, umetna trava. Brez imen igralcev.
 import type { Diagram, Trening } from "./treningi.ts";
+import { poUrniku } from "./program-urnik.ts";
 import { KAZALNIKI_CO, vajeCO } from "./central-overload.ts";
 
 export const SKLOP_CO = "Elite Tactical Development · Central Overload & Third Man";
@@ -64,7 +65,7 @@ const dPostaje: Diagram = {
 
 const v = (i: number) => vajeCO[i - 1];
 
-export const treningCentralOverload: Trening = {
+const izvorni: Trening = {
   id: "predloga-central-overload",
   sklop: SKLOP_CO,
   datum: "Central Overload + Third Man + Finishing – celovit primer treninga",
@@ -235,3 +236,6 @@ export const treningCentralOverload: Trening = {
   ocenjevanje: KAZALNIKI_CO,
   ocenaDo: 5,
 };
+
+/** Prilagojen terminu v urniku (lib/program-urnik.ts). */
+export const treningCentralOverload: Trening = poUrniku(izvorni);

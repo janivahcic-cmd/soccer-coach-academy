@@ -9,9 +9,9 @@ export const DRIVE_MAPA = "https://drive.google.com/drive/folders/1ghZMsJ5efmM7f
 
 export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
 /** Priročnik programa Third Man & Triangle Play (uvod + 4 treningi), npm run gen:prirocnik-pdf. */
-export const PDF_PRIROCNIK_TRIKOTNIKI = drive("1m8amQrGJCV3SrXaPnFUpvvNekHCoBli4");
+export const PDF_PRIROCNIK_TRIKOTNIKI = drive("1F7cNthSZEHXjrv0u7O2P8w1goItEL0sG");
 /** Priročnik Central Overload & Third Man Development U-15 (npm run gen:prirocnik-co-pdf); povezava po nalaganju na Drive. */
-export const PDF_PRIROCNIK_CO = drive("1leI3mgeuKTOaw4mgpB74DeGBIU9rMrqQ");
+export const PDF_PRIROCNIK_CO = drive("15EF9Wlk7MTxHpvHJ4uUFrxU1gXgQH_al");
 
 /** PDF za posamezen trening (ključ = id treninga). */
 export const PDF_TRENINGI: Record<string, string> = {
@@ -51,12 +51,12 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2027-03-04": drive("1zymHsnr2Seol13aAsqQ5ndDary-X4X1T"),
   "2027-03-05": drive("12UZ6dPq_lWvryQ1PEPe4G3Sl0RYRR-Cc"),
   "predloga-tretji-igralec": drive("17WzWTS2IvXiW5e4SWYx1-IMmkkBxgrpF"),
-  "program-trikotniki-1": drive("1y_0J_yKzq2CsPI_RZCATZN0WCP9bhpuN"),
-  "program-trikotniki-2": drive("1LduXz6MrqxB1iyiqjgzxJGCyCbqdXy4O"),
-  "program-trikotniki-3": drive("1OMSsNZRAMSBb1EFl8GVnEb2skoEcwrMU"),
-  "program-trikotniki-4": drive("1dshou___zxFSmF1hoAM2XLT-uBqD_RTf"),
-  "predloga-central-overload": drive("1ArUImRWtvc1e1C6SjFll2kmmqWLj5dK9"),
-  "program-co-4": drive("1h56Azb9ukIzl32DaXwDlJF6LbwKFsvc-"),
-  "program-co-6": drive("1Oq2fLRCt-i6H5jyy2EIlGBdbwtMDq2K6"),
-  "program-co-7": drive("1GYTEm9gv_keJvaKvw6yhc4oy-hsDCikZ"),
+  "program-trikotniki-1": drive("1zeRQqAjUIhZVnF9gCK_OUHUye0w7hyMo"),
+  "program-trikotniki-2": drive("1oqBMYX1GpBpslY9QOw3rQlQm5E7Ld2LQ"),
+  "program-trikotniki-3": drive("1Qb3gYp4HkuTStwRuCanbKApuNVuYSqn0"),
+  "program-trikotniki-4": drive("1og_MLvNIlNUONbSu05UtrWDGYK7tCTrE"),
+  "predloga-central-overload": drive("16K8gCtxNDoY-odeW7UDlVIp8MM8jOZgQ"),
+  "program-co-4": drive("1gSn1zNiM684gpOCN7gBY1zNsdKfU_Tai"),
+  "program-co-6": drive("164c9dxINB1Cf3CGpfnAKShUKVTdIiFun"),
+  "program-co-7": drive("1dP-qtSTjU9Uta9RP2QcN0vtDsTh0vFht"),
 };

@@ -1,10 +1,11 @@
-// Program »Third Man & Triangle Play« – 4 progresivni treningi po 90 min (trenerjev program).
+// Program »Third Man & Triangle Play« – 4 progresivni treningi (trenerjev program 90 min, po urniku 70/75 min – lib/program-urnik.ts).
 // Predloge brez datuma: termine določimo po tedenskem urniku. 31 igralcev (28 + 3 vratarji), 65 × 30 m.
 // Popravki organizacije za 31 igralcev in prostor so navedeni v »posebnostih« vsakega treninga.
 // Napisano po MASTER PROMPT 8.2/8.3. Brez imen igralcev.
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
+import { poUrniku } from "./program-urnik.ts";
 
-export const SKLOP_PROGRAM = "Program · Third Man & Triangle Play (4 × 90 min)";
+export const SKLOP_PROGRAM = "Program · Third Man & Triangle Play (4 treningi)";
 
 export const programTrikotniki = {
   cilj: "Ekipa, ki s hitrimi kombinacijami, trikotniki in pravilnim odpiranjem prostora premaguje nasprotnikov pritisk in ustvarja priložnosti za zaključek na gol.",
@@ -931,4 +932,4 @@ const t4: Trening = trening(
   KONTROLA_OSNOVA("Zaključek programa: vseh 5 korakov v igri z nasprotnikom, veliko strelov."),
 );
 
-export const treningiProgram: Trening[] = [t1, t2, t3, t4];
+export const treningiProgram: Trening[] = [t1, t2, t3, t4].map(poUrniku);

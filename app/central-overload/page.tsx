@@ -8,6 +8,7 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { IME_STRANI } from "@/lib/sistem";
 import { PDF_PRIROCNIK_CO, PDF_TRENINGI } from "@/lib/dokumenti";
 import { treningi } from "@/lib/treningi";
+import { terminTreninga } from "@/lib/program-urnik";
 import {
   CO,
   MODEL,
@@ -49,7 +50,7 @@ const KAZALO = [
   ["co-principi", "II. 8 principov"],
   ["co-vaje", "III. 15 vaj"],
   ["co-program", "IV. 4 tedni · 8 treningov"],
-  ["co-primer", "V. Primer 90 min"],
+  ["co-primer", "V. Primer treninga"],
   ["co-kombinacije", "VI. 10 kombinacij"],
   ["co-korekcije", "VII. Korekcije"],
   ["co-pozicije", "VIII. Po pozicijah"],
@@ -207,12 +208,13 @@ export default function CentralOverloadPage() {
                   <p className="font-semibold">
                     Trening {tr.n}: {tr.naslov}
                   </p>
+                  {tr.id && terminTreninga(tr.id) && <p className="text-xs font-semibold text-amber-300">{terminTreninga(tr.id)}</p>}
                   <p className="text-sm text-slate-300">{tr.vsebine.join(" · ")}</p>
                   <p className="mt-1 text-xs text-slate-400">Vaje iz zbirke: {tr.vaje.join(", ")}</p>
                   {tr.id ? (
                     <span className="mt-2 flex flex-wrap gap-2">
                       <Link href={`/treningi/${tr.id}`} className="rounded-lg border border-cyan-700 px-2.5 py-1 text-sm font-semibold text-cyan-200 hover:border-cyan-400">
-                        Odpri načrt (90 min) →
+                        Odpri načrt →
                       </Link>
                       {PDF_TRENINGI[tr.id] && <PdfGumb href={PDF_TRENINGI[tr.id]} oznaka="PDF" />}
                     </span>
@@ -225,7 +227,7 @@ export default function CentralOverloadPage() {
           ))}
         </div>
 
-        <Naslov id="co-primer" st="V.">Celovit primer treninga – 90 minut</Naslov>
+        <Naslov id="co-primer" st="V.">Celovit primer treninga – po urniku 70 min (izvorni program 90 min)</Naslov>
         {primer && (
           <div className="mt-4 rounded-2xl border border-cyan-800/60 bg-cyan-950/20 p-5">
             <p className="text-lg font-bold">{primer.tema}</p>

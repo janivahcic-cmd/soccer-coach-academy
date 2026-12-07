@@ -16,7 +16,7 @@ export const CO = {
     ["Starost", "U-15"],
     ["Igralci", "31 (28 + 3 vratarji)"],
     ["Igrišče", "65 × 30 m, umetna trava"],
-    ["Trening", "90 minut"],
+    ["Trening", "po urniku: torek 70 min (MD-4), sreda 75 min (MD-3), petek 60 min (MD-1) – izvorni program 90 min"],
     ["Prednost", "tehnična kakovost, igra pod pritiskom, odločanje, kombinatorika, zaključevanje"],
   ] as [string, string][],
 };
@@ -191,7 +191,7 @@ export const POPRAVKI_31: [string, string][] = [
   ["Vaja 12 (8–10 na postajo)", "3 postaje: 2 pred velikima goloma (25 × 30 m), 1 na sredini s prenosljivim golom (15 × 30 m); 3 vratarji."],
   ["Vaja 15 (5v4 + vratar)", "2 polji po 30 × 25 m v valovih: 5 napada, naslednjih 5 čaka (~30 s), 4 branijo – 14 na polje = 28."],
   ["Trening 8: 11v11", "Na 65 × 30 m ni smiselno – prilagojena igra 8v8 + 6v6 vzporedno."],
-  ["Primer treninga 90 min", "Blok 39′–54′ izvedemo na 3 postajah (10 / 10 / 11), ne z eno igro 6v4 + 4 – vratarji so nevtralni na postajah."],
+  ["Primer treninga (70 min)", "Blok 32′–47′ izvedemo na 3 postajah (10 / 10 / 11), ne z eno igro 6v4 + 4 – vratarji so nevtralni na postajah."],
 ];
 
 // --- III. Zbirka 15 vaj ---------------------------------------------------------------
@@ -951,7 +951,7 @@ export const PROGRAM_8: { teden: string; tema: string; treningi: { n: number; na
   },
 ];
 
-export const PROGRAM_8_OPOMBA = "Dva glavna razvojna treninga na teden (MD-4 in MD-3). Vmesni treningi ohranjajo vsebine z obremenitvijo glede na tekmovalni koledar.";
+export const PROGRAM_8_OPOMBA = "Dva glavna razvojna treninga na teden po urniku: torek 16:50–18:00 (MD-4, 70 min) in sreda 19:45–21:00 (MD-3, 75 min). Petek 18:00–19:00 (MD-1, 60 min) ostane kratek trening pred tekmo – aktivacija, ponovitev ene kombinacije, prekinitve; vsebine programa le v nizkem obsegu.";
 
 // --- VI–XI ------------------------------------------------------------------------------
 

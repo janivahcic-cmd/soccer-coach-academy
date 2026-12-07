@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { esc, diagramSvg, legenda, vajaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
+import { terminTreninga } from "../lib/program-urnik.ts";
 import {
   CO, MODEL, dKoridorji, dStrukture, PRINCIPI_CO, dTretji, POPRAVKI_31, SKLOPI_VAJ, vajeCO, PROGRAM_8, PROGRAM_8_OPOMBA,
   KOMBINACIJE, KOMBINACIJE_OPOMBA, KOREKCIJE, INDIVIDUALNO, KAZALNIKI_CO, KAZALNIKI_OPOMBA, KONTROLNI_LIST, OPOZORILO, STANDARD,
@@ -103,8 +104,8 @@ ${SKLOPI_VAJ.flatMap((s) => vajeCO.filter((v) => s.vaje.includes(v.st)).map((v) 
 <h2 class="p">IV. Štiritedenski program – 8 glavnih treningov</h2>
 <p>${esc(PROGRAM_8_OPOMBA)}</p>
 ${tabela(
-  PROGRAM_8.flatMap((t) => t.treningi.map((tr) => [t.teden, `${tr.n}. ${tr.naslov}`, tr.vsebine.join(" · "), tr.vaje.join(", "), tr.id ? `načrt: ${tr.id}` : "še ni pripravljen"])),
-  ["Teden", "Trening", "Vsebine", "Vaje", "Načrt 90 min"],
+  PROGRAM_8.flatMap((t) => t.treningi.map((tr) => [t.teden, `${tr.n}. ${tr.naslov}`, tr.vsebine.join(" · "), tr.vaje.join(", "), tr.id ? (terminTreninga(tr.id) ?? "").replace(/^(\S{3})\S* (\S+) · (MD-\d) · (\d+) min$/, "$1 $2 · $3 · $4′") : "še ni pripravljen"])),
+  ["Teden", "Trening", "Vsebine", "Vaje", "Termin"],
 )}
 <p class="mala">Na koncu priročnika so priloženi celotni načrti treningov 3 (V. celovit primer: Central Overload + Third Man + Finishing), 4, 6 in 7. Treningi 1, 2, 5 in 8 so v priročniku Third Man &amp; Triangle Play.</p>
 <h2>VI. 10 kombinacij za igro v napadu</h2>

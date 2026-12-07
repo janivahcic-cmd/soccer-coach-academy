@@ -1,7 +1,8 @@
-// Elite Tactical Development – štiritedenski program: treningi 4, 6 in 7 (90 min, predloge brez datuma).
+// Elite Tactical Development – štiritedenski program: treningi 4, 6 in 7 (po urniku 70/75 min – lib/program-urnik.ts).
 // Treningi 1, 2, 5, 8 = program Third Man & Triangle Play; trening 3 = predloga-central-overload.
 // Vaje iz zbirke (lib/central-overload.ts) z dopolnjenimi polji 8.2. 31 igralcev (28 + 3 vratarji), 65 × 30 m. Brez imen igralcev.
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
+import { poUrniku } from "./program-urnik.ts";
 import { KAZALNIKI_CO, vajeCO } from "./central-overload.ts";
 import { SKLOP_CO } from "./trening-central-overload.ts";
 import { dIgra9, treningiProgram } from "./program-trikotniki.ts";
@@ -418,4 +419,4 @@ const t7 = trening(
   "Od centralne premoči do napada zadnje linije in zaključka – prenos v tekmovalno igro.",
 );
 
-export const treningiCO: Trening[] = [t4, t6, t7];
+export const treningiCO: Trening[] = [t4, t6, t7].map(poUrniku);
