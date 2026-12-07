@@ -162,6 +162,19 @@ export const ogrevanjeTreningov: Record<string, [Zaporedje, TipPriprave, boolean
   "2027-03-05": ["B", "Pred igro (praksa)", true],
 };
 
+/**
+ * December (pred zimskim odmorom): uvodna vaja z žogo ostane (potek, diagram, pravila) kot segrevanje z žogo,
+ * dodani so skrajšana mobilnost, aktivacija in priprava po sistemu. 4. 12. je že mimo, 18. 12. ostanejo
+ * tehnični izzivi (zaključni trening pred odmorom).
+ */
+export const ogrevanjeDecembra: Record<string, [Zaporedje, TipPriprave]> = {
+  "2026-12-08": ["A", "Sprememba smeri"],
+  "2026-12-09": ["B", "Vzdržljivost"],
+  "2026-12-11": ["B", "Pred igro (praksa)"],
+  "2026-12-15": ["A", "Sprememba smeri"],
+  "2026-12-16": ["B", "Vzdržljivost"],
+};
+
 const STOLPEC: Record<Zaporedje, 1 | 2 | 3> = { A: 1, B: 2, C: 3 };
 /** Katere vrstice mobilnosti / aktivacije (indeksi) po zaporedju; skrajšano vzame prve. */
 const IZBOR_MOB: Record<Zaporedje, number[]> = { A: [0, 2, 4, 5, 7], B: [0, 1, 3, 5, 6, 8], C: [0, 2, 3, 6, 7] };
@@ -204,6 +217,22 @@ const zMinute = (s: string) => Number(String(s).match(/\d+/)?.[0] ?? 0);
 /** Zamenja uvodno vajo datiranih treningov priprav s sistemom ogrevanja (ohrani minute; rondo ostane kot segrevanje z žogo). */
 export function uporabiOgrevanje(treningi: { id: string; vaje: VajaOgr[]; posebnosti: string[] }[]) {
   for (const t of treningi) {
+    const dec = ogrevanjeDecembra[t.id];
+    if (dec && t.vaje[0]) {
+      const v = t.vaje[0];
+      const [z, tip] = dec;
+      const ura = (x: string) => { const [h, m] = x.split(":").map(Number); return m === undefined ? zMinute(x) : h * 60 + m; };
+      const min = ura(v.konec) - ura(v.zacetek);
+      const [mob, akt, pr] = min < 10 ? [2, 1, 1] : [2, 2, 2];
+      const seg = min - mob - akt - pr;
+      const sistem = sestaviOgrevanje(z, tip, true, ["-"]).slice(1);
+      v.potek = [`Segrevanje z žogo (${seg} min) – ${v.naslov.replace(/^Aktivacija( in)?:?\s*/i, "").toLowerCase()}:`, ...v.potek.map((x) => `– ${x.replace(/^\d+ min:?\s*/, "").replace(/^./, (c) => c.toUpperCase())}`), ...sistem];
+      v.intervali = `Skupaj ${min} min: segrevanje z žogo ${seg}′ · mobilnost ${mob}′ · aktivacija ${akt}′ · priprava ${pr}′.`;
+      v.naslov = `Ogrevanje ${z} (skrajšano) + priprava: ${tip.toLowerCase()} – segrevanje z žogo: ${v.naslov.replace(/^Aktivacija( in)?:?\s*/i, "")}`;
+      v.pravila = [...v.pravila, "Brez statičnega raztezanja; mobilnost in aktivacija takoj po segrevanju z žogo."];
+      t.posebnosti = [...t.posebnosti, `Ogrevanje po sistemu ${z}/${tip.toLowerCase()} (Priprave → Ogrevanje), skrajšano; uvodna vaja z žogo ostane kot segrevanje.`];
+      continue;
+    }
     const nastavitev = ogrevanjeTreningov[t.id];
     const v = t.vaje[0];
     if (!nastavitev || !v) continue;
