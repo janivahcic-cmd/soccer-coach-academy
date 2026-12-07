@@ -6,8 +6,9 @@
 import type { Trening, Vaja } from "./treningi.ts";
 import { modulZadnjaLinija } from "./modul-zadnja-linija.ts";
 import { modulVeznaTrojka } from "./modul-vezna-trojka.ts";
+import { modulZakljucek } from "./modul-zakljucek.ts";
 
-type Poudarek = "zadnja-linija" | "vezna-trojka";
+type Poudarek = "zadnja-linija" | "vezna-trojka" | "zakljucek";
 
 type Vnos = {
   poudarek: Poudarek;
@@ -38,6 +39,7 @@ const TEME: Record<string, string> = {
 const OZNAKA: Record<Poudarek, string> = {
   "zadnja-linija": "Poudarek 1 – zadnja linija",
   "vezna-trojka": "Poudarek 2 – vezna trojka 6-8-8",
+  zakljucek: "Modul 8 – zaključek v realnih slikah",
 };
 
 const PRAVILO_TROJKA = "Gol po akciji, v kateri so sodelovali vsi trije vezisti (6, 8, 8), šteje dvojno.";
@@ -210,12 +212,78 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Igra 8v8 + 2: gol po akciji vseh treh vezistov šteje dvojno.",
     },
   ],
+  // Modul 8 – zaključek v realnih slikah: kratki zaključki MD-2 (vaja 4) zamenjani z vajo 2 ali 3 iz modula.
+  "2027-01-28": [
+    {
+      poudarek: "zakljucek",
+      st: 4,
+      izModula: 3,
+      prilagoditev: {
+        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 8 s.",
+        potek: [
+          "Serija 1: krilo začne neoviran, 2 branilca aktivna.",
+          "Serija 2: bočni s prekrivanjem (2v1 na robu).",
+          "Serija 3: tretji branilec iz ozadja po 3 s.",
+        ],
+      },
+      opomba: "Vaja 4: predložek proti branilcem s 3 conami (prej krilo 1v1 + predložek brez branilcev v kazenskem prostoru).",
+    },
+  ],
+  "2027-02-05": [
+    {
+      poudarek: "zakljucek",
+      st: 4,
+      izModula: 2,
+      prilagoditev: {
+        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 6 s.",
+        potek: [
+          "Serija 1: drugi branilec pasiven – 9 izbira med obratom in tretjim igralcem.",
+          "Serija 2: oba branilca aktivna, 3 proti 2 + vratar.",
+          "Serija 3: po osvojitvi branilca 4 s za podajo podajalcu (prehod).",
+        ],
+      },
+      opomba: "Vaja 4: zaključek po prehodu – 9 s hrbtom proti golu, obrat / tretji igralec / vtek (prej 2v1 in 3v2).",
+    },
+  ],
+  "2027-02-11": [
+    {
+      poudarek: "zakljucek",
+      st: 4,
+      izModula: 3,
+      prilagoditev: {
+        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 7 s (progresija od 28. 1.).",
+        potek: [
+          "Serija 1: 4 proti 2 + vratar, krilo največ 3 dotike.",
+          "Serija 2: tretji branilec po 2 s.",
+          "Serija 3: 4 proti 3 od začetka; po zaključku branilci 6 s za prehod.",
+        ],
+      },
+      opomba: "Vaja 4: predložek proti branilcem, progresija (tretji branilec, 7 s).",
+    },
+  ],
+  "2027-02-25": [
+    {
+      poudarek: "zakljucek",
+      st: 4,
+      izModula: 2,
+      prilagoditev: {
+        igralci: "36 v 3 postajah po 12: 2 vala po 3 napadalce, 2 para branilcev, 2 podajalca; 3 vratarji.",
+        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 5 s (progresija od 5. 2.).",
+        potek: [
+          "Serija 1: oba branilca aktivna, branilec začne 2 m za 9.",
+          "Serija 2: gol s prvim dotikom = 3.",
+          "Serija 3: po osvojitvi branilca 4 s za podajo podajalcu (prehod).",
+        ],
+      },
+      opomba: "Vaja 4: zaključek po prehodu, progresija (5 s, pritisk že ob podaji).",
+    },
+  ],
 };
 
 // Razvojna modula prikažeta treninge priprav, v katerih se pojavita.
 for (const [id, vnosi] of Object.entries(poudarkiPriprave)) {
   for (const p of vnosi) {
-    const m = p.poudarek === "zadnja-linija" ? modulZadnjaLinija : modulVeznaTrojka;
+    const m = p.poudarek === "zadnja-linija" ? modulZadnjaLinija : p.poudarek === "zakljucek" ? modulZakljucek : modulVeznaTrojka;
     m.povezaniTreningi = [...(m.povezaniTreningi ?? []), { id, opis: p.opomba }];
   }
 }
@@ -225,6 +293,7 @@ export function uporabiPoudarke(treningi: Trening[]) {
   const moduli: Record<Poudarek, Vaja[]> = {
     "zadnja-linija": modulZadnjaLinija.vaje ?? [],
     "vezna-trojka": modulVeznaTrojka.vaje ?? [],
+    zakljucek: modulZakljucek.vaje ?? [],
   };
   for (const t of treningi) {
     const vnosi = poudarkiPriprave[t.id];
