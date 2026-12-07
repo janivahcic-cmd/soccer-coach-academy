@@ -133,7 +133,7 @@ export default function PrioritetePage() {
                         href={`/treningi/${x.id}`}
                         className="rounded-lg border border-slate-700 px-2 py-1 text-xs hover:border-blue-500"
                       >
-                        {x.id.split("-").reverse().join(". ")}
+                        {/^\d{4}-/.test(x.id) ? x.id.split("-").reverse().join(". ") : x.datum.replace(/^Predloga – /, "Predloga: ")}
                       </Link>
                     ))}
                   </div>

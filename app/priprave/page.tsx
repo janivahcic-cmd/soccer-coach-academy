@@ -3,6 +3,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
+import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
   mezocikli,
@@ -264,6 +265,80 @@ export default function PripravePage() {
             <TabelaProgresije naslov="Moč in pliometrija (MD-4)" data={progresijaMoci} />
             <TabelaProgresije naslov="Hitrost in eksplozivnost (MD-2)" data={progresijaHitrosti} />
             <TabelaProgresije naslov="Vzdržljivost in specialna vzdržljivost" data={progresijaVzdrzljivosti} />
+          </div>
+        </section>
+
+        <section id="hitrost" className="mt-12 scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-semibold">Hitrost – program priprav (U-15)</h2>
+              <p className="mt-1 text-sm text-slate-400">Pospešek 0–20 m, sprememba smeri, krivuljni šprint, največja hitrost, ponavljajoči šprinti in upor – prilagojeno U-15.</p>
+            </div>
+            <Link href="/treningi/predloga-hitrost" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">Predloga treninga hitrosti (MD-2) →</Link>
+          </div>
+
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {hitrostNacela.map((n, i) => (
+              <article key={n.naslov} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+                <h3 className="font-semibold"><span className="mr-2 text-blue-400">{i + 1}.</span>{n.naslov}</h3>
+                <p className="mt-1 text-sm text-slate-300">{n.besedilo}</p>
+                <p className="mt-2 text-sm text-emerald-300"><span className="font-semibold">U-15: </span>{n.u15}</p>
+              </article>
+            ))}
+          </div>
+
+          <h3 className="mt-8 text-lg font-semibold">Bloki in odmerki</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-slate-400">
+                <tr>
+                  <th className="py-2 pr-3">Blok</th>
+                  <th className="py-2 pr-3">Izvedba</th>
+                  <th className="py-2 pr-3">Odmerek</th>
+                  <th className="py-2 pr-3">Odmor</th>
+                  <th className="py-2">Tedni</th>
+                </tr>
+              </thead>
+              <tbody>
+                {hitrostBloki.map((b) => (
+                  <tr key={b.blok} className="border-t border-slate-800 align-top">
+                    <td className="py-2 pr-3 font-medium">{b.blok}</td>
+                    <td className="py-2 pr-3 text-slate-300">{b.izvedba}</td>
+                    <td className="py-2 pr-3 text-slate-300">{b.odmerek}</td>
+                    <td className="py-2 pr-3 text-slate-300">{b.odmor}</td>
+                    <td className="py-2 text-slate-400">{b.tedni}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="mt-8 text-lg font-semibold">Razpored po tednih</h3>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {hitrostTedni.map((t) => (
+              <article key={t.teden} className="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                <p className="text-sm font-semibold"><span className="mr-2 rounded bg-blue-600 px-2 py-0.5 text-xs">{t.teden}</span>{t.kdaj}</p>
+                <p className="mt-1 text-sm text-slate-300">{t.vsebina}</p>
+                <p className="mt-1 text-xs text-slate-400">Volumen: {t.volumen}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <article className="rounded-xl border border-amber-700/60 bg-amber-950/20 p-4">
+              <h3 className="font-semibold text-amber-300">Varnost in pravila (U-15)</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+                {hitrostVarnost.map((v) => <li key={v}>{v}</li>)}
+              </ul>
+            </article>
+            <article className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+              <h3 className="font-semibold">Starti po pozicijah</h3>
+              <ul className="mt-2 space-y-1 text-sm">
+                {hitrostPozicije.map((p) => (
+                  <li key={p.pozicija}><span className="font-medium">{p.pozicija}:</span> <span className="text-slate-300">{p.poudarek}</span></li>
+                ))}
+              </ul>
+            </article>
           </div>
         </section>
 

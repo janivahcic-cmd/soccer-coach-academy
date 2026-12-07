@@ -398,17 +398,18 @@ export const progresijaMoci: Progresija[] = [
 ];
 
 export const progresijaHitrosti: Progresija[] = [
-  { faza: "Tehnika šprinta", tedni: "T1–T2", vsebina: ["Šprinterska abeceda, starti iz različnih položajev, pospešek 5–15 m."], volumen: "6–8 ponovitev, skupno ~100 m" },
-  { faza: "Pospešek in sprememba smeri", tedni: "T3–T5", vsebina: ["Pospešek 10–20 m, letečih 20 m, test 505 kot vaja, reakcijski šprinti na signal."], volumen: "8–10 ponovitev, ~150–200 m; odmor 1 min na 10 m" },
-  { faza: "Največja hitrost", tedni: "T5, T7–T8", vsebina: ["Leteči šprinti 20–30 m, šprinti v igralnih situacijah (protinapad)."], volumen: "5–6 ponovitev, ~150–200 m, popoln odmor" },
-  { faza: "Svežina", tedni: "T9", vsebina: ["Kratki reakcijski šprinti 5–10 m."], volumen: "4–6 ponovitev" },
+  { faza: "Tehnika in prvi koraki", tedni: "T1–T2", vsebina: ["Šprinterska abeceda, prvi koraki 5 m (naprej, bočno, nazaj), pospešek 10–20 m, uvod v zaviranje in krivuljni šprint."], volumen: "~80–120 m" },
+  { faza: "Pospešek, smer, prvi leteči", tedni: "T3–T5", vsebina: ["Pospešek 15 m na signal, sprememba smeri 90° in 5-10-5, krivuljni šprint v obe smeri, upor partnerja, leteči 15 + 20 m; RST 1 × na teden (T4, T5)."], volumen: "~180–220 m + RST" },
+  { faza: "Razbremenitev", tedni: "T6", vsebina: ["Prvi koraki + 1 serija letečih; brez RST in upora."], volumen: "~100 m" },
+  { faza: "Največja hitrost in prenos", tedni: "T7–T8", vsebina: ["Kontrast skok + šprint, leteči (standardni za igralce po hitri rasti), šprinti v prostor na znak; ponovni test 30 m v T8."], volumen: "~120–150 m" },
+  { faza: "Svežina", tedni: "T9", vsebina: ["Prvi koraki, reakcijski šprinti 5–10 m, 2 leteča."], volumen: "~60–80 m" },
 ];
 
 export const progresijaVzdrzljivosti: Progresija[] = [
   { faza: "Aerobna osnova", tedni: "T1–T2", vsebina: ["Intervalni tek 15 s / 15 s pri 90 % VIFT (2 × 6–8 min).", "Pozicijske igre na večjem prostoru, daljše serije.", "Možnost: neprekinjen tek na Trikotniku (15–20 min) v T1."], volumen: "2 × na teden (MD-4 in MD-3)" },
-  { faza: "Specialna vzdržljivost", tedni: "T3–T5", vsebina: ["SSG 3v3/4v4: 4–6 × 2–3 min / 1,5–2 min (visoka intenzivnost).", "Ponavljajoči šprinti: 2 × 6 × 20 m, odmor 20 s, med serijama 4 min (od T4).", "Igre 8v8–10v10, 3–4 × 8 min."], volumen: "MD-4 (SSG) + MD-3 (večje igre)" },
+  { faza: "Specialna vzdržljivost", tedni: "T3–T5", vsebina: ["SSG 3v3/4v4: 4–6 × 2–3 min / 1,5–2 min (visoka intenzivnost).", "Ponavljajoči šprinti (RST) 1 × na teden na treningu vzdržljivosti: T4 2 × 6 × 15 m, T5 2 × 6 × 20 m; odmor 20 s, med serijama 4 min.", "Igre 8v8–10v10, 3–4 × 8 min."], volumen: "MD-4 (SSG) + MD-3 (večje igre)" },
   { faza: "Razbremenitev", tedni: "T6", vsebina: ["Le igralne oblike, krajše serije."], volumen: "−30–40 %" },
-  { faza: "Tekmovalna", tedni: "T7–T9", vsebina: ["Vzdržljivost prek iger v strukturi tekme (11v11, 10v10).", "Kratke SSG serije visoke intenzivnosti."], volumen: "Vzdrževanje; v T9 zmanjšanje" },
+  { faza: "Tekmovalna", tedni: "T7–T9", vsebina: ["Vzdržljivost prek iger v strukturi tekme (11v11, 10v10); od T6 brez RST.", "Kratke SSG serije visoke intenzivnosti."], volumen: "Vzdrževanje; v T9 zmanjšanje" },
 ];
 
 // --- Spremljanje obremenitve -------------------------------------------------

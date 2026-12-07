@@ -43,6 +43,7 @@ const KRATKO: Record<string, string> = {
   "predloga-central-overload": "Central Overload + Third Man + zaključek",
   "predloga-pozicijska-igra": "Pozicijska igra – gradnja A1, koridorji",
   "predloga-visok-pritisk": "Visok pritisk D3 – 3 podteme",
+  "predloga-hitrost": "Hitrost v pripravah – MD-2",
 };
 
 export const metadata: Metadata = {

@@ -9,6 +9,7 @@ import { trening20261211 } from "./trening-2026-12-11.ts";
 import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
 import { treningPozicijskaIgra } from "./trening-pozicijska-igra.ts";
 import { treningVisokPritisk } from "./trening-visok-pritisk.ts";
+import { treningHitrost, uskladitevHitrosti } from "./hitrost-priprave.ts";
 import { trening20261215, trening20261216, trening20261218 } from "./teden-2026-12-14.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
@@ -621,26 +622,26 @@ const diagram3v2Sektor: Diagram = {
 };
 
 const diagramLeteci: Diagram = {
-  naslov: "Leteči šprint: 20 m zaleta + 20–30 m največje hitrosti (ena od 6 prog)",
-  sirina: 60,
+  naslov: "Leteči šprint: 15 m postopnega pospeška + 20 m največje hitrosti (ena od 6 prog)",
+  sirina: 50,
   visina: 16,
   cone: [
-    { x: 2, y: 4, s: 20, v: 8, oznaka: "zalet 20 m" },
-    { x: 22, y: 4, s: 25, v: 8, oznaka: "leteča cona 20–30 m (100 %)", poudarjena: true },
-    { x: 47, y: 4, s: 11, v: 8, oznaka: "zaviranje" },
+    { x: 2, y: 4, s: 15, v: 8, oznaka: "pospešek 15 m" },
+    { x: 17, y: 4, s: 20, v: 8, oznaka: "največja hitrost 20 m", poudarjena: true },
+    { x: 37, y: 4, s: 11, v: 8, oznaka: "iztek" },
   ],
   stozci: [
-    { x: 2, y: 4 }, { x: 2, y: 12 }, { x: 22, y: 4 }, { x: 22, y: 12 },
-    { x: 47, y: 4 }, { x: 47, y: 12 }, { x: 58, y: 4 }, { x: 58, y: 12 },
+    { x: 2, y: 4 }, { x: 2, y: 12 }, { x: 17, y: 4 }, { x: 17, y: 12 },
+    { x: 37, y: 4 }, { x: 37, y: 12 }, { x: 48, y: 4 }, { x: 48, y: 12 },
   ],
   igralci: [{ x: 4.5, y: 9, ekipa: "A", oznaka: "1" }],
   puscice: [
-    { od: { x: 4.5, y: 9 }, do: { x: 21.5, y: 9 }, vrsta: "tek" },
-    { od: { x: 22.5, y: 9 }, do: { x: 46.5, y: 9 }, vrsta: "tek" },
+    { od: { x: 4.5, y: 9 }, do: { x: 16.5, y: 9 }, vrsta: "tek" },
+    { od: { x: 17.5, y: 9 }, do: { x: 36.5, y: 9 }, vrsta: "tek" },
   ],
   legenda: [
-    "Zalet: postopno do skoraj največje hitrosti, v leteči coni 100 %; po njej zaviranje v 10 m",
-    "Vrnitev s hojo ob progi (popoln odmor 2–3 min); naslednji začne, ko je prejšnji v coni zaviranja",
+    "Prvih 15 m postopno pospešuj, v označenem polju 20 m največja hitrost, nato 10 m izteka (osnovni protokol za U-15)",
+    "Vrnitev s hojo ob progi (popoln odmor 3 min); igralci po obdobju hitre rasti v T7–T8 standardni protokol 20 + 25 m",
   ],
 };
 
@@ -2527,7 +2528,7 @@ export const treningi: Trening[] = [
       "VU1/2 z dvema goloma (en lahko prenosni).",
     ],
     posebnosti: [
-      "Igralci v hitri rasti: sprememba smeri 505 le 3 ponovitve na stran.",
+      "Igralci v hitri rasti: obrat 90° le 1 ponovitev na stran, brez upora.",
       "Mraz pod −3 °C: šprinte skrajšaj na 15 m.",
     ],
     vaje: [
@@ -3479,7 +3480,7 @@ export const treningi: Trening[] = [
     vreme: "Zima – predvidoma hladno",
     igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 2,
-    tema: "Visok presing proti gradnji, ki igra tudi dolgo · igra 11v11 po pozicijah (prioriteti 1 + 2) · ponavljajoči šprinti 2 × 7",
+    tema: "Visok presing proti gradnji, ki igra tudi dolgo · igra 11v11 po pozicijah (prioriteti 1 + 2) · ponavljajoči šprinti 2 × 6 × 20 m",
     ciljTreninga:
       "Visok presing 1-4-3-3 mora preprečiti tudi dolgo podajo (zaprta žoga, O5); v igri 11v11 vsak igralec izvaja svojo vlogo v posesti (tretji igralec) in brez posesti (presing). Največji volumen tedna.",
     predpostavke: [
@@ -3667,7 +3668,7 @@ export const treningi: Trening[] = [
         zacetek: "12'",
         konec: "26'",
         cilj: "Razvoj največje hitrosti (T5): leteči šprint po zaletu, popoln odmor.",
-        prostor: "6 prog: 20 m zaleta + 20–30 m leteče cone + 10 m zaviranja.",
+        prostor: "6 prog: 15 m pospeška + 20 m največje hitrosti + 10 m izteka.",
         igralci: "6 skupin po 6.",
         oprema: ["48 stožcev"],
         potek: ["5 ponovitev: 2 × 20 m leteče cone, 3 × 30 m leteče cone.", "Odmor 2–3 min (hoja nazaj + čakanje v vrsti)."],
@@ -3881,6 +3882,7 @@ export const treningi: Trening[] = [
   treningTretjiIgralec,
   treningPozicijskaIgra,
   treningVisokPritisk,
+  treningHitrost,
   ...treningiProgram,
   treningCentralOverload,
   ...treningiCO,
@@ -3905,6 +3907,14 @@ for (const t of treningi) {
   for (const [st, min] of Object.entries(prehodi82[t.id] ?? {})) {
     const v = t.vaje.find((x) => x.st === Number(st));
     if (v && !v.intervali?.includes("prehod")) v.intervali = `${v.intervali ? v.intervali + " · " : ""}vključno z ${min} min prehoda (voda, menjava organizacije)`;
+  }
+}
+
+// Program hitrosti priprav (lib/hitrost-priprave.ts): uskladitev vaj hitrosti v datiranih treningih.
+for (const t of treningi) {
+  for (const [st, sprememba] of Object.entries(uskladitevHitrosti[t.id] ?? {})) {
+    const v = t.vaje.find((x) => x.st === Number(st));
+    if (v) Object.assign(v, sprememba);
   }
 }
 

@@ -16,6 +16,7 @@ import { PODROCJA, razvojTreningov, trendi, pravilaAnalize, signaliIgralcev, typ
 export const metadata: Metadata = { title: `Razvoj igralcev – ${IME_STRANI}` };
 
 const kratkiDatum = (id: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(id)) return id.replace(/^predloga-/, "predloga: ").replace(/-/g, " ");
   const [, m, d] = id.split("-").map(Number);
   return `${d}. ${m}.`;
 };
