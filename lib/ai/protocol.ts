@@ -99,7 +99,15 @@ Na koncu dodaj:
 ## Utemeljitve in viri`,
 };
 
-export const PROTOCOL: Record<ProfileId, ProtocolRoles> = {
-  nogomet: FOOTBALL,
-  splosno: GENERAL,
-};
+/** Nogomet ima posebno različico (Football Intelligence); vsa ostala področja uporabljajo splošno. */
+export function protocolFor(profile: ProfileId): ProtocolRoles {
+  return profile === "nogomet" ? FOOTBALL : GENERAL;
+}
+
+/** Navodilo za Perplexity: preveri trditve s spletnim iskanjem, prednostno v virih izbranega področja. */
+export function sourceCheckRole(preferredSources: string): string {
+  return `VLOGA: PREVERJANJE STROKOVNIH VIROV. S spletnim iskanjem preveri ključne trditve iz analize.
+Za vsako pomembno trditev (največ 8) zapiši: trditev – ali jo viri potrjujejo (da / delno / ne / ni podatka) – kratka utemeljitev.
+Prednostni viri za to področje: ${preferredSources}.
+Analize ne prepisuj in ne dodajaj nove vsebine.`;
+}

@@ -1,5 +1,5 @@
 import { PROFILES, type ProfileId } from "./profiles";
-import { PROTOCOL } from "./protocol";
+import { protocolFor, sourceCheckRole } from "./protocol";
 import {
   askModel,
   askParticipant,
@@ -49,10 +49,6 @@ Na koncu dodaj kratka razdelka:
 ## Zanesljivost odgovora
 (visoka / srednja / nizka, z enim stavkom razloga)`;
 
-const SOURCE_CHECK_ROLE = `VLOGA: PREVERJANJE STROKOVNIH VIROV. S spletnim iskanjem preveri ključne strokovne trditve iz analize.
-Za vsako pomembno trditev (največ 8) zapiši: trditev – ali jo viri potrjujejo (da / delno / ne / ni podatka) – kratka utemeljitev.
-Prednost imajo uradni in strokovni viri (npr. UEFA, FIFA, nacionalne zveze, univerze, recenzirane raziskave).
-Analize ne prepisuj in ne dodajaj novih vaj.`;
 
 const withRole = (profile: ProfileId, role: string) => `${PROFILES[profile].system}\n\n${role}`;
 
@@ -170,7 +166,7 @@ async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: 
     );
   }
   const reviewer = pickForRole(participants, "claude", analyst.who)!;
-  const roles = PROTOCOL[profile];
+  const roles = protocolFor(profile);
   const system = PROFILES[profile].system;
 
   // Perplexity (če je povezan) s spletnim iskanjem preveri strokovne vire za končno sintezo.
@@ -205,7 +201,7 @@ async function runDual(profile: ProfileId, prompt: string, emit: Emit, onError: 
   const sources = sourceChecker
     ? await runStep("sources", emit, onError, () =>
         ask(sourceChecker, {
-          system: `${system}\n\n${SOURCE_CHECK_ROLE}`,
+          system: `${system}\n\n${sourceCheckRole(PROFILES[profile].sources)}`,
           prompt: `# Zahteva uporabnika\n${prompt}\n\n# Analiza za preverjanje\n${draft.text}`,
         }),
       )
