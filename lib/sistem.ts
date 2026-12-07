@@ -129,6 +129,27 @@ export const pozicijskaIgra = {
   predloga: "predloga-pozicijska-igra",
 };
 
+/** Priloga C – načrtovanje po blokih (matrika 12 blokov v lib/matrika.ts). */
+export const nacrtovanjeBlokov = {
+  bistvo:
+    "Igro delimo na 4 faze × 3 cone = 12 blokov. Pokritost se samodejno šteje iz kod Game Modela v treningih – vidimo, kateri bloki so zanemarjeni.",
+  pravila: [
+    "Privzeto načrtujemo po conah, faze v vrstnem redu igre; prehodi so vedno vključeni.",
+    "Tema in protitema: ko ena ekipa vadi blok, druga vadi nasprotnega (A1 ↔ D3, A2 ↔ D2, A3 ↔ D1, TD3 ↔ TA1 …).",
+    "Vsaka tema ima 3 podteme, ki napredujejo po vedenju nasprotnika.",
+    "A1 nikoli brez pravila PO1/TD1; cone dopolnjujemo s 5 koridorji.",
+    "Blok z 0 vajami več kot 4 tedne gre v naslednji mikrocikel.",
+  ],
+  teden: [
+    "Torek (MD-4, 70 min): podtema 1.",
+    "Sreda (MD-3, 75 min): podtema 2.",
+    "Podtema 3: naslednji torek ali kratka ponovitev v petek.",
+    "Petek (MD-1, 60 min): priprava na tekmo – brez novih vsebin.",
+    "Najšibkejši blok iz analize tekme dobi prostor v torek.",
+  ],
+  predloga: "predloga-visok-pritisk",
+};
+
 /** Razvojni program U-15 – šest področij (8.3, pogl. 5) in oznake ocenjevanja (pogl. 14). */
 export const razvojnaPodrocja = [
   { koda: "TECH", naslov: "Tehnika", opis: "Podaja, sprejem, vodenje, zaključek, igra 1 : 1." },

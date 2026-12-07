@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import {
+  nacrtovanjeBlokov,
   CILJ_EKIPE,
   EKIPA,
   VERZIJA,
@@ -197,6 +198,32 @@ export default function SistemPage() {
             <Link href={`/treningi/${pozicijskaIgra.predloga}`} className="text-blue-400 hover:underline">Pozicijska igra – gradnja, pet koridorjev, polprostori (75 min)</Link>
             {" "}· povezan modul:{" "}
             <Link href="/moduli#lazna-9" className="text-blue-400 hover:underline">Lažna 9</Link>.
+          </p>
+        </section>
+
+        <section id="nacrtovanje-blokov" className="mt-12 rounded-2xl border border-emerald-800/60 bg-slate-900 p-6">
+          <h2 className="text-2xl font-semibold">Priloga C – Načrtovanje po blokih</h2>
+          <p className="mt-2 text-slate-300">{nacrtovanjeBlokov.bistvo}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {([
+              ["Pravila", nacrtovanjeBlokov.pravila],
+              ["Naš teden", nacrtovanjeBlokov.teden],
+            ] as [string, string[]][]).map(([n, t]) => (
+              <div key={n}>
+                <h3 className="font-semibold text-emerald-300">{n}</h3>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                  {t.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            Matrika s štetjem:{" "}
+            <Link href="/prioritete#matrika" className="text-blue-400 hover:underline">Prioritete → Matrika 12 blokov</Link>
+            {" "}· prvi protiblok k A1:{" "}
+            <Link href={`/treningi/${nacrtovanjeBlokov.predloga}`} className="text-blue-400 hover:underline">Visok pritisk D3 (70 min)</Link>.
           </p>
         </section>
 

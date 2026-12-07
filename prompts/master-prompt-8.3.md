@@ -308,3 +308,36 @@ Napredovanje: gradnja → progresija skozi sredino → zaključna cona.
 - Proti nizkemu bloku (4-4) ima obramba ob osvojitvi omejen čas (8–10 s) za protinapad na male gole – prenos v PO1/PO2.
 - Velikost prostora prilagodi sposobnostim in cilju; za 31 igralcev na 65 × 30 m vzporedna polja 32 × 30 m ali igra 48 × 30 m s postajo ob strani.
 - Predloga treninga: `predloga-pozicijska-igra` (sreda, 75 min); povezan modul: Lažna 9 (modul 5).
+
+## PRILOGA C – NAČRTOVANJE PO BLOKIH (matrika 12 blokov)
+
+Dodano 7. 12. 2026 po pregledu gradiva o sezonskem načrtovanju (»Coaching Football«). Povzeto z lastnimi besedami;
+dopolnjuje pogl. o mikrociklu in Prilogo B. Matrika s samodejnim štetjem je na strani Prioritete (`/prioritete#matrika`).
+
+**C.1 Matrika.** Igro delimo na 4 faze × 3 cone = 12 blokov. Vsak blok ima kode Game Modela:
+
+| Faza | Cona 1 (naša tretjina) | Cona 2 (sredina) | Cona 3 (nasprotnikova tretjina) |
+|---|---|---|---|
+| Napad | A1 gradnja (N1–N3) | A2 progresija (N4–N6) | A3 zaključek (N7–N8) |
+| Prehod v obrambo | TD1 umik (PO2, PO3) | TD2 protipritisk ali umik (PO2, PO3) | TD3 rest defence + protipritisk (PO1, PO2) |
+| Obramba | D1 nizek blok (O5, O6) | D2 srednji blok (O3, O4) | D3 visok pritisk (O1, O2) |
+| Prehod v napad | TA1 izhod iz pritiska (PN3, PN2) | TA2 protinapad ali varovanje (PN1, PN2) | TA3 hiter zaključek (PN1, PN4) |
+
+Štetje pokritosti je približno (nekatere kode so v več blokih, vaja nima podatka o coni). Namen: videti, kateri bloki so zanemarjeni.
+
+**C.2 Izbira bloka.** Privzeto (možnost B) načrtujemo po conah, faze v vrstnem redu igre (A1 → TD1/TD3 → …).
+Kombiniramo z možnostjo C – **tema in protitema**: ko ena ekipa na treningu vadi blok, nasprotna ekipa vadi nasprotni blok
+(A1 ↔ D3, A2 ↔ D2, A3 ↔ D1, TD3 ↔ TA1, TD2 ↔ TA2, TD1 ↔ TA3). Možnost A (cela faza naenkrat) uporabimo le, če so vključeni prehodi.
+
+**C.3 Tri podteme.** Vsako temo razdelimo na tri podteme, ki napredujejo po vedenju nasprotnika
+(npr. D3: 1 – nasprotnik gradi z dvema CB in vratarjem; 2 – 6 se spusti med CB; 3 – nasprotnik igra dolgo).
+
+**C.4 Naš teden.** Torek (MD-4, 70 min): podtema 1. Sreda (MD-3, 75 min): podtema 2. Podtema 3: naslednji torek
+ali kratka ponovitev z majhnim obsegom v petek. Petek (MD-1, 60 min) je priprava na tekmo (»mix«) – ni novih vsebin.
+
+**C.5 Stalna pravila.**
+- A1 nikoli brez pravila PO1/TD1 (rest defence ob izgubi pri gradnji).
+- Cone dopolnjujemo s 5 koridorji (Priloga B).
+- Reaktivni del: kar pokaže ANALIZA TEKME (najšibkejši blok), dobi prostor v torkovem treningu naslednjega tedna.
+- Ob vsakem novem treningu preveri matriko: če ima blok 0 vaj več kot 4 tedne, ga uvrsti v naslednji mikrocikel.
+- Prvi protiblok k A1: `predloga-visok-pritisk` (D3, torek 70 min).
