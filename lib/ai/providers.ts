@@ -74,14 +74,15 @@ async function askChatCompletions(
   url: string,
   key: string,
   model: string,
-  { system, prompt }: AskInput,
+  { system, prompt }: Omit<AskInput, "model">,
   extraHeaders: Record<string, string> = {},
 ): Promise<AskResult> {
   const res = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
+      // Nekateri brezplačni ponudniki ključa ne zahtevajo.
+      ...(key ? { Authorization: `Bearer ${key}` } : {}),
       ...extraHeaders,
     },
     body: JSON.stringify({
@@ -183,10 +184,73 @@ export function openRouterModels(): string[] {
   return [...new Set(list)];
 }
 
-/** En "udeleženec" = en AI model, ki odgovarja v načinu Vsi AI. */
-export type Participant = { id: string; name: string; provider: ProviderId; model?: string };
+/**
+ * Dodatni brezplačni ponudniki z OpenAI-združljivim API-jem.
+ * Seznam brezplačnih ponudnikov: https://github.com/open-free-llm-api/awesome-freellm-apis
+ * Ponudnik se vključi samo, če je v .env.local nastavljen njegov ključ.
+ */
+type CompatProvider = {
+  id: string;
+  name: string;
+  baseUrl: string;
+  key?: string;
+  models: string[];
+};
 
-/** Lepše ime za model z OpenRouterja, npr. "deepseek/deepseek-chat:free" → "deepseek-chat". */
+function envList(name: string, fallback: string[]): string[] {
+  const raw = process.env[name];
+  if (!raw) return fallback;
+  return [...new Set(raw.split(",").map((m) => m.trim()).filter(Boolean))];
+}
+
+function compatProviders(): CompatProvider[] {
+  const list: CompatProvider[] = [
+    {
+      id: "groq",
+      name: "Groq",
+      baseUrl: "https://api.groq.com/openai/v1",
+      key: process.env.GROQ_API_KEY,
+      models: envList("GROQ_MODELS", ["openai/gpt-oss-120b"]),
+    },
+    {
+      id: "nvidia",
+      name: "NVIDIA",
+      baseUrl: "https://integrate.api.nvidia.com/v1",
+      key: process.env.NVIDIA_API_KEY,
+      models: envList("NVIDIA_MODELS", ["moonshotai/kimi-k2.6"]),
+    },
+    {
+      id: "mistral",
+      name: "Mistral",
+      baseUrl: "https://api.mistral.ai/v1",
+      key: process.env.MISTRAL_API_KEY,
+      models: envList("MISTRAL_MODELS", ["mistral-small-latest"]),
+    },
+  ];
+  // Prosto mesto za katerikoli drug OpenAI-združljiv ponudnik (npr. s seznama zgoraj).
+  if (process.env.CUSTOM_AI_BASE_URL) {
+    list.push({
+      id: "custom",
+      name: process.env.CUSTOM_AI_NAME || "Dodatni AI",
+      baseUrl: process.env.CUSTOM_AI_BASE_URL.replace(/\/+$/, ""),
+      key: process.env.CUSTOM_AI_API_KEY,
+      models: envList("CUSTOM_AI_MODELS", []),
+    });
+  }
+  return list;
+}
+
+/** En "udeleženec" = en AI model, ki odgovarja v načinu Vsi AI. */
+export type Participant = {
+  id: string;
+  name: string;
+  /** Jedrni ponudnik ali "compat" za dodatne OpenAI-združljive ponudnike. */
+  provider: ProviderId | "compat";
+  model?: string;
+  compat?: CompatProvider;
+};
+
+/** Lepše ime za model, npr. "deepseek/deepseek-chat:free" → "deepseek-chat". */
 function shortModelName(model: string): string {
   return (model.split("/").pop() ?? model).replace(/:free$/, "");
 }
@@ -207,7 +271,29 @@ export function availableParticipants(): Participant[] {
       });
     }
   }
+  for (const c of compatProviders()) {
+    // Prosto mesto (custom) lahko deluje tudi brez ključa; prednastavljeni ponudniki ga potrebujejo.
+    if (!c.key && c.id !== "custom") continue;
+    for (const model of c.models) {
+      list.push({
+        id: `${c.id}:${model}`,
+        name: `${shortModelName(model)} (${c.name})`,
+        provider: "compat",
+        model,
+        compat: c,
+      });
+    }
+  }
   return list;
+}
+
+/** Pokliče enega udeleženca, ne glede na to, pri katerem ponudniku je. */
+export function askParticipant(p: Participant, input: Omit<AskInput, "model">): Promise<AskResult> {
+  if (p.provider === "compat") {
+    const c = p.compat!;
+    return askChatCompletions(c.name, `${c.baseUrl}/chat/completions`, c.key ?? "", p.model!, input);
+  }
+  return askModel(p.provider, { ...input, model: p.model });
 }
 
 /**
@@ -223,5 +309,5 @@ export function pickSynthesizer(participants: Participant[]): Participant | unde
     const found = participants.find((p) => p.provider === provider);
     if (found) return found;
   }
-  return undefined;
+  return participants[0];
 }

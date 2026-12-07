@@ -1,12 +1,11 @@
 import { PROFILES, type ProfileId } from "./profiles";
 import {
   askModel,
+  askParticipant,
   availableParticipants,
   pickSynthesizer,
   ProviderError,
-  type AskInput,
   type AskResult,
-  type Participant,
 } from "./providers";
 
 /**
@@ -89,9 +88,7 @@ async function runStep(
   }
 }
 
-function ask(p: Participant, input: Omit<AskInput, "model">) {
-  return askModel(p.provider, { ...input, model: p.model });
-}
+const ask = askParticipant;
 
 async function runAll(profile: ProfileId, prompt: string, emit: Emit, onError: OnError) {
   const participants = availableParticipants();
