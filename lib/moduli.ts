@@ -7,6 +7,7 @@ import type { KodaPodrocja } from "./razvoj.ts";
 import { modulObramba } from "./modul-obramba.ts";
 import { modulVertikalno } from "./modul-vertikalno.ts";
 import { modulPremik } from "./modul-premik.ts";
+import { modulLazna9 } from "./modul-lazna-9.ts";
 
 export type Modul = {
   id: string;
@@ -456,6 +457,7 @@ export const moduli: Modul[] = [
   modulVertikalno,
   modulObramba,
   modulPremik,
+  modulLazna9,
 ];
 
 export function najdiModul(id: string) {
