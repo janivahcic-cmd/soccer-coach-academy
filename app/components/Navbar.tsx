@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Navbar() {
   return (
     <nav
@@ -11,7 +13,9 @@ export default function Navbar() {
         borderBottom: "1px solid #1e293b",
       }}
     >
-      <h2>⚽ Soccer Coach Academy</h2>
+      <Link href="/">
+        <h2>⚽ Soccer Coach Academy</h2>
+      </Link>
 
       <div
         style={{
@@ -20,10 +24,10 @@ export default function Navbar() {
           fontSize: "18px",
         }}
       >
-        <span>Domov</span>
+        <Link href="/">Domov</Link>
         <span>Treningi</span>
         <span>Video</span>
-        <span>AI Trener</span>
+        <Link href="/primerjava">AI Trener</Link>
         <span>Kontakt</span>
       </div>
     </nav>
