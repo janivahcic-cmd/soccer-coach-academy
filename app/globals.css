@@ -209,13 +209,22 @@ main textarea:focus {
     margin: 0;
     overflow: visible;
   }
-  .skupina,
-  .skupina.dodatna {
+  .skupina {
     display: block;
     margin-bottom: 10px;
   }
-  .vec {
+  /* Tudi na računalniku: dodatne strani so pod »Več«. */
+  .skupina.dodatna {
     display: none;
+  }
+  .stranska.odprto .skupina.dodatna {
+    display: block;
+  }
+  .vec {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    text-align: left;
   }
   .skupina .oznaka {
     display: block;

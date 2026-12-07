@@ -2,42 +2,42 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { IME_STRANI, VERZIJA } from "@/lib/sistem";
+import { VERZIJA } from "@/lib/sistem";
 
 const skupine = [
   {
-    naslov: "Ta teden",
+    naslov: "Glavno",
     glavna: true,
     povezave: [
-      { href: "/", naslov: "Domov", ikona: "◆" },
-      { href: "/urnik", naslov: "Urnik", ikona: "▥" },
+      { href: "/", naslov: "Ta teden", ikona: "◆" },
       { href: "/treningi", naslov: "Treningi", ikona: "▦" },
       { href: "/tekme", naslov: "Tekme", ikona: "⚑" },
+      { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
     ],
   },
   {
     naslov: "Načrtovanje",
     povezave: [
+      { href: "/urnik", naslov: "Urnik", ikona: "▥" },
       { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
-      { href: "/priprave", naslov: "Priprave", ikona: "▤" },
-      { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
-      { href: "/central-overload", naslov: "Central Overload", ikona: "◉" },
       { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
+      { href: "/priprave", naslov: "Priprave", ikona: "▤" },
       { href: "/game-model", naslov: "Game Model", ikona: "◎" },
+      { href: "/central-overload", naslov: "Central Overload", ikona: "◉" },
     ],
   },
   {
-    naslov: "Ekipa",
+    naslov: "Ekipa in analiza",
     povezave: [
       { href: "/ekipe", naslov: "Ekipe A / B / C", ikona: "♟" },
       { href: "/obremenitev", naslov: "Obremenitev", ikona: "⌁" },
       { href: "/razvoj", naslov: "Razvoj igralcev", ikona: "↗" },
+      { href: "/analiza-tekme", naslov: "Analiza tekme", ikona: "◷" },
     ],
   },
   {
-    naslov: "Več",
+    naslov: "Sistem",
     povezave: [
-      { href: "/analiza-tekme", naslov: "Analiza tekme", ikona: "◷" },
       { href: "/sistem", naslov: `Sistem ${VERZIJA}`, ikona: "⌘" },
       { href: "/uefa-pro", naslov: "UEFA Pro", ikona: "★" },
     ],
@@ -51,7 +51,7 @@ export default function Navbar() {
   const aktivna = (href: string) => (href === "/" ? pot === "/" : pot === href || (href === "/treningi" && pot.startsWith("/treningi/")));
   const naslovStrani = pot.startsWith("/treningi/")
     ? "Trening"
-    : (skupine.flatMap((s) => s.povezave).find((p) => p.href === pot)?.naslov ?? "Pregled").replace(/^Domov$/, "Ta teden");
+    : (skupine.flatMap((s) => s.povezave).find((p) => p.href === pot)?.naslov ?? "Pregled");
   return (
     <nav className={`stranska print:hidden${odprto ? " odprto" : ""}`} aria-label="Glavni meni">
       <Link href="/" className="znamka">
@@ -83,8 +83,6 @@ export default function Navbar() {
           <p className="naslov-strani" data-naslov-strani="">{naslovStrani}</p>
         </div>
         <div className="dejanja">
-          <span className="cip">1-4-3-3 · {IME_STRANI}</span>
-          <Link href="/ekipe#kopija" className="gumb">↓ Varnostna kopija</Link>
           <Link href="/nov-trening" className="gumb glavni">＋ Nov trening</Link>
         </div>
       </div>

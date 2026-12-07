@@ -109,19 +109,25 @@ ${strani}
     const akt = document.querySelector(".stranska .skupina a[aria-current]");
     const ns = document.querySelector("[data-naslov-strani]");
     if (ns) ns.textContent = stran.id.startsWith("trening-") ? "Trening" : stran.id === "domov" ? "Ta teden" : akt ? akt.textContent.replace(akt.querySelector(".ikona")?.textContent ?? "", "").trim() : (stran.dataset.naslov || "").split(" – ")[0];
+    // Meni »Več«: na računalniku odprt, ko je aktivna stran v dodatnem delu; sicer (in vedno na telefonu) zaprt ob menjavi strani.
+    const vecG = document.querySelector("[data-vec]");
+    const navG = document.querySelector(".stranska");
+    if (vecG && navG) {
+      const o = window.innerWidth >= 1024 && !!document.querySelector(".stranska .skupina.dodatna a[aria-current]");
+      navG.classList.toggle("odprto", o);
+      vecG.setAttribute("aria-expanded", String(o));
+      vecG.textContent = o ? "Manj ▴" : "Več ▾";
+    }
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }
-  // Telefon: gumb »Več« odpre ostale strani menija; ob menjavi strani se meni zapre.
+  // Gumb »Več« odpre ostale strani menija (stanje ob menjavi strani nastavi pokazi()).
   const vec = document.querySelector("[data-vec]");
   const nav = document.querySelector(".stranska");
   if (vec && nav) vec.addEventListener("click", () => {
     const o = nav.classList.toggle("odprto");
     vec.setAttribute("aria-expanded", String(o));
     vec.textContent = o ? "Manj ▴" : "Več ▾";
-  });
-  window.addEventListener("hashchange", () => {
-    if (nav && vec) { nav.classList.remove("odprto"); vec.setAttribute("aria-expanded", "false"); vec.textContent = "Več ▾"; }
   });
   window.addEventListener("hashchange", pokazi);
   pokazi();
