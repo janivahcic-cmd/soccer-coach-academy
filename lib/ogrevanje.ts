@@ -125,3 +125,106 @@ export const ogrevanjePravila = [
   "Igralci v obdobju hitre rasti: hitri poskoki in skoki s polovičnim številom dotikov, brez prevalov čez ramo ob bolečini v ramenu ali hrbtu.",
   "V mrazu (pod 0 °C) segrevanje +2 min, mobilnost v gibanju, nihče ne stoji.",
 ];
+
+// --- Ogrevanje v datiranih treningih priprav (samo artefakt; PDF-ji ostanejo nespremenjeni) -----------------
+
+type Zaporedje = "A" | "B" | "C";
+type TipPriprave = "Pospešek" | "Največja hitrost" | "Sprememba smeri" | "Vzdržljivost" | "Pred igro (praksa)";
+
+/** id treninga → [zaporedje, priprava, skrajšano (MD-1 / pred igro)] */
+export const ogrevanjeTreningov: Record<string, [Zaporedje, TipPriprave, boolean]> = {
+  "2027-01-13": ["B", "Vzdržljivost", false],
+  "2027-01-14": ["C", "Pospešek", false],
+  "2027-01-15": ["B", "Pred igro (praksa)", true],
+  "2027-01-18": ["A", "Sprememba smeri", false],
+  "2027-01-20": ["B", "Vzdržljivost", false],
+  "2027-01-22": ["C", "Pospešek", false],
+  "2027-01-23": ["C", "Pred igro (praksa)", true],
+  "2027-01-25": ["A", "Sprememba smeri", false],
+  "2027-01-27": ["B", "Vzdržljivost", false],
+  "2027-01-28": ["C", "Največja hitrost", false],
+  "2027-01-29": ["B", "Pred igro (praksa)", true],
+  "2027-02-01": ["A", "Sprememba smeri", false],
+  "2027-02-03": ["B", "Vzdržljivost", false],
+  "2027-02-05": ["C", "Največja hitrost", false],
+  "2027-02-06": ["C", "Pred igro (praksa)", true],
+  "2027-02-08": ["A", "Sprememba smeri", false],
+  "2027-02-10": ["B", "Vzdržljivost", false],
+  "2027-02-11": ["C", "Največja hitrost", false],
+  "2027-02-12": ["B", "Pred igro (praksa)", true],
+  "2027-02-22": ["A", "Sprememba smeri", false],
+  "2027-02-24": ["B", "Vzdržljivost", false],
+  "2027-02-25": ["C", "Pospešek", false],
+  "2027-02-26": ["B", "Pred igro (praksa)", true],
+  "2027-03-01": ["A", "Sprememba smeri", false],
+  "2027-03-03": ["B", "Vzdržljivost", false],
+  "2027-03-04": ["C", "Pospešek", false],
+  "2027-03-05": ["B", "Pred igro (praksa)", true],
+};
+
+const STOLPEC: Record<Zaporedje, 1 | 2 | 3> = { A: 1, B: 2, C: 3 };
+/** Katere vrstice mobilnosti / aktivacije (indeksi) po zaporedju; skrajšano vzame prve. */
+const IZBOR_MOB: Record<Zaporedje, number[]> = { A: [0, 2, 4, 5, 7], B: [0, 1, 3, 5, 6, 8], C: [0, 2, 3, 6, 7] };
+const IZBOR_AKT: Record<Zaporedje, number[]> = { A: [0, 1, 3, 4, 5], B: [0, 2, 6], C: [0, 2, 3, 6, 7] };
+
+function del(i: number) {
+  return ogrevanjeDeli[i];
+}
+
+/** Besedilo ogrevanja za zaporedje in tip priprave. */
+export function sestaviOgrevanje(z: Zaporedje, tip: TipPriprave, skrajsano: boolean, zZogo?: string[]) {
+  const k = STOLPEC[z];
+  const mob = IZBOR_MOB[z].slice(0, skrajsano ? 3 : undefined).map((i) => del(1).vrstice[i][k]);
+  const akt = IZBOR_AKT[z].slice(0, skrajsano ? 2 : undefined).map((i) => `${del(2).vrstice[i][0].toLowerCase()} – ${del(2).vrstice[i][k].replace(/^./, (c) => c.toLowerCase())}`);
+  const pr = ogrevanjePriprava.find((p) => p.tip === tip)!;
+  const segrevanje = zZogo?.length
+    ? `Segrevanje z žogo: ${zZogo.join(" ")}`
+    : `Segrevanje ${z} (15–20 m): ${del(0).vrstice.map((r) => r[k]).join("; ")}.`;
+  return [
+    segrevanje,
+    `Mobilnost ${z} (3–5 na stran): ${mob.join("; ")}.`,
+    `Aktivacija ${z}: ${akt.join("; ")}${z === "A" ? "; FIFA 11+: nordijski upogib 1 × 3–5 in kopenhagenska opora 2 × 15–20 s" : ""}.`,
+    `Priprava – ${tip.toLowerCase()}: ${pr.vsebina.join(" ")}`,
+  ];
+}
+
+type VajaOgr = {
+  naslov: string;
+  zacetek: string;
+  konec: string;
+  potek: string[];
+  intervali?: string;
+  poudarki: string[];
+  pravila: string[];
+  napake?: { napaka: string; popravek: string }[];
+};
+
+const zMinute = (s: string) => Number(String(s).match(/\d+/)?.[0] ?? 0);
+
+/** Zamenja uvodno vajo datiranih treningov priprav s sistemom ogrevanja (ohrani minute; rondo ostane kot segrevanje z žogo). */
+export function uporabiOgrevanje(treningi: { id: string; vaje: VajaOgr[]; posebnosti: string[] }[]) {
+  for (const t of treningi) {
+    const nastavitev = ogrevanjeTreningov[t.id];
+    const v = t.vaje[0];
+    if (!nastavitev || !v) continue;
+    const [z, tip, skrajsano] = nastavitev;
+    const min = zMinute(v.konec) - zMinute(v.zacetek);
+    const zZogo = /rondo|žogo|podajanje/i.test(v.naslov);
+    const [mob, akt, pr] = skrajsano ? [2, 2, 3] : min < 14 ? [2, 4, 3] : [3, 4, 3];
+    const seg = Math.max(2, min - mob - akt - pr);
+    const zogaDel = zZogo ? [v.naslov.replace(/^Ogrevanje( z žogo)?(:| in)?\s*/i, "").replace(/^\w/, (c) => c.toUpperCase()) + ` (${seg} min).`] : undefined;
+    const cas = `Skupaj ${min} min: segrevanje ${zZogo ? "z žogo " : ""}${seg}′ · mobilnost ${mob}′ · aktivacija ${akt}′ · priprava ${pr}′.`;
+    v.naslov = `Ogrevanje ${z}${skrajsano ? " (skrajšano)" : ""} + priprava: ${tip.toLowerCase()}${zZogo ? " – segrevanje z žogo" : ""}`;
+    v.potek = sestaviOgrevanje(z, tip, skrajsano, zogaDel);
+    v.intervali = cas;
+    v.poudarki = ["Nihče ne stoji – prehodi v teku.", "Doskok tiho, koleno nad stopalom.", tip === "Pospešek" || tip === "Največja hitrost" ? "Vsa 4 stopnjevanja – pogoj za šprinte." : "Priprava v smeri in hitrosti prve vaje."];
+    v.pravila = ["Brez statičnega raztezanja.", "Zaporedje izvedejo igralci (vodja skupine), trener popravlja."];
+    if (!zZogo) {
+      v.napake = [
+        { napaka: "Doskok s trdimi koleni in na petah.", popravek: "»Tiho na sprednji del stopala, kolena mehko nad prsti.«" },
+        { napaka: "Mobilnost s sunki in prehitro.", popravek: "»Počasi do konca giba, 3–5 kakovostnih ponovitev.«" },
+      ];
+    }
+    t.posebnosti = [...t.posebnosti, `Ogrevanje po sistemu ${z}/${tip.toLowerCase()} (Priprave → Ogrevanje).`];
+  }
+}

@@ -11,6 +11,7 @@ import { treningPozicijskaIgra } from "./trening-pozicijska-igra.ts";
 import { treningVisokPritisk } from "./trening-visok-pritisk.ts";
 import { treningHitrost, uskladitevHitrosti } from "./hitrost-priprave.ts";
 import { uporabiPoudarke } from "./poudarki-priprave.ts";
+import { uporabiOgrevanje } from "./ogrevanje.ts";
 import { trening20261215, trening20261216, trening20261218 } from "./teden-2026-12-14.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
@@ -3921,6 +3922,8 @@ for (const t of treningi) {
 
 // Razvojna poudarka (zadnja linija, vezna trojka) v pripravah – lib/poudarki-priprave.ts.
 uporabiPoudarke(treningi);
+// Sistem ogrevanja A/B/C v uvodni vaji treningov priprav – lib/ogrevanje.ts.
+uporabiOgrevanje(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);
