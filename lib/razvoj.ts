@@ -371,6 +371,27 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Kapetana povesta ključno sporočilo za tekmo.",
     trendi: ["5c", "glava", "avtonomija"],
   },
+  "2027-02-15": {
+    fokus: { TECH: 3, COG: 2, PHY: 1, PSY: 1 },
+    izziv: "Finta 2 metra pred branilcem – ne prej.",
+    opazuj: ["Pogum za 1v1 (poskus šteje).", "Trenutek finte glede na težo branilca."],
+    glasIgralca: "Igralec sam izbere svojo finto in jo pokaže skupini.",
+    trendi: ["obremenitev", "cla", "moc"],
+  },
+  "2027-02-17": {
+    fokus: { TECH: 3, PSY: 2, COG: 2, TEAM: 1 },
+    izziv: "Moj cilj, moje ponovitve – štejem uspele.",
+    opazuj: ["Ali igralec v igri 9v9 poišče situacijo za svoj IDP.", "Samoocena po ponovitvi (zna povedati vzrok)."],
+    glasIgralca: "Igralec sam izbere postajo po svojem individualnem cilju in šteje uspele ponovitve.",
+    trendi: ["obremenitev", "avtonomija", "glava"],
+  },
+  "2027-02-19": {
+    fokus: { PHY: 2, TECH: 2, PSY: 2, TEAM: 2 },
+    izziv: "Sproščeno hitro – in po treningu spanec ≥ 9 ur.",
+    opazuj: ["Sproščenost pri letečem šprintu.", "Utemeljitev pravila, ki ga izbere ekipa."],
+    glasIgralca: "Ekipe same izberejo pravila igre 6v6 in jih po seriji ocenijo.",
+    trendi: ["obremenitev", "spanje", "avtonomija"],
+  },
   "2027-02-22": {
     fokus: { TAC: 3, PHY: 3, TEAM: 2, COG: 2, PSY: 1 },
     izziv: "Izgubil sem žogo? Prvi korak proti njej v 1 sekundi.",

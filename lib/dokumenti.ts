@@ -18,7 +18,7 @@ export const PDF_PRIROCNIK_CO = drive("1FzgpU1wfWf23RAPkBdEeBP-YZZMaPfh-");
 export const PDF_KARTICE: { oznaka: string; href: string; od: string; do: string }[] = [
   { oznaka: "Kartice 1 – 8. 12.–23. 1.", href: drive("1jHfIx-ln7FNIu_uVBV8QziLVsecJQAZO"), od: "2026-12-07", do: "2027-01-23" },
   { oznaka: "Kartice 2 – 25. 1.–8. 2.", href: drive("1VBkkHAmu-5k9X0DHslLwlD6HU0gE36N7"), od: "2027-01-24", do: "2027-02-08" },
-  { oznaka: "Kartice 3 – 10. 2.–5. 3.", href: drive("1vSzkc89D-YCmvvyQKmtdUm8gKHoY_ebI"), od: "2027-02-09", do: "2027-03-31" },
+  { oznaka: "Kartice 3 – 10. 2.–5. 3.", href: drive("18CF8tWAB0R4UKYACZF-obQ225arj-o2n"), od: "2027-02-09", do: "2027-03-31" },
   { oznaka: "Kartice 4 – predloge", href: drive("1Tnn8RUk69Fk5T_LlJ7t5wED5sgEsXxR9"), od: "9999", do: "9999" },
 ];
 
@@ -56,6 +56,9 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2027-02-10": drive("1BxWcEijNV8b22mrNiRPGSw2Jz3N-Ytcm"),
   "2027-02-11": drive("1ZmF4ADRl-kMRkRfkz5_t5YpEYlCa5b_2"),
   "2027-02-12": drive("13TEjhfrcuK0Ih59czGO00xQNqk2aBauq"),
+  "2027-02-15": drive("1-E23NuLKXa-hknF_tUJtVT5t34hXn5fF"),
+  "2027-02-17": drive("1z_JRGQubfjIxO2nFjCRbZgW2uCfqFxg3"),
+  "2027-02-19": drive("1LGIoH-hDnF9-2gDR1SWk0dVArcNpGPEy"),
   "2027-02-22": drive("1dTauTbGFUMFiEQqs3Dsp6PO3GrjoB-2_"),
   "2027-02-24": drive("1ZmgCya3Qd7Wy0d4YpST5Jsm2N8jihAMY"),
   "2027-02-25": drive("1Gvih3GO2LCRSk1vK4qrF_r4atpyrTvMV"),

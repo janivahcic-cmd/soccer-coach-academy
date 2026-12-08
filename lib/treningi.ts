@@ -4,6 +4,7 @@
 
 import { dopolnitve82, prehodi82, type Dopolnitev } from "./treningi-82.ts";
 import { treningiModelIgre } from "./treningi-model-igre.ts";
+import { treningiRazbremenitev } from "./treningi-razbremenitev.ts";
 import { trening20261208 } from "./trening-2026-12-08.ts";
 import { trening20261211 } from "./trening-2026-12-11.ts";
 import { treningTretjiIgralec } from "./trening-tretji-igralec.ts";
@@ -3890,8 +3891,8 @@ export const treningi: Trening[] = [
   ...treningiCO,
 ];
 
-// Treningi iz modela igre (T7–T8).
-treningi.push(...treningiModelIgre);
+// Razbremenilni teden T6 in treningi iz modela igre (T7–T8).
+treningi.push(...treningiRazbremenitev, ...treningiModelIgre);
 
 // MASTER PROMPT 8.2 za starejše treninge: učni izidi, deli, položaji, vloge, napake, A/B/C, prehodi.
 for (const t of treningi) {
