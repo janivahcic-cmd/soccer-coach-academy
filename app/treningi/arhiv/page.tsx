@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../../components/Navbar";
 import PdfGumb from "../../components/PdfGumb";
-import { ARHIV_PROGRAMI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
+import { ARHIV_PROGRAMI, ARHIV_PROGRAMI_JULIJ, ARHIV_TEDNI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
 
 export const metadata: Metadata = {
   title: `Pretekli treningi in knjižnica vaj – ${IME_STRANI}`,
@@ -23,7 +23,7 @@ export default function ArhivPage() {
         <Link href="/treningi" className="text-sm text-blue-400 hover:underline">← Treningi</Link>
         <h1 className="mt-2 text-3xl font-extrabold">Pretekli treningi in knjižnica vaj</h1>
         <p className="mt-1 text-sm text-slate-400">
-          {arhivTreningov.length} treningov (avg.–okt. 2026) iz tvojih map na Drive in {steviloVaj} vaj, zbranih iz njih. PDF-ji ostanejo v izvirnih mapah.
+          {arhivTreningov.length} treningov (avg.–okt. 2026), tedenski načrti, programi in {steviloVaj} vaj iz tvojih map na Drive. PDF-ji ostanejo v izvirnih mapah.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {ARHIV_PROGRAMI.map((p) => <PdfGumb key={p.href} href={p.href} oznaka={p.oznaka} />)}
@@ -31,6 +31,8 @@ export default function ArhivPage() {
 
         <nav className="mt-6 flex flex-wrap gap-2 text-sm">
           <a href="#treningi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Treningi</a>
+          <a href="#tedni" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Tedenski načrti</a>
+          <a href="#programi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Programi (julij)</a>
           {knjiznicaVaj.map((g) => (
             <a key={g.skupina} href={`#vaje-${g.skupina}`} className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">{g.skupina}</a>
           ))}
@@ -48,6 +50,7 @@ export default function ArhivPage() {
                     <span className="text-xs font-semibold text-slate-400">
                       {t.dan} {fmt(t.datum)} · {t.kraj} · {t.trajanje} min{t.oznaka ? ` · ${t.oznaka}` : ""}
                     </span>
+                    {t.nacrt && <span className="ml-2 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-slate-400">iz tedenskega načrta</span>}
                     <span className="mt-1 block font-semibold leading-snug">{t.tema}</span>
                   </summary>
                   <ol className="mt-3 space-y-1 text-sm text-slate-300">
@@ -70,6 +73,37 @@ export default function ArhivPage() {
           </ul>
         </section>
 
+        <section id="tedni" className="mt-12">
+          <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
+            Tedenski načrti <span className="h-px flex-1 bg-slate-800" />
+          </h2>
+          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+            {ARHIV_TEDNI.map((g) => (
+              <div key={g.skupina} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+                <h3 className="text-sm font-semibold text-slate-100">{g.skupina}</h3>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  {g.tedni.map((t) => (
+                    <li key={t.href + t.tema} className="flex gap-2">
+                      <span className="w-24 shrink-0 text-xs text-slate-500">{t.obdobje}</span>
+                      <a href={t.href} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-blue-300 hover:underline">{t.tema}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="programi" className="mt-12">
+          <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
+            Programi in vsebinski sklopi (julij 2026) <span className="h-px flex-1 bg-slate-800" />
+          </h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {ARHIV_PROGRAMI_JULIJ.map((p) => <PdfGumb key={p.href} href={p.href} oznaka={p.oznaka} />)}
+          </div>
+        </section>
+
+        <h2 className="mt-14 text-2xl font-extrabold">Knjižnica vaj</h2>
         {knjiznicaVaj.map((g) => (
           <section key={g.skupina} id={`vaje-${g.skupina}`} className="mt-12">
             <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">

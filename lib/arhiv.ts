@@ -14,6 +14,7 @@ export type ArhivTrening = {
   deli: [string, number][]; // vsebina, minute
   pdf: string;
   dodatni?: { oznaka: string; href: string }[];
+  nacrt?: boolean; // iz tedenskega načrta (dnevni list), ne samostojen PDF dneva
 };
 
 export const ARHIV_PROGRAMI: { oznaka: string; href: string }[] = [
@@ -75,6 +76,32 @@ export const arhivTreningov: ArhivTrening[] = [
     tema: "Par navpično – povratna podaja in globina",
     deli: [["Atletsko ogrevanje", 10], ["Eksploziven blok: nizke ovire + pospešek, štarti iz različnih položajev", 14], ["Par navpično: podaja v globino, povratna + sprejem poševno naprej", 32], ["Obramba v paru – oblika U", 16], ["Igra 3v3 + vratar, zadetek po povratni + globinski dvojno", 19], ["Iztek + pregled tedna", 5]],
     pdf: drive("1qmCXGZuKzmB1KfabXltcNiUClA1WSh1K"),
+    dodatni: [{ oznaka: "predlog: tranzicija in linije", href: drive("1a3VOoWNCLwSZF9SurniTAN-w3lakO6lT") }, { oznaka: "predlog: dve vaji", href: drive("1h2PLRd1YKxXdNT845B0hSe1N0fjX3RWA") }],
+  },
+  {
+    datum: "2026-08-17", dan: "pon", kraj: "MU", trajanje: 90, oznaka: "teden 3 (dve tekmi), MD-2", nacrt: true,
+    tema: "Dvoboj – 1v1 in 2v2",
+    deli: [["Atletsko ogrevanje + preventiva", 10], ["Krožna vadba moči 8 postaj 60/45 s (edina polna v tednu)", 14], ["1v1 na treh postajah: skozi vratca, čez linijo, na vrata z vratarjem", 28], ["2v2 – par v napadu in obrambi (prevzemanje in nadomeščanje)", 20], ["Igra 4v4 z enim vratarjem, zadetek po dobljenem dvoboju dvojno", 15], ["Iztek", 3]],
+    pdf: drive("1808wcFH3ckEPibL735xMdNGk9YsKtslH"),
+    dodatni: [{ oznaka: "razporeditev tedna", href: drive("1Yy0_daulwLouO9GS1TrZ2UR3PjBFszN_") }],
+  },
+  {
+    datum: "2026-08-18", dan: "tor", kraj: "MU", trajanje: 75, oznaka: "teden 3, MD-1", nacrt: true,
+    tema: "Trojke – povratna in dvojna podaja, zaključki",
+    deli: [["Ogrevanje s štarti 4 × 15 m", 10], ["Stabilizacija MD-1", 6], ["Trojke brez branilca: povratna / dvojna podaja in tretji v globino", 20], ["Zaključki preko boka in skozi sredino (≤ 40 udarcev)", 18], ["Igra brez taktičnih prekinitev", 15], ["Iztek + sestanek za tekmo", 6]],
+    pdf: drive("1808wcFH3ckEPibL735xMdNGk9YsKtslH"),
+  },
+  {
+    datum: "2026-08-20", dan: "čet", kraj: "MU", trajanje: 60, oznaka: "teden 3, MD+1", nacrt: true,
+    tema: "Regeneracija – ball mastery kot glavna vsebina",
+    deli: [["Počasno ogrevanje (kdor je igral cel čas, polovica)", 12], ["Ball mastery: podplat, notranji/zunanji del, obrati + žongliranje", 20], ["Trojke v lahki različici – sprejem z obratom in menjava mest", 15], ["Lahka igra na velikem prostoru, brez drsečih in zračnih dvobojev", 10], ["Iztek + pogovor o tekmi", 3]],
+    pdf: drive("1808wcFH3ckEPibL735xMdNGk9YsKtslH"),
+  },
+  {
+    datum: "2026-08-21", dan: "pet", kraj: "MU", trajanje: 75, oznaka: "teden 3, MD+2 / MD-1", nacrt: true,
+    tema: "Trojke s polaktivnim branilcem, obramba v paru",
+    deli: [["Atletsko ogrevanje", 10], ["Hitrost: štart na vidni znak + reakcija med tekom", 12], ["Trojke v širino in globino, zadnjih 8 min s polaktivnim branilcem", 20], ["Obramba v paru – oblika L in U", 15], ["Vodena igra po conah 6v6 (razdalje med linijami)", 15], ["Iztek + sestanek", 3]],
+    pdf: drive("1808wcFH3ckEPibL735xMdNGk9YsKtslH"),
   },
   {
     datum: "2026-08-27", dan: "čet", kraj: "½ VU", trajanje: 90, oznaka: "vrh tedna",
@@ -107,18 +134,39 @@ export const arhivTreningov: ArhivTrening[] = [
     tema: "Hitrost in globina",
     deli: [["Kanal: hitre noge, servis, šprint 10 m", 10], ["Poligon hitrosti s 4 postajami", 12], ["Prebijanje linij od konca do konca s tretjim igralcem", 22], ["Igra 4v4+2 z globinskima conama", 13]],
     pdf: drive("1tTT2Gfjv96WTZMV-uhmkSBp4yJzRPLi9"),
+    dodatni: [{ oznaka: "teden 14.–20. 9.", href: drive("1txrd8PKWpvYdX8AnZZaQ18JOeZ7Te4Qm") }, { oznaka: "stopnjevanje igralnih oblik", href: drive("1RD8r1I3Fiy5WjbEle4BKVF4GJB7Dn_Ei") }],
   },
   {
     datum: "2026-09-18", dan: "pet", kraj: "½ VU", trajanje: 60, oznaka: "MD-1",
     tema: "Odločnost pred golom",
     deli: [["Vodenje, rondo 5v2, stabilizacija, pospeški", 10], ["Igra 6v4 + vratar na en gol, točke po načinu zaključka, protinapad na mini gola", 18], ["Zaključki v treh skupinah (sredina, levi, desni bok)", 14], ["Prekinitve: koti v napadu in obrambi", 10], ["Pogovor o sistemih + iztek", 8]],
     pdf: drive("1NrspiTTiUrhTslaD56jf37Te_PbO0lb7"),
+    dodatni: [{ oznaka: "teden 14.–20. 9.", href: drive("1txrd8PKWpvYdX8AnZZaQ18JOeZ7Te4Qm") }, { oznaka: "stopnjevanje igralnih oblik", href: drive("1RD8r1I3Fiy5WjbEle4BKVF4GJB7Dn_Ei") }],
+  },
+  {
+    datum: "2026-09-28", dan: "pon", kraj: "zunaj + ½ VU", trajanje: 75, oznaka: "MD+2, dve skupini", nacrt: true,
+    tema: "Dan po tekmi: igrali (lahko) / rezerve (težko)",
+    deli: [["Ločeno ogrevanje: mobilnost (igrali) / tek, abeceda, stopnjevanja (rezerve)", 15], ["Stabilizacija (igrali) / eksplozivni štarti 10 m iz 4 položajev (rezerve)", 6], ["Skupaj: kvadrat z dvema notranjima – tretji igralec v malem", 16], ["Rondo 4v1 + raztezanje (igrali) / igra 2+3:3 s 5 s (rezerve)", 18], ["Izbijanje z glavo in nogo + pogovor (igrali) / 4v4 z vratarjema, strel v 8 s (rezerve)", 16], ["Iztek, RPE", 4]],
+    pdf: drive("1csxbCmj3IPPWvBXIaJ9Mwil06Bcb-hP6"),
+  },
+  {
+    datum: "2026-09-29", dan: "tor", kraj: "tekaška steza", trajanje: 75, oznaka: "MD+3, brez žoge", nacrt: true,
+    tema: "Vzdržljivost za drugi polčas + moč",
+    deli: [["Tek + tehnika teka + koordinacija", 12], ["Krožna moč z lastno težo, 6 postaj 40/20 s, 2 kroga", 15], ["Intervalni tek 3 × 5 min (igrali 3 × 4), 2 min aktivni odmor", 20], ["Tempo teki 8 × (20 s hitreje / 40 s lahko)", 8], ["Gibljivost + ravnotežje", 15], ["Iztek, domača naloga", 5]],
+    pdf: drive("1csxbCmj3IPPWvBXIaJ9Mwil06Bcb-hP6"),
   },
   {
     datum: "2026-10-01", dan: "čet", kraj: "MU", trajanje: 90, oznaka: "MD-2, skupaj z U-17",
     tema: "Posest, hitra odločitev pri zaključku, prehod",
     deli: [["Rondo 4v2 v 6 kvadratih", 12], ["Opori + reakcijski šprint + poskok", 10], ["Posest 8v8 + 2 vratarja jokerja", 18], ["Zaključki 2v1 + vratar, branilec po osvojitvi skozi vratca", 16], ["Igra 8+V proti 8 na dvoje vratc", 27], ["Iztek", 7]],
     pdf: drive("1lf7PWwbNT8LoE4e3lgCJBeT_okYFZxJP"),
+    dodatni: [{ oznaka: "načrt tedna 28. 9.–4. 10.", href: drive("1csxbCmj3IPPWvBXIaJ9Mwil06Bcb-hP6") }],
+  },
+  {
+    datum: "2026-10-02", dan: "pet", kraj: "½ VU", trajanje: 60, oznaka: "MD-1", nacrt: true,
+    tema: "Globina, 5 s po izgubi, prekinitve",
+    deli: [["Ball mastery + lovljenje z žogo", 10], ["Stabilizacija brez poskokov", 5], ["Trikotnik → povratna → globina → zaključek (≤ 30 udarcev)", 12], ["Prekinitve: koti v obrambi in napadu, prosti strel s strani", 10], ["Igra 10v8 v tekmovalni postavitvi", 18], ["Sestanek pred tekmo", 5]],
+    pdf: drive("1csxbCmj3IPPWvBXIaJ9Mwil06Bcb-hP6"),
   },
   {
     datum: "2026-10-05", dan: "pon", kraj: "zunaj + ½ VU", trajanje: 75, oznaka: "skupina A, pred turnirjem",
@@ -170,6 +218,78 @@ export const arhivTreningov: ArhivTrening[] = [
   },
 ];
 
+export type ArhivTeden = { obdobje: string; tema: string; href: string };
+
+/** Tedenski načrti in razporeditve (predsezona, tekmovalni del). */
+export const ARHIV_TEDNI: { skupina: string; tedni: ArhivTeden[] }[] = [
+  {
+    skupina: "Predsezona (avgust)",
+    tedni: [
+      { obdobje: "3.–8. 8.", tema: "Teden 1 – prilagoditev", href: drive("1hotG6P5PMP3KYDV7jSJHjic1mGF_Qo") },
+      { obdobje: "3.–7. 8.", tema: "Teden 1 – treningi po dnevih", href: drive("1ewFuZKKU1XEWX3ZhBGbbF65kSKHH9Wht") },
+      { obdobje: "10.–15. 8.", tema: "Teden 2 – obseg", href: drive("1aDW-otOLaleGyW6yVqt7oiJIudWe0cxi") },
+      { obdobje: "17.–22. 8.", tema: "Teden 3 – intenzivnost", href: drive("1tTUugrINNqQCW89KxgooBwIHaaHHv-bT") },
+      { obdobje: "17.–23. 8.", tema: "Teden z dvema tekmama – razporeditev vsebin", href: drive("1Yy0_daulwLouO9GS1TrZ2UR3PjBFszN_") },
+      { obdobje: "17.–21. 8.", tema: "Teden 3 – treningi po dnevih", href: drive("1808wcFH3ckEPibL735xMdNGk9YsKtslH") },
+      { obdobje: "24.–29. 8.", tema: "Teden 4 – specifičnost", href: drive("1rv2VdCxULzsbfxS0wGYc3r5UEHSzqP-6") },
+      { obdobje: "31. 8.–6. 9.", tema: "Teden 5 – izostritev", href: drive("1z9yOWUyG_jaJ2kY1C1aPolFe5WUcgO8R") },
+    ],
+  },
+  {
+    skupina: "Tekmovalni del – program sezone (blok 1–3)",
+    tedni: [
+      { obdobje: "5.–11. 9.", tema: "T1 Uvod v tekmovalni ritem – gradnja iz zadaj skozi trikotnik", href: drive("1GEkQyD1Ue59PFloSboXy4Y2bvp39pZXI") },
+      { obdobje: "12.–18. 9.", tema: "T2 Obračanje telesa in prvi dotik v napredovanje", href: drive("11aO5ylS8DLFp3JVE4b8AgFJaDsmSfwxo") },
+      { obdobje: "19.–25. 9.", tema: "T3 Vratar kot enajsti igralec, izhod pod pritiskom", href: drive("1NN2ZTsaSwQV3KGluvVS_Md_De9XF_c_r") },
+      { obdobje: "26. 9.–3. 10.", tema: "T4 Prehod skozi linije – iskanje tretjega igralca", href: drive("1QMBxy9kIDHEh1yfI2_sfO6oCflVZt7N_") },
+      { obdobje: "6.–9. 10.", tema: "T5 Reakcija ob izgubi – prvih 5 sekund", href: drive("1-CywRVrJlfp2SJZ2Kr8mEmhr5aAL5kHs") },
+      { obdobje: "13.–16. 10.", tema: "T6 Protinapad v 8 sekundah", href: drive("1LJjhybiHu5BQXLwhEg9Lyy0_4ZDPWomH") },
+      { obdobje: "20.–23. 10.", tema: "T7 Številčne premoči 3v2 in 4v3", href: drive("1k2n-epxbeEMxl563JOA_WAeAbNOSym48") },
+      { obdobje: "27.–31. 10.", tema: "T8 Obrambna tranzicija in kompaktnost", href: drive("143mf_H0b2ci0EHlp3a1K3y_dEjiuY9e4") },
+      { obdobje: "3.–6. 11.", tema: "T9 Centri in zasedba kazenskega prostora", href: drive("1glYhBX7RKfRy6c1iSuA_Xi1SC2XEibb3") },
+      { obdobje: "10.–13. 11.", tema: "T10 Napad na nizki blok", href: drive("1RonwdA9rx0tftGh_0xJAzE2pDJCgnX36") },
+      { obdobje: "17.–20. 11.", tema: "T11 Ostrina zaključka in standardne situacije", href: drive("1ZRlAJa1bBiOpbfrVhnN9afV4WGQKmDwP") },
+    ],
+  },
+  {
+    skupina: "Tekmovalni del – dejanski tedenski načrti",
+    tedni: [
+      { obdobje: "2.–4. 9.", tema: "Teden 1 – pregled in odprta vprašanja", href: drive("1qRqnD0LuILhsmXaGin4huhKIamuutXLk") },
+      { obdobje: "14.–20. 9.", tema: "Globina v obeh smereh (3 treningi)", href: drive("1txrd8PKWpvYdX8AnZZaQ18JOeZ7Te4Qm") },
+      { obdobje: "14.–20. 9.", tema: "Igralne oblike od enostavne do zahtevne (4 stopnje)", href: drive("1RD8r1I3Fiy5WjbEle4BKVF4GJB7Dn_Ei") },
+      { obdobje: "28. 9.–4. 10.", tema: "5 sekund po izgubi + globina po osvojitvi", href: drive("1csxbCmj3IPPWvBXIaJ9Mwil06Bcb-hP6") },
+      { obdobje: "oktober", tema: "Pregled treningov in tekem v oktobru", href: drive("181OhNYItiIboWU4D5CqGzjnTYB9QgSA_") },
+    ],
+  },
+];
+
+/** Programi in vsebinski sklopi iz julija 2026 (pred začetkom priprav). */
+export const ARHIV_PROGRAMI_JULIJ: { oznaka: string; href: string }[] = [
+  { oznaka: "Končni program priprav 3. 8.–5. 9.", href: drive("1vMjeH9VJCbuqZCo58uePxNx-hpZgzJXL") },
+  { oznaka: "Dnevni treningi priprav", href: drive("17tXg4hufLtLXWEbbvZgkxy8JW-J73y5c") },
+  { oznaka: "Pripravljalni program", href: drive("1pd9GLYCnDZXxUY0fNndCf8A9toW_d-ZT") },
+  { oznaka: "Program treningov U-15", href: drive("1bF0mziPQjWd2f0KBna4rib8iq1gUjkLJ") },
+  { oznaka: "Krovni taktični program", href: drive("13E6GrvXKIHZBr_iXWiMPDX-nwIk8lNjE") },
+  { oznaka: "Program razvoja igre", href: drive("1tXyerWVWCvaTCzM2GCoB-eEfs23OQkQ1") },
+  { oznaka: "Rondoji in igralne oblike", href: drive("11olT05Mnuk2Ib5tG_Cihp1GqEeyfILvu") },
+  { oznaka: "Situacijske oblike – taktika", href: drive("1FFINltnXHEzIz_AngqpmgQMJmNbVuvvV") },
+  { oznaka: "Dinamična tehnika", href: drive("1AvaJF3Od41DsoUtBGF3jJ-aJZ_oG54EG") },
+  { oznaka: "Zaključki – napad in obramba", href: drive("11rw5NexpWXVHhPqwmb0iF-IFN2HmMTv7") },
+  { oznaka: "Prekinitve – napad in obramba", href: drive("1HDceScnKH2blK2VbWk-uUPzZ_lIHK8kA") },
+  { oznaka: "Program ogrevanj", href: drive("1361XQstaoTfDfnPDpkdJtAvdsQ7oqODv") },
+  { oznaka: "Navajanje na žogo", href: drive("1sQ0GDetFxUnQd7ONzWjdR95RvcihfsQN") },
+  { oznaka: "Kondicija z žogo in brez", href: drive("1NOc75pR6owkSmb9rlsbaFJQUsPUCei7x") },
+  { oznaka: "Kondicija in preventiva", href: drive("1MpATY_S4ZSr-rfBNJ9UGYLoqbtmODTHT") },
+  { oznaka: "Predsezonska kondicija z žogo", href: drive("1JATrFNZV9x3XFR-6hAUyo8Ry3Y1e6DDW") },
+  { oznaka: "Psihološki program", href: drive("1IjOyjV3vKCjP01VA1elSCeQkLS0mqDQp") },
+  { oznaka: "Podcilji in vaje", href: drive("1zXgFcxkkQs-NKSbUUv-0MY0VJYGD0wcN") },
+  { oznaka: "Živčno-mišične vaje", href: drive("1ycptIfEnq2XScoxsQNAZJBSQOiOfVyP-") },
+  { oznaka: "Racionalnost v igri – trening", href: drive("1dIrXMAlHyIUJsnsvT0F_qzM4XS-RrBD3") },
+  { oznaka: "Razvojni program", href: drive("19RiG-BeYgeHVaLmnBk2YPcBbGOneoy_O") },
+  { oznaka: "Vaje vrhunskih akademij", href: drive("1EhpDKpO2rIC9VSNPKfhybcWufHGn1-7l") },
+  { oznaka: "Nagovor pred prvim treningom", href: drive("1LgGKNoH_Wum67ax6CnpMcC8U34do8joh") },
+];
+
 export type Vaja = {
   naslov: string;
   prostor: string;
@@ -185,6 +305,30 @@ export const knjiznicaVaj: SkupinaVaj[] = [
   {
     skupina: "Ogrevanje in rondo",
     vaje: [
+      {
+        naslov: "Lovljenje z žogo",
+        prostor: "20×25",
+        doza: "3 × 2 min",
+        opis: "Trije lovci z majico v roki, med ostalimi je pet žog. Kdor ima žogo, ga ni mogoče uloviti – soigralca rešiš s podajo. Ujeti prevzame majico.",
+        poudarki: ["žoga največ 3 s pri istem", "glasen klic pred podajo"],
+        iz: ["2026-10-02"],
+      },
+      {
+        naslov: "Rondo 7v2 z menjavo ronda",
+        prostor: "dva kvadrata 13×12",
+        doza: "2 × 5 min, dva dotika",
+        opis: "Sedem zunaj, dva v sredini; podaja med branilcema šteje točko. Na trenerjev znak branilca v šprintu zamenjata kvadrat.",
+        poudarki: ["prvi dotik iz linije podaje", "po podaji dva koraka v stran"],
+        iz: ["2026-09-28"],
+      },
+      {
+        naslov: "Rondo 4v1 za lahek dan",
+        prostor: "8×8",
+        doza: "3 × 3 min",
+        opis: "Branilec pritiska polaktivno in samo zapira linijo; najprej dva dotika, nato en dotik, kadar gre. Primerno dan po tekmi za igralce, ki so igrali.",
+        poudarki: ["igralec nasproti žoge vedno odpre linijo", "brez drsenja"],
+        iz: ["2026-09-28"],
+      },
       {
         naslov: "Aktivacija z žogo na barvne signale",
         prostor: "30×30, vsak svojo žogo",
@@ -222,6 +366,14 @@ export const knjiznicaVaj: SkupinaVaj[] = [
   {
     skupina: "Tehnika in ball mastery",
     vaje: [
+      {
+        naslov: "Kvadrat z dvema notranjima – tretji igralec v malem",
+        prostor: "13–15 m, dve oviri na diagonali, 4 zunaj + 2 notri",
+        doza: "2 × 6 min, menjava notranjih vsake 2 min",
+        opis: "Zunanji poda prvemu notranjemu, ta se odlepi od ovire in s prvim dotikom odigra drugega notranjega, ki obrne okrog svoje ovire in poda ven naslednjemu. Nadgradnja: zunanji po podaji steče za žogo kot senca branilca.",
+        poudarki: ["nikoli v liniji podajalec–drugi notranji", "pogled pred sprejemom"],
+        iz: ["2026-09-28"],
+      },
       {
         naslov: "Ball mastery po sklopih",
         prostor: "12×12, vsak svojo žogo",
@@ -276,6 +428,22 @@ export const knjiznicaVaj: SkupinaVaj[] = [
     skupina: "Moč, hitrost, preventiva",
     vaje: [
       {
+        naslov: "Intervalni in tempo tek brez žoge",
+        prostor: "tekaška steza, skupine po hitrosti",
+        doza: "3 × 4–5 min / 2 min + 8 × (20 s / 40 s)",
+        opis: "Skupine po 6 tečejo vsaka svoj tempo z zamikom 30 s; trener beleži, do kod pride skupina v vsaki seriji. Sledijo tempo teki: 20 s hitreje, 40 s lahkotno.",
+        poudarki: ["druga in tretja serija enako daleč kot prva", "enakomerno, ne crescendo"],
+        iz: ["2026-09-29"],
+      },
+      {
+        naslov: "Šprint – zaustavitev – obrat",
+        prostor: "pasovi 10 m",
+        doza: "6 ponovitev, polni odmor",
+        opis: "Šprint 10 m do stožca, mehka zaustavitev z nizkim težiščem, obrat in takoj pospešek 5 m nazaj.",
+        poudarki: ["zadnja dva koraka krajša", "sveže, takoj po ogrevanju"],
+        iz: ["2026-09-28"],
+      },
+      {
         naslov: "Krožna vadba moči",
         prostor: "15×15, 8 postaj",
         doza: "60/45 s ali 45/30 s v parih",
@@ -320,6 +488,22 @@ export const knjiznicaVaj: SkupinaVaj[] = [
   {
     skupina: "Par in trojka (sodelovanje)",
     vaje: [
+      {
+        naslov: "Trojke v širino in globino",
+        prostor: "trije prostori 25×20",
+        doza: "6–8 ponovitev na različico + zrcalno",
+        opis: "Vezni, krilo in napadalec na pravih igralnih mestih. A: povratna podaja in tretji v globino. B: dvojna podaja – vezni po podaji steče. C: podaja v širino, sprejem z obratom, globina. Na koncu polaktiven branilec, ki le zapira.",
+        poudarki: ["tretji štarta med povratno podajo", "odloča gibanje soigralca, ne navada"],
+        iz: ["2026-08-18", "2026-08-21", "2026-08-14"],
+      },
+      {
+        naslov: "Trikotnik → povratna → globina → zaključek",
+        prostor: "dva trikotnika s stranico ~12 m pred 16 m",
+        doza: "3 × 3 min, ≤ 30 udarcev",
+        opis: "A poda B (s hrbtom proti golu), B direktno vrne A-ju, ki je stekel naprej, A igra v globino za C, ki zaključi v največ dveh dotikih. Tekmovanje levi proti desnemu trikotniku.",
+        poudarki: ["C štarta ob povratni podaji", "natančno pred močnim"],
+        iz: ["2026-10-02"],
+      },
       {
         naslov: "Par v vzporedni postavitvi – menjava mest",
         prostor: "koridorji 20×14",
@@ -374,6 +558,38 @@ export const knjiznicaVaj: SkupinaVaj[] = [
     skupina: "1v1 in obramba",
     vaje: [
       {
+        naslov: "1v1 na vrata z vratarjem",
+        prostor: "20×20 pred golom",
+        doza: "4 × 60 s / 60 s",
+        opis: "Napadalec vodi proti golu in zaključi. Branilčev prvi cilj ni odvzem, ampak preprečiti obrat napadalca proti vratom. Rama ob rami je dovoljena, roke ne.",
+        poudarki: ["prvi dotik odloči dvoboj", "rezultat se pove na glas"],
+        iz: ["2026-08-17"],
+      },
+      {
+        naslov: "2v2 – par v napadu in obrambi",
+        prostor: "dva prostora 25×20, ciljni črti, nato dvoje malih vrat",
+        doza: "5 × 90 s / 90 s",
+        opis: "Napad prenese žogo čez črto (eden globlje, drugi v širino). V obrambi napade bližji, drugi varuje po diagonali ~6 m; ob preigravanju prevzame, prvi nadomesti.",
+        poudarki: ["bližina odloča, ne krivda", "prevzemanje in nadomeščanje v paru"],
+        iz: ["2026-08-17"],
+      },
+      {
+        naslov: "4v2 + dodajamo branilce",
+        prostor: "polovica igrišča pred vrati",
+        doza: "3 stopnje × 5 min",
+        opis: "Stopnja 1: podaja na napadalca sproži izhod enega branilca, drugi varuje. Stopnja 2: trener vodi žogo pred linijo – žoga pod nadzorom = linija gor, prosta = dol, nato predložek. Stopnja 3: dodamo vezne in razdelimo odgovornost v 16 m.",
+        poudarki: ["kdor gre ven, ima za sabo varovalko", "med napadalcem in vrati"],
+        iz: ["2026-09-18"],
+      },
+      {
+        naslov: "Izbijanje z glavo in nogo v cono",
+        prostor: "pari na 6 m, ciljna cona za partnerjem",
+        doza: "3 postaje × 2 × 8",
+        opis: "Partner vrže žogo v loku; izbij s čelom visoko in naprej, nato visoko in v stran; žogo po tleh izbij z notranjim delom s prvim dotikom.",
+        poudarki: ["oči odprte, vrat napet", "stran od sredine"],
+        iz: ["2026-09-28"],
+      },
+      {
         naslov: "Poteza → varanje → izbira strani",
         prostor: "koridor 10×25",
         doza: "~20 min",
@@ -427,6 +643,54 @@ export const knjiznicaVaj: SkupinaVaj[] = [
     skupina: "Posest in prehod",
     vaje: [
       {
+        naslov: "3v2 v dveh prostorih",
+        prostor: "dva prostora 30×40",
+        doza: "4 serije × 5 napadov",
+        opis: "Trije proti dvema v prvem prostoru. Vezni se odkrije šele, ko prvi branilec pritisne; rešitvi sta povratna na tretjega ali sprejem z obratom. Ko je pritisk izigran, podaja v drugi prostor in nova situacija 3v2.",
+        poudarki: ["pritisk je znak, ne ovira", "po podaji takoj novo odkrivanje"],
+        iz: ["2026-09-14"],
+      },
+      {
+        naslov: "4v4+2 v kvadratu → 5:0",
+        prostor: "kvadrat 30×30 + 4 napadalci zunaj",
+        doza: "4 × 4 min / 90 s",
+        opis: "Jokerja igrata z ekipo v posesti. Ko ekipa prepozna podajo do svojih napadalcev zunaj, se akcija nadaljuje kot 5 proti 0 na mala vrata. Različica: po osvojitvi takoj naprej.",
+        poudarki: ["med posestjo gledaš naprej", "kakovost prve podaje naprej"],
+        iz: ["2026-09-14"],
+      },
+      {
+        naslov: "5v5+2 v dveh prostorih",
+        prostor: "dva prostora 20×30, mala vrata na koncih",
+        doza: "4 × 4 min / 90 s",
+        opis: "Posest v prvem prostoru, po petih podajah prehod v drugega in zaključek v mala vrata. Po izgubi 5 s za vrnitev žoge, sicer ekipa pade v svoj prostor.",
+        poudarki: ["posest ima smer", "joker je rešitev, ne prvi naslov"],
+        iz: ["2026-09-15"],
+      },
+      {
+        naslov: "6v3 na dvoje malih vrat",
+        prostor: "40×30",
+        doza: "4 × 4 min / 90 s",
+        opis: "Šestica (zadnja linija in zadnja vezna) išče zadetek v ena od dveh malih vrat; pred menjavo strani vsaj ena podaja skozi sredino. Različica: po dveh podajah se v pritisk vključi četrti branilec.",
+        poudarki: ["podaje skozi pritisk, ne le okrog", "rotacija ustvari prostega"],
+        iz: ["2026-09-15"],
+      },
+      {
+        naslov: "Igra 2+3:3 s pravilom 5 s",
+        prostor: "17×25, dva prosta na dolgih stranicah",
+        doza: "4 × 3 min / 1 min",
+        opis: "Trije proti trem, prosta igrata z ekipo v posesti. Šest zaporednih podaj = točka, odvzem v 5 s po izgubi = dve točki. Prosta največ dva dotika.",
+        poudarki: ["nikoli dva na isti liniji", "po 5 s brez odvzema se strnemo"],
+        iz: ["2026-09-28"],
+      },
+      {
+        naslov: "Negativna tranzicija – vloge v prvih 5 s",
+        prostor: "30×24, štiri mala vrata",
+        doza: "5 × 3 min / 2 min",
+        opis: "4v4 + joker. Ob izgubi najbližji pritisne nosilca, druga dva zapreta najbližji liniji, najbolj oddaljeni varuje globino. Po 5 s klic »ZBERI« in umik v obliko. Osvojitev v 5 s šteje kot zadetek.",
+        poudarki: ["bližina odloča, ne krivda", "prvi dve seriji štetje na glas, nato ne"],
+        iz: ["2026-08-14"],
+      },
+      {
         naslov: "Posest 5v5 + 2 jokerja zunaj",
         prostor: "25×25 do 32×26",
         doza: "4–5 × 2,5–3 min",
@@ -472,6 +736,30 @@ export const knjiznicaVaj: SkupinaVaj[] = [
     skupina: "Zaključki in prekinitve",
     vaje: [
       {
+        naslov: "Igra udarcev z vratarjema",
+        prostor: "celo malo igrišče, 6:6 + 6 prostih ob golih",
+        doza: "6 × 2 min",
+        opis: "Prosti ob nasprotnem golu igrajo samo direktno; strel je dovoljen le po podaji prostega ali po odvzemu v 5 s. Ekipe se vrtijo.",
+        poudarki: ["največ dva dotika do strela", "pogled na vratarja"],
+        iz: ["2026-09-28"],
+      },
+      {
+        naslov: "4v4 + 3 prosti z vratarjema",
+        prostor: "40×25",
+        doza: "4 × 4,5 min / 90 s",
+        opis: "Prosti ob straneh igrajo z ekipo v posesti. Priprava napada se začne pri vratarju; zaključek šele po prehodu čez sredino.",
+        poudarki: ["prosti je izhod, ne cilj", "po podaji takoj nova podpora"],
+        iz: ["2026-09-18"],
+      },
+      {
+        naslov: "5:4+2 s ciljno cono",
+        prostor: "40×25, ciljni coni 5 m pred vrati",
+        doza: "4 × 4 min, menjava vlog",
+        opis: "Peterica z dvema prostima veznima drži posest; po petih podajah znak za napad globine. Globino napade eden, druga dva zasedeta prostor pred linijo; vstop v cono in zaključek.",
+        poudarki: ["ne vtekajo vsi hkrati", "mirno v posesti, ob znaku takoj"],
+        iz: ["2026-09-18"],
+      },
+      {
         naslov: "Zaključki s strani in skozi sredino",
         prostor: "polovica igrišča, velika vrata",
         doza: "≤ 40 udarcev skupaj",
@@ -508,6 +796,46 @@ export const knjiznicaVaj: SkupinaVaj[] = [
   {
     skupina: "Igre",
     vaje: [
+      {
+        naslov: "7:6+3 – prehod ciljne linije",
+        prostor: "~50×40, vratar, trije prosti ob straneh",
+        doza: "4 × 4 min / 60 s",
+        opis: "Sedmerica začne od vratarja in prilagodi postavitev številu igralcev v prvi liniji pritiska; cilj je z vodenjem ali podajo osvojiti prostor za ciljno linijo. Nato vlogi zamenjata smer. Pritisk polaktiven – dan pred tekmo.",
+        poudarki: ["prepoznaj pritisk, nato postavitev", "po podaji prostemu povratna rešitev"],
+        iz: ["2026-09-18"],
+      },
+      {
+        naslov: "Igra po conah 6v6 – razdalje med linijami",
+        prostor: "45×30 v tri cone po 15 m",
+        doza: "4–5 × 4–5 min",
+        opis: "Serija 1: vsak ostane v svoji coni. Serija 2: sme v sosednjo, a se vrne, preden žoga zapusti cono. Nato brez con s pravilom: med prvo in zadnjo linijo največ cona in pol. Združi se s pravilom 5 s.",
+        poudarki: ["trener opozori enkrat na serijo", "zadnja serija brez glasu"],
+        iz: ["2026-08-14", "2026-08-21"],
+      },
+      {
+        naslov: "4v4 z vratarjema – strel v 8 s",
+        prostor: "40×35",
+        doza: "4 × 3 min / 1 min",
+        opis: "Obe ekipi v rombu (zadnji, dva boka, napadalec). Po prehodu sredine strel najpozneje v 8 s; zadetek po podaji v globino ali odvzemu v 5 s šteje dvojno.",
+        poudarki: ["tek pred podajo", "strel, ne še ena podaja"],
+        iz: ["2026-09-28"],
+      },
+      {
+        naslov: "Igra 10v8 v tekmovalni postavitvi (MD-1)",
+        prostor: "polovica igrišča, veliki + prenosni gol",
+        doza: "3 × 5 min / 1,5 min",
+        opis: "Ekipa v postavitvi za jutrišnjo tekmo proti osmim, ki igrajo kot nasprotnik. Zadetek po globini ali odvzemu v 5 s dvojno. Brez ostrih dvobojev.",
+        poudarki: ["vsak na svojem mestu", "zadnja serija brez trenerja"],
+        iz: ["2026-10-02"],
+      },
+      {
+        naslov: "Lahka igra na velikem prostoru (MD+1)",
+        prostor: "50×35",
+        doza: "3 × 3 min / 2 min",
+        opis: "5v5 ali 6v6 z enim vratarjem, brez pogojev. Namenoma velik prostor za več podaj in manj dvobojev; brez drsečih startov in skokov.",
+        poudarki: ["piščalka točno po 3 min", "utrip do 150"],
+        iz: ["2026-08-20"],
+      },
       {
         naslov: "3v3 + vratar s točkovnim pravilom",
         prostor: "40×30 do 45×35",
