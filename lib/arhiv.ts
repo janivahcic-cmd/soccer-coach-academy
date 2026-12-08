@@ -301,34 +301,21 @@ export type Vaja = {
 
 export type SkupinaVaj = { skupina: string; vaje: Vaja[] };
 
+/** Cruyffov načrt treningov (3 treningi, U-16) – vaje so opisane v lastnih besedah, izvirnik je na tvojem Drive. */
+export const CRUYFF = {
+  pdf: drive("1hjF33XnPcayCAnZLJ6IkIsBY6fVtoNtO"),
+  poudarek: "Linije podaje, trikotniki, pravilen sprejem in podaja ter hitra reakcija po izgubi žoge. Pusti jih igrati, popravljaj sproti in pohvali, kar je dobro.",
+  treningi: [
+    { naslov: "Trening 1", vaje: ["C1 Rondo 4v1 (10′)", "C2 Trikotnik (25′)", "C5 Pozicijska igra 3v3+2 (25′)", "C8 Igra 7v7+3 (30′)"] },
+    { naslov: "Trening 2", vaje: ["C6 Lovljenje z žogo (15′)", "C3 Romb (25′)", "C7 Rondo 6v2 s preklopom (20′)", "C9 Igra 8v8+2 (30′)"] },
+    { naslov: "Trening 3", vaje: ["C2 Trikotnik (10′)", "C4 Trikotnik z zaključkom (25′)", "C5 Pozicijska igra 3v3+2 (25′)", "C10 Igra 6v6+4 v globino (30′)"] },
+  ],
+};
+
 export const knjiznicaVaj: SkupinaVaj[] = [
   {
     skupina: "Ogrevanje in rondo",
     vaje: [
-      {
-        naslov: "Lovljenje z žogo",
-        prostor: "20×25",
-        doza: "3 × 2 min",
-        opis: "Trije lovci z majico v roki, med ostalimi je pet žog. Kdor ima žogo, ga ni mogoče uloviti – soigralca rešiš s podajo. Ujeti prevzame majico.",
-        poudarki: ["žoga največ 3 s pri istem", "glasen klic pred podajo"],
-        iz: ["2026-10-02"],
-      },
-      {
-        naslov: "Rondo 7v2 z menjavo ronda",
-        prostor: "dva kvadrata 13×12",
-        doza: "2 × 5 min, dva dotika",
-        opis: "Sedem zunaj, dva v sredini; podaja med branilcema šteje točko. Na trenerjev znak branilca v šprintu zamenjata kvadrat.",
-        poudarki: ["prvi dotik iz linije podaje", "po podaji dva koraka v stran"],
-        iz: ["2026-09-28"],
-      },
-      {
-        naslov: "Rondo 4v1 za lahek dan",
-        prostor: "8×8",
-        doza: "3 × 3 min",
-        opis: "Branilec pritiska polaktivno in samo zapira linijo; najprej dva dotika, nato en dotik, kadar gre. Primerno dan po tekmi za igralce, ki so igrali.",
-        poudarki: ["igralec nasproti žoge vedno odpre linijo", "brez drsenja"],
-        iz: ["2026-09-28"],
-      },
       {
         naslov: "Aktivacija z žogo na barvne signale",
         prostor: "30×30, vsak svojo žogo",
@@ -497,7 +484,7 @@ export const knjiznicaVaj: SkupinaVaj[] = [
         iz: ["2026-08-18", "2026-08-21", "2026-08-14"],
       },
       {
-        naslov: "Trikotnik → povratna → globina → zaključek",
+        naslov: "Trikotnik → povratna → globina → zaključek (prirejeno po Cruyffovem načrtu)",
         prostor: "dva trikotnika s stranico ~12 m pred 16 m",
         doza: "3 × 3 min, ≤ 30 udarcev",
         opis: "A poda B (s hrbtom proti golu), B direktno vrne A-ju, ki je stekel naprej, A igra v globino za C, ki zaključi v največ dveh dotikih. Tekmovanje levi proti desnemu trikotniku.",
@@ -794,6 +781,91 @@ export const knjiznicaVaj: SkupinaVaj[] = [
     ],
   },
   {
+    skupina: "Cruyffov načrt",
+    vaje: [
+      {
+        naslov: "C1 · Rondo 4v1",
+        prostor: "kvadrati 6×6, 4 skupine",
+        doza: "10 min, en dotik",
+        opis: "Štirje na stranicah, eden v sredini. Igralec nasproti žoge mora vedno odpreti linijo podaje. Na lahek dan: dva dotika in polaktiven branilec.",
+        poudarki: ["podaja v zunanjo nogo soigralca", "po podaji korak v stran"],
+        iz: ["2026-09-28"],
+      },
+      {
+        naslov: "C2 · Trikotnik – kontrola in podaja (dve različici)",
+        prostor: "stožci na 12 m, 3 skupine po 6",
+        doza: "4 × 5 min (vsaka smer) / 1 min",
+        opis: "Po trije pri vsakem stožcu trikotnika. Kroženje žoge s sprejemom in podajo ter sledenjem podaji; v drugi različici s povratno podajo. Ko drugi poda tretjemu, prvi že začne novo akcijo z novo žogo.",
+        poudarki: ["igraj v smer, v katero si obrnjen", "odmakni se od nasprotnika, preden prejmeš"],
+        iz: [],
+      },
+      {
+        naslov: "C3 · Romb – kontrola in podaja",
+        prostor: "stožci na 6 m, 2 skupini po 8",
+        doza: "4 × 5 min / 1 min",
+        opis: "Kroženje po rombu z diagonalnimi podajami; igralca na nasprotnih ogliščih začneta hkrati, zato je potreben skupen ritem. Kjer gre, en dotik.",
+        poudarki: ["telo odprto za sprejem z zunanjo nogo", "dovolj žog pri roki"],
+        iz: [],
+      },
+      {
+        naslov: "C4 · Trikotnik z zaključkom",
+        prostor: "trikotnik 12 m pred golom",
+        doza: "3 × 7 min / 2 min",
+        opis: "Kombinacija v trikotniku se konča s strelom; ko eden zaključi, z druge strani že začne naslednji. Igralca na golovi črti igrata z enim dotikom. Tekmovanje: vsak šteje svoje zadetke.",
+        poudarki: ["natančnost pred močjo", "koncentracija"],
+        iz: ["2026-10-02"],
+      },
+      {
+        naslov: "C5 · Pozicijska igra 3v3+2",
+        prostor: "10×8, tri ekipe po 3 v dveh skupinah",
+        doza: "4 × 5 min / 1 min, dva dotika",
+        opis: "Ekipa v posesti z dvema dodatnima igralcema proti trem. Ko gre žoga ven, jo dodatni igralec takoj vrne v igro. Ob izgubi hitra reakcija.",
+        poudarki: ["trikotniki", "prvi dotik stran od nasprotnika"],
+        iz: [],
+      },
+      {
+        naslov: "C6 · Lovljenje z žogo",
+        prostor: "20×25, vsa ekipa, 5 žog, 3 majice",
+        doza: "15 min (ali 3 × 2 min)",
+        opis: "Trije lovci z majico v roki lovijo; kdor ima žogo, ga ni mogoče uloviti. Soigralca rešiš s podajo. Ujeti prevzame majico.",
+        poudarki: ["sodelovanje", "žoga največ 3 s pri istem"],
+        iz: ["2026-10-02"],
+      },
+      {
+        naslov: "C7 · Rondo 6v2 s preklopom",
+        prostor: "dva kvadrata 12×10 (2 × 8)",
+        doza: "2 × 9 min / 1 min, dva dotika",
+        opis: "Šest zunaj, dva branilca v paru. Na trenerjev znak branilca čim hitreje preklopita v drugi rondo. Težavnost uravnavaš z velikostjo prostora.",
+        poudarki: ["menjaj igro med prvo in drugo linijo", "telo odprto"],
+        iz: ["2026-09-28"],
+      },
+      {
+        naslov: "C8 · Igra 7v7+3",
+        prostor: "40×35, dva gola z vratarjema",
+        doza: "6 × 4 min / 1,5 min, dva dotika",
+        opis: "Dve ekipi in trije dodatni igralci z ekipo v posesti; dodatne zamenjaš po vsaki seriji. Vratar žoge ne drži pri miru.",
+        poudarki: ["hitro kroženje žoge", "hiter zaključek pred golom"],
+        iz: [],
+      },
+      {
+        naslov: "C9 · Igra 8v8+2 v sredini",
+        prostor: "40×35, dva gola z vratarjema",
+        doza: "5 × 5 min / 1 min",
+        opis: "Čim manj dotikov; vratar največ dva in žoge ne drži. Dodatna igralca v sredini smeta zadeti; trener ju lahko po vsakem odmoru premakne.",
+        poudarki: ["odprte linije podaje", "hitra reakcija po izgubi"],
+        iz: ["2026-10-01"],
+      },
+      {
+        naslov: "C10 · Igra 6v6+4 v globino",
+        prostor: "40×35, tri ekipe",
+        doza: "5 × 5 min / 1 min (3× dva dotika, 2× prosto)",
+        opis: "Dodatni igralci ob golovih črtah, po eden na vsaki strani vsakega gola, se premikajo vzdolž črte in ponujajo podajo. Po vsakem zadetku menjava: zmagovalec ostane, nova ekipa vstopi.",
+        poudarki: ["hiter zaključek", "menjaj igro med linijami"],
+        iz: ["2026-09-28"],
+      },
+    ],
+  },
+  {
     skupina: "Igre",
     vaje: [
       {
@@ -813,7 +885,7 @@ export const knjiznicaVaj: SkupinaVaj[] = [
         iz: ["2026-08-14", "2026-08-21"],
       },
       {
-        naslov: "4v4 z vratarjema – strel v 8 s",
+        naslov: "4v4 z vratarjema – strel v 8 s (zmanjšana Cruyffova 6v6+4)",
         prostor: "40×35",
         doza: "4 × 3 min / 1 min",
         opis: "Obe ekipi v rombu (zadnji, dva boka, napadalec). Po prehodu sredine strel najpozneje v 8 s; zadetek po podaji v globino ali odvzemu v 5 s šteje dvojno.",

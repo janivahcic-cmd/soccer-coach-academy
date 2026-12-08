@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../../components/Navbar";
 import PdfGumb from "../../components/PdfGumb";
-import { ARHIV_PROGRAMI, ARHIV_PROGRAMI_JULIJ, ARHIV_TEDNI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
+import { ARHIV_PROGRAMI, ARHIV_PROGRAMI_JULIJ, CRUYFF, ARHIV_TEDNI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
 
 export const metadata: Metadata = {
   title: `Pretekli treningi in knjižnica vaj – ${IME_STRANI}`,
@@ -104,6 +104,21 @@ export default function ArhivPage() {
         </section>
 
         <h2 className="mt-14 text-2xl font-extrabold">Knjižnica vaj</h2>
+        <div id="cruyff" className="mt-4 rounded-2xl border border-amber-700/50 bg-amber-950/20 p-5 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-bold text-amber-200">Cruyffov načrt – 3 treningi (10 vaj, skupina »Cruyffov načrt« spodaj)</h3>
+            <PdfGumb href={CRUYFF.pdf} oznaka="Izvirnik (Drive)" />
+          </div>
+          <p className="mt-2 text-slate-300">{CRUYFF.poudarek}</p>
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            {CRUYFF.treningi.map((t) => (
+              <div key={t.naslov} className="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                <p className="font-semibold text-slate-100">{t.naslov}</p>
+                <ol className="mt-1 list-decimal pl-5 text-slate-300">{t.vaje.map((v) => <li key={v}>{v}</li>)}</ol>
+              </div>
+            ))}
+          </div>
+        </div>
         {knjiznicaVaj.map((g) => (
           <section key={g.skupina} id={`vaje-${g.skupina}`} className="mt-12">
             <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
@@ -118,12 +133,12 @@ export default function ArhivPage() {
                   <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
                     {v.poudarki.map((p) => <li key={p} className="rounded bg-amber-900/30 px-2 py-0.5 text-amber-200">{p}</li>)}
                   </ul>
-                  <p className="mt-2 text-xs text-slate-500">
+                  {v.iz.length > 0 && <p className="mt-2 text-xs text-slate-500">
                     Iz treningov:{" "}
                     {v.iz.map((d, i) => (
                       <span key={d}>{i > 0 && ", "}<a href={`#t-${d}`} className="text-blue-400 hover:underline">{fmt(d)}</a></span>
                     ))}
-                  </p>
+                  </p>}
                 </li>
               ))}
             </ul>
