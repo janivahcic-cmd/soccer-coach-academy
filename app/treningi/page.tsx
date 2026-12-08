@@ -167,6 +167,7 @@ export default function TreningiPage() {
               ))}
             </ul>
             <Link href="/moduli" className="mt-3 block text-xs text-blue-400 hover:underline">Razvojni moduli (zadnja linija, vezna trojka …) →</Link>
+            <Link href="/treningi/arhiv" className="mt-1 block text-xs text-blue-400 hover:underline">Pretekli treningi (avg.–okt. 2026) in knjižnica vaj →</Link>
           </div>
         </section>
         <div className="mt-6 flex flex-wrap gap-3 print:hidden">

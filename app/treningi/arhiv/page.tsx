@@ -1,0 +1,101 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { IME_STRANI } from "@/lib/sistem";
+import Navbar from "../../components/Navbar";
+import PdfGumb from "../../components/PdfGumb";
+import { ARHIV_PROGRAMI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
+
+export const metadata: Metadata = {
+  title: `Pretekli treningi in knjižnica vaj – ${IME_STRANI}`,
+};
+
+const fmt = (iso: string) => {
+  const [y, m, d] = iso.split("-");
+  return `${Number(d)}. ${Number(m)}. ${y}`;
+};
+
+export default function ArhivPage() {
+  const steviloVaj = knjiznicaVaj.reduce((s, g) => s + g.vaje.length, 0);
+  return (
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        <Link href="/treningi" className="text-sm text-blue-400 hover:underline">← Treningi</Link>
+        <h1 className="mt-2 text-3xl font-extrabold">Pretekli treningi in knjižnica vaj</h1>
+        <p className="mt-1 text-sm text-slate-400">
+          {arhivTreningov.length} treningov (avg.–okt. 2026) iz tvojih map na Drive in {steviloVaj} vaj, zbranih iz njih. PDF-ji ostanejo v izvirnih mapah.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {ARHIV_PROGRAMI.map((p) => <PdfGumb key={p.href} href={p.href} oznaka={p.oznaka} />)}
+        </div>
+
+        <nav className="mt-6 flex flex-wrap gap-2 text-sm">
+          <a href="#treningi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Treningi</a>
+          {knjiznicaVaj.map((g) => (
+            <a key={g.skupina} href={`#vaje-${g.skupina}`} className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">{g.skupina}</a>
+          ))}
+        </nav>
+
+        <section id="treningi" className="mt-10">
+          <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
+            Pretekli treningi <span className="h-px flex-1 bg-slate-800" />
+          </h2>
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {arhivTreningov.map((t) => (
+              <li key={t.pdf} id={`t-${t.datum}${t.oznaka?.startsWith("skupina B") ? "-b" : ""}`} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+                <details>
+                  <summary className="cursor-pointer list-none">
+                    <span className="text-xs font-semibold text-slate-400">
+                      {t.dan} {fmt(t.datum)} · {t.kraj} · {t.trajanje} min{t.oznaka ? ` · ${t.oznaka}` : ""}
+                    </span>
+                    <span className="mt-1 block font-semibold leading-snug">{t.tema}</span>
+                  </summary>
+                  <ol className="mt-3 space-y-1 text-sm text-slate-300">
+                    {t.deli.map(([v, min], i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="w-10 shrink-0 text-right text-slate-500">{min}′</span>
+                        <span>{v}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                  <a href={t.pdf} target="_blank" rel="noreferrer" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">PDF</a>
+                  {t.dodatni?.map((d) => (
+                    <a key={d.href} href={d.href} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-3 py-1.5 hover:bg-white/10">{d.oznaka}</a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {knjiznicaVaj.map((g) => (
+          <section key={g.skupina} id={`vaje-${g.skupina}`} className="mt-12">
+            <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
+              {g.skupina} <span className="h-px flex-1 bg-slate-800" />
+            </h2>
+            <ul className="mt-4 grid gap-3 md:grid-cols-2">
+              {g.vaje.map((v) => (
+                <li key={v.naslov} className="rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm">
+                  <h3 className="font-semibold text-slate-100">{v.naslov}</h3>
+                  <p className="mt-1 text-xs text-slate-400">{v.prostor} · {v.doza}</p>
+                  <p className="mt-2 text-slate-300">{v.opis}</p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                    {v.poudarki.map((p) => <li key={p} className="rounded bg-amber-900/30 px-2 py-0.5 text-amber-200">{p}</li>)}
+                  </ul>
+                  <p className="mt-2 text-xs text-slate-500">
+                    Iz treningov:{" "}
+                    {v.iz.map((d, i) => (
+                      <span key={d}>{i > 0 && ", "}<a href={`#t-${d}`} className="text-blue-400 hover:underline">{fmt(d)}</a></span>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </main>
+    </>
+  );
+}
