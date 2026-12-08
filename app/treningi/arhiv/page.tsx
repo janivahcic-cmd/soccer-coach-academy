@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: `Pretekli treningi in knjižnica vaj – ${IME_STRANI}`,
 };
 
+const slug = (x: string) =>
+  x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 const fmt = (iso: string) => {
   const [y, m, d] = iso.split("-");
   return `${Number(d)}. ${Number(m)}. ${y}`;
@@ -30,21 +33,22 @@ export default function ArhivPage() {
         </div>
 
         <nav className="mt-6 flex flex-wrap gap-2 text-sm">
-          <a href="#treningi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Treningi</a>
-          <a href="#tedni" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Tedenski načrti</a>
-          <a href="#programi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Programi (julij)</a>
+          <a href="#arhiv-treningi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Treningi</a>
+          <a href="#arhiv-tedni" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Tedenski načrti</a>
+          <a href="#arhiv-programi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Programi (julij)</a>
+          <a href="#arhiv-cruyff" className="rounded-lg border border-amber-600 bg-amber-950/30 px-3 py-1.5 font-semibold text-amber-200 hover:border-amber-400">★ Cruyffov načrt</a>
           {knjiznicaVaj.map((g) => (
-            <a key={g.skupina} href={`#vaje-${g.skupina}`} className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">{g.skupina}</a>
+            <a key={g.skupina} href={`#arhiv-vaje-${slug(g.skupina)}`} className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">{g.skupina}</a>
           ))}
         </nav>
 
-        <section id="treningi" className="mt-10">
+        <section id="arhiv-treningi" className="mt-10">
           <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
             Pretekli treningi <span className="h-px flex-1 bg-slate-800" />
           </h2>
           <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {arhivTreningov.map((t) => (
-              <li key={t.pdf} id={`t-${t.datum}${t.oznaka?.startsWith("skupina B") ? "-b" : ""}`} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+              <li key={t.datum + t.tema} id={`arhiv-t-${t.datum}${t.oznaka?.startsWith("skupina B") ? "-b" : ""}`} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
                 <details>
                   <summary className="cursor-pointer list-none">
                     <span className="text-xs font-semibold text-slate-400">
@@ -73,7 +77,7 @@ export default function ArhivPage() {
           </ul>
         </section>
 
-        <section id="tedni" className="mt-12">
+        <section id="arhiv-tedni" className="mt-12">
           <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
             Tedenski načrti <span className="h-px flex-1 bg-slate-800" />
           </h2>
@@ -94,7 +98,7 @@ export default function ArhivPage() {
           </div>
         </section>
 
-        <section id="programi" className="mt-12">
+        <section id="arhiv-programi" className="mt-12">
           <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
             Programi in vsebinski sklopi (julij 2026) <span className="h-px flex-1 bg-slate-800" />
           </h2>
@@ -104,9 +108,9 @@ export default function ArhivPage() {
         </section>
 
         <h2 className="mt-14 text-2xl font-extrabold">Knjižnica vaj</h2>
-        <div id="cruyff" className="mt-4 rounded-2xl border border-amber-700/50 bg-amber-950/20 p-5 text-sm">
+        <div id="arhiv-cruyff" className="mt-4 rounded-2xl border border-amber-700/50 bg-amber-950/20 p-5 text-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-bold text-amber-200">Cruyffov načrt – 3 treningi (10 vaj, skupina »Cruyffov načrt« spodaj)</h3>
+            <h3 className="font-bold text-amber-200">Cruyffov načrt – 3 treningi – vaje C1–C10 so takoj spodaj</h3>
             <PdfGumb href={CRUYFF.pdf} oznaka="Izvirnik (Drive)" />
           </div>
           <p className="mt-2 text-slate-300">{CRUYFF.poudarek}</p>
@@ -120,7 +124,7 @@ export default function ArhivPage() {
           </div>
         </div>
         {knjiznicaVaj.map((g) => (
-          <section key={g.skupina} id={`vaje-${g.skupina}`} className="mt-12">
+          <section key={g.skupina} id={`arhiv-vaje-${slug(g.skupina)}`} className="mt-12">
             <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
               {g.skupina} <span className="h-px flex-1 bg-slate-800" />
             </h2>
@@ -136,7 +140,7 @@ export default function ArhivPage() {
                   {v.iz.length > 0 && <p className="mt-2 text-xs text-slate-500">
                     Iz treningov:{" "}
                     {v.iz.map((d, i) => (
-                      <span key={d}>{i > 0 && ", "}<a href={`#t-${d}`} className="text-blue-400 hover:underline">{fmt(d)}</a></span>
+                      <span key={d}>{i > 0 && ", "}<a href={`#arhiv-t-${d}`} className="text-blue-400 hover:underline">{fmt(d)}</a></span>
                     ))}
                   </p>}
                 </li>

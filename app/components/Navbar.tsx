@@ -26,6 +26,8 @@ const skupine = [
       { href: "/priprave#hitrost", naslov: "Hitrost", ikona: "➚" },
       { href: "/moduli#zakljucek", naslov: "Zaključek (modul 8)", ikona: "⚽" },
       { href: "/game-model", naslov: "Game Model", ikona: "◎" },
+      { href: "/treningi/arhiv", naslov: "Arhiv in knjižnica vaj", ikona: "▣" },
+      { href: "/treningi/arhiv#arhiv-cruyff", naslov: "Cruyffov načrt", ikona: "★" },
     ],
   },
   {
