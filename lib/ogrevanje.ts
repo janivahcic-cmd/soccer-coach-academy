@@ -163,6 +163,10 @@ export const ogrevanjeTreningov: Record<string, [Zaporedje, TipPriprave, boolean
   "2027-03-03": ["B", "Vzdržljivost", false],
   "2027-03-04": ["C", "Pospešek", false],
   "2027-03-05": ["B", "Pred igro (praksa)", true],
+  "2027-03-08": ["A", "Sprememba smeri", false],
+  "2027-03-10": ["B", "Vzdržljivost", false],
+  "2027-03-11": ["C", "Pospešek", false],
+  "2027-03-12": ["B", "Pred igro (praksa)", true],
 };
 
 /**
@@ -176,6 +180,7 @@ export const ogrevanjeDecembra: Record<string, [Zaporedje, TipPriprave]> = {
   "2026-12-11": ["B", "Pred igro (praksa)"],
   "2026-12-15": ["A", "Sprememba smeri"],
   "2026-12-16": ["B", "Vzdržljivost"],
+  "2026-12-18": ["C", "Pred igro (praksa)"],
 };
 
 const STOLPEC: Record<Zaporedje, 1 | 2 | 3> = { A: 1, B: 2, C: 3 };

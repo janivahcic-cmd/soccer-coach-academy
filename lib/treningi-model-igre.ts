@@ -165,7 +165,7 @@ const dBlok: Diagram = {
   ],
 };
 
-const dKotNapad: Diagram = {
+export const dKotNapad: Diagram = {
   naslov: "Koti v napadu: 3 različice (A – prva vratnica, B – druga vratnica, C – kratko + predložek)",
   sirina: 40,
   visina: 30,
@@ -203,7 +203,7 @@ const dKotNapad: Diagram = {
   ],
 };
 
-const dKotObramba: Diagram = {
+export const dKotObramba: Diagram = {
   naslov: "Kot v obrambi: kombinirano – cona na prvi vratnici + pokrivanje ključnih igralcev",
   sirina: 40,
   visina: 30,

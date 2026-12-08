@@ -102,7 +102,7 @@ const dIgra3v3: Diagram = {
   ],
 };
 
-const dZakljucek: Diagram = {
+export const dZakljucek: Diagram = {
   naslov: "Vaja 3: zaključek po kombinaciji – stena, prvi dotik in odbitek (ena od 3 postaj, 30 × 25 m)",
   sirina: 30,
   visina: 25,

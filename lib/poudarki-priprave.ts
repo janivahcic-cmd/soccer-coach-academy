@@ -46,6 +46,95 @@ const PRAVILO_TROJKA = "Gol po akciji, v kateri so sodelovali vsi trije vezisti 
 const POUDARKI_TROJKA = ["Trojka v trikotniku, nikoli v liniji.", "Širina in globina: en vezist med linijami, eden pod žogo."];
 
 export const poudarkiPriprave: Record<string, Vnos[]> = {
+  // December, teden 14.–20. 12. (Priloga D: torek zadnja linija, sreda vezna trojka; tema A1 ↔ D3 ostane)
+  "2026-12-15": [
+    {
+      poudarek: "zadnja-linija",
+      st: 2,
+      dodajPoudarke: [
+        "Zadnja linija: ko gremo GOR v pritisk, linija sledi – razdalja do veznih ≤ 10 m, centralni kliče.",
+        "Vezna trojka: 8 skoči na vezista, 6 ostane za trojko in pokrije prostor med linijami.",
+      ],
+      opomba: "Vaja 2 – dodani nalogi zadnje linije in vezne trojke v pritisku.",
+    },
+    {
+      poudarek: "zadnja-linija",
+      st: 3,
+      izModula: 4,
+      prilagoditev: {
+        intervali: "3 × 3 min, 45 s odmora; serija 3 brez klica trenerja (kliče centralni branilec). Vključno s prehodi in vodo 14 min.",
+        potek: [
+          "Rdeči krožijo žogo pred linijo; trener ob prekinitvi zakliče »zaprta« ali »odprta« – linija reagira.",
+          "Serija 3: brez klica trenerja – kliče centralni branilec.",
+        ],
+        poudarki: [
+          "GOR / STOJ / NAZAJ / SKUPAJ.",
+          "Razdalje 8–10 m.",
+          "Pritisk–kritje–ravnotežje.",
+          "Vezna trojka: 8 pred linijo pritisne na žogo (zaprta žoga) – brez tega pritiska linija ne sme iti GOR.",
+        ],
+        povezavaSTekmo: "Ko naš visok pritisk ne uspe, nasprotnik igra za hrbet: linija mora vedeti, kdaj gre GOR in kdaj NAZAJ.",
+      },
+      opomba: "Vaja 3 je linija štirih (zaprta in odprta žoga) iz modula Zadnja linija – prej prehod 5v5 + 2. Prehod ostane v pravilu modrih (po osvojitvi 8 s za mala gola).",
+    },
+    {
+      poudarek: "zadnja-linija",
+      st: 4,
+      dodajPravila: ["Ekipa v pritisku ima za žogo vedno vsaj 3 + 1 (rest defence), sicer njen gol ne šteje."],
+      dodajPoudarke: [
+        "Zadnja linija: pokrit napadalec na 5 m, na strani gola; linija GOR samo za pritiskom.",
+        "Vezna trojka: 6 ostane za žogo (del 3 + 1), 8-a v pritisku.",
+      ],
+      opomba: "Vaja 4 – pravilo rest defence 3 + 1 in nalogi zadnje linije ter vezne trojke.",
+    },
+  ],
+  "2026-12-16": [
+    {
+      poudarek: "vezna-trojka",
+      st: 2,
+      dodajPravila: ["Dvojna točka tudi, če žoga pride v ciljno cono po podaji 8, ki je bil v polprostoru med linijami."],
+      dodajPoudarke: [
+        ...POUDARKI_TROJKA,
+        "Zadnja linija: bočna gresta visoko in široko, ko se spusti 6; centralni z vodenjem privabi nasprotnika.",
+      ],
+      opomba: "Vaja 2 – »salida« je vezna trojka v gradnji (spust 6 ali 8); dodani pravilo za 8 v polprostoru in poudarki trojke.",
+    },
+    {
+      poudarek: "vezna-trojka",
+      st: 3,
+      dodajPoudarke: [
+        "Vezna trojka v obrambi: bližji pritisne, 6 pokrije, drugi 8 zoži – razdalja do linije ≤ 10 m.",
+        "Po izgubi trojka v 3 s zapre sredino.",
+        "Zadnja linija: ko 8 skoči, linija stopi GOR in zoži prostor za 6.",
+      ],
+      opomba: "Vaja 3 – pritisk trojka na trojko dopolnjen s pravili vezne trojke v obrambi.",
+    },
+    {
+      poudarek: "vezna-trojka",
+      st: 4,
+      dodajPoudarke: [
+        "Pomožni trener šteje še akcije z vsemi tremi vezisti (kazalnik Priloge D) – izhodišče za primerjavo po pripravah.",
+        "Zadnja linija: opazovalec zapiše prejete podaje za linijo.",
+      ],
+      opomba: "Vaja 4 – kontrolna igra meri tudi kazalnike Priloge D (akcije vseh treh vezistov, podaje za linijo).",
+    },
+  ],
+  "2026-12-18": [
+    {
+      poudarek: "zadnja-linija",
+      st: 2,
+      dodajPoudarke: ["Vezna trojka: pri drugi žogi 6 pod žogo, 8-a zožita (≤ 10 m do linije)."],
+      opomba: "Vaja 2 – klici zadnje linije in druga žoga z nalogo vezne trojke.",
+    },
+    {
+      poudarek: "vezna-trojka",
+      st: 3,
+      dodajPoudarke: [
+        "Pravila na izbiro za kapetana vključujejo: gol po akciji vseh treh vezistov = 2; gol ne šteje brez 3 + 1 za žogo.",
+      ],
+      opomba: "Vaja 3 – kapetani lahko izberejo pravilo vezne trojke ali rest defence.",
+    },
+  ],
   // T1
   "2027-01-13": [
     {

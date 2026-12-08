@@ -62,7 +62,7 @@ export const trening20261215: Trening = {
   ciljTreninga:
     "Ekipa skupaj reagira na sprožilec, usmeri gradnjo z dvema centralnima branilcema k avtu in po osvojitvi v 6–8 s zaključi; ekipa v gradnji ob izgubi takoj protipritisne.",
   ucniIzidi: {
-    kaj: "Sprožilci pritiska (podaja vratarja na centralnega, podaja nazaj, slab sprejem) in vloge: 9 v loku, krilo v senci bočnega, 8 na vezista.",
+    kaj: "Sprožilci pritiska (podaja vratarja na centralnega, podaja nazaj, slab sprejem) in vloge: 9 v loku, krilo v senci bočnega, 8 na vezista; zadnja linija: zaprta žoga = GOR, odprta = NAZAJ.",
     odlocitev: "Kdaj iti GOR skupaj in kdaj počakati; po osvojitvi takoj naprej ali varovati žogo.",
     prenos: "Na prvi tekmi po odmoru štejemo osvojitve v napadalni tretjini in zaključke v 8 s po osvojitvi.",
   },
@@ -207,11 +207,11 @@ export const trening20261215: Trening = {
   ],
   vratarji: [
     "16:50–17:02: aktivacija, igra z nogo pod pritiskom (izbira kratko/dolgo).",
-    "17:02–17:20: vratar ekipe v gradnji je +1 (sprožilec je njegova podaja); 17:20–17:34 s trenerjem vratarjev (1v1 izhodi).",
+    "17:02–17:20: vratar ekipe v gradnji je +1 (sprožilec je njegova podaja); 17:20–17:34 vratarja v golih pri liniji štirih (komunikacija z linijo, izhod na podajo za linijo), tretji menja po 2 serijah.",
     "17:34 dalje: v igri; tretji vratar na postaji.",
   ],
   kontrolaKakovosti: [
-    { kriterij: "Povezanost s ciljem", cilj: "Od sprožilcev (vaja 1) prek podteme 1 in prehoda do igre." },
+    { kriterij: "Povezanost s ciljem", cilj: "Od sprožilcev (vaja 1) prek podteme 1 in linije štirih (poudarek 1 – zadnja linija) do igre." },
     { kriterij: "Obremenitev", cilj: "70 min, MD-4 (torek); visoka obremenitev, sRPE 6–7." },
     { kriterij: "Aktivni čas igralcev", cilj: "≥ 50 od 70 min; čakanje ≤ 1 min." },
     { kriterij: "Kakovost odločanja", cilj: "Skupen sprožilec namesto posamičnega pritiska." },

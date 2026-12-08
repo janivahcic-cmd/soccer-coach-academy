@@ -448,6 +448,34 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Vodje povedo fokus za generalko; vsak igralec pove svojo vlogo pri kotu.",
     trendi: ["5c", "glava", "spanje"],
   },
+  "2027-03-08": {
+    fokus: { TAC: 2, PHY: 2, TECH: 2, COG: 1 },
+    izziv: "Centralni: pred predložkom pogled čez ramo – kje je napadalec?",
+    opazuj: ["Bočni branilec usmeri navznoter (k pomoči).", "Kakovost doskoka pri kontrastnih vajah."],
+    glasIgralca: "Zadnja linija se po vsaki seriji sama dogovori, kdo je kriv za prejet zaključek in kaj popravi.",
+    trendi: ["obremenitev", "moc", "glava"],
+  },
+  "2027-03-10": {
+    fokus: { TAC: 3, COG: 2, TEAM: 2, PSY: 1 },
+    izziv: "Preštej jih, preden dobiš žogo: dva – 6 dol, trije – 8 dol.",
+    opazuj: ["Spust 6 ali 8 pred prvo podajo vratarja.", "Skupni klic GOR pri pritisku."],
+    glasIgralca: "Vodje v odmoru igre 11v11 povedo eno sporočilo ekipi.",
+    trendi: ["cla", "pregled", "avtonomija"],
+  },
+  "2027-03-11": {
+    fokus: { PHY: 2, TECH: 2, COG: 2, PSY: 1 },
+    izziv: "Po osvojitvi: več nas kot njih = naprej.",
+    opazuj: ["Prva podaja naprej po osvojitvi.", "Sproščenost pri letečem šprintu."],
+    glasIgralca: "Igralci sami izberejo stran strela po pogledu na vratarja.",
+    trendi: ["obremenitev", "spanje", "pregled"],
+  },
+  "2027-03-12": {
+    fokus: { TEAM: 2, PSY: 2, TAC: 2 },
+    izziv: "Tri sporočila za prvo tekmo – povej jih s svojimi besedami.",
+    opazuj: ["Vsak pozna vlogo pri kotu.", "Samozavest in mir pred prvo tekmo."],
+    glasIgralca: "Vodje povedo fokus ekipe za tekmo 13. 3.",
+    trendi: ["5c", "glava", "spanje"],
+  },
 };
 
 // --- Analiza tekme → naslednji trening ------------------------------------------

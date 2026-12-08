@@ -16,9 +16,9 @@ export const PDF_PRIROCNIK_CO = drive("1FzgpU1wfWf23RAPkBdEeBP-YZZMaPfh-");
 /** PDF za posamezen trening (ključ = id treninga). */
 /** Kartice za igrišče (1 list A4 na trening), po delih zaradi omejitve velikosti. Datumi: prvi in zadnji vključeni trening. */
 export const PDF_KARTICE: { oznaka: string; href: string; od: string; do: string }[] = [
-  { oznaka: "Kartice 1 – 8. 12.–23. 1.", href: drive("1jHfIx-ln7FNIu_uVBV8QziLVsecJQAZO"), od: "2026-12-07", do: "2027-01-23" },
+  { oznaka: "Kartice 1 – 8. 12.–23. 1.", href: drive("1uM4qxFIPZr-GanQTUPXEWZIvp_psc4Hi"), od: "2026-12-07", do: "2027-01-23" },
   { oznaka: "Kartice 2 – 25. 1.–8. 2.", href: drive("1VBkkHAmu-5k9X0DHslLwlD6HU0gE36N7"), od: "2027-01-24", do: "2027-02-08" },
-  { oznaka: "Kartice 3 – 10. 2.–5. 3.", href: drive("18CF8tWAB0R4UKYACZF-obQ225arj-o2n"), od: "2027-02-09", do: "2027-03-31" },
+  { oznaka: "Kartice 3 – 10. 2.–12. 3.", href: drive("1MHXihVVquEZwrsVophaPvxY-wT2l8FTg"), od: "2027-02-09", do: "2027-03-31" },
   { oznaka: "Kartice 4 – predloge", href: drive("1Tnn8RUk69Fk5T_LlJ7t5wED5sgEsXxR9"), od: "9999", do: "9999" },
 ];
 
@@ -33,9 +33,9 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2026-12-08": drive("1fnmfItd0o06KQPww_Sq32keT-JTOqiz4"),
   "2026-12-09": drive("1ExbpA8ug-4ZU2QiROgit0xOZ7hS8alS7"),
   "2026-12-11": drive("1m_qiw7ZR9qKuhc8v0lbQ5tY-ngME0tcA"),
-  "2026-12-15": drive("1lJYU24xyAI3Xp0Jo193MsWa5-gPLBOI9"),
-  "2026-12-16": drive("1erm2YNOMWY0Gm5nUjKr0fbyIa9S1pIe3"),
-  "2026-12-18": drive("1OUSgCCj2g6mqQ-BIaJwAqNv3JcXPFbKW"),
+  "2026-12-15": drive("1ugRqmKWGnDmeDhcsdoxJM_RLvR2rVH09"),
+  "2026-12-16": drive("1tpkn4GFHzMV8ZggytvQxoK22SWUUsN6U"),
+  "2026-12-18": drive("12DwKGHP6S4DMf-AB_tirHQeRUpTw-4cb"),
   "2027-01-11": drive("1ohrv1DtMtXw6ZEnDhz80BiNcMZhdAI5_"),
   "2027-01-13": drive("1tb47iCZbhiygd75T442h2nry5hlul_-8"),
   "2027-01-14": drive("1Jx1Ay_Z-Jzt3bON3IN4MKqiTf8Koqij8"),
@@ -67,6 +67,10 @@ export const PDF_TRENINGI: Record<string, string> = {
   "2027-03-03": drive("1Ks0m1z6PPkEHBUesKKht-F-2NuAu2Jc8"),
   "2027-03-04": drive("1iDehFqRIeAT-TX3fWNLssemX1PbVTHtF"),
   "2027-03-05": drive("1Mqd-twWhLsHfoZhDjtKsUw9EI3iZqv3W"),
+  "2027-03-08": drive("1fsYjT1mtPQq2sith-c-SFW9lNamVGz33"),
+  "2027-03-10": drive("1VifPmcibOFj0rHBvBQW6xlWexRt98D5A"),
+  "2027-03-11": drive("1wv-9M730pdH1XlgKtW_yy8MtvGWA9iwy"),
+  "2027-03-12": drive("1rThDaww1XW_NaDr8bNgWvCBW8Y-WUgp5"),
   "predloga-tretji-igralec": drive("1YmUIfYwZO-8wZNzOTA8luLX-NQKYC89n"),
   "predloga-pozicijska-igra": drive("1wLSCqsEmlSgGEg6oaDU3ZLf5NMc4_ACY"),
   "predloga-visok-pritisk": drive("1WNUQFyD_aUEOAmNlSyVTMJqpyT-IWrWY"),
