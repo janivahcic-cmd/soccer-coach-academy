@@ -69,7 +69,7 @@ export const koledarTekem: TekmaKoledar[] = [
     domaci: "NK Ljubljana U-15 Modri (A)",
     gostje: "NK Fenix",
     ekipa: "A",
-    tekmovanje: "Zimska liga – Modri (A ekipa)",
+    tekmovanje: "Zimska liga – Modri (A ekipa), 2. krog",
     sklop: "December · prioriteta 1",
   },
 ];
