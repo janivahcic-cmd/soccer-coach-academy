@@ -1,0 +1,269 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Navbar from "../components/Navbar";
+import VajaKartica from "../components/VajaKartica";
+import { IME_STRANI } from "@/lib/sistem";
+import { moduli } from "@/lib/moduli";
+import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
+import { treningi } from "@/lib/treningi";
+import { principiPoKodi } from "@/lib/game-model";
+import { PODROCJA } from "@/lib/razvoj";
+import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+
+const skriptaKontrola = `document.querySelectorAll("[data-kontrola]").forEach(function (s) {
+  var polja = s.querySelectorAll("input[type=checkbox]");
+  var st = s.querySelector("[data-kontrola-stevec]");
+  function osvezi() { var n = 0; polja.forEach(function (p) { if (p.checked) n++; }); st.textContent = n + "/" + polja.length; }
+  polja.forEach(function (p) { p.addEventListener("change", osvezi); });
+  s.querySelector("[data-kontrola-ponastavi]").addEventListener("click", function () { polja.forEach(function (p) { p.checked = false; }); osvezi(); });
+  osvezi();
+});`;
+
+export const metadata: Metadata = { title: `Razvojni moduli – ${IME_STRANI}` };
+
+const naslovPodrocja = (k: string) => PODROCJA.find((p) => p.koda === k)?.naslov ?? k;
+
+export default function ModuliPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-6 py-12">
+        <p className="text-sm text-slate-400">Razvojni cikel: DESIGN · samostojne teme za položaje</p>
+        <h1 className="mt-2 text-4xl font-bold">Razvojni moduli</h1>
+        <p className="mt-2 text-slate-300">
+          Modul je zaokrožena tema za razvoj določenih položajev: principi, napake, progresija vaj in opazovanje. Ni vezan na datum – v trening ga vključimo, ko ga potrebujemo.
+        </p>
+        <section className="mt-8 rounded-2xl border border-slate-700 bg-slate-900 p-6">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Dolgoročni razvojni program U-15 · povezani principi istega igralnega modela</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {moduli.map((m, i) => (
+              <a key={m.id} href={`#${m.id}`} className="ploscica block rounded-xl border border-slate-700 bg-slate-950/60 p-4 hover:border-blue-400">
+                <span className="text-xs font-bold tracking-widest text-slate-400">MODUL {i + 1}</span>
+                <span className="mt-1 block text-lg font-bold">{m.naslov}</span>
+                <span className="mt-1 block text-sm text-slate-300">{m.kratko}</span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            Povezava: sprejem med linijami (1) je pogoj za vertikalno napredovanje s tretjim igralcem (2); ob izgubi žoge sledi takojšnja reakcija in kolektivna obramba (3), po osvojitvi pa spet prva podaja naprej (1, 2). Ko je sredina zaprta, ekipa z menjavo strani premakne nasprotnika in odpre prostor (4); proti nizkemu bloku lažna 9 potegne centralnega branilca iz linije ali izstopi v polprostor, soigralci pa napadejo sproščeni prostor (5). Glavni razvojni poudarek sta zadnja linija (6) – pokrivanje, odvzem, izbijanje, linija v obrambi in v napadu – in vezna trojka (7) – trikotniki, širina, globina, zapiranje sredine. Zaključek v realnih slikah (8) poveže vse skupaj pred golom: odločitev po prehodu, predložek s tremi conami in igra s točkovanjem kakovosti zaključka.
+          </p>
+        </section>
+
+        <section id="razvojni-cikel" className="mt-8 rounded-2xl border border-cyan-800/60 bg-slate-900 p-6">
+          <h2 className="text-2xl font-bold">{RAZVOJNI_CIKEL.naslov}</h2>
+          <p className="text-sm font-semibold text-cyan-300">{RAZVOJNI_CIKEL.obdobje}</p>
+          <p className="mt-2 text-slate-300">{RAZVOJNI_CIKEL.logika}</p>
+          <div className="mt-5 grid gap-4 lg:grid-cols-4 sm:grid-cols-2">
+            {razvojniCikel.map((t) => {
+              const i = moduli.findIndex((m) => m.id === t.modul);
+              return (
+                <article key={t.teden} className="ploscica flex flex-col rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+                  <p className="text-xs font-bold tracking-widest text-slate-400">
+                    {t.teden} · {t.datumi}
+                  </p>
+                  <p className="mt-1 text-lg font-bold">{t.naslov}</p>
+                  {i >= 0 ? (
+                    <a href={`#${moduli[i].id}`} className="mt-1 text-sm font-semibold text-blue-400 hover:underline">
+                      Modul {i + 1}: {moduli[i].naslov}
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-sm font-semibold text-cyan-300">Moduli 1–3 skupaj</p>
+                  )}
+                  <p className="mt-2 text-sm text-slate-400">{t.zakaj}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-300">
+                    {t.vkljucitev.map((v) => (
+                      <li key={v}>{v}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 rounded-lg border border-slate-700 p-2 text-xs text-slate-300">
+                    <span className="font-bold text-cyan-300">Merilo: </span>
+                    {t.merilo}
+                  </p>
+                  <p className="mt-auto flex flex-wrap gap-x-2 pt-3 text-xs">
+                    {t.treningi
+                      .filter((id) => treningi.some((x) => x.id === id))
+                      .map((id) => (
+                        <a key={id} href={`/treningi/${id}`} className="text-blue-400 hover:underline">
+                          {Number(id.slice(8, 10))}. {Number(id.slice(5, 7))}.
+                        </a>
+                      ))}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">{RAZVOJNI_CIKEL.po}</p>
+        </section>
+
+        {moduli.map((m) => (
+          <article key={m.id} id={m.id} className="mt-10">
+            <section className="junak rounded-2xl border border-slate-700 bg-slate-900 p-8">
+              <span className="cip-oznaka">Modul {moduli.indexOf(m) + 1} · {m.za}</span>
+              <h2 className="mt-3 text-3xl font-extrabold">{m.naslov}</h2>
+              <p className="mt-1 text-sm text-slate-400">{m.izvirnik}</p>
+              <p className="mt-4 text-lg text-slate-100">🎯 {m.cilj}</p>
+              <p className="mt-3 max-w-3xl text-slate-300">{m.bistvo}</p>
+              <div className={`mt-6 grid gap-3 md:grid-cols-3 ${m.faze.length === 4 ? "lg:grid-cols-4" : ""}`}>
+                {m.faze.map((f, i) => (
+                  <div key={f.kdaj} className="ploscica rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+                    <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">{i + 1}. {f.kdaj}</p>
+                    <p className="mt-2 text-sm text-slate-200">{f.kaj}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <h3 className="mt-10 text-2xl font-bold">{m.principiNaslov}</h3>
+            <div className={`mt-4 grid gap-4 md:grid-cols-2 ${({ 5: "lg:grid-cols-5", 6: "lg:grid-cols-3" } as Record<number, string>)[m.principi.length] ?? "lg:grid-cols-4"}`}>
+              {m.principi.map((p, i) => (
+                <div key={p.kljuc} className="princip rounded-xl border border-slate-700 bg-slate-900 p-5">
+                  <p className="text-xs font-bold tracking-widest text-slate-400">{i + 1} · {p.kljuc}</p>
+                  <p className="mt-1 text-lg font-bold">{p.naslov}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+                    {p.tocke.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {m.opombe.map((o) => (
+              <div key={o} className="mt-4 rounded-xl border border-amber-700 bg-amber-950/30 p-5 text-amber-100">
+                <strong>Strokovna opomba:</strong> {o}
+              </div>
+            ))}
+
+            <div className="mt-10 grid gap-8 lg:grid-cols-2">
+              <section>
+                <h3 className="text-2xl font-bold">Naloge po položajih (1-4-3-3)</h3>
+                <table className="mt-4 w-full text-left text-sm">
+                  <thead><tr><th className="py-2">Položaj</th><th className="py-2">Glavna naloga</th></tr></thead>
+                  <tbody>
+                    {m.pozicije.map((p) => (
+                      <tr key={p.poz} className="border-t border-slate-800 align-top">
+                        <td className="py-2 pr-4 font-bold text-blue-300">{p.poz}</td>
+                        <td className="py-2 text-slate-200">{p.naloga}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+              <section>
+                <h3 className="text-2xl font-bold">Napake, ki jih odpravljamo ({m.napake.length})</h3>
+                <ul className="mt-4 space-y-3 text-sm">
+                  {m.napake.map((n) => (
+                    <li key={n.napaka} className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-3">
+                      <span className="mr-2 rounded bg-slate-800 px-1.5 py-0.5 text-xs text-slate-300">{n.kriterij}</span>
+                      <span className="text-red-300">✗ {n.napaka}</span>
+                      <br />→ {n.popravek}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <section className="mt-10 grid gap-6 rounded-2xl border border-slate-700 bg-slate-900 p-6 md:grid-cols-3">
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Principi Game Modela</h3>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {m.principiGM.map((k) => (
+                    <li key={k}><Link href={`/game-model#${k}`} className="text-blue-300 hover:underline">{k} – {principiPoKodi[k]?.naslov}</Link></li>
+                  ))}
+                </ul>
+                {m.povezaniTreningi && (
+                  <>
+                    <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Povezani treningi</h3>
+                    <ul className="mt-2 space-y-1 text-sm">
+                      {m.povezaniTreningi.map((t) => (
+                        <li key={t.id}><Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{t.id}</Link> – {t.opis}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Razvojna področja (IDP)</h3>
+                <ul className="mt-2 space-y-2 text-sm text-slate-200">
+                  {m.podrocja.map((p) => (
+                    <li key={p.naslov}>
+                      <strong>{p.naslov}</strong> <span className="text-slate-500">({p.izvirnik})</span> – {p.opis}
+                      <span className="block text-xs text-slate-400">Področje v sistemu: {p.kode.map(naslovPodrocja).join(" + ")}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/razvoj#rz-zapisi" className="mt-2 inline-block text-sm text-blue-400 hover:underline">Razvojni zapisi (IDP) →</Link>
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Kazalniki na tekmi</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+                  {m.kazalniki.map((k) => <li key={k}>{k}</li>)}
+                </ul>
+              </div>
+            </section>
+
+            <h3 className="mt-12 text-2xl font-bold">Progresija vaj (75 min)</h3>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">
+              {m.organizacija.map((o) => <li key={o}>{o}</li>)}
+            </ul>
+            {m.vaje.map((v) => <VajaKartica key={v.st} v={v} predpona={`m-${m.id}-`} />)}
+
+            {m.kontrolniSeznam && (
+              <section data-kontrola="" className="mt-12 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-900 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-2xl font-bold">Kontrolni seznam – evalvacija izvedbe</h3>
+                  <span className="flex items-center gap-3">
+                    <span data-kontrola-stevec="" className="cip-datum text-base">0/{m.kontrolniSeznam.length}</span>
+                    <button type="button" data-kontrola-ponastavi="" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-blue-400 print:hidden">Ponastavi</button>
+                  </span>
+                </div>
+                <ul className="mt-4 space-y-2">
+                  {m.kontrolniSeznam.map((k) => (
+                    <li key={k}>
+                      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-800 bg-slate-950/50 px-4 py-3 hover:border-slate-600">
+                        <input type="checkbox" className="mt-1 h-4 w-4 accent-cyan-400" />
+                        <span>{k}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section className="mt-12 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-900 p-6">
+              <h3 className="text-2xl font-bold">Opazovalni list trenerja</h3>
+              <p className="mt-1 text-sm text-slate-400">
+                {m.opazovanjeNavodilo} Imena vpiši ročno na natisnjen list (Ctrl + P), v sistemu jih ne hranimo javno – razvojni zapis vneseš v Razvoj igralcev.
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left text-sm">
+                  <thead>
+                    <tr>
+                      <th className="py-2">Položaj / igralec</th>
+                      {m.opazovanje.map((o) => <th key={o.kriterij} className="py-2" title={o.vprasanje}>{o.kriterij}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {m.opazovanjeVrstice.map((p, i) => (
+                      <tr key={i} className="border-t border-slate-800">
+                        <td className="py-4 pr-4 font-bold text-blue-300">{p} <span className="font-normal text-slate-600">________</span></td>
+                        {m.opazovanje.map((o) => <td key={o.kriterij} className="py-4 text-slate-600">✓ ___ ✗ ___</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <dl className="mt-4 grid gap-2 text-sm md:grid-cols-3">
+                {m.opazovanje.map((o) => (
+                  <div key={o.kriterij}>
+                    <dt className="font-semibold">{o.kriterij} <span className="text-xs text-slate-500">({o.koda})</span></dt>
+                    <dd className="text-slate-300">{o.vprasanje}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </article>
+        ))}
+        <ZaganjalnikSkripte koda={skriptaKontrola} />
+      </main>
+    </>
+  );
+}

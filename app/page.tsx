@@ -1,63 +1,141 @@
+import Link from "next/link";
 import Navbar from "./components/Navbar";
+import { EKIPA, razvojniPoudarek } from "@/lib/sistem";
+import { treningi } from "@/lib/treningi";
+import { koledarTekem } from "@/lib/tekme";
+import { PDF_TRENINGI } from "@/lib/dokumenti";
+import TekmaKartica from "./components/TekmaKartica";
+import ZaganjalnikSkripte from "./components/ZaganjalnikSkripte";
+import { aktualniTeden } from "@/lib/tedni";
+import PregledTedna from "./components/PregledTedna";
+// Statični izvoz: izbiro »naslednji / zadnji« ob odprtju popravi skripta glede na današnji datum.
+const skriptaDanes = `(function () {
+  var d = new Date();
+  var danes = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  document.querySelectorAll("[data-izbira]").forEach(function (box) {
+    var el = Array.prototype.slice.call(box.querySelectorAll(":scope > [data-datum]"));
+    var nacin = box.getAttribute("data-izbira");
+    var izbran = nacin === "zadnji"
+      ? el.filter(function (x) { return x.getAttribute("data-datum") <= danes; }).pop()
+      : el.filter(function (x) { return x.getAttribute("data-datum") >= danes; })[0];
+    el.forEach(function (x) { x.hidden = x !== izbran; });
+    var prazno = box.querySelector(":scope > [data-prazno]");
+    if (prazno) prazno.hidden = !!izbran;
+  });
+})();`;
+
+function Okvir({ naslov, povezava, children }: { naslov: string; povezava?: { href: string; naslov: string }; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col">
+      <div className="mb-2 flex items-end justify-between gap-2">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">{naslov}</h2>
+        {povezava && (
+          <Link href={povezava.href} className="text-xs text-blue-400 hover:underline">
+            {povezava.naslov} →
+          </Link>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
+  const danes = new Date().toISOString().slice(0, 10);
+  const tedenZdaj = aktualniTeden(danes);
+  const datirani = treningi.filter((t) => /^\d/.test(t.id));
+  const nasl = datirani.find((t) => t.id >= danes)?.id;
+  const prihodnje = koledarTekem.filter((k) => !k.rezultat);
+  const naslTekma = prihodnje.find((k) => k.datum >= danes)?.datum;
   return (
     <>
       <Navbar />
+      <main className="mx-auto max-w-6xl px-6 py-8">
+        <div className="mb-6 lg:hidden">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5ce1d2]">{EKIPA}</p>
+          <h1 className="mt-1 text-3xl font-extrabold">Ta teden</h1>
+        </div>
+        <h1 className="sr-only max-lg:hidden">Ta teden</h1>
 
-      <main
-        style={{
-          minHeight: "calc(100vh - 80px)",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          textAlign: "center",
-          padding: "20px",
-        }}
-      >
-        <h1
-          style={{
-            fontSize: "64px",
-            marginBottom: "20px",
-          }}
-        >
-          ⚽ Soccer Coach Academy
-        </h1>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <Okvir naslov="Naslednji trening" povezava={{ href: "/treningi", naslov: "Vsi treningi" }}>
+            <div data-izbira="naslednji" className="flex-1">
+              {datirani.map((t) => (
+                <article key={t.id} data-datum={t.id} hidden={t.id !== nasl} className="flex h-full flex-col rounded-2xl border border-blue-700/70 bg-blue-950/30 p-5">
+                  <p className="text-xs font-semibold text-slate-300">
+                    {t.datum} · {t.ura} · {t.trajanje} min
+                  </p>
+                  <h3 className="mt-2 text-lg font-bold leading-snug">{t.tema}</h3>
+                  <p className="mt-2 flex-1 text-sm text-slate-400">{t.vaje.map((v) => v.naslov.split(" – ")[0].split(":")[0]).join(" · ")}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link href={`/treningi/${t.id}`} className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">
+                      Odpri načrt
+                    </Link>
+                    {PDF_TRENINGI[t.id] && (
+                      <a href={PDF_TRENINGI[t.id]} target="_blank" rel="noreferrer" className="rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+                        PDF ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+              <p data-prazno hidden={!!nasl} className="rounded-2xl border border-dashed border-slate-600 p-5 text-sm text-slate-400">
+                Ni načrtovanega treninga – pošlji tedenski urnik.
+              </p>
+            </div>
+          </Okvir>
 
-        <h2
-          style={{
-            color: "#60a5fa",
-          }}
-        >
-          Dobrodošel, Jani!
-        </h2>
+          <Okvir naslov="Naslednja tekma" povezava={{ href: "/tekme", naslov: "Tekme" }}>
+            <div data-izbira="naslednji" className="flex-1">
+              {prihodnje.map((k) => (
+                <div key={k.datum} data-datum={k.datum} hidden={k.datum !== naslTekma} className="h-full">
+                  <TekmaKartica tekma={k} />
+                </div>
+              ))}
+              <p data-prazno hidden={!!naslTekma} className="rounded-2xl border border-dashed border-slate-600 p-5 text-sm text-slate-400">
+                Ni vnesene tekme.
+              </p>
+            </div>
+          </Okvir>
 
-        <p
-          style={{
-            maxWidth: "700px",
-            fontSize: "22px",
-            lineHeight: "1.6",
-          }}
-        >
-          Profesionalna platforma za nogometne trenerje z vajami,
-          treningi, video analizo in umetno inteligenco.
-        </p>
+        </div>
 
-        <button
-          style={{
-            marginTop: "40px",
-            padding: "16px 40px",
-            fontSize: "20px",
-            background: "#2563eb",
-            color: "white",
-            border: "none",
-            borderRadius: "12px",
-            cursor: "pointer",
-          }}
-        >
-          Začni brezplačno
-        </button>
+        {tedenZdaj && (
+          <section className="mt-8">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+              <h2 className="text-xl font-bold">
+                Urnik · {tedenZdaj.od} – {tedenZdaj.do}
+              </h2>
+              <Link href="/urnik" className="text-sm text-blue-400 hover:underline">
+                Celoten urnik →
+              </Link>
+            </div>
+            <PregledTedna teden={tedenZdaj} kompakten />
+          </section>
+        )}
+
+        <section className="mt-8">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <h2 className="text-xl font-bold">Razvojni poudarek</h2>
+            <Link href="/prioritete" className="text-sm text-blue-400 hover:underline">
+              Prioritete →
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {razvojniPoudarek.map((r, i) => (
+              <Link key={r.modul} href={`/moduli#${r.modul}`} className="block rounded-2xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500">
+                <span className="text-xs font-semibold text-amber-300">POUDAREK {i + 1} · {i === 0 ? "torek" : "sreda"}</span>
+                <span className="mt-1 block text-lg font-semibold">{r.naslov}</span>
+                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-slate-300">
+                  {r.tocke.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <ZaganjalnikSkripte koda={skriptaDanes} />
       </main>
     </>
   );

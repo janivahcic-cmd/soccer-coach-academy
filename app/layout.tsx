@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { IME_STRANI } from "@/lib/sistem";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Soccer Coach Academy",
-  description: "Football Coaching Platform",
+  title: IME_STRANI,
+  description: "Razvojni sistem NK Ljubljana U-15 – trener Jani Vahčič",
 };
 
 export default function RootLayout({

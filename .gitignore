@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# statična stran za artifakt (generirano)
+/artifact/
+/artifact-igralci/
+
+# Osebni podatki igralcev (mladoletni) – samo lokalno, nikoli v javni repozitorij
+/podatki/
+dokumenti/kartice/

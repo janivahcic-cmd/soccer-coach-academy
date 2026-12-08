@@ -1,0 +1,141 @@
+// Skupni modul za shranjevanje (vanilla JS, vstavi se pred skripto orodja).
+// V claude.ai artifaktu: zasebna shramba uporabnika (db, pot data/users/<id>/<ključ>),
+// vidna samo njemu, enaka na vseh napravah. Drugje (ali če shramba ni na voljo): localStorage.
+// Vsa orodja na isti strani si delijo isti predpomnilnik in se obveščajo o spremembah.
+export const skriptaShramba = String.raw`
+window.U15Shramba = window.U15Shramba || (function () {
+  var cache = {}, obljube = {}, cakalnica = {}, stanje = "nalagam", povP = null;
+  var BESEDILA = {
+    nalagam: "⏳ Nalagam podatke …",
+    oblak: "☁️ Shranjeno v tvoji zasebni shrambi (enako na vseh napravah)",
+    shranjujem: "⏳ Shranjujem …",
+    lokalno: "📱 Shranjeno samo v tej napravi – občasno naredi varnostno kopijo",
+    napaka: "⚠️ Shranjevanje v oblak ni uspelo – podatki so zaenkrat v tej napravi",
+  };
+  function obvesti(s) {
+    stanje = s;
+    document.querySelectorAll("[data-shramba-stanje]").forEach(function (el) {
+      el.textContent = BESEDILA[s] || s;
+      el.className = "text-sm " + (s === "oblak" ? "text-green-300" : s === "napaka" ? "text-red-300" : s === "lokalno" ? "text-amber-300" : "text-slate-400");
+    });
+  }
+  function povezi() {
+    if (povP) return povP;
+    povP = new Promise(function (res) {
+      if (!(window.claude && typeof window.claude.use === "function")) return res(null);
+      var t = setTimeout(function () { res(null); }, 10000);
+      Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+        var db = r[0], user = r[1];
+        if (!db || !user) { clearTimeout(t); return res(null); }
+        return Promise.resolve(user.id()).then(function (id) { clearTimeout(t); res(id ? { db: db, id: String(id) } : null); });
+      }).catch(function () { clearTimeout(t); res(null); });
+    });
+    return povP;
+  }
+  function lok(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function lokPisi(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function kopija(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+
+  // Podatki iz prejšnjih različic orodij (samo lokalno).
+  function staro(k) {
+    var e = lok("u15-ekipe-v1");
+    if (k === "ekipe") return e ? { igralci: e.igralci || [], skupin: e.skupin || 3, nacin: e.nacin || "mesano", verzija: e.verzija } : null;
+    if (k === "tekme") {
+      var seznam = [], vr = lok("u15-vrednotenje-v1");
+      function najdi(datum, ekipa) { return seznam.find(function (t) { return t.datum === datum && (t.ekipa || "") === (ekipa || ""); }); }
+      ((e && e.tekme) || []).forEach(function (t) { seznam.push({ id: t.id, datum: t.datum, nasprotnik: t.nasprotnik, ekipa: t.ekipa, rezultat: t.rezultat, moc: "", opombe: "", v: {}, ocene: t.ocene || {} }); });
+      if (vr) ((vr.zgodovina || []).concat(vr.trenutna && vr.trenutna.meta && vr.trenutna.meta.datum ? [vr.trenutna] : [])).forEach(function (m) {
+        var mm = m.meta || {}, t = najdi(mm.datum, mm.ekipa);
+        if (!t) { t = { id: "m" + Math.random().toString(36).slice(2, 9), datum: mm.datum, nasprotnik: mm.nasprotnik, ekipa: mm.ekipa || "", rezultat: mm.rezultat, moc: mm.moc || "", opombe: mm.opombe || "", v: {}, ocene: {} }; seznam.push(t); }
+        Object.keys(m.v || {}).forEach(function (x) { t.v[x] = m.v[x]; });
+      });
+      return seznam.length ? { seznam: seznam, izbrana: (e && e.izbranaTekma) || null } : null;
+    }
+    return null;
+  }
+
+  function nalozi(k) {
+    if (obljube[k]) return obljube[k];
+    obljube[k] = povezi().then(function (c) {
+      if (!c) { obvesti("lokalno"); return lok("u15:" + k) || staro(k); }
+      return c.db.doc("data/users/" + c.id + "/" + k).get().then(function (s) {
+        if (stanje === "nalagam") obvesti("oblak");
+        if (s.exists) { var b = s.data() || {}; return kopija(b.v); }
+        // Prvič v oblaku: prenesi, kar je bilo shranjeno v tej napravi.
+        var l = lok("u15:" + k) || staro(k);
+        if (l) setTimeout(function () { shrani(k); }, 0);
+        return l;
+      }, function () { obvesti("lokalno"); return lok("u15:" + k) || staro(k); });
+    }).then(function (v) { if (cache[k] === undefined) cache[k] = v == null ? null : v; return cache[k]; });
+    return obljube[k];
+  }
+  function dobi(k) { return cache[k]; }
+  function nastavi(k, v) { cache[k] = v; shrani(k); }
+  function shrani(k) {
+    var v = cache[k];
+    lokPisi("u15:" + k, v);
+    document.dispatchEvent(new CustomEvent("u15-spremembe", { detail: { kljuc: k } }));
+    var q = cakalnica[k] || (cakalnica[k] = { tece: false, caka: false, timer: null });
+    q.caka = true;
+    clearTimeout(q.timer);
+    q.timer = setTimeout(function () { izvedi(k); }, 700);
+  }
+  function izvedi(k) {
+    var q = cakalnica[k];
+    if (q.tece || !q.caka) return;
+    povezi().then(function (c) {
+      if (!c) { q.caka = false; obvesti("lokalno"); return; }
+      q.caka = false; q.tece = true; obvesti("shranjujem");
+      c.db.doc("data/users/" + c.id + "/" + k).set({ v: kopija(cache[k]), posodobljeno: new Date().toISOString() }).then(function () {
+        q.tece = false;
+        if (q.caka) izvedi(k); else obvesti("oblak");
+      }, function (e) {
+        q.tece = false; obvesti("napaka");
+        if (e && e.code === "unavailable") setTimeout(function () { q.caka = true; izvedi(k); }, 1500 + Math.random() * 1500);
+      });
+    });
+  }
+  function naSpremembo(k, f) { document.addEventListener("u15-spremembe", function (ev) { if (ev.detail.kljuc === k) f(); }); }
+
+  // Seznam igralcev: privzeti/začetni seznam in dodajanje novih iz začetnega seznama (Z).
+  function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function izZacetnih(Z) { return (Z.igralci || []).map(function (x) { var o = { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; if (x.liga) o.liga = x.liga; return o; }); }
+  function ekipe(Z) {
+    if (obljube["ekipe+"]) return obljube["ekipe+"];
+    Z = Z || {};
+    obljube["ekipe+"] = nalozi("ekipe").then(function (d) {
+      var spremenjeno = false;
+      if (!d) { d = { igralci: izZacetnih(Z), skupin: 3, nacin: "mesano", verzija: Z.verzija }; spremenjeno = true; }
+      else if (Z.verzija && d.verzija !== Z.verzija) {
+        d.igralci = (d.igralci || []).filter(function (x) { return !(/^(Igralec|Vratar) \d+$/.test(x.ime) && !x.ekipa); });
+        var pre = Z.preimenovanja || {};
+        d.igralci.forEach(function (x) { if (pre[x.ime]) x.ime = pre[x.ime]; });
+        var poImenu = {}; d.igralci.forEach(function (x) { poImenu[x.ime.toLowerCase()] = x; });
+        izZacetnih(Z).forEach(function (x) {
+          var obst = poImenu[x.ime.toLowerCase()];
+          if (!obst) { d.igralci.push(x); return; }
+          if (x.pol && !obst.pol) obst.pol = x.pol; // dopolni prazen položaj (npr. vratarji)
+          if (x.liga && !obst.liga) obst.liga = x.liga; // za katero ligaško ekipo igra
+        });
+        d.verzija = Z.verzija; spremenjeno = true;
+      }
+      d.igralci = d.igralci || [];
+      cache.ekipe = d;
+      if (spremenjeno) shrani("ekipe");
+      return d;
+    });
+    return obljube["ekipe+"];
+  }
+
+  // Varnostna kopija vseh podatkov.
+  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi"];
+  function izvozi() {
+    return Promise.all(KLJUCI.map(nalozi)).then(function (r) { var o = { verzija: 2 }; KLJUCI.forEach(function (k, i) { o[k] = r[i]; }); return o; });
+  }
+  function uvozi(o) {
+    if (o && Array.isArray(o.igralci)) o = { ekipe: o }; // kopija iz prve različice
+    KLJUCI.forEach(function (k) { if (o[k] !== undefined) nastavi(k, o[k]); });
+  }
+  return { nalozi: nalozi, dobi: dobi, nastavi: nastavi, shrani: shrani, naSpremembo: naSpremembo, ekipe: ekipe, izvozi: izvozi, uvozi: uvozi, nid: nid, osvezi: function () { obvesti(stanje); } };
+})();
+`;
