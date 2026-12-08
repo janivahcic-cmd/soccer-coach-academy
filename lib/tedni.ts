@@ -40,7 +40,7 @@ export const tedni: Teden[] = [
       { datum: "2026-12-10", dan: "Četrtek, 10. 12.", vrsta: "prosto", md: "MD-2", obremenitev: "prosto", namen: "Prost dan – regeneracija po večernem treningu." },
       { datum: "2026-12-11", dan: "Petek, 11. 12.", vrsta: "trening", ura: "18:00–19:00", md: "MD-1", obremenitev: "nizka", namen: "Svežina, kompakten blok in protinapad, standardne situacije, navodila za tekmo." },
       { datum: "2026-12-12", dan: "Sobota, 12. 12.", vrsta: "tekma", ura: "13:00", md: "MD", obremenitev: "tekma", namen: "Gostovanje – zbor in odhod povemo v petek ob 18:57." },
-      { datum: "2026-12-13", dan: "Nedelja, 13. 12.", vrsta: "prosto", md: "MD+1", obremenitev: "prosto", namen: "Prost dan." },
+      { datum: "2026-12-13", dan: "Nedelja, 13. 12.", vrsta: "tekma", ura: "8:50 / 10:00", md: "MD+1", obremenitev: "tekma", namen: "Zimska liga: Beli (B) ob 8:50 z NK Komenda, Modri (A) ob 10:00 z NK Fenix. Dan po tekmi v Opatiji – kdor je v soboto igral veliko, v nedeljo igra manj." },
     ],
     poudarki: [
       "Sreda se konča ob 21:00, zato je četrtek prost in petek kratek (60 min, sRPE 3–4).",
@@ -48,6 +48,7 @@ export const tedni: Teden[] = [
       "Obrok 3 h pred tekmo (okoli 10:00), spanje ≥ 9 h; zbor in odhod povemo v petek ob 18:57.",
       "Na tekmi štejemo: prejeme med linijami, akcije prek tretjega igralca, preigravanja prve linije v gradnji.",
       "NK Opatija je močnejši nasprotnik (po zmagi Modrih 6:0 z NK Ihan): igramo disciplinirano in zaprto – pritiskamo skupaj ali se umaknemo skupaj v kompakten blok, po osvojitvi hiter protinapad.",
+      "Nedelja 13. 12. sta dve tekmi zimske lige (Beli 8:50 – NK Komenda, Modri 10:00 – NK Fenix), dan po sobotni tekmi: minutažo razdelimo glede na sobotne minute, pred tekmo samo aktivacija (10 min), po tekmi iztek.",
     ],
   },
   {

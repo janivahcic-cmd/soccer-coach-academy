@@ -32,7 +32,8 @@ export default function PregledTedna({ teden, kompakten = false }: { teden: Tede
     <ol className="divide-y divide-slate-800 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
       {teden.dnevi.map((d) => {
         const t = d.vrsta === "trening" ? treningi.find((x) => x.id === d.datum) : undefined;
-        const tekma = d.vrsta === "tekma" ? koledarTekem.find((x) => x.datum === d.datum) : undefined;
+        const tekmeDne = d.vrsta === "tekma" ? koledarTekem.filter((x) => x.datum === d.datum) : [];
+        const tekma = tekmeDne[0];
         const prosto = d.vrsta === "prosto";
         return (
           <li
@@ -63,7 +64,7 @@ export default function PregledTedna({ teden, kompakten = false }: { teden: Tede
                       <span className="ml-1 rounded border border-amber-500/60 px-1.5 text-[10px] font-bold tracking-wider text-amber-300">NAČRT ŠE NI PRIPRAVLJEN</span>
                     </>
                   ) : tekma ? (
-                    `🤝 ${tekma.domaci} – ${tekma.gostje}`
+                    tekmeDne.map((x) => `🤝 ${tekmeDne.length > 1 ? x.ura + " " : ""}${x.domaci} – ${x.gostje}`).join(" · ")
                   ) : (
                     "Prosto"
                   )}
@@ -78,7 +79,7 @@ export default function PregledTedna({ teden, kompakten = false }: { teden: Tede
                   )}
                 </span>
               )}
-              {tekma && !kompakten && <span className="mt-0.5 block text-xs text-slate-400">{tekma.tekmovanje}</span>}
+              {tekma && !kompakten && <span className="mt-0.5 block text-xs text-slate-400">{[...new Set(tekmeDne.map((x) => x.tekmovanje))].join(" · ")}</span>}
             </span>
             <Stolpci o={d.obremenitev} />
           </li>

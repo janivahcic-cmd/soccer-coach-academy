@@ -88,7 +88,7 @@ export default function Home() {
           <Okvir naslov="Naslednja tekma" povezava={{ href: "/tekme", naslov: "Tekme" }}>
             <div data-izbira="naslednji" className="flex-1">
               {prihodnje.map((k) => (
-                <div key={k.datum} data-datum={k.datum} hidden={k.datum !== naslTekma} className="h-full">
+                <div key={k.datum + k.ura} data-datum={k.datum} hidden={k.datum !== naslTekma} className="h-full">
                   <TekmaKartica tekma={k} />
                 </div>
               ))}

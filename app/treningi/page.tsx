@@ -96,7 +96,7 @@ function SklopSekcija({ sklop }: { sklop: string }) {
                 .sort((a, b) => a.kljuc.localeCompare(b.kljuc))
                 .map(({ t, tekma }) =>
                   tekma ? (
-                    <li key={`tekma-${tekma.datum}`} data-tr-besedilo={`${tekma.datum} ${tekma.dan} ${tekma.domaci} ${tekma.gostje} tekma`.toLowerCase()}>
+                    <li key={`tekma-${tekma.datum}-${tekma.ura}`} data-tr-besedilo={`${tekma.datum} ${tekma.dan} ${tekma.domaci} ${tekma.gostje} tekma`.toLowerCase()}>
                       <TekmaKartica tekma={tekma} kratko />
                     </li>
                   ) : t ? (
