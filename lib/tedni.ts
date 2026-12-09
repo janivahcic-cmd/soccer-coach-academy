@@ -38,7 +38,7 @@ export const tedni: Teden[] = [
       { datum: "2026-12-08", dan: "Torek, 8. 12.", vrsta: "trening", ura: "16:50–18:00", md: "MD-4", obremenitev: "visoka", namen: "Intenziven dan: 1v1 (telesna finta), podpora v rondu, gradnja 7v5, igra." },
       { datum: "2026-12-09", dan: "Sreda, 9. 12.", vrsta: "trening", ura: "19:45–21:00", md: "MD-3", obremenitev: "srednja", namen: "Taktični dan: pozicijska igra, sprejem med linijami, tretji igralec, protipritisk." },
       { datum: "2026-12-10", dan: "Četrtek, 10. 12.", vrsta: "prosto", md: "MD-2", obremenitev: "prosto", namen: "Prost dan – regeneracija po večernem treningu." },
-      { datum: "2026-12-11", dan: "Petek, 11. 12.", vrsta: "trening", ura: "18:00–19:00", md: "MD-1", obremenitev: "nizka", namen: "Svežina, kompakten blok in protinapad, standardne situacije, navodila za tekmo." },
+      { datum: "2026-12-11", dan: "Petek, 11. 12.", vrsta: "trening", ura: "18:00–19:00", md: "MD-1", obremenitev: "nizka", namen: "Razvoj igre v globino: tek za linijo, podaja v globino, tretji igralec; kratko standardne situacije in navodila za tekmo." },
       { datum: "2026-12-12", dan: "Sobota, 12. 12.", vrsta: "tekma", ura: "13:00", md: "MD", obremenitev: "tekma", namen: "Gostovanje – zbor in odhod povemo v petek ob 18:57." },
       { datum: "2026-12-13", dan: "Nedelja, 13. 12.", vrsta: "tekma", ura: "8:50 / 10:00", md: "MD+1", obremenitev: "tekma", namen: "Zimska liga: Beli (B) ob 8:50 z NK Komenda, Modri (A) ob 10:00 z NK Fenix. Dan po tekmi v Opatiji – kdor je v soboto igral veliko, v nedeljo igra manj." },
     ],

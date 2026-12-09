@@ -204,11 +204,11 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     trendi: ["pregled", "cla", "avtonomija"],
   },
   "2026-12-11": {
-    fokus: { TAC: 2, TEAM: 2, PSY: 2, COG: 1, TECH: 1, PHY: 1 },
-    izziv: "Na tekmi zaupaj prvi odločitvi – pred sprejemom že veš, kam boš igral.",
-    opazuj: ["Ali igralec brez opozorila zavzame mesto pri standardni situaciji.", "Komunikacija v ekipi (kliče sprožilce, opozori soigralca)."],
-    glasIgralca: "Kapetana povesta ključno sporočilo za tekmo (1 stavek) – ne trener.",
-    trendi: ["5c", "glava", "avtonomija"],
+    fokus: { TAC: 3, COG: 3, TECH: 2, PHY: 1, TEAM: 1 },
+    izziv: "Preden dobiš žogo, preveri: ali kdo teče za linijo? Tekač: tečeš, ko podajalec dvigne glavo.",
+    opazuj: ["Tek za linijo se začne ob dvignjeni glavi podajalca – brez prepovedanega položaja (da/ne).", "Podajalec izbere globino z odprto žogo in odložitev z zaprto (da/ne)."],
+    glasIgralca: "Kapetana povesta tri pogoje za podajo v globino – ne trener.",
+    trendi: ["cla", "glava", "avtonomija"],
   },
   "2026-12-15": {
     fokus: { TAC: 3, COG: 2, TEAM: 2, PHY: 2, PSY: 1 },

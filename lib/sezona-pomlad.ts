@@ -169,7 +169,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Velikonočni ponedeljek 29. 3. ne vpliva na urnik; obremenitev nekoliko nižja po dveh polnih tednih",
     tekma: "Sobota 3. 4. – prvenstvo (še zberi)",
     merilo: "Razdalja med linijami v obrambi ≤ 35 m; protinapadi z zaključkom v 10 s",
-    osnova: [{ id: "2026-12-11", oznaka: "Kompakten blok in standardne situacije (11. 12.)" }, { id: "2027-02-25", oznaka: "T7-3 Prehod obramba → napad" }],
+    osnova: [{ id: "2026-12-11", oznaka: "Igra v globino in standardne situacije (11. 12.)" }, { id: "2027-02-25", oznaka: "T7-3 Prehod obramba → napad" }],
     treningi: treningi(1, {
       tehnika: "Obramba v četvorki brez žoge in z žogo: premik po strani žoge, kritje, ravnotežje (4 v vrsti proti 4 podajalcem)",
       igraMala: "4v4 + 2 na 4 mini gole: po osvojitvi prvi pogled naprej, gol v 6 s velja 2; 5 × 3 min",
