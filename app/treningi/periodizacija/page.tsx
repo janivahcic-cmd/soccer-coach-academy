@@ -6,6 +6,17 @@ import { OBDOBJA, BREZ_DATUMA, SKUPAJ, kratko } from "@/lib/periodizacija";
 import { testi, progresijaMoci, progresijaHitrosti, progresijaVzdrzljivosti, tedni as tedniPriprav } from "@/lib/priprave";
 import { SPLOSNO_POMLAD } from "@/lib/sezona-pomlad";
 import { SKLOPI, treningiSklopa, type Sklop } from "@/lib/sklopi-periodizacije";
+import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
+
+const skriptaSidra = String.raw`
+(function () {
+  function odpri(id) { var t = document.getElementById(id); if (t && t.tagName === "DETAILS") t.open = true; }
+  document.querySelectorAll('a[href^="#sklop-"], a[href^="#per-"]').forEach(function (a) {
+    if (a.dataset.odpri) return; a.dataset.odpri = "1";
+    a.addEventListener("click", function () { odpri(a.getAttribute("href").slice(1)); });
+  });
+})();
+`;
 
 export const metadata: Metadata = {
   title: `Treningi po periodizaciji – ${IME_STRANI}`,
@@ -25,14 +36,14 @@ export default function PeriodizacijaPage() {
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-10">
         <Link href="/treningi" className="text-sm text-blue-400 hover:underline">← Treningi</Link>
-        <h1 className="mt-2 text-3xl font-extrabold">Treningi po periodizaciji – sezona 2026/27</h1>
+        <h1 className="mt-2 text-3xl font-extrabold">Periodizacija – sezona 2026/27</h1>
         <p className="mt-1 text-sm text-slate-400">
-          {SKUPAJ} datiranih treningov po obdobjih → mezociklih → tednih (mikrociklih). ▸ = podroben trening v aplikaciji, PDF = pretekli trening na Drivu.
+          {SKUPAJ} datiranih treningov + načrt tekmovalnega dela. Dva pogleda: po <b>sklopih</b> (kondicija, tehnika, uigranost, sezona) ali <b>po času</b> (obdobja → tedni). Klikni naslov, da se odpre.
         </p>
 
         <section id="sklopi" className="mt-6 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
-          <h2 className="text-xl font-bold text-slate-100">Sklopi periodizacije</h2>
-          <p className="mt-1 text-sm text-slate-400">Vsak sklop ima načela, načrt po fazah in vse treninge sezone po obdobjih in tednih – pri vsakem treningu so izpisani deli tega sklopa z minutami. Del treninga lahko spada v več sklopov.</p>
+          <h2 className="text-xl font-bold text-slate-100">1. pogled – sklopi</h2>
+          <p className="mt-1 text-sm text-slate-400">Načela, načrt po fazah in treningi po tednih z minutami sklopa.</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {SKLOPI.map((k) => (
               <a key={k.id} href={`#sklop-${k.id}`} className={`rounded-xl border ${BARVE[k.barva].rob} bg-slate-900/70 p-3 hover:bg-slate-800`}>
@@ -44,7 +55,7 @@ export default function PeriodizacijaPage() {
         </section>
         {SKLOPI.map((k) => <SklopSekcija key={k.id} s={k} />)}
 
-        <h2 className="mt-12 text-2xl font-extrabold text-slate-100">Časovni pregled sezone</h2>
+        <h2 className="mt-12 text-xl font-bold text-slate-100">2. pogled – po času</h2>
         <nav className="mt-3 flex flex-wrap gap-2 text-sm">
           {OBDOBJA.map((o) => (
             <a key={o.id} href={`#per-${o.id}`} className={`rounded-full border ${BARVE[o.barva].rob} px-3 py-1 ${BARVE[o.barva].tekst} hover:bg-slate-800`}>
@@ -65,9 +76,11 @@ export default function PeriodizacijaPage() {
           const b = BARVE[o.barva];
           const st = o.mezocikli.reduce((n, m) => n + m.tedni.reduce((k, t) => k + Math.max(t.treningi.length, t.nacrt?.length ?? 0), 0), 0);
           return (
-            <section key={o.id} id={`per-${o.id}`} className={`mt-10 scroll-mt-20 rounded-2xl border ${b.rob} bg-slate-900/40 p-5`}>
-              <h2 className={`text-xl font-bold ${b.tekst}`}>{o.naslov}</h2>
-              <p className="text-sm text-slate-400">{kratko(o.od)} {o.od.slice(0, 4)} – {kratko(o.do)} {o.do.slice(0, 4)} · {st} treningov</p>
+            <details key={o.id} id={`per-${o.id}`} open={o.id === "zimska-liga"} className={`group mt-3 scroll-mt-20 rounded-2xl border ${b.rob} bg-slate-900/40 p-5`}>
+              <summary className="flex cursor-pointer flex-wrap items-baseline gap-x-3">
+                <span className={`text-xl font-bold ${b.tekst}`}><span className="inline-block transition group-open:rotate-90">▸</span> {o.naslov}</span>
+                <span className="text-sm text-slate-400">{kratko(o.od)} {o.od.slice(0, 4)} – {kratko(o.do)} {o.do.slice(0, 4)} · {st} treningov</span>
+              </summary>
               <p className="mt-2 text-sm text-slate-300">{o.cilj}</p>
               {o.opomba && (
                 <p className="mt-1 text-xs text-slate-400">
@@ -151,12 +164,12 @@ export default function PeriodizacijaPage() {
                   </div>
                 </div>
               ))}
-            </section>
+            </details>
           );
         })}
 
-        <section id="per-predloge" className="mt-10 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
-          <h2 className="text-xl font-bold text-slate-200">Predloge in programi brez datuma ({BREZ_DATUMA.length})</h2>
+        <details id="per-predloge" className="group mt-3 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
+          <summary className="cursor-pointer text-xl font-bold text-slate-200"><span className="inline-block transition group-open:rotate-90">▸</span> Predloge in programi brez datuma ({BREZ_DATUMA.length})</summary>
           <p className="text-sm text-slate-400">Vstavi jih v katerikoli mikrocikel glede na temo tedna.</p>
           <ul className="mt-3 space-y-1 text-sm">
             {BREZ_DATUMA.map((t) => (
@@ -166,7 +179,8 @@ export default function PeriodizacijaPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </details>
+        <ZaganjalnikSkripte koda={skriptaSidra} />
       </main>
     </>
   );
@@ -231,12 +245,14 @@ function SklopSekcija({ s }: { s: Sklop }) {
   const obdobja = treningiSklopa(s);
   const najvec = Math.max(...obdobja.flatMap((o) => o.tedni.map((t) => t.minute)), 1);
   return (
-    <section id={`sklop-${s.id}`} className={`mt-8 scroll-mt-20 rounded-2xl border ${b.rob} bg-slate-900/40 p-5`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className={`text-2xl font-bold ${b.tekst}`}>{s.ikona} {s.naslov}</h2>
-        <a href="#sklopi" className="text-xs text-slate-400 hover:underline">↑ sklopi</a>
-      </div>
-      <p className="mt-1 text-sm text-slate-300">{s.opis}</p>
+    <details id={`sklop-${s.id}`} className={`group mt-3 scroll-mt-20 rounded-2xl border ${b.rob} bg-slate-900/40 p-5`}>
+      <summary className="cursor-pointer">
+        <span className="flex flex-wrap items-baseline justify-between gap-2">
+          <span className={`text-2xl font-bold ${b.tekst}`}><span className="inline-block text-lg transition group-open:rotate-90">▸</span> {s.ikona} {s.naslov}</span>
+          <span className="text-sm text-slate-400">{obdobja.reduce((n, o) => n + o.tedni.reduce((k, t) => k + t.enote.length, 0), 0)} treningov · {obdobja.reduce((n, o) => n + o.minute, 0)} min</span>
+        </span>
+        <span className="mt-1 block text-sm text-slate-300">{s.opis}</span>
+      </summary>
       <details className="mt-3 rounded-xl border border-slate-700 bg-slate-900/70 p-3" open>
         <summary className="cursor-pointer text-sm font-semibold text-slate-100">Načela</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
@@ -298,6 +314,6 @@ function SklopSekcija({ s }: { s: Sklop }) {
           </div>
         </details>
       ))}
-    </section>
+    </details>
   );
 }
