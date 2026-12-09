@@ -31,7 +31,7 @@ export function karticaZa(id: string) {
 export const PDF_TRENINGI: Record<string, string> = {
   "2026-12-04": drive("1kArwKS9czJw9m_PqRiS2v-_K163FXJvD"),
   "2026-12-08": drive("1fnmfItd0o06KQPww_Sq32keT-JTOqiz4"),
-  "2026-12-09": drive("1ExbpA8ug-4ZU2QiROgit0xOZ7hS8alS7"),
+  "2026-12-09": drive("1CVH0PBVOxuebvqQkijW7-dYzin06YYhw"),
   "2026-12-11": drive("1m_qiw7ZR9qKuhc8v0lbQ5tY-ngME0tcA"),
   "2026-12-15": drive("1ugRqmKWGnDmeDhcsdoxJM_RLvR2rVH09"),
   "2026-12-16": drive("1tpkn4GFHzMV8ZggytvQxoK22SWUUsN6U"),
