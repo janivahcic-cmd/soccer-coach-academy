@@ -5,7 +5,7 @@ import { EKIPA, VERZIJA, VERZIJA_ANALIZE, korakiAnalize, ravniAnalize, IME_STRAN
 import { principiPoKodi } from "@/lib/game-model";
 
 export const metadata: Metadata = {
-  title: `Match Analysis ${VERZIJA_ANALIZE} – ${IME_STRANI}`,
+  title: `Analiza tekme ${VERZIJA_ANALIZE} – ${IME_STRANI}`,
   description: `Analiza nogometne tekme za ${EKIPA}`,
 };
 
@@ -26,9 +26,9 @@ export default function AnalizaTekmePage() {
           </Link>{" "}
           / modul
         </p>
-        <h1 className="mt-2 text-4xl font-bold">MATCH ANALYSIS {VERZIJA_ANALIZE}</h1>
+        <h1 className="mt-2 text-4xl font-bold">ANALIZA TEKME {VERZIJA_ANALIZE}</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
-          Analiza nogometne tekme za {EKIPA}. Igro ocenjujemo glede na Game Model in
+          Analiza nogometne tekme za {EKIPA}. Igro ocenjujemo glede na model igre in
           igralno identiteto, ki ju določa glavni sistem.
         </p>
 
@@ -88,7 +88,7 @@ export default function AnalizaTekmePage() {
 
         <p className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5 text-sm text-slate-300">
           ↻ Povratna zanka: rezultati koraka 10 se vrnejo v MASTER PROMPT {VERZIJA} –
-          nadgradnja Game Modela, IDP igralcev in periodizacije.
+          nadgradnja modela igre, IDP igralcev in periodizacije.
         </p>
       </main>
     </>

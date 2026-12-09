@@ -11,7 +11,7 @@ export type Blok = {
   faza: Faza;
   cona: Cona;
   naslov: string;
-  kode: string[]; // kode Game Modela
+  kode: string[]; // kode modela igre
 };
 
 export const FAZE: { id: Faza; naslov: string; crka: string }[] = [
@@ -34,7 +34,7 @@ export const BLOKI: Blok[] = [
   { id: "A3", faza: "napad", cona: 3, naslov: "Zaključek akcije", kode: ["N7", "N8"] },
   { id: "TD1", faza: "prehodObramba", cona: 1, naslov: "Izguba pred lastnim golom – umik in zaščita", kode: ["PO2", "PO3"] },
   { id: "TD2", faza: "prehodObramba", cona: 2, naslov: "Izguba na sredini – protipritisk ali umik", kode: ["PO2", "PO3"] },
-  { id: "TD3", faza: "prehodObramba", cona: 3, naslov: "Izguba visoko – rest defence in protipritisk", kode: ["PO1", "PO2"] },
+  { id: "TD3", faza: "prehodObramba", cona: 3, naslov: "Izguba visoko – Zavarovanje in protipritisk", kode: ["PO1", "PO2"] },
   { id: "D1", faza: "obramba", cona: 1, naslov: "Nizek blok – obramba kazenskega prostora", kode: ["O5", "O6"] },
   { id: "D2", faza: "obramba", cona: 2, naslov: "Srednji blok – kompaktnost", kode: ["O3", "O4"] },
   { id: "D3", faza: "obramba", cona: 3, naslov: "Visok pritisk", kode: ["O1", "O2"] },

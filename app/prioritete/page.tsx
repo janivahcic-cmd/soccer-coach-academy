@@ -30,7 +30,7 @@ export default function PrioritetePage() {
         <section id="matrika" className="mt-10 rounded-2xl border border-slate-700 bg-slate-900 p-6">
           <h2 className="text-2xl font-bold">Matrika 12 blokov – pokritost</h2>
           <p className="mt-1 text-sm text-slate-300">
-            4 faze igre × 3 cone. Število vaj se samodejno prešteje iz kod Game Modela v treningih. Velika številka: aktualni
+            4 faze igre × 3 cone. Število vaj se samodejno prešteje iz kod modela igre v treningih. Velika številka: aktualni
             treningi (december, program, predloge – {AKTUALNI.length}); spodaj celotna sezona ({treningi.length}). Štetje je
             približno: PO2, PN1 in PN2 sodijo v več blokov, vaja nima podatka o coni.
           </p>
@@ -94,7 +94,7 @@ export default function PrioritetePage() {
               </div>
               <div className="mt-4 grid gap-6 md:grid-cols-2">
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Principi Game Modela</h3>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Principi modela igre</h3>
                   <ul className="mt-1 space-y-1 text-sm">
                     {p.principi.map((c) => (
                       <li key={c}>

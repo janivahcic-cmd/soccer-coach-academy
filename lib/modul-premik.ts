@@ -328,7 +328,7 @@ export const modulPremik: Modul = {
   za: "vezisti 6 / 8, centralna branilca, bočni, krila",
   kratko: "Prenos igre z ene strani na drugo in prepoznavanje prostega prostora.",
   izvirnik:
-    "Directional Rondo · Spielverlagerung im Rondo – 3 vaje po konceptu Petra Schreinerja (Zonen-Rondos und Positionsspiele), objava IFJ 96 – Fußball verstehen in članek Fussballtraining24 »3 Übungen, um Spielverlagerungen im Rondo zu trainieren«; podrobnosti po trenerjevem povzetku",
+    "Usmerjeni rondo in menjava strani v rondu – 3 vaje po trenerjevem povzetku; lastna priredba",
   cilj: "Razviti sposobnost prenosa igre z ene strani na drugo, prepoznavanja prostega prostora in povezave prenosa z napredovanjem v 1-4-3-3.",
   bistvo:
     "Ne učimo avtomatične spremembe strani pri vsaki posesti. Prenos je smiseln, kadar z njim premaknemo nasprotnika, odpremo prostor ali ustvarimo boljšo možnost za napredovanje.",

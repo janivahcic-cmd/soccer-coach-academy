@@ -10,7 +10,7 @@ export type Prioriteta = {
   naslov: string;
   vsebine: string[];
   cilj: string;
-  /** Kode principov Game Modela. */
+  /** Kode principov modela igre. */
   principi: string[];
   kazalniki: string[];
   opomba?: string;

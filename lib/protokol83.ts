@@ -34,7 +34,7 @@ const FAZE: { predpona: RegExp; faza: string }[] = [
   { predpona: /^O\d/, faza: "Organizirana obramba" },
 ];
 
-/** Faza Game Modela, ki prevladuje v principih vaj glavnega dela. */
+/** Faza modela igre, ki prevladuje v principih vaj glavnega dela. */
 export function fazaTreninga(t: Trening): string {
   const glavne = t.vaje.filter((v) => v.del === "glavni");
   const kode = (glavne.length ? glavne : t.vaje).flatMap((v) => v.principi);

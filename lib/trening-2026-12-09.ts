@@ -144,7 +144,7 @@ const dIgra: Diagram = {
   ],
   legenda: [
     "Gol = 1; gol po podaji med linijami ali po kombinaciji tretjega igralca = 2",
-    "Po izgubi takojšen gegenpressing; ko nasprotnik preigra prvi pritisk, organiziran povratek v obrambno strukturo",
+    "Po izgubi takojšen protipritisk; ko nasprotnik preigra prvi pritisk, organiziran povratek v obrambno strukturo",
   ],
 };
 
@@ -160,10 +160,10 @@ export const trening20261209: Trening = {
   vreme: "Hladno (predvidoma), umetna razsvetljava",
   igralci: "31 igralcev: 28 v polju + 3 vratarji; 1-4-3-3",
   prioriteta: 1,
-  tema: "Positional Play & Vertical Progression: pozicijski rondo, sprejem med linijami, tretji igralec in gegenpressing (MD-3)",
+  tema: "Pozicijska igra in vertikalno napredovanje: pozicijski rondo, sprejem med linijami, tretji igralec in protipritisk (MD-3)",
   problem: "Ekipa ohranja posest, vendar ne prepoznava dovolj hitro možnosti za napredovanje skozi nasprotnikove linije.",
   ciljTreninga:
-    "Povezati pozicijsko igro, sprejem med linijami, vertikalno napredovanje s tretjim igralcem in gegenpressing v enoten igralni model 1-4-3-3 – vsaka vaja ima smer, nasprotnika in možnost napredovanja.",
+    "Povezati pozicijsko igro, sprejem med linijami, vertikalno napredovanje s tretjim igralcem in protipritisk v enoten igralni model 1-4-3-3 – vsaka vaja ima smer, nasprotnika in možnost napredovanja.",
   ucniIzidi: {
     kaj: "Igralci pred sprejemom preverijo prostor in nasprotnika.",
     odlocitev: "Vezisti se pravočasno odkrivajo med linijami in sprejemajo z odprto telesno držo; obrat ali odložitev glede na pritisk.",
@@ -174,14 +174,14 @@ export const trening20261209: Trening = {
     "Drugi trening zapored: brez dodatnega fizičnega dela; intenzivnost skozi nogometne situacije.",
   ],
   posebnosti: [
-    "Nadomesti prejšnji sredin načrt »Gegenpressing«: gegenpressing je zdaj pravilo po izgubi v vajah 2 in 5 (modul 3).",
+    "Nadomesti prejšnji sredin načrt »Protipritisk«: Protipritisk je zdaj pravilo po izgubi v vajah 2 in 5 (modul 3).",
     "Pozicijski rondo ni samo kroženje žoge: vsaka vaja ima smer, nasprotnika in možnost napredovanja.",
     "Ni obvezne igre z enim dotikom – želimo pravilno odločitev, ne umetno hitre igre.",
   ],
   vaje: [
     {
       st: 1,
-      naslov: "Aktivacija: Scan, Receive, Play",
+      naslov: "Aktivacija: poglej, sprejmi, igraj",
       del: "uvodni",
       zacetniPolozaji: "4 kvadrati 12 × 12 m, v vsakem 7 igralcev in 2 žogi, razporejeni po robu in v sredini.",
       vloge: "Vsi – pogled čez ramo, sprejem odprto, podaja in menjava položaja; trener – pokaže barvo ali številko.",
@@ -237,7 +237,7 @@ export const trening20261209: Trening = {
     },
     {
       st: 3,
-      naslov: "Sprejem med linijami (Receiving between the lines)",
+      naslov: "Sprejem med linijami",
       del: "glavni",
       zacetniPolozaji: "Po diagramu: napadalna skupina (vratar, 2, 3, 4, 5, 6) gradi, 8 in 10 med linijama, 9 v končni coni; obrambna skupina v dveh linijah po 3.",
       vloge: "Zadnja linija in 6 – iščejo podajo v centralni prostor; 8 in 10 – odmik, nato odkritje med linijami; 9 – cilj; rdeči – bočni premiki (nato aktivno).",
@@ -297,7 +297,7 @@ export const trening20261209: Trening = {
     },
     {
       st: 5,
-      naslov: "Usmerjena igra: Positional Play to Goal (7v7 + jokerji)",
+      naslov: "Usmerjena igra: Pozicijska igra to Goal (7v7 + jokerji)",
       del: "glavni",
       zacetniPolozaji: "Igra A: 7v7 + 1 joker na velika vrata (vratar + 6 na ekipo); igra B: 7v7 + 2 jokerja na mini vrata (tretji vratar je joker).",
       vloge: "Ekipe – vse vsebine treninga; jokerji – z ekipo v posesti; trener opazuje 6 elementov in ne prekinja.",
@@ -319,7 +319,7 @@ export const trening20261209: Trening = {
         "1 točka za zadetek.",
         "2 točki za zadetek po uspešni podaji med linijami.",
         "2 točki za zadetek po kombinaciji tretjega igralca.",
-        "Po izgubi takojšen gegenpressing; če nasprotnik prebije prvi pritisk, organiziran povratek v obrambno strukturo.",
+        "Po izgubi takojšen protipritisk; če nasprotnik prebije prvi pritisk, organiziran povratek v obrambno strukturo.",
       ],
       poudarki: ["Brez omejitve dotikov – pravilna odločitev.", "Vertikalno, ko je odprto.", "Prehod po izgubi."],
       principi: ["N2", "N3", "N4", "PO2", "PO3"],
@@ -327,7 +327,7 @@ export const trening20261209: Trening = {
       regresija: ["En joker več za ekipo v posesti."],
       abc: { A: "Igra A (velika vrata).", B: "Mešano.", C: "Igra B (dva jokerja)." },
       merila: ["Goli z 2 točkama ≥ 1 na polčas na ekipo.", "Organiziran povratek po preigranem pritisku (opazovanje) ≥ 3 od 4."],
-      povezavaSTekmo: "Celoten model: pozicijska igra → med linijami → tretji igralec → zaključek; po izgubi gegenpressing (moduli 1–3).",
+      povezavaSTekmo: "Celoten model: pozicijska igra → med linijami → tretji igralec → zaključek; po izgubi protipritisk (moduli 1–3).",
       diagram: dIgra,
     },
     {

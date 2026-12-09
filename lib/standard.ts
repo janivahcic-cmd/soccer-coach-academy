@@ -13,7 +13,7 @@ export const stebri: Steber[] = [
     ikona: "🧭",
     naslov: "Jasen model igre",
     opis: "Vsi igramo isti nogomet: 1-4-3-3, pozicijska igra, principi N1–N8, O1–O6 in prehodi. Vsaka vaja je povezana z njimi.",
-    povezava: { href: "/game-model", naslov: "Game Model" },
+    povezava: { href: "/game-model", naslov: "Model igre" },
   },
   {
     ikona: "🎯",

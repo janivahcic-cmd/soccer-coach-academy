@@ -341,7 +341,7 @@ export const trening20261216: Trening = {
       naslov: "Kontrolna igra 8v8 + vratar – turnir treh ekip z merjenjem kazalnikov",
       del: "glavni",
       zacetniPolozaji: "Igrišče 48 × 30 m z velikima goloma; 3 ekipe (9, 9, 10) – 8 + vratar na igrišču, ostali menjave; čakajoča ekipa na postaji 15 × 21 m (rondo 5v2 s sprožilci).",
-      vloge: "Ekipi v igri – brez navodil, igrata po Game Modelu; pomožni trener šteje kazalnike za obe ekipi; čakajoča ekipa – rondo.",
+      vloge: "Ekipi v igri – brez navodil, igrata po modelu igre; pomožni trener šteje kazalnike za obe ekipi; čakajoča ekipa – rondo.",
       napake: [
         { napaka: "Trener ustavlja in korigira – meritev ni veljavna.", popravek: "Trener med igro molči; vprašanje ekipi šele po tekmi." },
         { napaka: "Ekipa po vodstvu samo brani.", popravek: "Pravilo: gol po osvojitvi v napadalni tretjini = 2 – pritisk se splača."},

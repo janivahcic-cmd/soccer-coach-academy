@@ -173,7 +173,7 @@ const vaje: Vaja[] = [
     vloge: "6 – nizko, varovanje in menjava strani; 8 – polprostor, sprejem za drugo linijo; krila – širina; 9 – globina; rdeči – po podaji v polprostor smejo pritisniti.",
     napake: [
       { napaka: "8 pride v širino h krilu – v polprostoru ni nikogar.", popravek: "»Ti si v polprostoru, krilo v širini – dva v koridorju največ.«" },
-      { napaka: "6 se pridruži napadu – po izgubi ni zaščite.", popravek: "»6 ostane za žogo (rest defence).«" },
+      { napaka: "6 se pridruži napadu – po izgubi ni zaščite.", popravek: "»6 ostane za žogo (Zavarovanje).«" },
     ],
     zacetek: "40′",
     konec: "55′",
@@ -289,7 +289,7 @@ export const modulVeznaTrojka: Modul = {
     { kljuc: "SREDINA", naslov: "Zapri sredino", tocke: ["Nasprotnik igra okoli, ne skozi.", "≤ 10 m do zadnje linije."] },
   ],
   pozicije: [
-    { poz: "6", naloga: "Napad: nizko, za prvo linijo pritiska, menjava strani, varovanje (rest defence). Obramba: ščit pred linijo, kritje za 8, zapiranje igralca med linijami." },
+    { poz: "6", naloga: "Napad: nizko, za prvo linijo pritiska, menjava strani, varovanje (Zavarovanje). Obramba: ščit pred linijo, kritje za 8, zapiranje igralca med linijami." },
     { poz: "8 (oba)", naloga: "Napad: polprostor, različni višini, sprejem za drugo linijo, vtek. Obramba: pritisk na žogo (bližji), zoženje (dalnji)." },
     { poz: "Krila in bočna", naloga: "Širina, da ima trojka prostor v sredini; v obrambi ob trojki zapirajo bočni kanal." },
     { poz: "9", naloga: "Globina – potiska zadnjo linijo nasprotnika in odpira prostor med linijami za 8." },
@@ -333,7 +333,7 @@ export const modulVeznaTrojka: Modul = {
     "Osvojitve vezne trojke v srednji tretjini.",
   ],
   opombe: [
-    "Pravilo vodoravne linije: velja Game Model N5 (nikoli trije v isti liniji); v trojki še strožje – nikoli dva vezista v isti liniji.",
+    "Pravilo vodoravne linije: velja model igre N5 (nikoli trije v isti liniji); v trojki še strožje – nikoli dva vezista v isti liniji.",
     "Vsak vezist naj vadi vlogo 6 in 8 (rotacija v vajah 2–4) – razumevanje obeh vlog izboljša sodelovanje.",
     "Vaje so lastna priredba; organizacija za 31 igralcev na 65 × 30 m.",
   ],

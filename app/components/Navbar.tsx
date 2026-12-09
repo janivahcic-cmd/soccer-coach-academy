@@ -25,7 +25,7 @@ const skupine = [
       { href: "/priprave#ogrevanje", naslov: "Ogrevanje A/B/C", ikona: "↻" },
       { href: "/priprave#hitrost", naslov: "Hitrost", ikona: "➚" },
       { href: "/moduli#zakljucek", naslov: "Zaključek (modul 8)", ikona: "⚽" },
-      { href: "/game-model", naslov: "Game Model", ikona: "◎" },
+      { href: "/game-model", naslov: "Model igre", ikona: "◎" },
       { href: "/treningi/arhiv", naslov: "Arhiv in knjižnica vaj", ikona: "▣" },
       { href: "/treningi/arhiv#arhiv-cruyff", naslov: "Cruyffov načrt", ikona: "★" },
       { href: "/treningi/arhiv#arhiv-pritisk", naslov: "Igra pod pritiskom", ikona: "◆" },
@@ -52,7 +52,7 @@ const skupine = [
   {
     naslov: "Arhiv",
     povezave: [
-      { href: "/central-overload", naslov: "Central Overload", ikona: "◉" },
+      { href: "/central-overload", naslov: "Centralna premoč", ikona: "◉" },
       { href: "/uefa-pro", naslov: "UEFA Pro", ikona: "★" },
     ],
   },
@@ -93,7 +93,7 @@ export default function Navbar() {
       </div>
       <div className="zgornja">
         <div>
-          <p className="obrv">NK Ljubljana · Performance &amp; Development</p>
+          <p className="obrv">NK Ljubljana · uspešnost in razvoj</p>
           <p className="naslov-strani" data-naslov-strani="">{naslovStrani}</p>
         </div>
         <div className="dejanja">

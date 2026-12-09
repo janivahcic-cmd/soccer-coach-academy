@@ -6,8 +6,8 @@ import type { Diagram, Vaja } from "./treningi.ts";
 import { dCone, dTrikotnik } from "./program-trikotniki.ts";
 
 export const CO = {
-  naslov: "Elite Tactical Development Program",
-  podnaslov: "Central Overload • Third Man • Triangle Play • Positional Play • Finishing",
+  naslov: "Program Napredni taktični razvoj",
+  podnaslov: "Centralna premoč • tretji igralec • igra v trikotnikih • pozicijska igra • zaključevanje",
   vizijaEn: "Control the middle. Exploit the space. Finish the attack.",
   vizija: "Kontroliraj sredino. Izkoristi prostor. Zaključi napad.",
   namen: "Širši razvojni sistem, ne samo zbirka vaj: iz teh principov razvijemo prepoznaven način igre NK Ljubljana U-15.",
@@ -159,13 +159,13 @@ export const dStrukture: Diagram[] = [
 export const PRINCIPI_CO: { naslov: string; en: string; tocke: string[]; vprasanje?: string }[] = [
   {
     naslov: "Tretji igralec",
-    en: "Third Man Principle",
+    en: "Načelo tretjega igralca",
     tocke: ["A poda B.", "B odloži A.", "A najde C.", "C prejme žogo obrnjen proti napadu."],
     vprasanje: "Ali igralec C čaka na žogo ali si prostor ustvari s pravočasnim gibanjem?",
   },
-  { naslov: "Igra v trikotnikih", en: "Triangle Play", tocke: ["Kot podpore.", "Razdalja med igralci.", "Odprto telo.", "Gibanje po podaji.", "Možnost podaje naprej in povratne podaje."] },
-  { naslov: "Podaja in povratna", en: "Wall Pass", tocke: ["Izhod iz pritiska.", "Prebijanje obrambne linije.", "Vstop v kazenski prostor.", "Kombinacija 8 in 9."] },
-  { naslov: "Vtekanje tretjega igralca", en: "Third Man Run", tocke: ["Tek ne sme začeti prezgodaj.", "Usklajen s prvo in drugo podajo."] },
+  { naslov: "Igra v trikotnikih", en: "Igra v trikotnikih", tocke: ["Kot podpore.", "Razdalja med igralci.", "Odprto telo.", "Gibanje po podaji.", "Možnost podaje naprej in povratne podaje."] },
+  { naslov: "Podaja in povratna", en: "Dvojna podaja", tocke: ["Izhod iz pritiska.", "Prebijanje obrambne linije.", "Vstop v kazenski prostor.", "Kombinacija 8 in 9."] },
+  { naslov: "Vtekanje tretjega igralca", en: "Tek tretjega igralca", tocke: ["Tek ne sme začeti prezgodaj.", "Usklajen s prvo in drugo podajo."] },
   { naslov: "Širina", en: "Width", tocke: ["Krilo zadržuje širino.", "Bočni branilec izbere podporo ali prekrivanje.", "Obramba mora braniti večji prostor."] },
   { naslov: "Globina", en: "Depth", tocke: ["9 napada prostor za branilci.", "Krilo napada nasprotni kanal.", "8 vteka iz druge linije."] },
   { naslov: "Menjava strani", en: "Switch of Play", tocke: ["Privabimo nasprotnika na eno stran.", "Hitro prenesemo žogo na drugo."] },
@@ -197,7 +197,7 @@ export const POPRAVKI_31: [string, string][] = [
 // --- III. Zbirka 15 vaj ---------------------------------------------------------------
 
 const d1: Diagram = {
-  naslov: "Triangle Rotation – en od 9 trikotnikov (12 × 12 m, razdalje 8–12 m)",
+  naslov: "Rotacija v trikotniku – en od 9 trikotnikov (12 × 12 m, razdalje 8–12 m)",
   sirina: 12,
   visina: 12,
   stozci: [{ x: 2, y: 10.6 }, { x: 10, y: 10.6 }, { x: 6, y: 1.4 }],
@@ -216,7 +216,7 @@ const d1: Diagram = {
 };
 
 const d2: Diagram = {
-  naslov: "Wall Pass + Third Man – ena od 6 skupin (20 × 15 m)",
+  naslov: "Dvojna podaja + tretji igralec – ena od 6 skupin (20 × 15 m)",
   sirina: 20,
   visina: 15,
   cone: [{ x: 17, y: 0, s: 3, v: 15, oznaka: "cilj", poudarjena: true }],
@@ -239,7 +239,7 @@ const d2: Diagram = {
 };
 
 const d3: Diagram = {
-  naslov: "Triangle Under Pressure 3v1 – en od 7 kvadratov (10 × 10 m)",
+  naslov: "Trikotnik pod pritiskom 3v1 – en od 7 kvadratov (10 × 10 m)",
   sirina: 10,
   visina: 10,
   stozci: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 0, y: 10 }, { x: 10, y: 10 }],
@@ -284,7 +284,7 @@ const d4: Diagram = {
 };
 
 const d5: Diagram = {
-  naslov: "Central Overload 4v3 + 2 – en od 3 prostorov (21 × 18 m)",
+  naslov: "Centralna premoč 4v3 + 2 – en od 3 prostorov (21 × 18 m)",
   sirina: 21,
   visina: 18,
   cone: [
@@ -348,7 +348,7 @@ const d6: Diagram = {
 };
 
 const d7: Diagram = {
-  naslov: "Central Overload to Wide Overload – 7v7 + 4 jokerji (40 × 30 m)",
+  naslov: "Od centralne premoči k premoči na boku – 7v7 + 4 jokerji (40 × 30 m)",
   sirina: 40,
   visina: 30,
   cone: [
@@ -394,7 +394,7 @@ const d7: Diagram = {
 };
 
 const d9: Diagram = {
-  naslov: "Box Midfield 4v4 + 4 – 4 notranji pravokotniki (20 × 15 m)",
+  naslov: "Vezna vrsta v kvadratu 4v4 + 4 – 4 notranji pravokotniki (20 × 15 m)",
   sirina: 24,
   visina: 19,
   cone: [
@@ -457,7 +457,7 @@ const d10: Diagram = {
 };
 
 const d11: Diagram = {
-  naslov: "Third Man Through the Lines 6v5 – eno od 2 polj (30 × 25 m)",
+  naslov: "Tretji igralec skozi linije 6v5 – eno od 2 polj (30 × 25 m)",
   sirina: 30,
   visina: 25,
   cone: [
@@ -491,7 +491,7 @@ const d11: Diagram = {
 };
 
 const d12: Diagram = {
-  naslov: "Central Overload + Finish – postaja pred golom (30 × 25 m)",
+  naslov: "Centralna premoč + zaključek – postaja pred golom (30 × 25 m)",
   sirina: 30,
   visina: 25,
   cone: [{ x: 4, y: 0, s: 22, v: 9, oznaka: "kazenski prostor" }],
@@ -518,7 +518,7 @@ const d12: Diagram = {
 };
 
 const d13: Diagram = {
-  naslov: "Third Man + Cutback – ena od 4 postaj (30 × 22 m)",
+  naslov: "Tretji igralec + vrnjena podaja – ena od 4 postaj (30 × 22 m)",
   sirina: 30,
   visina: 22,
   cone: [{ x: 4, y: 0, s: 22, v: 9, oznaka: "kazenski prostor" }],
@@ -603,15 +603,15 @@ const z = (st: number, min: number) => ({ st, zacetek: "0′", konec: `${min}′
 
 export const SKLOPI_VAJ: { kljuc: string; naslov: string; vaje: number[] }[] = [
   { kljuc: "A", naslov: "Sklop A – podaja, povratna in trikotniki", vaje: [1, 2, 3, 4] },
-  { kljuc: "B", naslov: "Sklop B – Central Overload", vaje: [5, 6, 7, 8] },
-  { kljuc: "C", naslov: "Sklop C – Box midfield in medprostori", vaje: [9, 10, 11] },
+  { kljuc: "B", naslov: "Sklop B – Centralna premoč", vaje: [5, 6, 7, 8] },
+  { kljuc: "C", naslov: "Sklop C – Vezna vrsta v kvadratu in medprostori", vaje: [9, 10, 11] },
   { kljuc: "D", naslov: "Sklop D – napad in zaključevanje", vaje: [12, 13, 14, 15] },
 ];
 
 export const vajeCO: Vaja[] = [
   {
     ...z(1, 9),
-    naslov: "Triangle Rotation – tehnična priprava",
+    naslov: "Rotacija v trikotniku – tehnična priprava",
     del: "uvodni",
     cilj: "Podaja, gibanje po podaji in nov kot podpore v trikotniku.",
     kognitivniCilj: "Pred sprejemom preveri prostor (progresija z branilcem).",
@@ -631,7 +631,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(2, 12),
-    naslov: "Wall Pass + Third Man",
+    naslov: "Dvojna podaja + tretji igralec",
     del: "uvodni",
     cilj: "Povratna podaja, ki omogoča podajo naprej, in tretji igralec v globini.",
     kognitivniCilj: "C začne tek v trenutku povratne podaje.",
@@ -651,7 +651,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(3, 10),
-    naslov: "Triangle Under Pressure 3v1",
+    naslov: "Trikotnik pod pritiskom 3v1",
     del: "glavni",
     cilj: "Trikotnik pod pritiskom: igralec z žogo ima vedno dve možnosti podaje.",
     kognitivniCilj: "Kdaj se premaknem, da ustvarim drugo linijo podaje?",
@@ -691,7 +691,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(5, 14),
-    naslov: "Central Overload 4v3 + 2 (ključna vaja)",
+    naslov: "Centralna premoč 4v3 + 2 (ključna vaja)",
     del: "glavni",
     cilj: "S pomočjo nevtralnih ustvariti prostega igralca v centralnem prostoru.",
     kognitivniCilj: "Kje je prosti igralec, ko trije branijo sredino?",
@@ -732,7 +732,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(7, 15),
-    naslov: "Central Overload to Wide Overload – 7v7 + 4 jokerji",
+    naslov: "Od centralne premoči k premoči na boku – 7v7 + 4 jokerji",
     del: "glavni",
     cilj: "Žogo zadržati v sredini, privabiti nasprotnika in hitro zamenjati stran.",
     kognitivniCilj: "Kdaj je nasprotnik dovolj premaknjen za menjavo strani?",
@@ -773,7 +773,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(9, 12),
-    naslov: "Box Midfield 4v4 + 4",
+    naslov: "Vezna vrsta v kvadratu 4v4 + 4",
     del: "glavni",
     cilj: "Prenos žoge med nasprotnima conama prek centralnega igralca.",
     kognitivniCilj: "Kje je moj pravokotnik – in kdo je prost v sosednjem?",
@@ -784,7 +784,7 @@ export const vajeCO: Vaja[] = [
     rotacije: "Po vsaki seriji 4 igralci zamenjajo tehnično postajo.",
     potek: ["V vsakem notranjem pravokotniku največ en igralec posamezne ekipe.", "Jokerji zagotavljajo dodatne povezave."],
     pravila: ["Točka: prenos od jokerja do nasprotnega jokerja prek centralnega igralca."],
-    poudarki: ["Box – različne višine.", "Odprto telo."],
+    poudarki: ["Kvadrat – različne višine.", "Odprto telo."],
     napake: [{ napaka: "Dva igralca iste ekipe v istem pravokotniku.", popravek: "»Svoj pravokotnik – ustvari razdaljo.«" }],
     principi: ["N1", "N4"],
     progresija: ["Jokerji 1 dotik."],
@@ -809,12 +809,12 @@ export const vajeCO: Vaja[] = [
     principi: ["N2", "N4"],
     progresija: ["4 branilci."],
     regresija: ["2 branilca."],
-    povezavaSTekmo: "Drop & Run: 9 odloži, 8 napade.",
+    povezavaSTekmo: "Odložitev in vtek: 9 odloži, 8 napade.",
     diagram: d10,
   },
   {
     ...z(11, 14),
-    naslov: "Third Man Through the Lines 6v5",
+    naslov: "Tretji igralec skozi linije 6v5",
     del: "glavni",
     cilj: "S tretjim igralcem prebiti dve obrambni liniji.",
     kognitivniCilj: "Kdaj podaja skozi linijo, kdaj odložitev?",
@@ -834,7 +834,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(12, 14),
-    naslov: "Central Overload + Finish",
+    naslov: "Centralna premoč + zaključek",
     del: "zakljucni",
     cilj: "Izkoristiti centralno premoč, podaja v medprostor in zaključek.",
     kognitivniCilj: "Kdo je prost v medprostoru po odložitvi 9?",
@@ -854,7 +854,7 @@ export const vajeCO: Vaja[] = [
   },
   {
     ...z(13, 12),
-    naslov: "Third Man + Cutback",
+    naslov: "Tretji igralec + vrnjena podaja",
     del: "zakljucni",
     cilj: "Tretji igralec, prodor krila in povratna podaja na rob kazenskega prostora.",
     kognitivniCilj: "Kdaj krilo poda nazaj in kdaj strelja samo?",
@@ -864,12 +864,12 @@ export const vajeCO: Vaja[] = [
     intervali: "12 min neprekinjeno, nova akcija vsakih ~20 s.",
     potek: ["6 poda 8.", "8 odigra 9.", "9 odloži tretjemu.", "Tretji poda na krilo.", "Krilo prodre in poda nazaj na rob kazenskega prostora.", "Strel."],
     pravila: ["Menjava strani po polovici časa."],
-    poudarki: ["Cutback na rob, ne v vratarja.", "Zaključevalec pride v teku."],
+    poudarki: ["Vrnjena podaja na rob, ne v vratarja.", "Zaključevalec pride v teku."],
     napake: [{ napaka: "Zaključevalec čaka na robu.", popravek: "»Pridi v teku – strel v gibanju.«" }],
     principi: ["N2", "N7", "N8"],
     progresija: ["Polaktiven branilec pri krilu."],
     regresija: ["Brez cutbacka – strel po odložitvi."],
-    povezavaSTekmo: "Cutback je ena najnevarnejših rešitev v zadnji tretjini.",
+    povezavaSTekmo: "Vrnjena podaja je ena najnevarnejših rešitev v zadnji tretjini.",
     diagram: d13,
   },
   {
@@ -921,15 +921,15 @@ export const PROGRAM_8: { teden: string; tema: string; treningi: { n: number; na
     teden: "1. teden – osnove kombinatorne igre",
     tema: "Učenje",
     treningi: [
-      { n: 1, naslov: "Podaja, povratna, trikotnik", vsebine: ["Triangle Rotation", "Wall Pass", "3v1 in 4v2", "Rondo 5v2", "Zaključek po povratni podaji"], vaje: [1, 2, 3, 4], id: "program-trikotniki-1" },
-      { n: 2, naslov: "Third Man Principle", vsebine: ["3v0 in 3v1", "Third Man Run", "5v2 z usmeritvijo", "6v4 + jokerji", "Zaključek po globinski podaji"], vaje: [2, 4, 6], id: "program-trikotniki-2" },
+      { n: 1, naslov: "Podaja, povratna, trikotnik", vsebine: ["Rotacija v trikotniku", "Dvojna podaja", "3v1 in 4v2", "Rondo 5v2", "Zaključek po povratni podaji"], vaje: [1, 2, 3, 4], id: "program-trikotniki-1" },
+      { n: 2, naslov: "Načelo tretjega igralca", vsebine: ["3v0 in 3v1", "Tek tretjega igralca", "5v2 z usmeritvijo", "6v4 + jokerji", "Zaključek po globinski podaji"], vaje: [2, 4, 6], id: "program-trikotniki-2" },
     ],
   },
   {
-    teden: "2. teden – Central Overload",
+    teden: "2. teden – Centralna premoč",
     tema: "Razumevanje prostora",
     treningi: [
-      { n: 3, naslov: "Številčna premoč v sredini", vsebine: ["4v3 + 2", "6v4 + 4", "Central Overload to Wide Overload", "Igra 7v7 + jokerji", "Zaključek po menjavi strani"], vaje: [5, 6, 7], id: "predloga-central-overload" },
+      { n: 3, naslov: "Številčna premoč v sredini", vsebine: ["4v3 + 2", "6v4 + 4", "Od centralne premoči k premoči na boku", "Igra 7v7 + jokerji", "Zaključek po menjavi strani"], vaje: [5, 6, 7], id: "predloga-central-overload" },
       { n: 4, naslov: "Povezava sredine in napada", vsebine: ["6 in osmici", "9 kot povezovalni igralec", "6v5 skozi tri cone", "8v8 + 5", "Zaključek po tretjem igralcu"], vaje: [10, 11, 8, 12], id: "program-co-4" },
     ],
   },
@@ -937,8 +937,8 @@ export const PROGRAM_8: { teden: string; tema: string; treningi: { n: number; na
     teden: "3. teden – box midfield in hitrost igre",
     tema: "Pritisk in odločanje",
     treningi: [
-      { n: 5, naslov: "Box Midfield", vsebine: ["4v4 + 4", "Povezava 6–8–10", "Prebijanje linij", "8v8 na dva gola", "Zaključki iz medprostora"], vaje: [9, 10, 11], id: "program-trikotniki-3" },
-      { n: 6, naslov: "Hitrost igre", vsebine: ["Rondo 6v3", "Igra na največ 2 dotika", "Third Man pod pritiskom", "Menjava strani", "3v2 in 4v3 zaključevanje"], vaje: [4, 7, 14], id: "program-co-6" },
+      { n: 5, naslov: "Vezna vrsta v kvadratu", vsebine: ["4v4 + 4", "Povezava 6–8–10", "Prebijanje linij", "8v8 na dva gola", "Zaključki iz medprostora"], vaje: [9, 10, 11], id: "program-trikotniki-3" },
+      { n: 6, naslov: "Hitrost igre", vsebine: ["Rondo 6v3", "Igra na največ 2 dotika", "Tretji igralec pod pritiskom", "Menjava strani", "3v2 in 4v3 zaključevanje"], vaje: [4, 7, 14], id: "program-co-6" },
     ],
   },
   {
@@ -956,16 +956,16 @@ export const PROGRAM_8_OPOMBA = "Dva glavna razvojna treninga na teden po urniku
 // --- VI–XI ------------------------------------------------------------------------------
 
 export const KOMBINACIJE: [string, string, string][] = [
-  ["Wall Pass", "Podaja in povratna", "8 ↔ 9, krilo ↔ bočni"],
-  ["Third Man", "Tretji igralec", "CB → 9 → 8, 6 → 8 → krilo"],
-  ["Overlap", "Prekrivanje bočnega branilca", "2 za 7, 3 za 11"],
-  ["Underlap", "Vtekanje po notranjem koridorju", "8 ali bočni v polprostor"],
-  ["Switch", "Hitra menjava strani", "6 ali CB na šibko stran"],
-  ["Drop & Run", "9 odloži, 8 napade", "9 ↔ 8 / 10"],
-  ["Rotation", "Menjava položajev", "8 – krilo – bočni"],
-  ["Diagonal Run", "Diagonalni tek", "krilo za branilca, 9 v kanal"],
-  ["Cutback", "Povratna podaja iz širine", "krilo / bočni → rob kazenskega prostora"],
-  ["Central Penetration", "Prodor skozi sredino", "10 ali 8 z vodenjem ali podajo skozi"],
+  ["Dvojna podaja", "Podaja in povratna", "8 ↔ 9, krilo ↔ bočni"],
+  ["Tretji igralec", "Tretji igralec", "CB → 9 → 8, 6 → 8 → krilo"],
+  ["Prekrivanje", "Prekrivanje bočnega branilca", "2 za 7, 3 za 11"],
+  ["Podkrivanje", "Vtekanje po notranjem koridorju", "8 ali bočni v polprostor"],
+  ["Menjava strani", "Hitra menjava strani", "6 ali CB na šibko stran"],
+  ["Odložitev in vtek", "9 odloži, 8 napade", "9 ↔ 8 / 10"],
+  ["Rotacija", "Menjava položajev", "8 – krilo – bočni"],
+  ["Diagonalni tek", "Diagonalni tek", "krilo za branilca, 9 v kanal"],
+  ["Vrnjena podaja", "Povratna podaja iz širine", "krilo / bočni → rob kazenskega prostora"],
+  ["Prodor skozi sredino", "Prodor skozi sredino", "10 ali 8 z vodenjem ali podajo skozi"],
 ];
 export const KOMBINACIJE_OPOMBA = "Igralci ne smejo izvajati vseh desetih kombinacij avtomatsko. Naučiti se morajo prepoznati, katera rešitev je primerna glede na položaj nasprotnika.";
 
@@ -986,7 +986,7 @@ export const INDIVIDUALNO: [string, string[]][] = [
   ["Centralna branilca – CB", ["Podaja skozi prvo linijo.", "Privabljanje nasprotnika.", "Povezava s šestico.", "Menjava strani."]],
   ["Šestica – CDM", ["Orientacija pred sprejemom.", "Igra na dva dotika.", "Tretji igralec.", "Kontrola ritma igre."]],
   ["Osmici – CM", ["Odkrivanje med linijami.", "Povratna podaja.", "Vtekanje v globino.", "Kombinacija z devetico."]],
-  ["Krilna igralca – LW / RW", ["Ohranjanje širine.", "Napadanje prostora za obrambo.", "Kombinacija z bočnim branilcem.", "Cutback in zaključek."]],
+  ["Krilna igralca – LW / RW", ["Ohranjanje širine.", "Napadanje prostora za obrambo.", "Kombinacija z bočnim branilcem.", "Vrnjena podaja in zaključek."]],
   ["Napadalec – ST", ["Povezovalna igra.", "Odlaganje žoge.", "Napadanje globine.", "Zaključevanje z enim ali dvema dotikoma."]],
 ];
 

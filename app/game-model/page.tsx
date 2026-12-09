@@ -13,7 +13,7 @@ import {
 } from "@/lib/game-model";
 
 export const metadata: Metadata = {
-  title: `Game Model – ${IME_STRANI}`,
+  title: `Model igre – ${IME_STRANI}`,
   description: `Model igre ${EKIPA}`,
 };
 
@@ -28,7 +28,7 @@ export default function GameModelPage() {
           </Link>{" "}
           / poglavje 4
         </p>
-        <h1 className="mt-2 text-4xl font-bold">Game Model – {EKIPA}</h1>
+        <h1 className="mt-2 text-4xl font-bold">Model igre – {EKIPA}</h1>
         <p className="mt-2 inline-block rounded-full border border-amber-600 px-3 py-0.5 text-sm text-amber-400">
           Verzija {GAME_MODEL_VERZIJA}
         </p>

@@ -57,12 +57,12 @@ export const razvojniCikel: TedenCikla[] = [
   {
     teden: "T3",
     datumi: "25.–31. 1.",
-    modul: "gegenpressing-obramba",
+    modul: "Protipritisk-obramba",
     naslov: "Tretji igralec in reakcija po izgubi",
     zakaj: "Več igre skozi sredino pomeni več izgub v sredini – ekipa se nauči, da je reakcija po izgubi del napada.",
     vkljucitev: [
       "Ponedeljek: tretji igralec pod pritiskom (M2) + 4v4 + 4 jokerji s protipritiskom (vloge 1–2–3 iz M3).",
-      "Sreda: pozicijska igra s tretjim igralcem in pravilo 5 s gegenpressinga; ne uspe → umik v strukturo.",
+      "Sreda: pozicijska igra s tretjim igralcem in pravilo 5 s protipritiska; ne uspe → umik v strukturo.",
       "Četrtek: prehodi 3v2 → 4v3 s protipritiskom (postaja A iz M3 v skrajšani obliki).",
     ],
     treningi: ["2027-01-25", "2027-01-27", "2027-01-28", "2027-01-29"],
@@ -75,7 +75,7 @@ export const razvojniCikel: TedenCikla[] = [
     zakaj: "Obrambna organizacija (pritisk – kritje – ravnotežje, zadnja linija) in povezava vseh treh modulov v igri z ocenjevanjem.",
     vkljucitev: [
       "Ponedeljek: pritisk – kritje, postaji B in C iz M3 (bočni kanal, zaprta/odprta žoga).",
-      "Sreda: visok presing + integrirana igra (po vzoru treninga 9. 12.): rondo → med linijami → tretji igralec → igra z gegenpressingom.",
+      "Sreda: visok presing + integrirana igra (po vzoru treninga 9. 12.): rondo → med linijami → tretji igralec → igra z protipritiskom.",
       "Sobota: interna igra – ocena 7 principov (1–3) kot zaključek cikla.",
     ],
     treningi: ["2027-02-01", "2027-02-03", "2027-02-05", "2027-02-06"],

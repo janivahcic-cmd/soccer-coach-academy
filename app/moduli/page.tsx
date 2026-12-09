@@ -163,7 +163,7 @@ export default function ModuliPage() {
 
             <section className="mt-10 grid gap-6 rounded-2xl border border-slate-700 bg-slate-900 p-6 md:grid-cols-3">
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Principi Game Modela</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Principi modela igre</h3>
                 <ul className="mt-2 space-y-1 text-sm">
                   {m.principiGM.map((k) => (
                     <li key={k}><Link href={`/game-model#${k}`} className="text-blue-300 hover:underline">{k} – {principiPoKodi[k]?.naslov}</Link></li>
@@ -185,7 +185,7 @@ export default function ModuliPage() {
                 <ul className="mt-2 space-y-2 text-sm text-slate-200">
                   {m.podrocja.map((p) => (
                     <li key={p.naslov}>
-                      <strong>{p.naslov}</strong> <span className="text-slate-500">({p.izvirnik})</span> – {p.opis}
+                      <strong>{p.naslov}</strong> – {p.opis}
                       <span className="block text-xs text-slate-400">Področje v sistemu: {p.kode.map(naslovPodrocja).join(" + ")}</span>
                     </li>
                   ))}

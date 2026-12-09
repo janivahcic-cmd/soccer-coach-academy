@@ -60,7 +60,7 @@ export type Vaja = {
   potek: string[];
   pravila: string[];
   poudarki: string[];
-  principi: string[]; // kode Game Modela
+  principi: string[]; // kode modela igre
   progresija: string[];
   regresija: string[];
   povezavaSTekmo: string;
@@ -3563,7 +3563,7 @@ export const treningi: Trening[] = [
           "Po 2–3 neuspešnih pritiskih: »BLOK!« – umik v srednji blok 1-4-1-4-1.",
         ],
         principi: ["O1", "O2", "O4", "O5", "PN1"],
-        progresija: ["T7: celoten Game Model v igri 11v11 z enakimi pravili točkovanja."],
+        progresija: ["T7: celoten model igre v igri 11v11 z enakimi pravili točkovanja."],
         regresija: ["Rdeči samo kratko (kot v T4)."],
         povezavaSTekmo: "Visok presing na tekmi 13./14. 2. – nasprotniki v zimski ligi pod pritiskom pogosto igrajo dolgo.",
         diagram: diagramPresing65,
@@ -3583,7 +3583,7 @@ export const treningi: Trening[] = [
           "Vratarjev izmet: kratko ali dolgo – po izbiri (presing se mora prilagoditi).",
         ],
         poudarki: [
-          "Vsak igralec pozna svojo vlogo v posesti in brez posesti (Game Model 0.2 – vloge).",
+          "Vsak igralec pozna svojo vlogo v posesti in brez posesti (Model igre 0.2 – vloge).",
           "Ko je soigralec pod pritiskom: kdo je tretji?",
           "Po izgubi žoge 5 s protipritisk, nato umik in kompaktnost.",
         ],

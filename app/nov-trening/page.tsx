@@ -149,7 +149,7 @@ export default function NovTreningPage() {
               <Korak st={2}>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className={oznaka}>
-                    Faza Game Modela
+                    Faza modela igre
                     <select data-p="faza" className={polje}>
                       {["", "Organiziran napad", "Organizirana obramba", "Pozitivna tranzicija (obramba → napad)", "Negativna tranzicija (napad → obramba)", "Prekinitve"].map((x) => (
                         <option key={x} value={x}>{x || "–"}</option>
@@ -161,7 +161,7 @@ export default function NovTreningPage() {
                   <Polje p="dokaz" naslov="Dokaz – posnetek, kazalnik, tekma (prazno = še ni dokaza)" vrstic={3} />
                   <Polje p="razlaga" naslov="Razlaga – hipoteza, zakaj se dogaja" vrstic={2} />
                   <div>
-                    <span className={oznaka}>Principi Game Modela</span>
+                    <span className={oznaka}>Principi modela igre</span>
                     <div id="nt-principi" className="mt-1 flex flex-wrap gap-1">
                       {principi.map((p) => (
                         <label key={p.koda} title={p.naslov} className="cursor-pointer rounded-full border border-slate-600 px-2 py-0.5 text-xs has-[:checked]:border-blue-400 has-[:checked]:bg-blue-900">

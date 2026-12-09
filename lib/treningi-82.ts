@@ -713,7 +713,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         kognitivniCilj: "Prenos tretjega igralca in prehoda v obrambo v igro na velika gola.",
         intervali: "3 igre × 8 min, odmor 2 min.",
         zacetniPolozaji: "1-4-3-3 obe ekipi; čakajoča ekipa v 2 rondih 4v2.",
-        vloge: "Vse pozicije po Game Modelu.",
+        vloge: "Vse pozicije po modelu igre.",
         rotacije: "2 menjavi na ekipo vsake 3 min; A–B, B–C, A–C.",
         napake: [
           { napaka: "Duel pred prosto podajo.", popravek: "Kratko vprašanje po akciji." },
@@ -889,7 +889,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         kognitivniCilj: "Po uspešnem presingu takoj zaključek; ob neuspehu umik.",
         intervali: "3 igre × 8 min, odmor 2 min.",
         zacetniPolozaji: "1-4-3-3 obe ekipi; čakajoča ekipa v rondih.",
-        vloge: "Vse pozicije po Game Modelu.",
+        vloge: "Vse pozicije po modelu igre.",
         rotacije: "2 menjavi na ekipo vsake 3 min.",
         napake: [
           { napaka: "Po osvojitvi podaja nazaj.", popravek: "Prvi pogled naprej." },
@@ -1074,7 +1074,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         kognitivniCilj: "Vsak igralec izvaja svojo vlogo v posesti in brez posesti.",
         intervali: "3 igre × 10 min, odmor 1 min.",
         zacetniPolozaji: "1-4-3-3 po pozicijah; čakajoča ekipa v rondih.",
-        vloge: "Vloge po Game Modelu 0.2.",
+        vloge: "Vloge po modelu igre 0.2.",
         rotacije: "2 menjavi na ekipo vsakih 5 min.",
         napake: [
           { napaka: "Tretji igralec ne ponudi rešitve.", popravek: "»Kdo je tretji?«" },

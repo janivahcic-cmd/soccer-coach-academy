@@ -4,10 +4,10 @@ import type { Diagram, Trening } from "./treningi.ts";
 import { poUrniku } from "./program-urnik.ts";
 import { KAZALNIKI_CO, vajeCO } from "./central-overload.ts";
 
-export const SKLOP_CO = "Elite Tactical Development · Central Overload & Third Man";
+export const SKLOP_CO = "Napredni taktični razvoj · Centralna premoč in tretji igralec";
 
 const dPostaje: Diagram = {
-  naslov: "Central Overload na 3 postajah: A 4v4 + 2 · B 4v4 + 2 · C 5v4 + 2 (65 × 30 m)",
+  naslov: "Centralna premoč na 3 postajah: A 4v4 + 2 · B 4v4 + 2 · C 5v4 + 2 (65 × 30 m)",
   sirina: 65,
   visina: 30,
   cone: [
@@ -68,14 +68,14 @@ const v = (i: number) => vajeCO[i - 1];
 const izvorni: Trening = {
   id: "predloga-central-overload",
   sklop: SKLOP_CO,
-  datum: "Central Overload + Third Man + Finishing – celovit primer treninga",
+  datum: "Centralna premoč + tretji igralec + zaključek – celovit primer treninga",
   ura: "90 min (MD-4 ali MD-3)",
   trajanje: 90,
   lokacija: "65 × 30 m, umetna trava",
   vreme: "—",
   igralci: "31 igralcev: 28 v polju + 3 vratarji",
   prioriteta: 1,
-  tema: "Central Overload + Third Man + Finishing – številčna premoč v sredini, tretji igralec in zaključek",
+  tema: "Centralna premoč + tretji igralec + zaključek – številčna premoč v sredini, tretji igralec in zaključek",
   problem: "Ekipa težko premaguje nasprotnikovo srednjo linijo in ustvarja kakovostne priložnosti.",
   ciljTreninga: "Ustvariti centralno številčno premoč, s tretjim igralcem prebiti srednjo linijo in napad pravočasno nadaljevati z menjavo strani ali zaključkom.",
   ucniIzidi: {
@@ -88,7 +88,7 @@ const izvorni: Trening = {
     "Poglej → prepoznaj → odloči se → izvedi: 2 dotika nista pravilo za vsako ceno.",
   ],
   posebnosti: [
-    "Trening 3 štiritedenskega programa Elite Tactical Development (2. teden – Central Overload).",
+    "Trening 3 štiritedenskega programa Napredni taktični razvoj (2. teden – Centralna premoč).",
     "Blok 39′–54′ na 3 postajah (10 / 10 / 11) namesto ene igre 6v4 + 4; vratarji so nevtralni. Različica 6v4 + 4 je v zbirki (vaja 6).",
     "Zaključevanje na 3 postajah s 3 vratarji (2 velika gola + 1 prenosljiv); 28 igralcev po 9–10 na postajo.",
   ],
@@ -144,7 +144,7 @@ const izvorni: Trening = {
     },
     {
       st: 4,
-      naslov: "Central Overload na 3 postajah",
+      naslov: "Centralna premoč na 3 postajah",
       del: "glavni",
       zacetniPolozaji: "3 postaje po 20–21 × 30 m; na vsaki 2 nevtralna ob dolgih straneh (vratarji in igralci).",
       vloge: "A – centralna kombinatorika; B – tretji igralec skozi linijo; C – širina in globina po centralni kombinaciji.",

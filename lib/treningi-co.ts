@@ -221,7 +221,7 @@ function trening(n: number, teden: string, tema: string, cilj: string, problem: 
   return {
     id: `program-co-${n}`,
     sklop: SKLOP_CO,
-    datum: `Elite Tactical Development – trening ${n} od 8 (${teden})`,
+    datum: `Napredni taktični razvoj – trening ${n} od 8 (${teden})`,
     ura: "90 min (MD-4 ali MD-3)",
     trajanje: 90,
     lokacija: "65 × 30 m, umetna trava",
@@ -246,7 +246,7 @@ function trening(n: number, teden: string, tema: string, cilj: string, problem: 
 
 const t4 = trening(
   4,
-  "2. teden – Central Overload",
+  "2. teden – Centralna premoč",
   "Trening 4/8 – Povezava sredine in napada: 6, osmici in 9 kot povezovalni igralec",
   "Povezati 6, obe osmici in 9 tako, da ekipa s tretjim igralcem prebije linije in iz sredine pride do zaključka.",
   "Ekipa ima žogo v sredini, a jo težko prenese do napadalcev – 9 je izoliran, osmici prideta po žogo hkrati.",
@@ -316,7 +316,7 @@ const t6 = trening(
     prenos: "Na tekmi štejemo menjave strani v ≤ 2 podajah in izgube po 3+ dotikih v sredini.",
   },
   [
-    "Rondo 6v3 iz programa Third Man (3 mreže po 9 + 1 v rotaciji).",
+    "Rondo 6v3 iz programa tretji igralec (3 mreže po 9 + 1 v rotaciji).",
     "»Igra na največ 2 dotika« velja v srednjem delu; v zadnji tretjini in pri izhodu iz pritiska je 3. dotik dovoljen (trenerjevo opozorilo X).",
     "Zaključevanje 3v2 s progresijo 4v3 na 3 postajah s 3 vratarji.",
   ],
@@ -324,7 +324,7 @@ const t6 = trening(
     aktivacija(1, "10′", "hitre kombinacije na 1–2 dotika"),
     rondo63,
     izZbirke(5, 3, "24′", "38′", {
-      naslov: "Third Man pod pritiskom – 4v3 + 2 na največ 2 dotika",
+      naslov: "Tretji igralec pod pritiskom – 4v3 + 2 na največ 2 dotika",
       zacetniPolozaji: "3 prostori 21 × 18 m, 3 cone; 2 napadalca v coni start, 1 v centralni coni, 1 v coni cilj; 3 branilci v centralni coni; nevtralna ob straneh.",
       vloge: "Napadalci – preboj centralne linije s tretjim igralcem; branilci – zapirajo centralno cono; nevtralni – z ekipo v posesti.",
       rotacije: "Branilci po vsaki seriji; igralec v rotaciji vstopi namesto nevtralnega.",

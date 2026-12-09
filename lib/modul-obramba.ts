@@ -222,7 +222,7 @@ const vaje: Vaja[] = [
     rotacije: "Kot postaja C.",
     potek: ["Napad se začne pri belem na sredini; rdeči postavijo linijo glede na pritisk.", "Trener ustavi največ 1× na serijo (do 20 s)."],
     pravila: ["Gol belih = 1.", "Rdeči osvojijo žogo in zadenejo mini vrata v 8 s = 2.", "Nevtralni igra z ekipo v posesti (2 dotika)."],
-    poudarki: ["Compactness – majhne razdalje, linija in 6 skupaj.", "Force wide – zapri sredino.", "Track runners – diagonalni in globinski teki.", "Block crosses – bočni zapre, centralna zavarujeta kazenski prostor.", "Win and counter – prva podaja naprej."],
+    poudarki: ["Kompaktnost – majhne razdalje, linija in 6 skupaj.", "Usmeri na bok – zapri sredino.", "Spremljaj vtekače – diagonalni in globinski teki.", "Prepreči predložke – bočni zapre, centralna zavarujeta kazenski prostor.", "Osvoji in napadi – prva podaja naprej."],
     principi: ["O3", "O2", "O4", "O5", "O6", "PN1"],
     progresija: ["Beli lahko zadenejo tudi z razdalje (strel pred kazenskim prostorom)."],
     regresija: ["Brez nevtralnega (5v5)."],
@@ -290,23 +290,23 @@ const vaje: Vaja[] = [
 ];
 
 export const modulObramba: Modul = {
-  id: "gegenpressing-obramba",
-  naslov: "Gegenpressing in obrambna organizacija",
+  id: "Protipritisk-obramba",
+  naslov: "Protipritisk in obrambna organizacija",
   za: "cela ekipa · zadnja linija, 6, bočni",
   kratko: "Takojšnja reakcija po izgubi, kolektivno branjenje in prehod v napad.",
-  izvirnik: "Gegenpressing & Defensive Organization – back four + midfield protection (izhodišče: »Defending exercise: 5v6 + 1 with Counter«, trenerjeva priredba)",
+  izvirnik: "Protipritisk in obrambna organizacija – zadnja četverica in zaščita sredine (trenerjeva priredba)",
   cilj: "Takojšnja reakcija po izgubi; ko ponovna osvojitev ne uspe, kolektivno branjenje v 1-4-3-3: usklajena zadnja linija, zaščita 6 pred njo, usmerjanje na bok, spremljanje tekov, preprečevanje predložkov in organiziran protinapad po osvojitvi.",
   bistvo:
     "Branilci ne smejo samo spremljati igralcev, ampak morajo prepoznati, kdo prevzame nasprotnika in kdo zagotavlja zavarovanje. To je razlika med individualnim branjenjem in kakovostnim kolektivnim branjenjem.",
   faze: [
-    { kdaj: "Trenutek izgube", kaj: "Gegenpressing 5 s: prvi pritisne na žogo, drugi zapre podajo naprej, tretji zavaruje, ostali skrajšajo razdalje." },
+    { kdaj: "Trenutek izgube", kaj: "Protipritisk 5 s: prvi pritisne na žogo, drugi zapre podajo naprej, tretji zavaruje, ostali skrajšajo razdalje." },
     { kdaj: "Žoga v sredini", kaj: "Kompaktnost: linija in 6 skupaj, sredina zaprta, nasprotnik usmerjen na bok." },
     { kdaj: "Žoga na boku", kaj: "Bočni zapre predložek, krilo pomaga, vezist zapre notranjost, oddaljena stran v sredino." },
     { kdaj: "Po osvojitvi", kaj: "Prva kakovostna podaja naprej in protinapad – ne nekontrolirano izbijanje." },
   ],
   principiNaslov: "Šest ključnih poudarkov",
   principi: [
-    { kljuc: "COUNTER-PRESS", naslov: "Gegenpressing", tocke: ["Reakcija takoj po izgubi.", "Vloge 1–2–3, ostali skrajšajo.", "Ne uspe v 5 s → umik in organizacija."] },
+    { kljuc: "COUNTER-PRESS", naslov: "Protipritisk", tocke: ["Reakcija takoj po izgubi.", "Vloge 1–2–3, ostali skrajšajo.", "Ne uspe v 5 s → umik in organizacija."] },
     { kljuc: "COMPACTNESS", naslov: "Kompaktnost", tocke: ["Majhne razdalje med branilci.", "Zadnja in vezna linija se premikata skupaj."] },
     { kljuc: "FORCE WIDE", naslov: "Usmerjanje na bok", tocke: ["Zapremo centralni prostor.", "Nasprotnika usmerimo proti bočni liniji."] },
     { kljuc: "TRACK RUNNERS", naslov: "Spremljanje tekov", tocke: ["Diagonalni teki kril.", "Teki napadalca za hrbet linije.", "Kdo prevzame, kdo zavaruje."] },
@@ -360,7 +360,7 @@ export const modulObramba: Modul = {
     "Protinapadi po osvojitvi v naši tretjini, ki se končajo s podajo naprej (ne izbijanje).",
   ],
   opombe: [
-    "Gegenpressing in obrambna organizacija sta ena celota: če ponovna osvojitev v 5 s ne uspe, preidemo v umik (PO3) in organizirano obrambo (O3–O6). Gegenpressing je pravilo po izgubi v integriranem treningu 9. 12.; samostojen gegenpressing trening (aktivacija »IZGUBA!«, rondo z vlogami 1–2–3, usmerjena igra) je v zgodovini sprememb in ga lahko kadarkoli obnovimo. Vaje spodaj razvijajo obrambno organizacijo.",
+    "Protipritisk in obrambna organizacija sta ena celota: če ponovna osvojitev v 5 s ne uspe, preidemo v umik (PO3) in organizirano obrambo (O3–O6). Protipritisk je pravilo po izgubi v integriranem treningu 9. 12.; samostojen protipritisk trening (aktivacija »IZGUBA!«, rondo z vlogami 1–2–3, usmerjena igra) je v zgodovini sprememb in ga lahko kadarkoli obnovimo. Vaje spodaj razvijajo obrambno organizacijo.",
     "Zadnja linija ne sme samodejno držati višine roba kazenskega prostora. Njeno gibanje je povezano s pritiskom na žogo, položajem napadalcev in možnostjo globinske podaje (O5).",
     "Branilci ne samo spremljajo igralcev, ampak prepoznajo, kdo prevzame nasprotnika in kdo zavaruje – individualno branjenje → kolektivno branjenje.",
   ],
@@ -370,6 +370,6 @@ export const modulObramba: Modul = {
     "Bloki 12 + 12 + 20 min iz predloga so združeni v rotacijo 3 × 14 min (8′–52′, s prehodi); na postaji A so zato 3 serije po 4 min z 1 min odmora namesto 4 × 4 min z 2 min.",
     "V enotah so lahko tudi vezisti in napadalci – razumevanje obrambne linije je del razvoja vseh igralcev.",
   ],
-  povezaniTreningi: [{ id: "2026-12-09", opis: "Integrirani trening – gegenpressing in povratek v strukturo po izgubi (vaji 2 in 5)" }],
+  povezaniTreningi: [{ id: "2026-12-09", opis: "Integrirani trening – Protipritisk in povratek v strukturo po izgubi (vaji 2 in 5)" }],
   vaje,
 };

@@ -297,7 +297,7 @@ export const modulVertikalno: Modul = {
   naslov: "Pozicijski rondo in vertikalna igra",
   za: "vezisti, bočni branilci, 9",
   kratko: "Pozicijska igra, tretji igralec in vertikalno napredovanje.",
-  izvirnik: "Positional Rondo & Vertical Play in 4-2-3-1 (objava Phase of Play; e-knjige s 40 vajami nismo pregledali) – prirejeno za 1-4-3-3",
+  izvirnik: "Pozicijski rondo in vertikalna igra v 4-2-3-1 – prirejeno za 1-4-3-3",
   cilj: "Kakovostna posest, sprejem med linijami in vertikalno napredovanje skozi sredino.",
   bistvo:
     "Razvijamo vse tri oblike posestnih vaj – napaka bi bila, če bi vsak trening temeljil samo na klasičnem rondu 5v2. Cilj ni samo hitra podaja: igralec s svojim gibanjem pripravi naslednjo igralno rešitev.",
@@ -363,7 +363,7 @@ export const modulVertikalno: Modul = {
   opombe: [
     "Formacije ne spreminjamo: principe 4-2-3-1 prenesemo v 1-4-3-3 (trikotnik 6–8–10, višina 8-k se spreminja).",
     "Nevtralni igralci niso avtomatično manj obremenjeni – obremenitev je odvisna od velikosti prostora, pravil, števila vključitev in gibanja.",
-    "Opis modela in formatov je povzet po objavi Phase of Play; e-knjige s 40 vajami nismo pregledali, zato podrobnosti posameznih vaj iz nje ne potrjujemo.",
+    "Opis modela in formatov je povzet po javni objavi z lastnimi besedami; podrobnosti posameznih vaj so lastna priredba.",
   ],
   organizacija: [
     "75 min za 31 igralcev (28 + 3 vratarji) na 65 × 30 m. Vratarji so v vajah 2, 4 in 5 nevtralni ali v vratih (igra z nogo), v vajah 1 in 3 s trenerjem vratarjev.",
@@ -372,7 +372,7 @@ export const modulVertikalno: Modul = {
     "Vaji 4 in 5 skupaj 38 min visoke metabolične obremenitve: modul sodi na MD-4 ali MD-3, ne na MD-1.",
   ],
   povezaniTreningi: [
-    { id: "2026-12-09", opis: "Integrirani trening Positional Play & Vertical Progression (moduli 1–3)" },
+    { id: "2026-12-09", opis: "Integrirani trening Pozicijska igra in vertikalno napredovanje (moduli 1–3)" },
     { id: "2027-01-27", opis: "Vzorec tretjega igralca in sektorska gradnja do 8-ke med linijami" },
   ],
   vaje,

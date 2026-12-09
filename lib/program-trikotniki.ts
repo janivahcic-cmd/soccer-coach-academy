@@ -5,7 +5,7 @@
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
 import { poUrniku } from "./program-urnik.ts";
 
-export const SKLOP_PROGRAM = "Program · Third Man & Triangle Play (4 treningi)";
+export const SKLOP_PROGRAM = "Program · Tretji igralec in igra v trikotnikih (4 treningi)";
 
 export const programTrikotniki = {
   cilj: "Ekipa, ki s hitrimi kombinacijami, trikotniki in pravilnim odpiranjem prostora premaguje nasprotnikov pritisk in ustvarja priložnosti za zaključek na gol.",
@@ -376,7 +376,7 @@ function trening(n: number, tema: string, cilj: string, ui: Trening["ucniIzidi"]
   return {
     id: `program-trikotniki-${n}`,
     sklop: SKLOP_PROGRAM,
-    datum: `Program Third Man & Triangle Play – trening ${n} od 4`,
+    datum: `Program Tretji igralec in igra v trikotnikih – trening ${n} od 4`,
     ura: "90 min (MD-4 ali MD-3)",
     trajanje: 90,
     lokacija: "65 × 30 m (1/2 igrišča)",
@@ -543,7 +543,7 @@ const t1: Trening = trening(
 
 const t2: Trening = trening(
   2,
-  "Program 2/4 – Third Man Principle: premagovanje linij in prednost v sredini",
+  "Program 2/4 – Načelo tretjega igralca: premagovanje linij in prednost v sredini",
   "S tretjim igralcem premagovati nasprotnikove linije in ustvarjati prednost v sredini igrišča.",
   {
     kaj: "Kombinacija tretjega igralca prebije linijo nasprotnika.",
@@ -675,7 +675,7 @@ const t2: Trening = trening(
 
 const t3: Trening = trening(
   3,
-  "Program 3/4 – Box midfield in centralna povezava: CB → 6 → 8 → 10 → 9",
+  "Program 3/4 – Vezna vrsta v kvadratu in centralna povezava: CB → 6 → 8 → 10 → 9",
   "Povezati centralna branilca, 6, 8, 10 in napadalca; ključ ni samo podaja naprej, ampak pravočasna naslednja možnost.",
   {
     kaj: "Centralna povezava CB → 6 → 8 → 10 → 9 s kombinacijo tretjega igralca.",

@@ -45,7 +45,7 @@ const preimenuj = (d: Diagram, naslov: string): Diagram => ({ ...d, naslov });
 // --- Skupni deli ------------------------------------------------------------------
 
 const PRED = [
-  "T9 je tapering pred prvo prvenstveno tekmo 13. 3.: volumen −25 %, intenzivnost ostane visoka; nobena serija do utrujenosti.",
+  "T9 je zmanjševanje obremenitve pred prvo prvenstveno tekmo 13. 3.: volumen −25 %, intenzivnost ostane visoka; nobena serija do utrujenosti.",
   "Nasprotnik še ni znan – splošna različica. Ko je znan: v vajah izberi različico A (nasprotnik gradi kratko) ali B (igra dolgo) in vpiši 2–3 ključne značilnosti (sistem, sprožilec pritiska, nevaren igralec po številki pozicije).",
 ];
 
@@ -109,7 +109,7 @@ const kontrola = (cilj: string, igra: string, rpe: string, aktivno: string, pono
   { kriterij: "Prenos v tekmo", cilj: prenos },
 ];
 
-const SKLOP = "Priprave · T9 · Tapering in priprava na nasprotnika";
+const SKLOP = "Priprave · T9 · Zmanjševanje obremenitve in priprava na nasprotnika";
 
 // --- Treningi ---------------------------------------------------------------------
 
@@ -123,7 +123,7 @@ const t1: Trening = {
   vreme: "Predvidoma hladno",
   igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
   prioriteta: 1,
-  tema: "Tapering: moč-hitrost (polovica volumna), 2v1 na krilu proti zadnji liniji, igra 4v4 + 2 · Poudarek 1 – zadnja linija",
+  tema: "Zmanjševanje obremenitve: moč-hitrost (polovica volumna), 2v1 na krilu proti zadnji liniji, igra 4v4 + 2 · Poudarek 1 – zadnja linija",
   ciljTreninga:
     "Ohraniti moč in hitrost z manjšim volumnom; zadnja linija brani predložek po 2v1 na krilu (usmerjanje, pokrit napadalec, izbijanje), napad izkoristi 2v1.",
   ucniIzidi: {
@@ -218,7 +218,7 @@ const t1: Trening = {
     {
       st: 4,
       del: "glavni",
-      naslov: "Igra 4v4 + 2 jokerja – kratke serije visoke intenzivnosti, rest defence 3 + 1",
+      naslov: "Igra 4v4 + 2 jokerja – kratke serije visoke intenzivnosti, zavarovanje 3 + 1",
       zacetek: "42'",
       konec: "64'",
       cilj: "Visoka intenzivnost z malim volumnom: dueli, pospeški, zaviranja; po izgubi 5 s protipritisk.",
@@ -226,13 +226,13 @@ const t1: Trening = {
       prostor: "4 igrišča 30 × 25 m z malimi goli (po 2 na strani).",
       igralci: "36 v 4 igriščih: 4v4 + 2 jokerja (zunanja), ravni A/B/C; vratarji s trenerjem vratarjev.",
       oprema: ["16 malih golov", "24 stožcev", "Majice v 3 barvah", "16 žog"],
-      intervali: "4 serije × 3 min, 2 min odmora (tapering: ena serija manj kot v T7).",
+      intervali: "4 serije × 3 min, 2 min odmora (Zmanjševanje obremenitve: ena serija manj kot v T7).",
       rotacije: "Jokerja zamenjata po vsaki seriji; zmagovalci igrišče gor.",
       zacetniPolozaji: "Ekipi v romb na svoji polovici, jokerja ob stranskih črtah.",
       vloge: "Ekipa v posesti + jokerja (2 dotika); ekipa brez žoge pritisne v 5 s, nato kompaktno.",
       potek: ["Prosta igra 4v4 + 2.", "Gol v 6 s po osvojitvi = 2."],
       pravila: ["Gol = 1; gol v 6 s po osvojitvi = 2.", "Jokerja 2 dotika, ne zabijata.", "Ekipa v napadu ima vsaj 1 igralca za žogo, sicer gol ne šteje."],
-      poudarki: ["Zadnja linija: zadnji igralec vedno za žogo (rest defence v malem).", "Vezna trojka: po izgubi najbližji pritisne, drugi zapre sredino.", "5 s protipritisk."],
+      poudarki: ["Zadnja linija: zadnji igralec vedno za žogo (Zavarovanje v malem).", "Vezna trojka: po izgubi najbližji pritisne, drugi zapre sredino.", "5 s protipritisk."],
       principi: ["PO1", "PO2", "N5"],
       progresija: ["Jokerja 1 dotik."],
       regresija: ["Jokerja prosto število dotikov."],
@@ -241,7 +241,7 @@ const t1: Trening = {
         { napaka: "Po izgubi stoji.", popravek: "»5 sekund – takoj nazaj na žogo.«" },
       ],
       abc: { A: "Jokerja 1 dotik.", B: "Po programu.", C: "Jokerja prosto, 3v3 + 2 na manjšem igrišču." },
-      merila: ["Osvojitve v 5 s ≥ 2 na serijo na ekipo.", "RPE vaje 7 – ne več (tapering)."],
+      merila: ["Osvojitve v 5 s ≥ 2 na serijo na ekipo.", "RPE vaje 7 – ne več (Zmanjševanje obremenitve)."],
       povezavaSTekmo: "Intenzivnost tekme z malim volumnom – svežina za 13. 3.",
     },
     ohlajanje(5, "64'", "70'", "»Kako je zadnja linija ustavila predložek – kdo je kaj naredil?«"),
@@ -255,7 +255,7 @@ const t1: Trening = {
   kontrolaKakovosti: kontrola(
     "Moč-hitrost z manjšim volumnom; zadnja linija brani predložek, 2v1 v napadu.",
     "2v1 in 3v2 proti zadnji liniji, igra 4v4 + 2.",
-    "Visoka v akcijah, RPE ekipe 6–7 (tapering).",
+    "Visoka v akcijah, RPE ekipe 6–7 (Zmanjševanje obremenitve).",
     "≥ 45 od 70 min.",
     "≥ 10 akcij 2v1 na igralca v polju 3.",
     "Bočni usmeri navznoter ≥ 70 % akcij.",
@@ -282,7 +282,7 @@ const t2: Trening = {
     odlocitev: "Gradnja: kratko ali čez prvo linijo glede na število napadalcev nasprotnika. Pritisk: GOR ob sprožilcu, sicer srednji blok.",
     prenos: "Na tekmi 13. 3. štejemo preigravanja prve linije nasprotnika in osvojitve v napadalni tretjini (primerjava z meritvijo 16. 12. in T7–T8).",
   },
-  predpostavke: [...PRED, "Trening je skrajšan z 90 na 80 min (tapering); največja obremenitev tedna, a manjša kot v T7."],
+  predpostavke: [...PRED, "Trening je skrajšan z 90 na 80 min (Zmanjševanje obremenitve); največja obremenitev tedna, a manjša kot v T7."],
   posebnosti: [
     "Pred treningom 5 min pri tabli: 3 značilnosti nasprotnika (ko so znane) in naš odgovor – brez imen, po pozicijah.",
     "Prva postava za 13. 3. igra skupaj v vaji 4 (prvi polčas); vsi igralci odigrajo vsaj en polčas.",
@@ -369,7 +369,7 @@ const t2: Trening = {
       naslov: "Igra 11v11 v strukturi tekme – plan za 13. 3.",
       zacetek: "50'",
       konec: "74'",
-      cilj: "Celoten plan za tekmo v igri: gradnja in pritisk iz vaj 2–3, prehodi, rest defence 3 + 1.",
+      cilj: "Celoten plan za tekmo v igri: gradnja in pritisk iz vaj 2–3, prehodi, zavarovanje 3 + 1.",
       kognitivniCilj: "Igralci sami prepoznajo, kdaj nasprotnik (rdeči) zamenja način gradnje ali pritiska.",
       prostor: "Celo igrišče (VU), velika gola.",
       igralci: "2 × 11 + 3 vratarji; preostali igralci zamenjajo po polčasu (vsi igrajo vsaj en polčas).",
@@ -430,7 +430,7 @@ const t3: Trening = {
     prenos: "Na tekmi 13. 3. štejemo zaključke v 10 s po osvojitvi.",
   },
   predpostavke: [...PRED, "MD-2: kratke akcije s polnim odmorom; nobene serije z utrujenostjo."],
-  posebnosti: ["Leteči šprinti samo igralci brez bolečin v zadnji loži.", "Brez RST, brez šprintov z uporom (tapering)."],
+  posebnosti: ["Leteči šprinti samo igralci brez bolečin v zadnji loži.", "Brez RST, brez šprintov z uporom (Zmanjševanje obremenitve)."],
   vaje: [
     ogrevanje("12'", "pospešek"),
     {

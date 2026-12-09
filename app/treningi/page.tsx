@@ -41,15 +41,15 @@ const skriptaIskanje = String.raw`
 `;
 
 const KRATKO: Record<string, string> = {
-  "predloga-tretji-igralec": "Third Man & Positional Play",
-  "predloga-central-overload": "Central Overload + Third Man + zaključek",
+  "predloga-tretji-igralec": "Tretji igralec in pozicijska igra",
+  "predloga-central-overload": "Centralna premoč + tretji igralec + zaključek",
   "predloga-pozicijska-igra": "Pozicijska igra – gradnja A1, koridorji",
   "predloga-visok-pritisk": "Visok pritisk D3 – 3 podteme",
   "predloga-hitrost": "Hitrost v pripravah – MD-2",
 };
 
 /** Zaključeni programi – na dnu strani v arhivu (ostanejo dosegljivi). */
-const ARHIV_SKLOPI = [SKLOP_PROGRAM, "Elite Tactical Development · Central Overload & Third Man"];
+const ARHIV_SKLOPI = [SKLOP_PROGRAM, "Napredni taktični razvoj · Centralna premoč in tretji igralec"];
 const ARHIV_PREDLOGE = ["predloga-tretji-igralec", "predloga-central-overload"];
 const SKLOPI = [...new Set(treningi.map((t) => t.sklop ?? "Ostalo"))];
 
@@ -262,7 +262,7 @@ export default function TreningiPage() {
             {ARHIV_PREDLOGE.map((id) => (
               <li key={id}><Link href={`/treningi/${id}`} className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">{KRATKO[id] ?? id}</Link></li>
             ))}
-            <li><Link href="/central-overload" className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">Central Overload – program</Link></li>
+            <li><Link href="/central-overload" className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">Centralna premoč – program</Link></li>
           </ul>
           {SKLOPI.filter((s) => ARHIV_SKLOPI.includes(s)).map((sklop) => <SklopSekcija key={sklop} sklop={sklop} />)}
         </details>

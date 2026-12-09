@@ -80,12 +80,12 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
     {
       poudarek: "zadnja-linija",
       st: 4,
-      dodajPravila: ["Ekipa v pritisku ima za žogo vedno vsaj 3 + 1 (rest defence), sicer njen gol ne šteje."],
+      dodajPravila: ["Ekipa v pritisku ima za žogo vedno vsaj 3 + 1 (Zavarovanje), sicer njen gol ne šteje."],
       dodajPoudarke: [
         "Zadnja linija: pokrit napadalec na 5 m, na strani gola; linija GOR samo za pritiskom.",
         "Vezna trojka: 6 ostane za žogo (del 3 + 1), 8-a v pritisku.",
       ],
-      opomba: "Vaja 4 – pravilo rest defence 3 + 1 in nalogi zadnje linije ter vezne trojke.",
+      opomba: "Vaja 4 – pravilo zavarovanje 3 + 1 in nalogi zadnje linije ter vezne trojke.",
     },
   ],
   "2026-12-16": [
@@ -132,7 +132,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       dodajPoudarke: [
         "Pravila na izbiro za kapetana vključujejo: gol po akciji vseh treh vezistov = 2; gol ne šteje brez 3 + 1 za žogo.",
       ],
-      opomba: "Vaja 3 – kapetani lahko izberejo pravilo vezne trojke ali rest defence.",
+      opomba: "Vaja 3 – kapetani lahko izberejo pravilo vezne trojke ali zavarovanje.",
     },
   ],
   // T1

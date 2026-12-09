@@ -7,7 +7,7 @@ import { poUrniku } from "./program-urnik.ts";
 // --- Diagrami -------------------------------------------------------------------
 
 const dTrikotnik: Diagram = {
-  naslov: "Third Man Triangle – ena od 9 skupin (10 × 10 m)",
+  naslov: "Trikotnik s tretjim igralcem – ena od 9 skupin (10 × 10 m)",
   sirina: 10,
   visina: 10,
   stozci: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 0, y: 10 }, { x: 10, y: 10 }],
@@ -57,7 +57,7 @@ const dRondo: Diagram = {
 };
 
 const dBox: Diagram = {
-  naslov: "The Box Shape 6v6 + 3 – ena od 2 površin (32 × 30 m)",
+  naslov: "The kvadratna postavitev 6v6 + 3 – ena od 2 površin (32 × 30 m)",
   sirina: 32,
   visina: 30,
   stozci: [{ x: 0, y: 0 }, { x: 32, y: 0 }, { x: 0, y: 30 }, { x: 32, y: 30 }],
@@ -184,7 +184,7 @@ const izvorni: Trening = {
   vreme: "—",
   igralci: "31 igralcev: 28 v polju + 3 vratarji (v vajah 3–5 vratarji kot nevtralni oz. igralci)",
   prioriteta: 1,
-  tema: "Third Man & Positional Play: tretji igralec, prosti igralec, odkrivanje med linijami in racionalno zasedanje prostora",
+  tema: "Tretji igralec in pozicijska igra: tretji igralec, prosti igralec, odkrivanje med linijami in racionalno zasedanje prostora",
   problem: "Igralci razmišljajo samo o naslednji podaji, ne pa o tem, kdo bo sprejel naslednjo žogo – zato proti organiziranemu presingu ne najdejo prostega tretjega igralca.",
   ciljTreninga:
     "Igralci ne razmišljajo samo o naslednji podaji, ampak tudi o tem, kdo bo sprejel naslednjo žogo; koncept tretjega igralca prenesejo v igro proti organiziranemu visokemu in srednjemu presingu.",
@@ -208,7 +208,7 @@ const izvorni: Trening = {
   vaje: [
     {
       st: 1,
-      naslov: "Uvod in Third Man Triangle",
+      naslov: "Uvod in trikotnik s tretjim igralcem",
       del: "uvodni",
       zacetniPolozaji: "9 kvadratov 10 × 10 m; v vsakem trikotnik A–B–C (v eni skupini 4 – četrti čaka za A), žoga pri A.",
       vloge: "A – podaja na B; B – odložitev v smeri gibanja; C – pravočasno odkrivanje in sprejem; po kombinaciji rotacija.",
@@ -271,7 +271,7 @@ const izvorni: Trening = {
     },
     {
       st: 3,
-      naslov: "The Box Shape: 6v6 + 3 / 6v6 + 4",
+      naslov: "The kvadratna postavitev: 6v6 + 3 / 6v6 + 4",
       del: "glavni",
       zacetniPolozaji: "2 površini 32 × 30 m; ekipa v posesti v strukturi 4, 5, 6, 8, 10, 9; nevtralni na zunanjih straneh; žoga pri 4.",
       vloge: "4 in 5 – prva linija podaj; 6 in nižji 8 – box s centralnima branilcema; 10 – sprejem za prvo linijo pritiska; 9 – globina in povezava; nevtralni – z ekipo v posesti; ekipa brez žoge – pritisk, po osvojitvi napad.",
@@ -305,7 +305,7 @@ const izvorni: Trening = {
     },
     {
       st: 4,
-      naslov: "8v8 + 5: Progression through the thirds",
+      naslov: "8v8 + 5: napredovanje skozi tretjine",
       del: "glavni",
       zacetniPolozaji: "Glavna igra 40 × 30 m s tremi horizontalnimi conami; 5 nevtralnih (2 ob straneh, 2 na koncih, 1 v sredini); ob strani 5v5 na 25 × 30 m.",
       vloge: "Ekipa v posesti – iz začetne v končno cono skozi srednjo; nevtralni – z ekipo v posesti (2 dotika); ekipa brez žoge – pritisk, po osvojitvi napad v nasprotno smer; 5v5 – vzporedna igra na posest.",

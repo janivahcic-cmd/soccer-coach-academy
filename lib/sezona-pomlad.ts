@@ -11,7 +11,7 @@ export type TedenSezone = {
   st: number; // P1 … P13
   od: string; // ISO ponedeljek
   mezocikel: 1 | 2 | 3;
-  tema: string; // napad (kode Game Modela)
+  tema: string; // napad (kode modela igre)
   protitema: string; // obramba / prehod
   obremenitev: number; // % ciljne tekmovalne tedenske obremenitve
   telesno: string;
@@ -188,7 +188,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Vzdrževanje moči; igra z glavo največ ~16 udarcev na igralca na trening",
     tekma: "Sobota 10. 4. – prvenstvo (še zberi)",
     merilo: "Prodori do osnovne črte in vrnjene podaje (cilj ≥ 6); zasedba 3 con v kazenskem prostoru",
-    osnova: [{ id: "2027-03-08", oznaka: "T9-1 2v1 na krilu" }, { id: "predloga-central-overload", oznaka: "Central Overload + zaključek" }],
+    osnova: [{ id: "2027-03-08", oznaka: "T9-1 2v1 na krilu" }, { id: "predloga-central-overload", oznaka: "Centralna premoč + zaključek" }],
     treningi: treningi(1, {
       tehnika: "2v1 na krilu (prekrivanje / podkrivanje) + predložek na 3 cone v kazenskem prostoru",
       igraMala: "5v5 + 2 bočna jokerja: gol po predložku velja 2; 4 × 4 min",
@@ -244,7 +244,7 @@ export const tedniPomlad: TedenSezone[] = [
     protitema: "Svežina",
     telesno: "Razbremenitev: volumen −35 %, intenzivnost kratko ohranimo (leteči šprinti)",
     tekma: "Prvomajske počitnice – preveri razpored (27. 4. praznik, 1. in 2. 5. praznika); verjetno prost krog",
-    merilo: "Prisotnost in počutje (wellness) – priprava na zadnjo tretjino sezone",
+    merilo: "Prisotnost in počutje (Počutje) – priprava na zadnjo tretjino sezone",
     posebnost: "Torek 27. 4. je praznik – samo sreda in petek. Če je v soboto 1. 5. tekma, petek izvedemo kot MD-1.",
     osnova: [{ id: "2027-02-17", oznaka: "T6-2 Tehnične postaje po IDP" }],
     treningi: treningi(2, {
@@ -359,7 +359,7 @@ export const tedniPomlad: TedenSezone[] = [
     protitema: "Evalvacija sezone in individualni pogovori (IDP)",
     telesno: "Končni testi v torek (CMJ, šprint 30 m, višina in masa); nato nizek volumen",
     tekma: "Sobota 12. 6. – zadnji krog (predvideno, preveri razpored)",
-    merilo: "Napredek testov od januarja; ocena principov Game Modela (1–5) za sezono",
+    merilo: "Napredek testov od januarja; ocena principov modela igre (1–5) za sezono",
     posebnost: "Po zadnji tekmi: individualni pogovori in poletni program (prehodno obdobje od 13. 6.).",
     osnova: [{ id: "2027-03-12", oznaka: "T9-4 Aktivacija pred tekmo" }],
     treningi: treningi(3, {

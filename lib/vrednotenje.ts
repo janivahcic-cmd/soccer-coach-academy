@@ -160,7 +160,7 @@ export const prilagoditve = [
   },
   {
     ce: "Veliko podaj med naše linije ali za našo obrambno linijo",
-    potem: "Prioriteta 2: kompaktnost in usklajen premik linij; odločitev o višini pritiska (odprto vprašanje Game Modela).",
+    potem: "Prioriteta 2: kompaktnost in usklajen premik linij; odločitev o višini pritiska (odprto vprašanje modela igre).",
   },
   {
     ce: "Malo osvojitev v 5 s ali več nasprotnikovih protinapadov",

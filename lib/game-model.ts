@@ -305,7 +305,7 @@ export const fazeIgre: FazaIgre[] = [
         principi: [
           {
             koda: "PO1",
-            naslov: "Zavarovanje med napadom 3 + 1 (rest defence)",
+            naslov: "Zavarovanje med napadom 3 + 1 (Zavarovanje)",
             opis: "Med napadom vsaj 3 + 1 igralci varujejo za žogo – brez tega protipritisk ni varen in nasprotnik ima odprt protinapad.",
             vedenja: [
               "Za žogo vedno vsaj 3 + 1: 2 centralna branilca + bočni branilec šibke strani v notranjosti + 6 pred njimi.",

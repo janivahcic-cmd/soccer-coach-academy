@@ -33,7 +33,7 @@ import {
 
 export const metadata: Metadata = {
   title: `Sistem razvoja ${VERZIJA} – ${IME_STRANI}`,
-  description: `MASTER PROMPT ${VERZIJA} in modul MATCH ANALYSIS ${VERZIJA_ANALIZE} za ${EKIPA}`,
+  description: `MASTER PROMPT ${VERZIJA} in modul ANALIZA TEKME ${VERZIJA_ANALIZE} za ${EKIPA}`,
 };
 
 export default function SistemPage() {
@@ -44,7 +44,7 @@ export default function SistemPage() {
         <p className="text-sm uppercase tracking-widest text-blue-400">{EKIPA}</p>
         <h1 className="mt-2 text-4xl font-bold">Enoten razvojni sistem</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
-          MASTER PROMPT {VERZIJA} (Elite Football Coaching &amp; Player Development System) je glavni sistem. MATCH ANALYSIS {VERZIJA_ANALIZE} je njegov
+          MASTER PROMPT {VERZIJA} (napredno nogometno trenerstvo in sistem razvoja igralcev) je glavni sistem. ANALIZA TEKME {VERZIJA_ANALIZE} je njegov
           specializirani analitični modul. Ni dveh ločenih sistemov, ampak en povezan
           razvojni proces.
         </p>
@@ -110,7 +110,7 @@ export default function SistemPage() {
           </ol>
           <p className="mt-4 text-sm text-slate-400">
             MASTER PROMPT {VERZIJA} ni predloga za mehansko kopiranje, ampak strokovni sistem
-            odločanja. ↻ ADAPT zapre krog: ugotovitve se vrnejo v MASTER PROMPT {VERZIJA} in začne se
+            odločanja. ↻ PRILAGODI zapre krog: ugotovitve se vrnejo v MASTER PROMPT {VERZIJA} in začne se
             novo opazovanje.
           </p>
         </section>
@@ -162,7 +162,7 @@ export default function SistemPage() {
           </div>
           <p className="mt-3 text-sm text-slate-400">
             Podrobni principi (N1–N8, O1–O6, prehodi) so na strani{" "}
-            <Link href="/game-model" className="text-blue-400 hover:underline">Game Model</Link>; trenutni poudarek na strani{" "}
+            <Link href="/game-model" className="text-blue-400 hover:underline">Model igre</Link>; trenutni poudarek na strani{" "}
             <Link href="/prioritete" className="text-blue-400 hover:underline">Prioritete</Link>.
           </p>
         </section>
@@ -384,7 +384,7 @@ export default function SistemPage() {
         </section>
 
         <section className="mt-12 rounded-xl border border-blue-800 bg-blue-950/40 p-6">
-          <h2 className="text-2xl font-semibold">Modul: MATCH ANALYSIS {VERZIJA_ANALIZE}</h2>
+          <h2 className="text-2xl font-semibold">Modul: ANALIZA TEKME {VERZIJA_ANALIZE}</h2>
           <p className="mt-2 text-slate-300">
             Analiza in diagnoza igre v 10 korakih – od štirih faz igre do treninga in
             evalvacije prenosa na tekmo.

@@ -94,11 +94,11 @@ const dLinija: Diagram = {
 };
 
 const dIgraLinija: Diagram = {
-  naslov: "Vaja 5: igra 8v8 + vratar – postavitev zadnje linije v napadu (rest defence 3 + 1), 48 × 30 m + postaja",
+  naslov: "Vaja 5: igra 8v8 + vratar – postavitev zadnje linije v napadu (Zavarovanje 3 + 1), 48 × 30 m + postaja",
   sirina: 65,
   visina: 30,
   cone: [
-    { x: 0, y: 0, s: 18, v: 30, oznaka: "rest defence", poudarjena: true },
+    { x: 0, y: 0, s: 18, v: 30, oznaka: "Zavarovanje", poudarjena: true },
     { x: 50, y: 4.5, s: 15, v: 21, oznaka: "postaja" },
   ],
   goli: [{ x: 48, y: 15, navpicen: true, velikost: 5 }, { x: 0, y: 8, navpicen: true, velikost: 2 }, { x: 0, y: 22, navpicen: true, velikost: 2 }],
@@ -274,10 +274,10 @@ const vaje: Vaja[] = [
   },
   {
     st: 5,
-    naslov: "Igra 8v8 + vratar – postavitev zadnje linije v fazi napadanja (rest defence 3 + 1)",
+    naslov: "Igra 8v8 + vratar – postavitev zadnje linije v fazi napadanja (Zavarovanje 3 + 1)",
     del: "glavni",
-    zacetniPolozaji: "Igrišče 48 × 30 m: modri napadajo veliki gol, rdeči po osvojitvi 2 mala gola; označeno polje 18 m za rest defence; tretja skupina na postaji (vaja 2 v manjšem).",
-    vloge: "Modri centralna, nasprotni bočni in 6 – rest defence 3 + 1 (pokrivanje napadalca na 5 m, na strani gola); ostali napad; rdeči – protinapad.",
+    zacetniPolozaji: "Igrišče 48 × 30 m: modri napadajo veliki gol, rdeči po osvojitvi 2 mala gola; označeno polje 18 m za zavarovanje; tretja skupina na postaji (vaja 2 v manjšem).",
+    vloge: "Modri centralna, nasprotni bočni in 6 – Zavarovanje 3 + 1 (pokrivanje napadalca na 5 m, na strani gola); ostali napad; rdeči – protinapad.",
     napake: [
       { napaka: "Oba bočna visoko – za žogo le 2.", popravek: "»Eden bočni gre, drugi ostane – 3 + 1.«" },
       { napaka: "Centralni pokriva napadalca s hrbta, napadalec se obrne.", popravek: "»Blizu, na strani gola – prvi dotik mora biti njegov zadnji.«" },
@@ -366,7 +366,7 @@ export const modulZadnjaLinija: Modul = {
     { poz: "Centralna branilca 4 / 5", naloga: "Klici linije (bližji žogi kliče), pokrivanje 9, izbijanje v kazenskem prostoru, v napadu pokrivanje napadalca na 5 m." },
     { poz: "Bočna 2 / 3", naloga: "1v1 na robu (usmeri v notranjost h kritju ali k avtu po dogovoru), zapiranje predložka; v napadu gre en bočni, drugi zoži (3 + 1)." },
     { poz: "Vratar", naloga: "Klic »MOJA« / »IZBIJ«, pokrivanje prostora za visoko linijo, vodenje linije pri predložkih." },
-    { poz: "6", naloga: "Ščit pred linijo in +1 v rest defence; ob izstopu centralnega se spusti v linijo." },
+    { poz: "6", naloga: "Ščit pred linijo in +1 v zavarovanje; ob izstopu centralnega se spusti v linijo." },
   ],
   napake: [
     { napaka: "Branilec skoči v žogo in je preigran.", popravek: "Čakaj na dolg dotik ali žogo na zunanji nogi.", kriterij: "Odvzem" },
@@ -405,7 +405,7 @@ export const modulZadnjaLinija: Modul = {
     "Uspešni odvzemi zadnje linije v 1v1 na polčas (in % uspeha).",
     "Prejete podaje za našo obrambno linijo, ki pripeljejo do strela.",
     "Žoge v kazenskem prostoru, kjer je branilec na žogi pred napadalcem (predložki, prodorne podaje).",
-    "Prejeti protinapadi po izgubi v napadu (rest defence).",
+    "Prejeti protinapadi po izgubi v napadu (Zavarovanje).",
   ],
   opombe: [
     "Igra z glavo: pri U-15 omejimo število udarcev na treningu (največ ~16 na igralca na trening, ne vsak dan) po smernicah NZS/UEFA za mlade.",

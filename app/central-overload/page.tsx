@@ -32,7 +32,7 @@ import {
   STANDARD,
 } from "@/lib/central-overload";
 
-export const metadata: Metadata = { title: `Central Overload – ${IME_STRANI}` };
+export const metadata: Metadata = { title: `Centralna premoč – ${IME_STRANI}` };
 
 // Unikatni atributi (data-co-…), da se skripta ne prekriva s kontrolnimi seznami na drugih straneh.
 const skriptaKontrola = `document.querySelectorAll("[data-co-kontrola]").forEach(function (s) {
@@ -72,7 +72,7 @@ export default function CentralOverloadPage() {
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-12">
         <p className="text-sm font-semibold uppercase tracking-widest text-cyan-300">NK Ljubljana U-15 · {CO.naslov}</p>
-        <h1 className="mt-2 text-4xl font-extrabold">Central Overload &amp; Third Man</h1>
+        <h1 className="mt-2 text-4xl font-extrabold">Centralna premoč in tretji igralec</h1>
         <p className="mt-1 text-slate-400">{CO.podnaslov}</p>
         <div className="mt-5 rounded-2xl border-2 border-cyan-500/70 bg-cyan-950/30 p-5 text-center">
           <p className="text-xl font-extrabold tracking-wide">{CO.vizija}</p>
@@ -98,7 +98,7 @@ export default function CentralOverloadPage() {
           ))}
         </nav>
 
-        <Naslov id="co-model" st="I.">Taktični model igre – Central Overload</Naslov>
+        <Naslov id="co-model" st="I.">Taktični model igre – Centralna premoč</Naslov>
         <div className="mt-4 grid gap-6 lg:grid-cols-2">
           <div>
             <p className="font-semibold">Številčna premoč v osrednjem delu igrišča, da:</p>
@@ -150,7 +150,7 @@ export default function CentralOverloadPage() {
             {PRINCIPI_CO.map((p, i) => (
               <li key={p.naslov} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
                 <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                  {i + 1} · {p.en}
+                  {i + 1}. načelo
                 </p>
                 <p className="text-lg font-bold">{p.naslov}</p>
                 <ul className="mt-1 list-disc pl-5 text-sm text-slate-300">

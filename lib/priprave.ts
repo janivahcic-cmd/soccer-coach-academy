@@ -207,13 +207,13 @@ export const mezocikli: Mezocikel[] = [
     st: 2,
     naslov: "Razvoj",
     tedni: "T3–T6 (25. 1. – 21. 2.)",
-    cilj: "Razvoj moči, eksplozivnosti in specialne vzdržljivosti; nadgradnja Game Modela (prioriteti 1 in 2). T6 je razbremenilni teden.",
+    cilj: "Razvoj moči, eksplozivnosti in specialne vzdržljivosti; nadgradnja modela igre (prioriteti 1 in 2). T6 je razbremenilni teden.",
   },
   {
     st: 3,
     naslov: "Prenos v tekmovanje",
     tedni: "T7–T9 (22. 2. – 13. 3.)",
-    cilj: "Visoka intenzivnost ob nižjem volumnu, največja hitrost, celoten Game Model in standardne situacije; vrh forme za 13. 3.",
+    cilj: "Visoka intenzivnost ob nižjem volumnu, največja hitrost, celoten model igre in standardne situacije; vrh forme za 13. 3.",
   },
 ];
 
@@ -224,9 +224,9 @@ export const tedni: Teden[] = [
   { st: 4, datumi: "1. – 7. 2.", mezocikel: 2, obremenitev: 95, fokusTelesni: "Specialna vzdržljivost, ponavljajoči šprinti, pliometrija srednja", fokusNogomet: "Prioriteta 2 – usklajen presing (O1, O2); prehod v napad (PN1–PN3)", tekma: "Brez tekme – interna igra 11v11 (2 × 25 min)" },
   { st: 5, datumi: "8. – 14. 2.", mezocikel: 2, obremenitev: 100, fokusTelesni: "Največja tedenska obremenitev priprav; največja hitrost", fokusNogomet: "Prioriteti 1 + 2 v igri 11v11; vloge po pozicijah", tekma: "Zimska liga 13./14. 2.", minute: "Največ 70 min na igralca" },
   { st: 6, datumi: "15. – 21. 2.", mezocikel: 2, obremenitev: 70, fokusTelesni: "Razbremenitev: volumen −30–40 %, intenzivnost ostane", fokusNogomet: "Tehnika, finta, zaključek; individualni cilji (IDP)", tekma: "Brez tekme – razbremenitev (3 treningi + prost vikend)" },
-  { st: 7, datumi: "22. – 28. 2.", mezocikel: 3, obremenitev: 100, fokusTelesni: "Moč-hitrost (kontrastne vaje), visoka intenzivnost", fokusNogomet: "Celoten Game Model; standardne situacije v napadu", tekma: "Zimska liga 27./28. 2." },
+  { st: 7, datumi: "22. – 28. 2.", mezocikel: 3, obremenitev: 100, fokusTelesni: "Moč-hitrost (kontrastne vaje), visoka intenzivnost", fokusNogomet: "Celoten model igre; standardne situacije v napadu", tekma: "Zimska liga 27./28. 2." },
   { st: 8, datumi: "1. – 7. 3.", mezocikel: 3, obremenitev: 90, fokusTelesni: "Ponovno testiranje; vzdrževanje moči, največja hitrost", fokusNogomet: "Standardne situacije v obrambi; generalka v strukturi prvenstvene tekme", tekma: "Brez tekme – priporočena prijateljska tekma 6./7. 3. (generalka)" },
-  { st: 9, datumi: "8. – 13. 3.", mezocikel: 3, obremenitev: 75, fokusTelesni: "Zmanjševanje volumna (tapering), svežina", fokusNogomet: "Priprava na nasprotnika", tekma: "PRVENSTVO 13. 3." },
+  { st: 9, datumi: "8. – 13. 3.", mezocikel: 3, obremenitev: 75, fokusTelesni: "Zmanjševanje volumna (Zmanjševanje obremenitve), svežina", fokusNogomet: "Priprava na nasprotnika", tekma: "PRVENSTVO 13. 3." },
 ];
 
 // --- Tedenski mikrocikel (taktična periodizacija) ---------------------------
@@ -268,7 +268,7 @@ export const mikrocikel: DanMikrocikla[] = [
     prostor: "VU (v M1 občasno začetek na Trikotniku)",
     telesno: "Veliki prostori, daljši intervali igre; v M1 tudi intervalni tek po rezultatu 30-15 IFT.",
     nogomet: [
-      "Skupno: igre 8v8–11v11, organizacija po fazah Game Modela.",
+      "Skupno: igre 8v8–11v11, organizacija po fazah modela igre.",
       "Sektorsko: obrambna linija + 6, vezna vrsta + napad.",
     ],
     primer: "Ogrevanje z žogo (15') · pozicijska igra 8v8 + 3 (20') · sektorski trening (20') · igra 10v10, 3 × 8' (30') · ohlajanje (5')",
@@ -321,7 +321,7 @@ export const mikrocikelBrezTekme: TreningTedna[] = [
     trajanje: "90 min",
     prostor: "VU",
     telesno: "Največji prostori in najdaljše serije v tednu; v M1 dodatno intervalni tek 15/15 po VIFT.",
-    nogomet: ["Pozicijske igre 8v8 + 3.", "Igra 10v10 po fazah Game Modela, sektorski trening."],
+    nogomet: ["Pozicijske igre 8v8 + 3.", "Igra 10v10 po fazah modela igre, sektorski trening."],
     primer: "Ogrevanje z žogo (15') · pozicijska igra (20') · sektorsko (20') · igra 10v10, 3 × 10' (35')",
   },
   {
@@ -425,7 +425,7 @@ export const spremljanje = [
 export const nogometneVsebine = [
   { tip: "Individualno", vsebina: "Vsak trening 10–15 min: sprejem in podaja pod pritiskom, prvi dotik, ball mastery, zaključek; pozicijski bloki na MD-2 (centralni branilci, krila, napadalci, vratarji)." },
   { tip: "Skupinsko", vsebina: "Rondo, kombinacije (povratna, dvojna podaja, tretji igralec), 1v1–4v3, sektorski trening obrambne linije in vezne vrste." },
-  { tip: "Skupno", vsebina: "Pozicijske igre, SSG in igre 8v8–11v11 po fazah Game Modela; standardne situacije v M3." },
+  { tip: "Skupno", vsebina: "Pozicijske igre, SSG in igre 8v8–11v11 po fazah modela igre; standardne situacije v M3." },
 ];
 
 // --- Rezervni plan (vreme in igrišča) ----------------------------------------

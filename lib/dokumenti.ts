@@ -8,9 +8,9 @@ const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 export const DRIVE_MAPA = "https://drive.google.com/drive/folders/1ghZMsJ5efmM7fDyQLKSW-0j-k-ujRsU3";
 
 export const PDF_ODMOR = drive("1YRC8ZaKf-UgU05lHv2HfYWVrcSk9mc_f");
-/** Priročnik programa Third Man & Triangle Play (uvod + 4 treningi), npm run gen:prirocnik-pdf. */
+/** Priročnik programa Tretji igralec in igra v trikotnikih (uvod + 4 treningi), npm run gen:prirocnik-pdf. */
 export const PDF_PRIROCNIK_TRIKOTNIKI = drive("1F7cNthSZEHXjrv0u7O2P8w1goItEL0sG");
-/** Priročnik Central Overload & Third Man Development U-15 (npm run gen:prirocnik-co-pdf); povezava po nalaganju na Drive. */
+/** Priročnik Centralna premoč in tretji igralec Development U-15 (npm run gen:prirocnik-co-pdf); povezava po nalaganju na Drive. */
 export const PDF_PRIROCNIK_CO = drive("1FzgpU1wfWf23RAPkBdEeBP-YZZMaPfh-");
 
 /** PDF za posamezen trening (ključ = id treninga). */

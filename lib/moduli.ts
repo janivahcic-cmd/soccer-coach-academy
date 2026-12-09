@@ -395,7 +395,7 @@ export const moduli: Modul[] = [
     naslov: "Sprejem med linijami",
     za: "vezisti 6 / 8 / 10",
     kratko: "Sprejem, skeniranje, odprta telesna drža in odločanje.",
-    izvirnik: "Receiving between the lines (gradivo Pro Academy Drills, trenerjeva priredba)",
+    izvirnik: "Sprejem med linijami (trenerjeva priredba)",
     cilj: "Razviti veziste, ki znajo prostor prepoznati, se pravočasno odkriti, kakovostno sprejeti žogo in z naslednjo odločitvijo napredovati v igri.",
     bistvo:
       "Ni dovolj, da se igralec postavi med nasprotnikovo obrambno in vezno linijo. Odloča, kaj naredi pred sprejemom, med njim in po njem. Ne želimo samo igralcev, ki znajo podajati – želimo igralce, ki že pred sprejemom vedo, kaj se dogaja okoli njih.",

@@ -375,7 +375,7 @@ export const treningPozicijskaIgra: Trening = {
   predpostavke: [
     "Termin po tedenskem urniku: sreda 19:45–21:00 (MD-3, 75 min); na torek (70 min) skrajšaj vajo 5 na 3 serije, nikoli petek (MD-1).",
     "31 igralcev na 65 × 30 m; 3 trenerji + trener vratarjev; oprema: 30 žog, ~90 stožcev, 2 velika + 1 prenosljiv gol, 4–7 malih golov, majice v 3 barvah.",
-    "Vsebina po trenerjevem gradivu »Positional Play« (Phase of Play), povzeta z lastnimi besedami; vaje prirejene za naš prostor in število igralcev.",
+    "Vsebina po trenerjevem gradivu »pozicijska igra«, povzeta z lastnimi besedami; vaje prirejene za naš prostor in število igralcev.",
   ],
   posebnosti: [
     "Gradivo predvideva igro na celem igrišču (8v6 in 8v8 z vratarjem) – pri nas 2 vzporedni polji 32 × 30 m oz. igra na 48 × 30 m s postajo ob strani.",

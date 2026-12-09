@@ -339,7 +339,7 @@ export const treningiModelIgre: Trening[] = [
       prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem osvojitve v 5 s po izgubi in nasprotnikove protinapade do naše tretjine.",
     },
     predpostavke: [
-      `Vsebina iz: ${MODEL}, trenutek 2. Usklajeno z Game Modelom 0.4 (PO1–PO3).`,
+      `Vsebina iz: ${MODEL}, trenutek 2. Usklajeno z modelom igre 0.4 (PO1–PO3).`,
       "Teden T7: moč-hitrost (kontrastne vaje), visoka intenzivnost; zimska liga 27./28. 2. brez omejitve minut.",
     ],
     posebnosti: [
@@ -492,7 +492,7 @@ export const treningiModelIgre: Trening[] = [
       prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem podaje skozi linijo in kombinacije s tretjim igralcem.",
     },
     predpostavke: [
-      `Vsebina iz: ${MODEL}, trenutek 1. Kode Game Modela: N1–N6.`,
+      `Vsebina iz: ${MODEL}, trenutek 1. Kode modela igre: N1–N6.`,
       "Največji volumen tedna (MD-3): veliki prostori, daljše serije.",
     ],
     posebnosti: [STANDARDI, "Video MD+2 po tekmi: 3 pozitivni : 2 negativna prizora gradnje – izbere jih pomočnik trenerja."],
@@ -640,7 +640,7 @@ export const treningiModelIgre: Trening[] = [
       odlocitev: "Hiter napad, ko je prostor za obrambo odprt; varovanje žoge, ko ni prednosti.",
       prenos: "Na tekmi 27./28. 2. štejemo in primerjamo z izhodiščem protinapade z zaključkom in izgube žoge v 5 s po osvojitvi.",
     },
-    predpostavke: [`Vsebina iz: ${MODEL}, trenutek 4. Kode Game Modela: PN1–PN4.`, "MD-2: hitrost in eksplozivnost, popoln odmor med šprinti."],
+    predpostavke: [`Vsebina iz: ${MODEL}, trenutek 4. Kode modela igre: PN1–PN4.`, "MD-2: hitrost in eksplozivnost, popoln odmor med šprinti."],
     posebnosti: [STANDARDI, "Šprinti samo spočiti – med ponovitvami popoln odmor."],
     vaje: [
       ogrevanje(1, "12'", "prva podaja naprej po osvojitvi", ["N3", "PN1"]),
@@ -919,7 +919,7 @@ export const treningiModelIgre: Trening[] = [
       prenos: "Na generalki 6./7. 3. štejemo in primerjamo z izhodiščem podaje skozi naš blok in osvojitve po sprožilcu.",
     },
     predpostavke: [
-      `Vsebina iz: ${MODEL}, trenutek 3. Kode Game Modela: O1–O5.`,
+      `Vsebina iz: ${MODEL}, trenutek 3. Kode modela igre: O1–O5.`,
       "Teden T8: ponovno testiranje (CMJ, 30 m) je ločen del tedna; ta trening je moč in napetost.",
     ],
     posebnosti: [STANDARDI, "Klici linije so kratki in enotni od U-15 do članov: »GOR / STOJ / NAZAJ / SKUPAJ«."],

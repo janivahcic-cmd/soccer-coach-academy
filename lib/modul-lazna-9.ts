@@ -179,7 +179,7 @@ const vaje: Vaja[] = [
     regresija: ["Večje polje (18 × 18 m)."],
     abc: { A: "9 1 dotik, pasivni branilec.", B: "9 2 dotika.", C: "Brez branilca, trener pokaže smer." },
     merila: ["Natančne odložitve 9 ≥ 8/10 (A), 7/10 (B), 5/10 (C)."],
-    povezavaSTekmo: "Osnovni vzorec: 9 se spusti, potegne CB in 8 napade prostor (Drop & Run).",
+    povezavaSTekmo: "Osnovni vzorec: 9 se spusti, potegne CB in 8 napade prostor (odložitev in vtek).",
   },
   {
     st: 2,
@@ -341,7 +341,7 @@ export const modulLazna9: Modul = {
   za: "9, vezisti 8, krila 7 / 11",
   kratko: "Spust med linije, izstop v polprostor in napad prostora, ki ga 9 sprosti.",
   izvirnik:
-    "False 9 – koncept pozicijske igre (Cruyff, Guardiola); trenerjev povzetek. Vaje so lastna priredba po principih iz povzetka, ne iz plačljivega gradiva.",
+    "Lažna devetka – koncept pozicijske igre (Cruyff); trenerjev povzetek. Vaje so lastna priredba po principih iz povzetka, ne iz plačljivega gradiva.",
   cilj: "Razviti napadalca, ki se spušča med linije in izstopa v polprostore kot organizator, ter soigralce, ki napadejo prostor, ki ga 9 sprosti – posebej proti nizkemu in kompaktnemu bloku.",
   bistvo:
     "Lažna 9 nasprotnikovega centralnega branilca prisili v odločitev, ki se ji želi izogniti: če gre za 9, za njim nastane prostor; če ostane v liniji, 9 prosto vodi igro iz globine. Od klasične 9, ki se spusti, jo loči še vodoravno gibanje v polprostore, kjer igra za napadalne soigralce.",
@@ -360,9 +360,9 @@ export const modulLazna9: Modul = {
   ],
   pozicije: [
     { poz: "9", naloga: "Spust med linije, izstop v polprostor ali tek v globino – izbira glede na CB; odložitev, obrat ali podaja v vtek." },
-    { poz: "8 (oba)", naloga: "Napad prostora, ki ga 9 sprosti (Drop & Run); višji 8 je prvi vtekač v kazenski prostor." },
+    { poz: "8 (oba)", naloga: "Napad prostora, ki ga 9 sprosti (odložitev in vtek); višji 8 je prvi vtekač v kazenski prostor." },
     { poz: "7 in 11", naloga: "Širina, ko je 9 v sredini; diagonalni vtek v sredino ali za bočnega, ko 9 izstopi v polprostor." },
-    { poz: "6 in centralna branilca", naloga: "Navpična podaja v noge 9 ob pravem času; rest defence (2 CB + 6) za žogo." },
+    { poz: "6 in centralna branilca", naloga: "Navpična podaja v noge 9 ob pravem času; zavarovanje (2 CB + 6) za žogo." },
     { poz: "Bočna", naloga: "Ko krilo vteče v sredino, prevzameta širino." },
   ],
   napake: [
@@ -378,7 +378,7 @@ export const modulLazna9: Modul = {
     { kriterij: "Polprostor", vprasanje: "Ali 9 izstopa v polprostor in igra za soigralce?", koda: "N6" },
     { kriterij: "Napad prostora", vprasanje: "Ali 8 ali krilo napade prostor, ki ga 9 sprosti?", koda: "N8" },
     { kriterij: "Globina", vprasanje: "Ali sta v zadnji liniji vsaj 2 igralca?", koda: "N5" },
-    { kriterij: "Zaščita", vprasanje: "Ali je rest defence za žogo?", koda: "PO1" },
+    { kriterij: "Zaščita", vprasanje: "Ali je zavarovanje za žogo?", koda: "PO1" },
   ],
   opazovanjeNavodilo: "V vajah 3 in 5 opazuj 9 in oba 8; ✓ = kriterij izpolnjen, ✗ = ni izpolnjen.",
   opazovanjeVrstice: ["9", "8 (levi)", "8 (desni)", "Krila"],
@@ -389,7 +389,7 @@ export const modulLazna9: Modul = {
     "9 izstopa tudi vodoravno v polprostor.",
     "Prostor, ki ga 9 sprosti, takoj napade 8 ali krilo.",
     "V zadnji liniji sta vedno vsaj 2 igralca.",
-    "Po izgubi je rest defence za žogo.",
+    "Po izgubi je zavarovanje za žogo.",
   ],
   podrocja: [
     { naslov: "Taktična zrelost", izvirnik: "Tactical Maturity", kode: ["TAC", "COG"], opis: "Branje odziva CB in izbira med spustom, izstopom in globino." },
