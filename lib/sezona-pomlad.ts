@@ -279,14 +279,14 @@ export const tedniPomlad: TedenSezone[] = [
   },
   {
     st: 9, od: "2027-05-10", mezocikel: 3, obremenitev: 95,
-    tema: "N3 Scanning in orientacija telesa · hitrost igre (1–2 dotika)",
+    tema: "N3 Pogled pred sprejemom in orientacija telesa · hitrost igre (1–2 dotika)",
     protitema: "O5 Odprta in zaprta žoga",
     telesno: "Moč – vzdrževanje (nizek volumen); hitrost v igri",
     tekma: "Sobota 15. 5. – prvenstvo (še zberi)",
     merilo: "Podaje naprej po 1–2 dotikih; pravočasen premik linije ob odprti/zaprti žogi",
     osnova: [{ id: "program-co-6", oznaka: "Program CO 6/8 – hitrost igre" }],
     treningi: treningi(3, {
-      tehnika: "Scanning: barvni signali za igralcem pred sprejemom, sprejem v smeri igre (4 skupine)",
+      tehnika: "Pogled pred sprejemom: barvni signali za igralcem pred sprejemom, sprejem v smeri igre (4 skupine)",
       igraMala: "Rondo 6v3 na 2 dotika + 5v5 + 2 na 2 dotika; 4 × 3 min",
       dvoboj: "1v1 z obratom po pogledu čez ramo + zaključek",
       pozicijska: "6v4 + 4 jokerji na 1 dotik za jokerje: hitrost igre",

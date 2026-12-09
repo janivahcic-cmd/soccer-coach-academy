@@ -13,7 +13,7 @@ const p9v = {
 };
 
 const p9Tehnika: Spec = {
-  n: "Scanning: barvni signali za igralcem pred sprejemom, sprejem v smeri igre",
+  n: "Pogled pred sprejemom: barvni signali za igralcem pred sprejemom, sprejem v smeri igre",
   c: "Navada pogleda čez ramo pred sprejemom in sprejem v smeri informacije.",
   k: "Sprejemalec pred podajo pogleda za sabo, prepozna signal in odloči smer sprejema.",
   p: "4 kvadrati 15 × 15 m, za vsako stranico barvni stožci (3 barve).",
@@ -206,13 +206,13 @@ const p9Igra: Spec = {
 
 export const P9: ProTeden = {
   st: 9,
-  kaj: "Pogled pred sprejemom (scanning), orientacija telesa in hitrost igre na 1–2 dotika; premik linije ob odprti in zaprti žogi.",
+  kaj: "Pogled pred sprejemom, orientacija telesa in hitrost igre na 1–2 dotika; premik linije ob odprti in zaprti žogi.",
   odlocitev: "Sprejemalec: smer sprejema po informaciji pred sprejemom. Zadnja linija: gor (zaprta žoga) ali nazaj (odprta).",
   prenos: "Tekma 15. 5.: podaje naprej po 1–2 dotikih; pravočasen premik linije ob odprti/zaprti žogi.",
   problem: "Pogled šele po sprejemu – igra se upočasni; linija stoji, ko nasprotnik nima pritiska na žogi.",
   ...p9v,
   vratar: [
-    "Vratar v scanning vaji: pogled pred sprejemom podaje nazaj, igra na 1 dotik.",
+    "Vratar pri vaji pogleda pred sprejemom: pogled pred sprejemom podaje nazaj, igra na 1 dotik.",
     "Vratar kliče linijo (gor / nazaj) v 8v8 + 2.",
     "Vratar pri standardih: postavitev in izhod.",
   ],

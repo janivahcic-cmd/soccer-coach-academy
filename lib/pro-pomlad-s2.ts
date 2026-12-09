@@ -213,7 +213,7 @@ export const P5: ProTeden = {
   ...p5v,
   vratar: [
     "Vratar v valovih 3v2: komunikacija z zadnjima branilcema, izhod za linijo.",
-    "Vratar kot sweeper za zavarovanjem: visoka pozicija ob našem napadu.",
+    "Vratar kot dodatni branilec za zavarovanjem: visoka pozicija ob našem napadu.",
     "Vratar pri kotih: zavarovanje in izmet v protinapad.",
   ],
   tor: torek(w5, p5Tehnika, p5Mala, p5Dvoboj),
@@ -605,7 +605,7 @@ export const P7: ProTeden = {
   kaj: "Razbremenitev: individualni cilji (IDP) in tehnika; svežina pred zadnjo tretjino sezone.",
   odlocitev: "Igralec: na katerem IDP cilju delam in kako ga pokažem v igri.",
   prenos: "Počutje in prisotnost; vsak igralec oceni svoj IDP (1–5) in ga pokaže na naslednji tekmi.",
-  problem: "Po šestih tednih tekmovanja narašča utrujenost (sRPE, wellness) – potrebna je razbremenitev brez izgube ritma.",
+  problem: "Po šestih tednih tekmovanja narašča utrujenost (sRPE, počutje) – potrebna je razbremenitev brez izgube ritma.",
   ...p7v,
   vratar: ["—", "Vratarji na postaji zaključka (IDP): postavitev, izhodi 1v1.", "Vratarji v turnirju – vsak vratar 2 tekmi."],
   tor: null,
