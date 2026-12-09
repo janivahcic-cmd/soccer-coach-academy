@@ -11,6 +11,7 @@ import { IME_STRANI, VERZIJA, razvojnaPodrocja, elementiOcene } from "@/lib/sist
 import { treningi } from "@/lib/treningi";
 import { kazalniki } from "@/lib/vrednotenje";
 import { EKIPE_TEKME } from "@/lib/ekipe";
+import * as T from "@/lib/temelj-razvoja";
 import { PODROCJA, razvojTreningov, trendi, pravilaAnalize, signaliIgralcev, type KodaPodrocja } from "@/lib/razvoj";
 
 export const metadata: Metadata = { title: `Razvoj igralcev – ${IME_STRANI}` };
@@ -51,13 +52,15 @@ export default function RazvojPage() {
     <>
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-12">
-        <p className="text-sm uppercase tracking-widest text-blue-400">MASTER PROMPT {VERZIJA} · razvoj igralca 14–15 let</p>
+        <p className="text-sm uppercase tracking-widest text-blue-400">razvoj igralca 14–15 let · temelj: teorija treniranja</p>
         <h1 className="mt-2 text-4xl font-bold">Razvoj igralcev</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
           Vsak trening gledamo tudi skozi oči posameznika: katera razvojna področja gradi, kateri izziv dobi igralec, kaj trener opazuje za
           razvojni načrt (IDP) in kje igralci odločajo sami. Analize tekem se samodejno prevedejo v predloge za naslednje treninge.
         </p>
         <p data-shramba-stanje="" className="mt-2 text-sm text-slate-400 print:hidden" />
+
+        <TemeljRazvoja />
 
         <div
           id="rz-orodje"
@@ -245,5 +248,143 @@ export default function RazvojPage() {
         <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj + skriptaRazvojZapisi} />
       </main>
     </>
+  );
+}
+
+function Kartica({ naslov, children }: { naslov: string; children: React.ReactNode }) {
+  return (
+    <details className="group mt-3 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+      <summary className="flex cursor-pointer items-center gap-2 font-semibold text-slate-100">
+        <span className="text-slate-500 transition group-open:rotate-90">▸</span>
+        {naslov}
+      </summary>
+      <div className="mt-3 text-sm text-slate-300">{children}</div>
+    </details>
+  );
+}
+
+function TemeljRazvoja() {
+  return (
+    <section id="rz-temelj" className="mt-10 rounded-2xl border border-emerald-800 bg-emerald-950/20 p-5">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Temelj razvoja</p>
+      <h2 className="mt-1 text-2xl font-semibold">Teorija treniranja → naš sistem U-15</h2>
+      <p className="mt-2 max-w-3xl text-sm text-slate-300">
+        Vse v aplikaciji sloni na istem krogu: ugotovimo stanje, načrtujemo, izberemo vaje, izvedemo, preverimo, analiziramo in popravimo.
+        Spodaj so ključna načela, povzeta s svojimi besedami in prenesena na naš teden (MD-4 · MD-3 · MD-1 · tekma).{" "}
+        <a href={T.TEMELJ_VIR} target="_blank" rel="noopener noreferrer" className="text-emerald-300 hover:underline">Celotna skripta (OneDrive) →</a>
+      </p>
+
+      <ol className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-7">
+        {T.KROG_VODENJA.map((k, i) => (
+          <li key={k.korak}>
+            <Link href={k.href} className="block h-full rounded-xl border border-slate-700 bg-slate-900 p-3 hover:border-emerald-500">
+              <span className="block text-xs text-slate-500">{i + 1}.</span>
+              <span className="block font-semibold text-emerald-200">{k.korak}</span>
+              <span className="mt-1 block text-xs text-slate-400">{k.pomen}</span>
+              <span className="mt-1 block text-xs text-blue-300">{k.orodje} →</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+
+      <Kartica naslov="Dejavniki uspešnosti – kaj lahko spreminjamo">
+        <div className="grid gap-3 md:grid-cols-2">
+          {T.DEJAVNIKI.map((d) => (
+            <div key={d.raven} className="rounded-xl border border-slate-700 p-3">
+              <p className="font-semibold text-slate-100">{d.raven}</p>
+              <p className="mt-1 text-xs text-slate-400">{d.kaj.join(" · ")}</p>
+              <p className="mt-2">{d.vpliv}</p>
+              <p className="mt-1 text-xs text-slate-400">V sistemu: {d.href ? <Link href={d.href} className="text-blue-300 hover:underline">{d.kjeVSistemu}</Link> : d.kjeVSistemu}</p>
+            </div>
+          ))}
+        </div>
+      </Kartica>
+
+      <Kartica naslov="Začetno → vmesno → končno stanje (kdaj preverjamo)">
+        <ul className="space-y-2">
+          {T.STANJA.map((s) => (
+            <li key={s.oznaka}><span className="font-semibold text-slate-100">{s.oznaka}</span> – {s.kdaj}. <span className="text-slate-400">{s.kaj}</span></li>
+          ))}
+        </ul>
+      </Kartica>
+
+      <Kartica naslov="Športna forma ni isto kot periodizacija">
+        <table className="w-full text-left text-xs">
+          <thead className="text-slate-400"><tr><th className="py-1 pr-3">Faza forme</th><th className="pr-3">Obdobje</th><th>Pri nas (U-15)</th></tr></thead>
+          <tbody>
+            {T.FORMA.map((f) => (
+              <tr key={f.faza} className="border-t border-slate-800 align-top"><td className="py-1.5 pr-3 font-medium text-slate-100">{f.faza}</td><td className="pr-3">{f.obdobje}</td><td>{f.u15}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-slate-400">{T.FORMA_OPOMBA}</p>
+      </Kartica>
+
+      <Kartica naslov="Kako izbiramo vaje – 3 kriteriji in 6 načel">
+        <div className="grid gap-3 md:grid-cols-3">
+          {T.KRITERIJI_VAJ.map((k, i) => (
+            <div key={k.naslov} className="rounded-xl border border-emerald-800/60 p-3"><p className="font-semibold text-emerald-200">{i + 1}. {k.naslov}</p><p className="mt-1">{k.opis}</p></div>
+          ))}
+        </div>
+        <ul className="mt-3 grid gap-2 md:grid-cols-2">
+          {T.NACELA.map((n) => (<li key={n.naslov}><span className="font-semibold text-slate-100">{n.naslov}:</span> {n.opis}</li>))}
+        </ul>
+      </Kartica>
+
+      <Kartica naslov="Obremenitev = energija + informacija">
+        <p className="font-mono text-xs text-emerald-200">{T.OBREMENITEV.formula}</p>
+        <p className="mt-2">{T.OBREMENITEV.u15}</p>
+        <ul className="mt-2 grid gap-1 md:grid-cols-2">
+          {T.OBREMENITEV.sestavine.map((x) => (<li key={x.ime}><span className="font-semibold text-slate-100">{x.ime}</span> – {x.opis}</li>))}
+        </ul>
+      </Kartica>
+
+      <Kartica naslov="Metode za energijo – kdaj katera (z nogometnimi primeri)">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-left text-xs">
+            <thead className="text-slate-400"><tr><th className="py-1 pr-3">Metoda</th><th className="pr-3">Intenzivnost</th><th className="pr-3">Napor</th><th className="pr-3">Odmor</th><th className="pr-3">Primer</th><th>Pri U-15</th></tr></thead>
+            <tbody>
+              {T.ENERGIJSKE_METODE.map((m) => (
+                <tr key={m.metoda} className="border-t border-slate-800 align-top"><td className="py-1.5 pr-3 font-medium text-slate-100">{m.metoda}</td><td className="pr-3">{m.intenzivnost}</td><td className="pr-3">{m.napor}</td><td className="pr-3">{m.odmor}</td><td className="pr-3">{m.primer}</td><td>{m.u15}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Kartica>
+
+      <Kartica naslov="Vrste treningov in kje so v našem tednu">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left text-xs">
+            <thead className="text-slate-400"><tr><th className="py-1 pr-3">Vrsta</th><th className="pr-3">Namen</th><th className="pr-3">Metode</th><th>Kdaj pri nas</th></tr></thead>
+            <tbody>
+              {T.VRSTE_TRENINGOV.map((v) => (
+                <tr key={v.vrsta} className="border-t border-slate-800 align-top"><td className="py-1.5 pr-3 font-medium text-slate-100">{v.vrsta}</td><td className="pr-3">{v.namen}</td><td className="pr-3">{v.metode}</td><td>{v.kdaj}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Kartica>
+
+      <Kartica naslov="Učne metode, oblike dela in organizacija">
+        <ul className="space-y-1">
+          {T.UCNE_METODE.map((m) => (<li key={m.ime}><span className="font-semibold text-slate-100">{m.ime}:</span> {m.kdaj}</li>))}
+        </ul>
+        <p className="mt-2 text-slate-400">{T.VERBALNO}</p>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div>
+            <p className="font-semibold text-slate-100">Oblike dela</p>
+            <ul className="mt-1 space-y-1">{T.OBLIKE_DELA.map((o) => (<li key={o.ime}><span className="text-emerald-200">{o.ime}</span> – {o.opis}</li>))}</ul>
+          </div>
+          <div>
+            <p className="font-semibold text-slate-100">Organizacija</p>
+            <ul className="mt-1 space-y-1">{T.ORGANIZACIJA.map((o) => (<li key={o.ime}><span className="text-emerald-200">{o.ime}</span> – {o.opis}</li>))}</ul>
+          </div>
+        </div>
+      </Kartica>
+
+      <Kartica naslov="Smeri, ki jih vgrajujemo v vsak teden">
+        <ol className="list-decimal space-y-1 pl-5">{T.USMERITVE.map((u) => (<li key={u}>{u}</li>))}</ol>
+      </Kartica>
+    </section>
   );
 }
