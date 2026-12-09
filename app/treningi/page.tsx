@@ -11,6 +11,7 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
 import { ONEDRIVE_DOKUMENTI, ONEDRIVE_KOREN, ONEDRIVE_MAPE, ONEDRIVE_VIDEI } from "@/lib/onedrive-gradivo";
 import { DRIVE_MAPE_TRENINGI, DRIVE_MAPE_VIDEI, DRIVE_PREDAVANJA, DRIVE_DOKUMENTI_VAJE, DRIVE_TRENINGI_SEZONE, DRIVE_VIDEI, type Povezava } from "@/lib/drive-gradivo";
+import * as OB from "@/lib/obramba-metodika";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
 const skriptaIskanje = String.raw`
@@ -39,9 +40,11 @@ const skriptaIskanje = String.raw`
     });
   }
   v.addEventListener("input", filtriraj); f.addEventListener("change", filtriraj);
-  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"], a[href="#obramba-metodika"]').forEach(function (a) {
     a.addEventListener("click", function () { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.open = true; });
   });
+  var h = location.hash.slice(1), cilj = h && document.getElementById(h);
+  if (cilj && cilj.tagName === "DETAILS") { cilj.open = true; cilj.scrollIntoView(); }
 })();
 `;
 
@@ -182,7 +185,7 @@ export default function TreningiPage() {
             </ul>
           </div>
         </section>
-        <nav aria-label="Hitre povezave" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-7">
+        <nav aria-label="Hitre povezave" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-8">
           {[
             { href: "/treningi/periodizacija", ikona: "▤", naslov: "Periodizacija", opis: "obdobja in sklopi", barva: "text-emerald-300" },
             { href: "/treningi/arhiv", ikona: "▣", naslov: "Arhiv in knjižnica", opis: "pretekli treningi, vaje", barva: "text-blue-300" },
@@ -191,6 +194,7 @@ export default function TreningiPage() {
             { href: "#vaje-drive", ikona: "▦", naslov: "Vaje iz Drivea", opis: "99 vaj", barva: "text-[#5ce1d2]" },
             { href: "#drive-gradivo", ikona: "▶", naslov: "Videi in mape", opis: "115 videov, sezone", barva: "text-violet-300" },
             { href: "#onedrive-gradivo", ikona: "☁", naslov: "OneDrive", opis: `${ONEDRIVE_DOKUMENTI.reduce((n, g) => n + g.povezave.length, 0)} dokumentov, ${ONEDRIVE_VIDEI.reduce((n, g) => n + g.videi.length, 0)} videov`, barva: "text-sky-300" },
+            { href: "#obramba-metodika", ikona: "⛨", naslov: "Metodika obrambe", opis: `${OB.LESTVICA.length} stopenj, 1:1 → tekma`, barva: "text-orange-300" },
           ].map((x) =>
             x.href.startsWith("#") ? (
               <a key={x.href} href={x.href} className="rounded-xl border border-slate-700 bg-slate-900 p-3 hover:border-blue-500">
@@ -304,6 +308,52 @@ export default function TreningiPage() {
                   <li key={x.href}><a href={x.href} target="_blank" rel="noopener noreferrer" className="text-sky-200 hover:underline">▶ {i + 1}. {x.naslov}</a></li>
                 ))}
               </ol>
+            </details>
+          ))}
+        </details>
+        <details id="obramba-metodika" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-orange-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Metodika obrambe – od posameznika do moštva <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-400">
+            Lestvica učenja igre v obrambi, povzeta s svojimi besedami in prenesena na naš model igre (O1–O6, PO1–PO3) in teden. Vsaka stopnja gre po istem vrstnem redu oblik: čez linijo → na mala vrata → na vrata z vratarjem → čez linijo in na vrata.{" "}
+            <a href={OB.OBRAMBA_VIR} target="_blank" rel="noopener noreferrer" className="text-orange-300 hover:underline">Celotno gradivo z risbami (OneDrive) →</a>{" "}
+            <Link href="/game-model" className="text-orange-300 hover:underline">Model igre →</Link>
+          </p>
+          <h3 className="mt-4 text-sm font-bold text-slate-200">Šest ključev obrambe (veljajo od 1:1 do 11:11)</h3>
+          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {OB.KLJUCI_OBRAMBE.map((k, i) => (
+              <li key={k.kljuc} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <span className="font-semibold text-orange-200">{i + 1}. {k.kljuc}</span>
+                <span className="mt-1 block text-slate-400">{k.opis}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+              <h3 className="font-bold text-slate-200">Posameznik – osnova</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{OB.POSAMEZNIK.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+              <h3 className="font-bold text-slate-200">Osnovno ali specialno sodelovanje</h3>
+              <dl className="mt-2 space-y-2">{OB.OSNOVNO_SPECIALNO.map(([a, b]) => <div key={a}><dt className="font-semibold text-orange-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+              <h3 className="mt-3 font-bold text-slate-200">Opombe za U-15</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{OB.OPOMBE_U15.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Lestvica – {OB.LESTVICA.length} stopenj</h3>
+          {OB.LESTVICA.map((s) => (
+            <details key={s.id} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">
+                {s.naslov} <span className="text-sm font-normal text-slate-400">· {s.skupina} · {s.kdaj}</span>
+              </summary>
+              <p className="mt-2 text-sm text-slate-300">{s.organizacija}</p>
+              <div className="mt-2 grid gap-3 text-sm md:grid-cols-2">
+                <div><h4 className="font-semibold text-orange-200">Pravila branjenja</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{s.pravila.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                <div><h4 className="font-semibold text-orange-200">Napredovanje</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{s.napredovanje.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              </div>
+              <p className="mt-2 flex flex-wrap gap-1 text-xs">{s.kode.map((k) => <span key={k} className="rounded bg-slate-800 px-1.5 py-0.5 font-semibold text-orange-200">{k}</span>)}</p>
             </details>
           ))}
         </details>

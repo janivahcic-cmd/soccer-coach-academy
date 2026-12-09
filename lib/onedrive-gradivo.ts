@@ -7,7 +7,7 @@ import type { Povezava, VideoSkupina } from "./drive-gradivo";
 const CID = "75d206e5e93c7376";
 
 /** Iz OneDrive id-ja ("s" + 32 hex ali številka) naredi spletno povezavo. */
-function od(id: string): string {
+export function od(id: string): string {
   let guid: string;
   if (id.startsWith("s")) {
     const h = id.slice(1);
