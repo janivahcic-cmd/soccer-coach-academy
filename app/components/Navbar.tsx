@@ -29,6 +29,7 @@ const skupine = [
       { href: "/treningi/arhiv", naslov: "Arhiv in knjižnica vaj", ikona: "▣" },
       { href: "/treningi/arhiv#arhiv-cruyff", naslov: "Cruyffov načrt", ikona: "★" },
       { href: "/treningi/arhiv#arhiv-pritisk", naslov: "Igra pod pritiskom", ikona: "◆" },
+      { href: "/treningi#vaje-drive", naslov: "Vaje iz Drivea (99)", ikona: "▦" },
     ],
   },
   {

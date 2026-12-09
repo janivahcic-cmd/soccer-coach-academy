@@ -8,6 +8,7 @@ import PdfGumb from "../components/PdfGumb";
 import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
 const skriptaIskanje = String.raw`
@@ -170,6 +171,7 @@ export default function TreningiPage() {
             <Link href="/treningi/arhiv" className="mt-1 block text-xs text-blue-400 hover:underline">Pretekli treningi (avg.–okt. 2026) in knjižnica vaj →</Link>
             <Link href="/treningi/arhiv#arhiv-cruyff" className="mt-1 block text-xs font-semibold text-amber-300 hover:underline">★ Cruyffov načrt – 3 treningi, 10 vaj →</Link>
             <Link href="/treningi/arhiv#arhiv-pritisk" className="mt-1 block text-xs font-semibold text-rose-300 hover:underline">◆ Igra pod pritiskom – 9 vaj, treningi A/B/C →</Link>
+            <a href="#vaje-drive" className="mt-1 block text-xs font-semibold text-[#5ce1d2] hover:underline">▦ Vse vaje iz Drivea (99) →</a>
           </div>
         </section>
         <div className="mt-6 flex flex-wrap gap-3 print:hidden">
@@ -182,6 +184,39 @@ export default function TreningiPage() {
           </select>
         </div>
         {SKLOPI.filter((s) => !ARHIV_SKLOPI.includes(s)).map((sklop) => <SklopSekcija key={sklop} sklop={sklop} />)}
+        <section id="vaje-drive" className="mt-12">
+          <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1d2]">
+            Vaje iz Drivea – {POPIS_VAJ_DRIVE.reduce((n, v) => n + v.vaje.length, 0)} vaj iz {POPIS_VAJ_DRIVE.length} datotek <span className="h-px flex-1 bg-slate-800" />
+          </h2>
+          <p className="mt-2 text-sm text-slate-400">Popis vseh vaj iz priročnikov in katalogov na Drive. Skice in podroben potek so v PDF-ju posamezne datoteke.</p>
+          {POPIS_VAJ_DRIVE.map((v, i) => (
+            <details key={v.datoteka} open={i === 0} className="mt-4 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 font-semibold text-slate-100">
+                <span>{v.naslov} <span className="text-sm font-normal text-slate-400">· {v.vaje.length} vaj · {v.datum.split("-").reverse().map(Number).join(". ")}</span></span>
+                <PdfGumb href={v.pdf} oznaka="PDF" />
+              </summary>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left text-xs">
+                  <thead className="text-slate-400">
+                    <tr><th className="py-1 pr-3">Vaja</th><th className="pr-3">Sklop</th><th className="pr-3">Oblika</th><th className="pr-3">Prostor</th><th className="pr-3">Kategorija · faza</th><th>Opomba</th></tr>
+                  </thead>
+                  <tbody>
+                    {v.vaje.map(([ime, sklop, oblika, prostor, kat, faza, opomba], j) => (
+                      <tr key={j} className="border-t border-slate-800 align-top text-slate-300">
+                        <td className="py-1.5 pr-3 font-medium text-slate-100">{ime}</td>
+                        <td className="pr-3">{sklop}</td>
+                        <td className="pr-3">{oblika}</td>
+                        <td className="pr-3">{prostor}</td>
+                        <td className="pr-3">{[kat, faza].filter(Boolean).join(" · ")}</td>
+                        <td className="text-slate-400">{opomba}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ))}
+        </section>
         <details id="arhiv" className="mt-12 rounded-2xl border border-slate-700 bg-slate-900/60 p-5">
           <summary className="cursor-pointer text-sm font-bold uppercase tracking-widest text-slate-400">Arhiv – zaključeni programi in starejše predloge</summary>
           <p className="mt-2 text-sm text-slate-400">Vsebino zdaj pokrivajo razvojni moduli in aktualne predloge. Treningi ostanejo dosegljivi za ponovno uporabo.</p>
