@@ -5,16 +5,20 @@ import Navbar from "../../components/Navbar";
 import { OBDOBJA, BREZ_DATUMA, SKUPAJ, kratko } from "@/lib/periodizacija";
 import { testi, progresijaMoci, progresijaHitrosti, progresijaVzdrzljivosti, tedni as tedniPriprav } from "@/lib/priprave";
 import { SPLOSNO_POMLAD } from "@/lib/sezona-pomlad";
+import { PRO_STANDARD } from "@/lib/pro-pomlad";
+import { PRO_TEDNI } from "@/lib/treningi-pomlad";
 import { SKLOPI, treningiSklopa, type Sklop } from "@/lib/sklopi-periodizacije";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
 
 const skriptaSidra = String.raw`
 (function () {
-  function odpri(id) { var t = document.getElementById(id); if (t && t.tagName === "DETAILS") t.open = true; }
+  function odpri(id) { for (var e = document.getElementById(id); e; e = e.parentElement) if (e.tagName === "DETAILS") e.open = true; }
   document.querySelectorAll('a[href^="#sklop-"], a[href^="#per-"]').forEach(function (a) {
     if (a.dataset.odpri) return; a.dataset.odpri = "1";
     a.addEventListener("click", function () { odpri(a.getAttribute("href").slice(1)); });
   });
+  var h = location.hash.slice(1), t = h && document.getElementById(h);
+  if (t) { for (var e = t; e; e = e.parentElement) if (e.tagName === "DETAILS") e.open = true; t.scrollIntoView(); }
 })();
 `;
 
@@ -121,7 +125,7 @@ export default function PeriodizacijaPage() {
                         {t.posebnost && <p className="mt-1 text-xs text-rose-200">! {t.posebnost}</p>}
                         {t.nacrt && (
                           <details className="mt-2 rounded-lg border border-slate-700/70 bg-slate-950/40 p-2">
-                            <summary className="cursor-pointer text-xs font-semibold text-slate-200">Treningi tedna ({t.nacrt.length}) – {t.nacrt.map((n) => `${n.dan.slice(0, 3)} ${n.md}`).join(" · ")}</summary>
+                            <summary className="cursor-pointer text-xs font-semibold text-slate-200">{t.treningi.length ? "Okvir tedna (minute po delih)" : `Treningi tedna (${t.nacrt.length})`} – {t.nacrt.map((n) => `${n.dan.slice(0, 3)} ${n.md}`).join(" · ")}</summary>
                             {t.nacrt.map((n) => (
                               <div key={n.dan} className="mt-2">
                                 <p className="text-xs font-semibold text-slate-100">{n.dan} · {n.md} · {n.trajanje} min · sRPE {n.srpe}</p>
@@ -229,6 +233,26 @@ function KontrolaPriprav() {
 
 function OkvirPomladi() {
   return (
+    <>
+    <details id="per-pro" className="mt-4 scroll-mt-20 rounded-xl border border-amber-600/60 bg-amber-950/20 p-3" open>
+      <summary className="cursor-pointer text-sm font-semibold text-amber-200">★ Pro program pomlad – {PRO_TEDNI.length} tednov, {PRO_TEDNI.reduce((n, t) => n + (t.tor ? 3 : 2), 0)} treningov v celoti</summary>
+      <p className="mt-2 text-xs text-slate-300">Vsak trening ima vse sestavine: 3 učne izide, problem, cilj in kognitivni cilj vsake vaje, organizacijo za 28 + 3 vratarje, intervale, rotacije, položaje, vloge, potek, pravila, poudarke, kode modela igre, progresijo in regresijo, napake s popravki, ravni A/B/C, merila, prenos v tekmo in diagram. Tema tedna teče od torka do petka in se izmeri na tekmi.</p>
+      <div className="mt-3 grid gap-3 md:grid-cols-2 text-xs text-slate-300">
+        <div><h4 className="text-sm font-semibold text-slate-100">Načela</h4><ul className="mt-1 list-disc space-y-1 pl-4">{PRO_STANDARD.nacela.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div>
+          <h4 className="text-sm font-semibold text-slate-100">Tekmovalni teden</h4>
+          <table className="mt-1 w-full text-left"><tbody>{PRO_STANDARD.mikrocikel.map(([d, t, v, o]) => (
+            <tr key={d} className="border-t border-slate-800 align-top"><td className="py-1 pr-2 font-semibold text-amber-200">{d}</td><td className="pr-2">{t}</td><td className="pr-2">{v}</td><td className="whitespace-nowrap text-slate-400">{o}</td></tr>
+          ))}</tbody></table>
+        </div>
+        <div><h4 className="text-sm font-semibold text-slate-100">Spremljanje igralcev</h4><ul className="mt-1 list-disc space-y-1 pl-4">{PRO_STANDARD.spremljanje.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div><h4 className="text-sm font-semibold text-slate-100">Tekma</h4><ul className="mt-1 list-disc space-y-1 pl-4">{PRO_STANDARD.tekma.map((x) => <li key={x}>{x}</li>)}</ul></div>
+      </div>
+      <h4 className="mt-3 text-sm font-semibold text-slate-100">Učni izidi po tednih</h4>
+      <ol className="mt-1 space-y-1 text-xs text-slate-300">
+        {PRO_TEDNI.map((t) => <li key={t.st}><span className="font-semibold text-amber-200">P{t.st}</span> – {t.kaj}</li>)}
+      </ol>
+    </details>
     <details className="mt-4 rounded-xl border border-rose-800/60 bg-rose-950/20 p-3" open>
       <summary className="cursor-pointer text-sm font-semibold text-rose-200">Okvir tekmovalnega tedna, pravila in testi</summary>
       <div className="mt-3 grid gap-3 md:grid-cols-3 text-xs text-slate-300">
@@ -237,6 +261,7 @@ function OkvirPomladi() {
         <div><h4 className="text-sm font-semibold text-slate-100">Testi</h4><ul className="mt-1 space-y-1">{SPLOSNO_POMLAD.testi.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div>
     </details>
+    </>
   );
 }
 

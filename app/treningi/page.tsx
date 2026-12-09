@@ -12,6 +12,7 @@ import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
 import { ONEDRIVE_DOKUMENTI, ONEDRIVE_KOREN, ONEDRIVE_MAPE, ONEDRIVE_VIDEI } from "@/lib/onedrive-gradivo";
 import { DRIVE_MAPE_TRENINGI, DRIVE_MAPE_VIDEI, DRIVE_PREDAVANJA, DRIVE_DOKUMENTI_VAJE, DRIVE_TRENINGI_SEZONE, DRIVE_VIDEI, type Povezava } from "@/lib/drive-gradivo";
 import * as OB from "@/lib/obramba-metodika";
+import { treningiPomlad } from "@/lib/treningi-pomlad";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
 const skriptaIskanje = String.raw`
@@ -185,8 +186,9 @@ export default function TreningiPage() {
             </ul>
           </div>
         </section>
-        <nav aria-label="Hitre povezave" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-8">
+        <nav aria-label="Hitre povezave" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           {[
+            { href: "/treningi/periodizacija#per-pro", ikona: "★", naslov: "Pro program pomlad", opis: `${treningiPomlad.length} treningov P1–P13`, barva: "text-amber-300" },
             { href: "/treningi/periodizacija", ikona: "▤", naslov: "Periodizacija", opis: "obdobja in sklopi", barva: "text-emerald-300" },
             { href: "/treningi/arhiv", ikona: "▣", naslov: "Arhiv in knjižnica", opis: "pretekli treningi, vaje", barva: "text-blue-300" },
             { href: "/treningi/arhiv#arhiv-cruyff", ikona: "★", naslov: "Cruyffov načrt", opis: "3 treningi, 10 vaj", barva: "text-amber-300" },

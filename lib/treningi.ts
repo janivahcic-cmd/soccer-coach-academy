@@ -19,6 +19,7 @@ import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
 import { treningiCO } from "./treningi-co.ts";
 import { trening20261209 } from "./trening-2026-12-09.ts";
+import { treningiPomlad } from "./treningi-pomlad.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -3894,6 +3895,8 @@ export const treningi: Trening[] = [
 
 // Razbremenilni teden T6 in treningi iz modela igre (T7–T8).
 treningi.push(...treningiRazbremenitev, ...treningiModelIgre, ...treningiT9);
+// Pro program pomladi (P1–P13) – vsak trening v celoti.
+treningi.push(...treningiPomlad);
 
 // MASTER PROMPT 8.2 za starejše treninge: učni izidi, deli, položaji, vloge, napake, A/B/C, prehodi.
 for (const t of treningi) {
