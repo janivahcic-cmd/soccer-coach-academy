@@ -9,6 +9,7 @@ import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
+import { DRIVE_MAPE_TRENINGI, DRIVE_MAPE_VIDEI, DRIVE_PREDAVANJA, DRIVE_DOKUMENTI_VAJE, DRIVE_TRENINGI_SEZONE, DRIVE_VIDEI, type Povezava } from "@/lib/drive-gradivo";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
 const skriptaIskanje = String.raw`
@@ -172,6 +173,7 @@ export default function TreningiPage() {
             <Link href="/treningi/arhiv#arhiv-cruyff" className="mt-1 block text-xs font-semibold text-amber-300 hover:underline">★ Cruyffov načrt – 3 treningi, 10 vaj →</Link>
             <Link href="/treningi/arhiv#arhiv-pritisk" className="mt-1 block text-xs font-semibold text-rose-300 hover:underline">◆ Igra pod pritiskom – 9 vaj, treningi A/B/C →</Link>
             <a href="#vaje-drive" className="mt-1 block text-xs font-semibold text-[#5ce1d2] hover:underline">▦ Vse vaje iz Drivea (99) →</a>
+            <a href="#drive-gradivo" className="mt-1 block text-xs font-semibold text-violet-300 hover:underline">▶ Videi vaj in mape s treningi (Drive) →</a>
           </div>
         </section>
         <div className="mt-6 flex flex-wrap gap-3 print:hidden">
@@ -217,6 +219,41 @@ export default function TreningiPage() {
             </details>
           ))}
         </section>
+        <section id="drive-gradivo" className="mt-12">
+          <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-violet-300">
+            Videi in mape s treningi (Drive) <span className="h-px flex-1 bg-slate-800" />
+          </h2>
+          <p className="mt-2 text-sm text-slate-400">Povezave odprejo zasebne datoteke na tvojem Drivu. Videi so razvrščeni po temah; naslovi so poenoteni (oblika igre · poudarek).</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <SeznamPovezav naslov="Mape s treningi in vajami" povezave={DRIVE_MAPE_TRENINGI} />
+            <SeznamPovezav naslov="Mape z videi" povezave={DRIVE_MAPE_VIDEI} />
+            <SeznamPovezav naslov="Zbirke vaj in kondicija (dokumenti)" povezave={DRIVE_DOKUMENTI_VAJE} />
+            <SeznamPovezav naslov="Predavanja in seminarji" povezave={DRIVE_PREDAVANJA} />
+          </div>
+          <h3 className="mt-6 text-sm font-bold text-slate-200">Videi vaj po temah – {DRIVE_VIDEI.reduce((n, g) => n + g.videi.length, 0)} posnetkov</h3>
+          {DRIVE_VIDEI.map((g) => (
+            <details key={g.kljuc} className="mt-3 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">{g.naslov} <span className="text-sm font-normal text-slate-400">· {g.videi.length}</span></summary>
+              <ol className="mt-3 grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                {g.videi.map((v, i) => (
+                  <li key={v.href}><a href={v.href} target="_blank" rel="noopener noreferrer" className="text-violet-200 hover:underline">▶ {i + 1}. {v.naslov}</a></li>
+                ))}
+              </ol>
+            </details>
+          ))}
+          <h3 className="mt-6 text-sm font-bold text-slate-200">Treningi prejšnjih sezon</h3>
+          {DRIVE_TRENINGI_SEZONE.map((s) => (
+            <details key={s.sezona} className="mt-3 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">Sezona {s.sezona} <span className="text-sm font-normal text-slate-400">· {s.treningi.length} datotek</span></summary>
+              <a href={s.mapa} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-blue-400 hover:underline">Odpri mapo na Drivu →</a>
+              <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                {s.treningi.map((t) => (
+                  <li key={t.href}><a href={t.href} target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:underline">{t.naslov}</a> <span className="text-xs text-slate-500">{t.opis}</span></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </section>
         <details id="arhiv" className="mt-12 rounded-2xl border border-slate-700 bg-slate-900/60 p-5">
           <summary className="cursor-pointer text-sm font-bold uppercase tracking-widest text-slate-400">Arhiv – zaključeni programi in starejše predloge</summary>
           <p className="mt-2 text-sm text-slate-400">Vsebino zdaj pokrivajo razvojni moduli in aktualne predloge. Treningi ostanejo dosegljivi za ponovno uporabo.</p>
@@ -231,5 +268,18 @@ export default function TreningiPage() {
         <ZaganjalnikSkripte koda={skriptaIskanje} />
       </main>
     </>
+  );
+}
+
+function SeznamPovezav({ naslov, povezave }: { naslov: string; povezave: Povezava[] }) {
+  return (
+    <div className="rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+      <h3 className="text-sm font-bold text-slate-200">{naslov}</h3>
+      <ul className="mt-2 space-y-1.5 text-sm">
+        {povezave.map((p) => (
+          <li key={p.href}><a href={p.href} target="_blank" rel="noopener noreferrer" className="text-blue-300 hover:underline">{p.naslov}</a> <span className="text-xs text-slate-500">– {p.opis}</span></li>
+        ))}
+      </ul>
+    </div>
   );
 }
