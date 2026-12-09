@@ -44,6 +44,7 @@ export const ONEDRIVE_DOKUMENTI: { naslov: string; povezave: Povezava[] }[] = [
   {
     naslov: "Metodika in načrtovanje",
     povezave: [
+      p("Teorija treniranja nogometašev", "UEFA A 2019 · PDF", "s09957ecc86a64d99b3517c1062a9f330"),
       p("Metodika treniranja in učenja v nogometu", "PDF", "s1338f74cd21f45eeac85e8fede8f47c2"),
       p("Kaj učimo in vadimo v nogometu", "strukturne enote · PDF", "sddc380f12dea4a50bf7aff4b2862cf9e"),
       p("Programiranje treninga", "PDF", "sed3f71033afe45f8a992db2ceb32b906"),
