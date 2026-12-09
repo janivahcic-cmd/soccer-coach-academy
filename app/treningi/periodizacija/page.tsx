@@ -3,6 +3,8 @@ import Link from "next/link";
 import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../../components/Navbar";
 import { OBDOBJA, BREZ_DATUMA, SKUPAJ, kratko } from "@/lib/periodizacija";
+import { testi, progresijaMoci, progresijaHitrosti, progresijaVzdrzljivosti, tedni as tedniPriprav } from "@/lib/priprave";
+import { SPLOSNO_POMLAD } from "@/lib/sezona-pomlad";
 
 export const metadata: Metadata = {
   title: `Treningi po periodizaciji – ${IME_STRANI}`,
@@ -45,7 +47,7 @@ export default function PeriodizacijaPage() {
 
         {OBDOBJA.map((o) => {
           const b = BARVE[o.barva];
-          const st = o.mezocikli.reduce((n, m) => n + m.tedni.reduce((k, t) => k + t.treningi.length, 0), 0);
+          const st = o.mezocikli.reduce((n, m) => n + m.tedni.reduce((k, t) => k + Math.max(t.treningi.length, t.nacrt?.length ?? 0), 0), 0);
           return (
             <section key={o.id} id={`per-${o.id}`} className={`mt-10 scroll-mt-20 rounded-2xl border ${b.rob} bg-slate-900/40 p-5`}>
               <h2 className={`text-xl font-bold ${b.tekst}`}>{o.naslov}</h2>
@@ -56,6 +58,8 @@ export default function PeriodizacijaPage() {
                   {o.opomba} <Link href="/priprave/odmor" className="text-blue-400 hover:underline">Odpri odmor →</Link>
                 </p>
               )}
+              {o.id === "zimske-priprave" && <KontrolaPriprav />}
+              {o.id === "pomlad" && <OkvirPomladi />}
               {o.mezocikli.map((m) => (
                 <div key={m.naslov} className="mt-5">
                   <h3 className="font-semibold text-slate-100">{m.naslov}</h3>
@@ -84,7 +88,30 @@ export default function PeriodizacijaPage() {
                         )}
                         {t.fokus && <p className="mt-1 text-xs text-slate-400">{t.fokus}</p>}
                         {t.tekme.length > 0 && <p className="mt-1 text-xs text-amber-200">⚽ {t.tekme.join(" · ")}</p>}
-                        {t.treningi.length > 0 ? (
+                        {t.merilo && <p className="mt-1 text-xs text-emerald-200">◎ Merilo na tekmi: {t.merilo}</p>}
+                        {t.posebnost && <p className="mt-1 text-xs text-rose-200">! {t.posebnost}</p>}
+                        {t.nacrt && (
+                          <details className="mt-2 rounded-lg border border-slate-700/70 bg-slate-950/40 p-2">
+                            <summary className="cursor-pointer text-xs font-semibold text-slate-200">Treningi tedna ({t.nacrt.length}) – {t.nacrt.map((n) => `${n.dan.slice(0, 3)} ${n.md}`).join(" · ")}</summary>
+                            {t.nacrt.map((n) => (
+                              <div key={n.dan} className="mt-2">
+                                <p className="text-xs font-semibold text-slate-100">{n.dan} · {n.md} · {n.trajanje} min · sRPE {n.srpe}</p>
+                                <p className="text-[11px] text-slate-400">{n.namen}</p>
+                                <ol className="mt-1 space-y-0.5 text-xs text-slate-300">
+                                  {n.deli.map(([v, min], k) => (
+                                    <li key={k} className="flex gap-2"><span className="w-8 shrink-0 text-right text-slate-500">{min}′</span><span>{v}</span></li>
+                                  ))}
+                                </ol>
+                              </div>
+                            ))}
+                            {t.osnova && t.osnova.length > 0 && (
+                              <p className="mt-2 text-[11px] text-slate-400">Podrobna izvedba vaj: {t.osnova.map((x, k) => (
+                                <span key={x.id}>{k > 0 && " · "}<Link href={`/treningi/${x.id}`} className="text-blue-300 hover:underline">{x.oznaka}</Link></span>
+                              ))}</p>
+                            )}
+                          </details>
+                        )}
+                        {t.nacrt && t.treningi.length === 0 ? null : t.treningi.length > 0 ? (
                           <ul className="mt-2 space-y-1 text-sm">
                             {t.treningi.map((x) => (
                               <li key={x.href + x.datum} className="flex gap-2">
@@ -126,5 +153,59 @@ export default function PeriodizacijaPage() {
         </section>
       </main>
     </>
+  );
+}
+
+function Progresije({ naslov, p }: { naslov: string; p: typeof progresijaMoci }) {
+  return (
+    <div className="rounded-xl border border-slate-700 bg-slate-900/70 p-3">
+      <h4 className="text-sm font-semibold text-slate-100">{naslov}</h4>
+      <ul className="mt-1 space-y-1 text-xs text-slate-300">
+        {p.map((x) => (
+          <li key={x.faza}><span className="font-semibold text-violet-200">{x.tedni} · {x.faza}:</span> {x.vsebina.join(" ")} <span className="text-slate-500">({x.volumen})</span></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function KontrolaPriprav() {
+  return (
+    <details className="mt-4 rounded-xl border border-violet-800/60 bg-violet-950/20 p-3" open>
+      <summary className="cursor-pointer text-sm font-semibold text-violet-200">Kontrola priprav – obremenitev, testi, progresije</summary>
+      <div className="mt-3 flex h-24 items-end gap-1.5" aria-label="Načrtovana tedenska obremenitev">
+        {tedniPriprav.map((t) => (
+          <div key={t.st} className="flex flex-1 flex-col items-center gap-1">
+            <span className="text-[10px] text-slate-400">{t.obremenitev}%</span>
+            <div className={`w-full rounded-t ${t.obremenitev <= 75 ? "bg-violet-400/50" : "bg-violet-500"}`} style={{ height: `${t.obremenitev * 0.6}px` }} />
+            <span className="text-[10px] text-slate-400">T{t.st}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-1 text-[11px] text-slate-500">Valovita obremenitev: T5 vrh mezocikla 2, T6 razbremenitev, T7 ponovni vrh, T9 zmanjševanje volumna pred 13. 3.</p>
+      <h4 className="mt-3 text-sm font-semibold text-slate-100">Testi</h4>
+      <ul className="mt-1 space-y-0.5 text-xs text-slate-300">
+        {testi.map((t) => <li key={t.test}><span className="font-semibold">{t.test}</span> – {t.kaj} · <span className="text-violet-200">{t.kdaj}</span></li>)}
+      </ul>
+      <div className="mt-3 grid gap-3 md:grid-cols-3">
+        <Progresije naslov="Moč" p={progresijaMoci} />
+        <Progresije naslov="Hitrost" p={progresijaHitrosti} />
+        <Progresije naslov="Vzdržljivost" p={progresijaVzdrzljivosti} />
+      </div>
+      <p className="mt-2 text-xs text-slate-400">Podrobno: <Link href="/priprave" className="text-blue-300 hover:underline">stran Priprave</Link> (mikrocikel, rezervni plan, spremljanje).</p>
+    </details>
+  );
+}
+
+function OkvirPomladi() {
+  return (
+    <details className="mt-4 rounded-xl border border-rose-800/60 bg-rose-950/20 p-3" open>
+      <summary className="cursor-pointer text-sm font-semibold text-rose-200">Okvir tekmovalnega tedna, pravila in testi</summary>
+      <div className="mt-3 grid gap-3 md:grid-cols-3 text-xs text-slate-300">
+        <div><h4 className="text-sm font-semibold text-slate-100">Mikrocikel</h4><ul className="mt-1 space-y-1">{SPLOSNO_POMLAD.mikrocikel.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div><h4 className="text-sm font-semibold text-slate-100">Pravila</h4><ul className="mt-1 space-y-1">{SPLOSNO_POMLAD.pravila.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div><h4 className="text-sm font-semibold text-slate-100">Testi</h4><ul className="mt-1 space-y-1">{SPLOSNO_POMLAD.testi.map((x) => <li key={x}>{x}</li>)}</ul></div>
+      </div>
+    </details>
   );
 }

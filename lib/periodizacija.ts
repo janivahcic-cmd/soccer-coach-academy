@@ -6,6 +6,7 @@ import { treningi } from "./treningi.ts";
 import { arhivTreningov, ARHIV_TEDNI } from "./arhiv.ts";
 import { mezocikli, tedni as tedniPriprav, odmor } from "./priprave.ts";
 import { koledarTekem } from "./tekme.ts";
+import { MEZOCIKLI_POMLAD, tedniPomlad, type NacrtTreninga } from "./sezona-pomlad.ts";
 
 export type VnosTreninga = {
   datum: string; // ISO
@@ -23,6 +24,10 @@ export type TedenPer = {
   obremenitev?: number; // % ciljne tekmovalne tedenske obremenitve
   tekme: string[];
   treningi: VnosTreninga[];
+  nacrt?: NacrtTreninga[];
+  merilo?: string;
+  posebnost?: string;
+  osnova?: { id: string; oznaka: string }[];
 };
 
 export type Mezo = { naslov: string; cilj: string; tedni: TedenPer[]; nacrti?: { obdobje: string; tema: string; href: string }[] };
@@ -197,10 +202,27 @@ export const OBDOBJA: Obdobje[] = [
     id: "pomlad",
     naslov: "5. Tekmovalno obdobje – spomladanski del",
     od: "2027-03-13",
-    do: "2027-06-30",
+    do: "2027-06-12",
     barva: "rose",
-    cilj: "Prvenstvo od 13. 3. 2027: mikrocikel MD-4 … MD-1, vzdrževanje moči in hitrosti, model igre in priprava na nasprotnika.",
-    mezocikli: [{ naslov: "Še ni načrtovano", cilj: "Treninge dodamo, ko bo znan razpored tekem.", tedni: tedniMed("2027-03-13", "2027-06-30") }],
+    cilj: "Prvenstvo od 13. 3. 2027 (13 tednov P1–P13, predvideno do 12. 6.): tedenski mikrocikel torek MD-4 · sreda MD-3 · petek MD-1 · sobota tekma. Vsak teden ima temo v napadu, protitemo v obrambi in merilo, ki ga preverimo na tekmi. Nasprotniki: še zberi.",
+    mezocikli: MEZOCIKLI_POMLAD.map((m) => ({
+      naslov: `Mezocikel S${m.st} – ${m.naslov} · ${m.tedni}`,
+      cilj: m.cilj,
+      tedni: tedniPomlad
+        .filter((t) => t.mezocikel === m.st)
+        .map((t) => ({
+          ponedeljek: t.od,
+          naslov: `P${t.st} · ${razpon(t.od)}`,
+          fokus: `Napad: ${t.tema} · Obramba/prehod: ${t.protitema} · Telesno: ${t.telesno}`,
+          obremenitev: t.obremenitev,
+          tekme: [t.tekma, ...tekmeTedna(t.od)],
+          treningi: vsi.filter((x) => ponedeljek(x.datum) === t.od),
+          nacrt: t.treningi,
+          merilo: t.merilo,
+          posebnost: t.posebnost,
+          osnova: t.osnova,
+        })),
+    })),
   },
 ];
 
