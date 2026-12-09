@@ -5,6 +5,7 @@ import Navbar from "../../components/Navbar";
 import { OBDOBJA, BREZ_DATUMA, SKUPAJ, kratko } from "@/lib/periodizacija";
 import { testi, progresijaMoci, progresijaHitrosti, progresijaVzdrzljivosti, tedni as tedniPriprav } from "@/lib/priprave";
 import { SPLOSNO_POMLAD } from "@/lib/sezona-pomlad";
+import { SKLOPI, treningiSklopa, type Sklop } from "@/lib/sklopi-periodizacije";
 
 export const metadata: Metadata = {
   title: `Treningi po periodizaciji – ${IME_STRANI}`,
@@ -29,7 +30,22 @@ export default function PeriodizacijaPage() {
           {SKUPAJ} datiranih treningov po obdobjih → mezociklih → tednih (mikrociklih). ▸ = podroben trening v aplikaciji, PDF = pretekli trening na Drivu.
         </p>
 
-        <nav className="mt-5 flex flex-wrap gap-2 text-sm">
+        <section id="sklopi" className="mt-6 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
+          <h2 className="text-xl font-bold text-slate-100">Sklopi periodizacije</h2>
+          <p className="mt-1 text-sm text-slate-400">Vsak sklop ima načela, načrt po fazah in vse treninge sezone po obdobjih in tednih – pri vsakem treningu so izpisani deli tega sklopa z minutami. Del treninga lahko spada v več sklopov.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {SKLOPI.map((k) => (
+              <a key={k.id} href={`#sklop-${k.id}`} className={`rounded-xl border ${BARVE[k.barva].rob} bg-slate-900/70 p-3 hover:bg-slate-800`}>
+                <span className={`text-lg font-bold ${BARVE[k.barva].tekst}`}>{k.ikona} {k.naslov}</span>
+                <span className="mt-1 block text-xs text-slate-400">{k.opis}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+        {SKLOPI.map((k) => <SklopSekcija key={k.id} s={k} />)}
+
+        <h2 className="mt-12 text-2xl font-extrabold text-slate-100">Časovni pregled sezone</h2>
+        <nav className="mt-3 flex flex-wrap gap-2 text-sm">
           {OBDOBJA.map((o) => (
             <a key={o.id} href={`#per-${o.id}`} className={`rounded-full border ${BARVE[o.barva].rob} px-3 py-1 ${BARVE[o.barva].tekst} hover:bg-slate-800`}>
               {o.naslov.replace(/^\d\.\s*/, "")}
@@ -207,5 +223,81 @@ function OkvirPomladi() {
         <div><h4 className="text-sm font-semibold text-slate-100">Testi</h4><ul className="mt-1 space-y-1">{SPLOSNO_POMLAD.testi.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div>
     </details>
+  );
+}
+
+function SklopSekcija({ s }: { s: Sklop }) {
+  const b = BARVE[s.barva];
+  const obdobja = treningiSklopa(s);
+  const najvec = Math.max(...obdobja.flatMap((o) => o.tedni.map((t) => t.minute)), 1);
+  return (
+    <section id={`sklop-${s.id}`} className={`mt-8 scroll-mt-20 rounded-2xl border ${b.rob} bg-slate-900/40 p-5`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className={`text-2xl font-bold ${b.tekst}`}>{s.ikona} {s.naslov}</h2>
+        <a href="#sklopi" className="text-xs text-slate-400 hover:underline">↑ sklopi</a>
+      </div>
+      <p className="mt-1 text-sm text-slate-300">{s.opis}</p>
+      <details className="mt-3 rounded-xl border border-slate-700 bg-slate-900/70 p-3" open>
+        <summary className="cursor-pointer text-sm font-semibold text-slate-100">Načela</summary>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+          {s.nacela.map((n) => <li key={n}>{n}</li>)}
+        </ul>
+      </details>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[720px] text-left text-xs">
+          <thead className="text-slate-400"><tr><th className="py-1 pr-3">Faza</th><th className="pr-3">Kdaj</th><th className="pr-3">Cilj</th><th className="pr-3">Vsebina</th><th>Doza</th></tr></thead>
+          <tbody>
+            {s.faze.map((f) => (
+              <tr key={f.faza} className="border-t border-slate-800 align-top text-slate-300">
+                <td className={`py-1.5 pr-3 font-semibold ${b.tekst}`}>{f.faza}</td><td className="pr-3">{f.kdaj}</td><td className="pr-3">{f.cilj}</td><td className="pr-3">{f.vsebina}</td><td>{f.doza}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 className="mt-4 text-sm font-semibold text-slate-100">Minute sklopa po tednih</h3>
+      <div className="mt-2 flex h-20 items-end gap-px overflow-hidden" aria-label={`Minute sklopa ${s.naslov} po tednih`}>
+        {obdobja.flatMap((o) => o.tedni.map((t) => (
+          <div key={o.id + t.naslov} className={`flex-1 rounded-t ${b.bar}`} style={{ height: `${Math.max(4, (t.minute / najvec) * 100)}%`, opacity: o.id === "pomlad" ? 0.6 : 1 }} title={`${t.naslov}: ${t.minute} min`} />
+        )))}
+      </div>
+      <p className="text-[11px] text-slate-500">Od avgusta 2026 do junija 2027; svetlejši stolpci = načrt tekmovalnega dela.</p>
+      {obdobja.map((o) => (
+        <details key={o.id} className="mt-3 rounded-xl border border-slate-700 bg-slate-900/70 p-3" open={o.id === "zimske-priprave"}>
+          <summary className="cursor-pointer font-semibold text-slate-100">
+            {o.naslov} <span className="text-sm font-normal text-slate-400">· {o.tedni.reduce((n, t) => n + t.enote.length, 0)} treningov · {o.minute} min</span>
+          </summary>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {o.tedni.map((t) => (
+              <div key={t.naslov} className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold text-slate-100">{t.naslov}</span>
+                  <span className={`text-xs ${b.tekst}`}>{t.minute} min</span>
+                </div>
+                {t.tekme.length > 0 && <p className="mt-1 text-xs text-amber-200">⚽ {t.tekme.join(" · ")}</p>}
+                <ul className="mt-2 space-y-2 text-sm">
+                  {t.enote.map((e) => (
+                    <li key={e.href + e.datum + e.oznaka}>
+                      <div className="flex gap-2">
+                        <span className="w-12 shrink-0 text-xs text-slate-500">{kratko(e.datum)}</span>
+                        {e.vrsta === "pdf" ? (
+                          <a href={e.href} target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:underline"><span className="mr-1 rounded bg-slate-700 px-1 text-[10px]">PDF</span>{e.tema}</a>
+                        ) : (
+                          <Link href={e.href} className="text-slate-100 hover:text-blue-300 hover:underline">▸ {e.tema}</Link>
+                        )}
+                        <span className="ml-auto shrink-0 text-[11px] text-slate-500">{e.oznaka}</span>
+                      </div>
+                      <ul className="ml-14 mt-0.5 space-y-0.5 text-xs text-slate-400">
+                        {e.izbrani.map((d, i) => <li key={i}><span className={b.tekst}>{d.min}′</span> {d.vsebina}</li>)}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
   );
 }

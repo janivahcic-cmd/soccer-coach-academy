@@ -31,6 +31,7 @@ const skupine = [
       { href: "/treningi/arhiv#arhiv-pritisk", naslov: "Igra pod pritiskom", ikona: "◆" },
       { href: "/treningi#vaje-drive", naslov: "Vaje iz Drivea (99)", ikona: "▦" },
       { href: "/treningi/periodizacija", naslov: "Treningi po periodizaciji", ikona: "▤" },
+      { href: "/treningi/periodizacija#sklopi", naslov: "Sklopi: kondicija, tehnika, uigranost, sezona", ikona: "⚡" },
       { href: "/treningi#drive-gradivo", naslov: "Videi in mape (Drive)", ikona: "▶" },
     ],
   },
