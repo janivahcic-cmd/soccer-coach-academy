@@ -9,6 +9,7 @@ import { koledarTekem } from "@/lib/tekme";
 import TekmaKartica from "../components/TekmaKartica";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
+import { ONEDRIVE_DOKUMENTI, ONEDRIVE_KOREN, ONEDRIVE_MAPE, ONEDRIVE_VIDEI } from "@/lib/onedrive-gradivo";
 import { DRIVE_MAPE_TRENINGI, DRIVE_MAPE_VIDEI, DRIVE_PREDAVANJA, DRIVE_DOKUMENTI_VAJE, DRIVE_TRENINGI_SEZONE, DRIVE_VIDEI, type Povezava } from "@/lib/drive-gradivo";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
@@ -38,7 +39,7 @@ const skriptaIskanje = String.raw`
     });
   }
   v.addEventListener("input", filtriraj); f.addEventListener("change", filtriraj);
-  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"]').forEach(function (a) {
     a.addEventListener("click", function () { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.open = true; });
   });
 })();
@@ -181,7 +182,7 @@ export default function TreningiPage() {
             </ul>
           </div>
         </section>
-        <nav aria-label="Hitre povezave" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <nav aria-label="Hitre povezave" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-7">
           {[
             { href: "/treningi/periodizacija", ikona: "▤", naslov: "Periodizacija", opis: "obdobja in sklopi", barva: "text-emerald-300" },
             { href: "/treningi/arhiv", ikona: "▣", naslov: "Arhiv in knjižnica", opis: "pretekli treningi, vaje", barva: "text-blue-300" },
@@ -189,6 +190,7 @@ export default function TreningiPage() {
             { href: "/treningi/arhiv#arhiv-pritisk", ikona: "◆", naslov: "Igra pod pritiskom", opis: "9 vaj, A/B/C", barva: "text-rose-300" },
             { href: "#vaje-drive", ikona: "▦", naslov: "Vaje iz Drivea", opis: "99 vaj", barva: "text-[#5ce1d2]" },
             { href: "#drive-gradivo", ikona: "▶", naslov: "Videi in mape", opis: "115 videov, sezone", barva: "text-violet-300" },
+            { href: "#onedrive-gradivo", ikona: "☁", naslov: "OneDrive", opis: `${ONEDRIVE_DOKUMENTI.reduce((n, g) => n + g.povezave.length, 0)} dokumentov, ${ONEDRIVE_VIDEI.reduce((n, g) => n + g.videi.length, 0)} videov`, barva: "text-sky-300" },
           ].map((x) =>
             x.href.startsWith("#") ? (
               <a key={x.href} href={x.href} className="rounded-xl border border-slate-700 bg-slate-900 p-3 hover:border-blue-500">
@@ -280,6 +282,28 @@ export default function TreningiPage() {
                   <li key={t.href}><a href={t.href} target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:underline">{t.naslov}</a> <span className="text-xs text-slate-500">{t.opis}</span></li>
                 ))}
               </ul>
+            </details>
+          ))}
+        </details>
+        <details id="onedrive-gradivo" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Gradivo na OneDrivu – mape, metodika, videi <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 text-sm text-slate-400">Povezave odprejo zasebne datoteke na tvojem OneDrivu (prijava z Microsoftovim računom). Izbrano je samo trenersko gradivo; naslovi so poenoteni v slovenščini. <a href={ONEDRIVE_KOREN} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">Odpri OneDrive →</a></p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <SeznamPovezav naslov="Mape" povezave={ONEDRIVE_MAPE} />
+            {ONEDRIVE_DOKUMENTI.map((g) => <SeznamPovezav key={g.naslov} naslov={g.naslov} povezave={g.povezave} />)}
+          </div>
+          <h3 className="mt-6 text-sm font-bold text-slate-200">Videi po temah – {ONEDRIVE_VIDEI.reduce((n, g) => n + g.videi.length, 0)} posnetkov</h3>
+          {ONEDRIVE_VIDEI.map((g) => (
+            <details key={g.kljuc} className="mt-3 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">{g.naslov} <span className="text-sm font-normal text-slate-400">· {g.videi.length}</span></summary>
+              <ol className="mt-3 grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                {g.videi.map((x, i) => (
+                  <li key={x.href}><a href={x.href} target="_blank" rel="noopener noreferrer" className="text-sky-200 hover:underline">▶ {i + 1}. {x.naslov}</a></li>
+                ))}
+              </ol>
             </details>
           ))}
         </details>
