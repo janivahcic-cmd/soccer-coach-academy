@@ -169,6 +169,7 @@ export default function TreningiPage() {
               ))}
             </ul>
             <Link href="/moduli" className="mt-3 block text-xs text-blue-400 hover:underline">Razvojni moduli (zadnja linija, vezna trojka …) →</Link>
+            <Link href="/treningi/periodizacija" className="mt-1 block text-xs font-semibold text-emerald-300 hover:underline">▤ Vsi treningi po periodizaciji (obdobja → mezocikli → tedni) →</Link>
             <Link href="/treningi/arhiv" className="mt-1 block text-xs text-blue-400 hover:underline">Pretekli treningi (avg.–okt. 2026) in knjižnica vaj →</Link>
             <Link href="/treningi/arhiv#arhiv-cruyff" className="mt-1 block text-xs font-semibold text-amber-300 hover:underline">★ Cruyffov načrt – 3 treningi, 10 vaj →</Link>
             <Link href="/treningi/arhiv#arhiv-pritisk" className="mt-1 block text-xs font-semibold text-rose-300 hover:underline">◆ Igra pod pritiskom – 9 vaj, treningi A/B/C →</Link>
