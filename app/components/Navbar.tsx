@@ -28,6 +28,7 @@ const skupine = [
       { href: "/game-model", naslov: "Game Model", ikona: "◎" },
       { href: "/treningi/arhiv", naslov: "Arhiv in knjižnica vaj", ikona: "▣" },
       { href: "/treningi/arhiv#arhiv-cruyff", naslov: "Cruyffov načrt", ikona: "★" },
+      { href: "/treningi/arhiv#arhiv-pritisk", naslov: "Igra pod pritiskom", ikona: "◆" },
     ],
   },
   {

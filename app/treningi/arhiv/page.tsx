@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../../components/Navbar";
 import PdfGumb from "../../components/PdfGumb";
-import { ARHIV_PROGRAMI, ARHIV_PROGRAMI_JULIJ, CRUYFF, ARHIV_TEDNI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
+import { ARHIV_PROGRAMI, ARHIV_PROGRAMI_JULIJ, CRUYFF, PRITISK, ARHIV_TEDNI, arhivTreningov, knjiznicaVaj } from "@/lib/arhiv";
 
 export const metadata: Metadata = {
   title: `Pretekli treningi in knjižnica vaj – ${IME_STRANI}`,
@@ -37,6 +37,7 @@ export default function ArhivPage() {
           <a href="#arhiv-tedni" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Tedenski načrti</a>
           <a href="#arhiv-programi" className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">Programi (julij)</a>
           <a href="#arhiv-cruyff" className="rounded-lg border border-amber-600 bg-amber-950/30 px-3 py-1.5 font-semibold text-amber-200 hover:border-amber-400">★ Cruyffov načrt</a>
+          <a href="#arhiv-pritisk" className="rounded-lg border border-rose-600 bg-rose-950/30 px-3 py-1.5 font-semibold text-rose-200 hover:border-rose-400">◆ Igra pod pritiskom</a>
           {knjiznicaVaj.map((g) => (
             <a key={g.skupina} href={`#arhiv-vaje-${slug(g.skupina)}`} className="rounded-lg border border-slate-700 px-3 py-1.5 hover:border-blue-500">{g.skupina}</a>
           ))}
@@ -122,6 +123,42 @@ export default function ArhivPage() {
               </div>
             ))}
           </div>
+        </div>
+        <div id="arhiv-pritisk" className="mt-6 rounded-2xl border border-rose-700/50 bg-rose-950/20 p-5 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-bold text-rose-200">Igra pod pritiskom – katalog 9 vaj (V1–V9) – opisi vaj so spodaj</h3>
+            <PdfGumb href={PRITISK.pdf} oznaka="Katalog s skicami (Drive)" />
+          </div>
+          <p className="mt-2 text-slate-300">{PRITISK.cilj}</p>
+          <p className="mt-1 text-xs text-slate-400">{PRITISK.prostor}</p>
+          <ul className="mt-3 grid gap-2 md:grid-cols-3">
+            {PRITISK.kljuci.map((k) => <li key={k} className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-200">{k}</li>)}
+          </ul>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="text-slate-400"><tr><th className="py-1 pr-2">Vaja</th><th className="pr-2">Stopnja</th><th className="pr-2">Dotiki</th><th className="pr-2">Pravilo, ki dviga pritisk</th><th>Dan</th></tr></thead>
+              <tbody>
+                {PRITISK.lestvica.map(([k, n, st, d, pr, dan]) => (
+                  <tr key={k} className="border-t border-slate-800 text-slate-300">
+                    <td className="py-1 pr-2"><span className="font-semibold text-rose-200">{k}</span> {n}</td><td className="pr-2">{st}</td><td className="pr-2">{d}</td><td className="pr-2">{pr}</td><td>{dan}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            {PRITISK.treningi.map((t) => (
+              <div key={t.naslov} className="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                <p className="font-semibold text-slate-100">{t.naslov}</p>
+                <ol className="mt-1 list-decimal pl-5 text-slate-300">{t.vaje.map((v) => <li key={v}>{v}</li>)}</ol>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Klici trenerja</p>
+          <ul className="mt-1 flex flex-wrap gap-2 text-xs">
+            {PRITISK.klici.map(([k, o]) => <li key={k} className="rounded bg-rose-900/30 px-2 py-0.5 text-rose-100">{k} <span className="text-slate-400">– {o}</span></li>)}
+          </ul>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-slate-400">{PRITISK.opombe.map((o) => <li key={o}>{o}</li>)}</ul>
         </div>
         {knjiznicaVaj.map((g) => (
           <section key={g.skupina} id={`arhiv-vaje-${slug(g.skupina)}`} className="mt-12">

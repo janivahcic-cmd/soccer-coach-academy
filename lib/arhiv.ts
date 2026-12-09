@@ -312,6 +312,47 @@ export const CRUYFF = {
   ],
 };
 
+/** Katalog »Igra pod pritiskom« (9 vaj, zima 2026/27) – povzeto v lastnih besedah, izvirnik je na tvojem Drive. */
+export const PRITISK = {
+  pdf: drive("1aVFwDBSJmInMYimvLI2Gj8SMnqfmjcHo"),
+  cilj: "Igralec si ustvari prostor, preden dobi žogo, zbere informacije, preden pride pritisk, in s prvim dotikom izbere pravo smer: obrat, igra skozi tretjega ali zaščita žoge.",
+  kljuci: [
+    "1 · Ustvari prostor – iz sence, na rame branilca, med linije, še pred podajo",
+    "2 · Poglej, preden pride – skeniraj, ko žoga potuje; pri 0–1 m od nasprotnika ni več časa",
+    "3 · Izvedi – stranska drža, sprejem z zadnjo nogo, prvi dotik stran od pritiska",
+  ],
+  prostor: "MU 60 × 30 m · 20 + 3 vratarji",
+  lestvica: [
+    ["V1", "Sprejem z znamenjem", "1", "prosto", "pasiven → aktiven presinger", "T−4 uvod"],
+    ["V2", "Rondo 4:1 → 5:2 s pivotom", "2", "2", "menjava ob izgubi, split = točka", "T−4 · T−1"],
+    ["V3", "Prehodni rondo 3:3+4", "3", "N3: 2 → 1", "točka samo skozi N3", "T−4"],
+    ["V4", "Igra na pozicije 4:4+3", "4", "2", "prek pivota = 2 točki", "T−3"],
+    ["V5", "5:5 na 6 malih golov", "4", "prosto → 3", "odprt je samo pokazani gol", "T−4 · T−3"],
+    ["V6", "Variabilna igra 4:4+2", "5", "se spreminja", "vsake 3′ nova omejitev", "T−3 · T−2"],
+    ["V7", "Izhod iz pritiska V+5:4 (+1)", "6", "6: prosto → 2", "presing ob podaji vratarja", "T−3"],
+    ["V8", "Igra naprej 9:9+2J", "6", "J: 2", "gor–nazaj–skozi = 2 gola", "T−3"],
+    ["V9", "10:10 po pozicijah", "6", "prosto", "izhod z obratom = 2 gola", "vsak trening"],
+  ] as [string, string, string, string, string, string][],
+  treningi: [
+    { naslov: "Trening A · stopnje 1–3 (uvajanje)", vaje: ["Ogrevanje", "V1 Sprejem z znamenjem (10′)", "V2 Rondo s pivotom (14′)", "V3 Prehodni rondo (12′)", "V9 10:10 po pozicijah (21′)", "Refleksija"] },
+    { naslov: "Trening B · stopnje 3–6 (prenos v sistem)", vaje: ["Ogrevanje", "V2 kratko (8′)", "V4 Igra na pozicije (20′)", "V7 Izhod iz pritiska (19′)", "V9 10:10 po pozicijah (21′)", "Refleksija"] },
+    { naslov: "Trening C · zaznavanje in variabilnost", vaje: ["Ogrevanje", "V5 6 malih golov (20′)", "V6 Variabilna igra (17′)", "V8 Igra naprej (20′)", "Refleksija"] },
+  ],
+  klici: [
+    ["»Poglej, preden pride.«", "skeniranje, ko žoga potuje"],
+    ["»Iz sence.«", "premik, da te podajalec vidi"],
+    ["»Odpri se.«", "stranska drža, sprejem z zadnjo nogo"],
+    ["»Skozi ali okoli?«", "odločitev, ne pravilo"],
+    ["»Naslednja akcija.«", "po napaki takoj naprej"],
+  ] as [string, string][],
+  opombe: [
+    "Vaje si sledijo od manj do bolj tekmi podobnih. Blok skeniranja (V5) daj takoj po ogrevanju, 1–2× na teden, 5 tednov.",
+    "Tesne igre (34–60 m²/igralca) ne dajo dovolj teka pri visoki hitrosti – pokrij ga drugje v tednu.",
+    "Merjenje: skeniranja pred 1. dotikom (video V4/V5, 10 sprejemov na igralca, vsakih 4–6 tednov); sprejem z obratom pri 6/8/10 (V7, V9, mesečno); uspešni izhodi iz pritiska (V3, V4, V7, tedensko). Številke v merilih so izhodišče, po 2 tednih jih prilagodi ekipi.",
+    "18 igralcev: V1 2 postaji po 5 + 2 po 4, V3–V6 en nevtralec manj, V9 9:9. 24 igralcev: V2 4 × 6 (4:2), V3/V5/V6 nevtralec več, V9 10:10 + menjave na 2′. 28–30: tretje polje (V2, V5 20 × 20 m) ali 3 ekipe v V9.",
+  ],
+};
+
 export const knjiznicaVaj: SkupinaVaj[] = [
   {
     skupina: "Cruyffov načrt",
@@ -396,6 +437,20 @@ export const knjiznicaVaj: SkupinaVaj[] = [
         poudarki: ["hiter zaključek", "menjaj igro med linijami"],
         iz: ["2026-09-28"],
       },
+    ],
+  },
+  {
+    skupina: "Igra pod pritiskom",
+    vaje: [
+      { naslov: "V1 · Sprejem z znamenjem (stopnja 1, ≈10′)", prostor: "4 postaje 30 × 15 m, dvoje vrata 3 m na koncu, po 5 na postajo", doza: "3 × 3 min / 45 s; ponovitev 6–8 s", opis: "A poda B-ju, presinger C prihaja 8–9 m od zadaj, Z za vrati ob podaji pokaže vrata (gor/dol) ali »zaprto« (obe roki). B s prvim dotikom v smer pokazanih vrat in skozi v 4 s; ob »zaprto« en dotik nazaj k A. C: 1. serija pasivno, 2. polaktivno, 3. aktivno. Rotacija A → B → C → Z.", poudarki: ["bočna drža, pogled čez ramo na Z", "poglej, ko žoga potuje", "prvi dotik stran od pritiska"], iz: [] },
+      { naslov: "V2 · Rondo 4:1 → 5:2 s pivotom (stopnja 2, ≈14′)", prostor: "faza A 4 × 10 × 10 m; faza B 2 × 14 × 14 (5:2) + 12 × 12 (4:2)", doza: "A 3 × 90 s · B 4 × 2 min / 30 s", opis: "Najprej 4:1 – vsak brez žoge ima dva podajna kota. Nato 5:2 s pivotom v sredini: igra skozi pivota, ki sprejme odprto in igra na drugo stran. 8 zaporednih podaj ali podaja med branilcema = točka; kdor izgubi, gre v sredino. Največ 2 dotika.", poudarki: ["premakni se, ko branilec zapre linijo", "pivot pogleda pred sprejemom", "ostra podaja med branilcema"], iz: [] },
+      { naslov: "V3 · Prehodni rondo 3:3+4 (stopnja 3, ≈12′)", prostor: "2 polji 30 × 15 m, na sredini 2 lutki 8 m narazen", doza: "3 × 3 min / 1 min", opis: "Nevtralca N1 in N2 na koncih, N3 med lutkama, N4 prost. Žoga od N1 skozi N3 do N2 = točka, nato v drugo smer. Rdeči po osvojitvi najprej na oddaljenega nevtralca. Modri ob izgubi 5 s protipritiska. Rotacija modri → nevtralci → rdeči.", poudarki: ["en modri vedno za linijo pritiska", "tretji teče, ko žoga potuje k N3", "pokrit N3 → okoli prek N4"], iz: [] },
+      { naslov: "V4 · Igra na pozicije 4:4+3 (stopnja 4, ≈20′)", prostor: "2 polji 30 × 20 m (napredovanje 30 × 25 → 25 × 15)", doza: "4 × 4 min / 1 min", opis: "Na enem koncu vratar (igra z nogo), na drugem končni nevtralec K, pivot P v sredini, 4:4 v polju. Od konca do konca = 1 točka, prek P = 2. Ob izgubi takoj protipresing, ekipa, ki osvoji, igra v nasprotno smer. Največ 2 dotika (v 1.–2. seriji prosto).", poudarki: ["širina in globina pred podajo", "»igraj, kamor si obrnjen«", "najbližji pritisne, ostali zaprejo P"], iz: [] },
+      { naslov: "V5 · 5:5 na 6 malih golov (stopnja 4, ≈20′)", prostor: "2 polji 30 × 30 m, 3 mali goli na vsaki končni črti", doza: "4 × 4 min / 1 min · takoj po ogrevanju", opis: "Trener z roko pokaže odprt gol in ga menja vsakih 5–10 s – zadetek šteje samo v odprt gol (1), po sprejemu z obratom 2. Zadnji 2 minuti obe ekipi v istih majicah. Od 3. serije največ 3 dotiki. Vratarji ta čas s trenerjem vratarjev.", poudarki: ["poglej trenerja, prostor in nasprotnika pred sprejemom", "prvi dotik pove smer", "ko je blizu – najprej zaščiti"], iz: [] },
+      { naslov: "V6 · Variabilna igra 4:4+2 (stopnja 5, ≈17′)", prostor: "2 polji 30 × 25 m, 2 mala gola na vsaki končni črti", doza: "5 × 3 min / 30 s", opis: "4:4 + 2 jokerja na bočnih črtah. V vsakem odmoru ena nova omejitev: 1 osnovna igra, 2 obrnjeno polje (ožje, daljše), 3 4:3, 4 gol samo po obratu ali podaji jokerja, 5 prosto. Rešitve trener ne pove.", poudarki: ["»kje je zdaj prostor?«", "pravilo v enem stavku, nato igra", "ena spremenljivka naenkrat"], iz: [] },
+      { naslov: "V7 · Izhod iz pritiska V+5:4 (stopnja 6, ≈19′)", prostor: "polovica 30 × 30 m: 27 m gradnje + 3 m ciljne cone; dvoje vrata 6 m v polprostorih na 24 m", doza: "4 × 4 min / 1 min", opis: "Vratar, 4, 5, 2, 3 in 6 gradijo proti 4 rdečim, ki pritisnejo ob podaji vratarja. Skozi vrata do ciljnega 8 (ali 10), ki sprejme obrnjen = 1, prek 6 ali tretjega = 2. Rdeči po osvojitvi 8 s do velikega gola. Za 1-4-3-3 in 1-4-3-1-2.", poudarki: ["6 iz sence – da ga podajalec vidi", "sprožilec je podaja vratarja", "skozi ali okoli je odločitev"], iz: [] },
+      { naslov: "V8 · Igra naprej 9:9+2J (stopnja 6, ≈20′)", prostor: "40 × 30 m, 2 velika gola", doza: "3 × 5 min / 2 min", opis: "Obe ekipi 1-3-3-3, jokerja na bočnih črtah pri sredini. Po podaji nazaj mora biti naslednja naprej. Gol po vzorcu gor–nazaj–skozi = 2. Jokerja 2 dotika, ostali prosto.", poudarki: ["med nasprotnike, ne pred njih", "nisi obrnjen → igraj na obrnjenega", "nazaj samo zato, da gremo naprej"], iz: [] },
+      { naslov: "V9 · 10:10 po pozicijah (stopnja 6, ≈21′)", prostor: "cela MU 60 × 30 m, tretjine po 20 m, 2 velika gola", doza: "3 × 7 min / 2 min (1 min refleksije po linijah)", opis: "Modri 1-4-3-3, rdeči 1-4-3-1-2, po vsaki seriji zamenjata sistema. Vratar gradi kratko. Gol = 1; gol po izhodu iz prve tretjine s sprejemom z obratom v srednji tretjini = 2; osvojitev v napadalni tretjini in gol v 8 s = 2.", poudarki: ["diagonale, 6 med napadalcema", "poglej 6 in 8 prej", "»naslednja akcija«"], iz: [] },
     ],
   },
   {
