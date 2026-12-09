@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { VERZIJA } from "@/lib/sistem";
 
 const skupine = [
   {
@@ -18,21 +17,13 @@ const skupine = [
   {
     naslov: "Načrtovanje",
     povezave: [
+      { href: "/treningi/periodizacija", naslov: "Periodizacija in sklopi", ikona: "▤" },
+      { href: "/priprave", naslov: "Priprave", ikona: "⚡" },
       { href: "/urnik", naslov: "Urnik", ikona: "▥" },
-      { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
       { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
-      { href: "/priprave", naslov: "Priprave", ikona: "▤" },
-      { href: "/priprave#ogrevanje", naslov: "Ogrevanje A/B/C", ikona: "↻" },
-      { href: "/priprave#hitrost", naslov: "Hitrost", ikona: "➚" },
-      { href: "/moduli#zakljucek", naslov: "Zaključek (modul 8)", ikona: "⚽" },
       { href: "/game-model", naslov: "Model igre", ikona: "◎" },
       { href: "/treningi/arhiv", naslov: "Arhiv in knjižnica vaj", ikona: "▣" },
-      { href: "/treningi/arhiv#arhiv-cruyff", naslov: "Cruyffov načrt", ikona: "★" },
-      { href: "/treningi/arhiv#arhiv-pritisk", naslov: "Igra pod pritiskom", ikona: "◆" },
-      { href: "/treningi#vaje-drive", naslov: "Vaje iz Drivea (99)", ikona: "▦" },
-      { href: "/treningi/periodizacija", naslov: "Treningi po periodizaciji", ikona: "▤" },
-      { href: "/treningi/periodizacija#sklopi", naslov: "Sklopi: kondicija, tehnika, uigranost, sezona", ikona: "⚡" },
-      { href: "/treningi#drive-gradivo", naslov: "Videi in mape (Drive)", ikona: "▶" },
+      { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
     ],
   },
   {
@@ -42,19 +33,6 @@ const skupine = [
       { href: "/obremenitev", naslov: "Obremenitev", ikona: "⌁" },
       { href: "/razvoj", naslov: "Razvoj igralcev", ikona: "↗" },
       { href: "/analiza-tekme", naslov: "Analiza tekme", ikona: "◷" },
-    ],
-  },
-  {
-    naslov: "Sistem",
-    povezave: [
-      { href: "/sistem", naslov: `Sistem ${VERZIJA}`, ikona: "⌘" },
-    ],
-  },
-  {
-    naslov: "Arhiv",
-    povezave: [
-      { href: "/central-overload", naslov: "Centralna premoč", ikona: "◉" },
-      { href: "/uefa-pro", naslov: "UEFA Pro", ikona: "★" },
     ],
   },
 ];

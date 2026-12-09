@@ -36,8 +36,7 @@ export const stebri: Steber[] = [
   {
     ikona: "🔁",
     naslov: "Prilagajamo na podlagi podatkov",
-    opis: "Cikel OBSERVE → DIAGNOSE → PRIORITIZE → DESIGN → COACH → EVALUATE → ADAPT. Vsaka tekma določi poudarek naslednjega tedna.",
-    povezava: { href: "/sistem", naslov: "Sistem 8.2" },
+    opis: "Cikel opazuj → ugotovi vzrok → določi prioritete → načrtuj → vodi trening → ovrednoti → prilagodi. Vsaka tekma določi poudarek naslednjega tedna.",
   },
   {
     ikona: "👤",

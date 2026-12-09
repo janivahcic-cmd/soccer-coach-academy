@@ -262,7 +262,6 @@ export default function TreningiPage() {
             {ARHIV_PREDLOGE.map((id) => (
               <li key={id}><Link href={`/treningi/${id}`} className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">{KRATKO[id] ?? id}</Link></li>
             ))}
-            <li><Link href="/central-overload" className="rounded-lg border border-slate-700 px-2.5 py-1 hover:border-blue-500">Centralna premoč – program</Link></li>
           </ul>
           {SKLOPI.filter((s) => ARHIV_SKLOPI.includes(s)).map((sklop) => <SklopSekcija key={sklop} sklop={sklop} />)}
         </details>

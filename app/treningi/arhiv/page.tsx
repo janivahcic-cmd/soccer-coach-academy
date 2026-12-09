@@ -49,7 +49,7 @@ export default function ArhivPage() {
           </h2>
           <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {arhivTreningov.map((t) => (
-              <li key={t.datum + t.tema} id={`arhiv-t-${t.datum}${t.oznaka?.startsWith("skupina B") ? "-b" : ""}`} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+              <li key={t.datum + t.tema} id={`arhiv-t-${t.datum}${t.oznaka?.startsWith("skupina B") && arhivTreningov.filter((x) => x.datum === t.datum).length > 1 ? "-b" : ""}`} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
                 <details>
                   <summary className="cursor-pointer list-none">
                     <span className="text-xs font-semibold text-slate-400">

@@ -20,12 +20,6 @@ export default function AnalizaTekmePage() {
     <>
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-12">
-        <p className="text-sm text-slate-400">
-          <Link href="/sistem" className="text-blue-400 hover:underline">
-            MASTER PROMPT {VERZIJA}
-          </Link>{" "}
-          / modul
-        </p>
         <h1 className="mt-2 text-4xl font-bold">ANALIZA TEKME {VERZIJA_ANALIZE}</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
           Analiza nogometne tekme za {EKIPA}. Igro ocenjujemo glede na model igre in

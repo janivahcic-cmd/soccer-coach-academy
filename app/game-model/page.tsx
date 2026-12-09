@@ -22,12 +22,6 @@ export default function GameModelPage() {
     <>
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-12">
-        <p className="text-sm text-slate-400">
-          <Link href="/sistem" className="text-blue-400 hover:underline">
-            MASTER PROMPT 8.3
-          </Link>{" "}
-          / poglavje 4
-        </p>
         <h1 className="mt-2 text-4xl font-bold">Model igre – {EKIPA}</h1>
         <p className="mt-2 inline-block rounded-full border border-amber-600 px-3 py-0.5 text-sm text-amber-400">
           Verzija {GAME_MODEL_VERZIJA}

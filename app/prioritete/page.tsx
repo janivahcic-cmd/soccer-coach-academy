@@ -73,8 +73,7 @@ export default function PrioritetePage() {
           <div className="mt-4 rounded-lg border border-blue-800 bg-blue-950/40 p-3 text-sm text-slate-300">
             <strong>Najmanj pokriti bloki:</strong> {manjka.map((m) => `${m.blok.id} (${m.vaj})`).join(", ")}. Prvi protiblok k
             gradnji (A1) je visok pritisk D3:{" "}
-            <Link href="/treningi/predloga-visok-pritisk" className="text-blue-300 hover:underline">predloga Visok pritisk →</Link>{" "}
-            Pravila načrtovanja: <Link href="/sistem#nacrtovanje-blokov" className="text-blue-300 hover:underline">Priloga C →</Link>
+            <Link href="/treningi/predloga-visok-pritisk" className="text-blue-300 hover:underline">predloga Visok pritisk →</Link>
           </div>
         </section>
 
