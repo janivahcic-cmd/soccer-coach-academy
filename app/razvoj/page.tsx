@@ -12,6 +12,7 @@ import { treningi } from "@/lib/treningi";
 import { kazalniki } from "@/lib/vrednotenje";
 import { EKIPE_TEKME } from "@/lib/ekipe";
 import * as T from "@/lib/temelj-razvoja";
+import * as RN from "@/lib/razvojne-naloge";
 import { PODROCJA, razvojTreningov, trendi, pravilaAnalize, signaliIgralcev, type KodaPodrocja } from "@/lib/razvoj";
 
 export const metadata: Metadata = { title: `Razvoj igralcev – ${IME_STRANI}` };
@@ -213,6 +214,32 @@ export default function RazvojPage() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        <section id="rz-naloge" className="mt-12 scroll-mt-20 rounded-xl border border-purple-800 bg-slate-900 p-5">
+          <h2 className="text-xl font-semibold">Ista igra, različna naloga – igralec v središču</h2>
+          <p className="mt-2 text-sm text-slate-300">{RN.NACELO_NALOG}</p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold text-purple-300">Primer: {RN.PRIMER_NALOG.igra}</h3>
+              <table className="mt-2 w-full text-left text-sm">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Igralec</th><th className="py-1 pr-2">Naloga</th><th className="py-1">Opazujem</th></tr></thead>
+                <tbody>{RN.PRIMER_NALOG.naloge.map((n) => (
+                  <tr key={n.igralec} className="border-t border-slate-800 align-top"><td className="py-1 pr-2 text-slate-400">{n.igralec}</td><td className="py-1 pr-2 font-medium">{n.naloga}</td><td className="py-1 text-slate-300">{n.opazuj}</td></tr>
+                ))}</tbody>
+              </table>
+              <h3 className="mt-4 text-sm font-semibold text-purple-300">Kako</h3>
+              <dl className="mt-1 space-y-1 text-sm">{RN.KORAKI_NALOG.map(([a, b]) => <div key={a}><dt className="font-semibold text-slate-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-purple-300">6-tedenski razvojni cikel – najprej samoocena</h3>
+              <ol className="mt-2 space-y-2 text-sm">{RN.CIKEL_6_TEDNOV.map((c) => <li key={c.teden}><span className="font-semibold text-slate-200">{c.teden}: </span><span className="text-slate-300">{c.kaj}</span></li>)}</ol>
+              <h3 className="mt-4 text-sm font-semibold text-purple-300">Vprašanja za samooceno</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{RN.VPRASANJA_SAMOOCENE.map((x) => <li key={x}>{x}</li>)}</ul>
+              <h3 className="mt-4 text-sm font-semibold text-purple-300">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{RN.OPOMBE_NALOG.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
           </div>
         </section>
 

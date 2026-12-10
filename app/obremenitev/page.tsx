@@ -16,6 +16,7 @@ import {
   navodilaObremenitve,
 } from "@/lib/obremenitev";
 import { skriptaObremenitve } from "./skripta";
+import Kalkulator, { skriptaKalkulator } from "./kalkulator";
 
 export const metadata: Metadata = {
   title: `Prisotnost in obremenitev – ${IME_STRANI}`,
@@ -111,6 +112,8 @@ export default function ObremenitevPage() {
           </section>
         </div>
 
+        <Kalkulator />
+
         <section className="mt-12 grid gap-6 md:grid-cols-2">
           <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
             <h2 className="text-lg font-semibold text-amber-300">Kako deluje</h2>
@@ -136,7 +139,7 @@ export default function ObremenitevPage() {
             </ul>
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaObremenitve} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaObremenitve + skriptaKalkulator} />
       </main>
     </>
   );

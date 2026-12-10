@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import * as PP from "@/lib/priprave-primerjava";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } from "@/lib/ogrevanje";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
@@ -177,6 +178,45 @@ export default function PripravePage() {
             </table>
             <p className="mt-2 text-xs text-slate-400">Obremenitev = % ciljne tekmovalne tedenske obremenitve (sRPE).</p>
           </div>
+        </section>
+
+        <section id="primerjava-okvir" className="mt-12 scroll-mt-20 rounded-xl border border-teal-800 bg-slate-900 p-5">
+          <h2 className="text-2xl font-semibold">Preverjanje: naš načrt proti 6-tedenskemu okviru obremenitve</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            Primerjava z uveljavljenim 6-tedenskim okvirom (tedenski sRPE starejših mladincev) – ali naš 9-tedenski načrt sledi istim načelom. Številke okvira so izhodišče, ne pravilo.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold text-teal-300">6-tedenski okvir</h3>
+              <table className="mt-2 w-full text-left text-sm">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Teden</th><th className="py-1 pr-2">Fokus</th><th className="py-1 pr-2">AU</th><th className="py-1">% vrha</th></tr></thead>
+                <tbody>{PP.OKVIR_6_TEDNOV.map((t) => (
+                  <tr key={t.teden} className="border-t border-slate-800"><td className="py-1 pr-2 font-semibold">{t.teden}</td><td className="py-1 pr-2 text-slate-300">{t.fokus}</td><td className="py-1 pr-2">{t.au}</td><td className="py-1">{t.pct} %</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-teal-300">Naš načrt (orientacija: 100 % ≈ {PP.VRH_U15_AU} AU)</h3>
+              <table className="mt-2 w-full text-left text-sm">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Teden</th><th className="py-1 pr-2">%</th><th className="py-1 pr-2">≈ AU</th><th className="py-1">Sprememba</th></tr></thead>
+                <tbody>{PP.NAS_NACRT.map((t) => (
+                  <tr key={t.teden} className="border-t border-slate-800"><td className="py-1 pr-2 font-semibold">{t.teden}</td><td className="py-1 pr-2">{t.pct} %</td><td className="py-1 pr-2">{t.au}</td><td className={`py-1 ${t.porast !== null && t.porast < 0 ? "text-sky-300" : "text-slate-300"}`}>{t.porast === null ? "–" : `${t.porast > 0 ? "+" : ""}${t.porast}`}</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-semibold text-slate-200">Ugotovitve</h3>
+          <ul className="mt-2 grid gap-2 text-sm md:grid-cols-2">
+            {PP.UGOTOVITVE.map((u) => (
+              <li key={u.tema} className={`rounded-lg border p-3 ${u.ocena === "ok" ? "border-emerald-800" : "border-amber-700"}`}>
+                <span className={`font-semibold ${u.ocena === "ok" ? "text-emerald-300" : "text-amber-300"}`}>{u.ocena === "ok" ? "✓" : "!"} {u.tema}</span>
+                <span className="mt-1 block text-xs text-slate-400">Okvir: {u.okvir}</span>
+                <span className="mt-1 block text-slate-300">Mi: {u.mi}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 rounded-lg bg-slate-950 p-3 text-sm text-slate-300"><b className="text-teal-300">Vaja za T4:</b> {PP.VAJA_PRITISK_PRIPRAVE}</p>
+          <p className="mt-2 text-sm"><Link href="/obremenitev" className="text-teal-300 hover:underline">Kalkulator intervalov 30-15 in hitrostnih con (stran Obremenitev) →</Link></p>
         </section>
 
         <section className="mt-12">

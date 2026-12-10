@@ -13,6 +13,8 @@ import { ONEDRIVE_DOKUMENTI, ONEDRIVE_KOREN, ONEDRIVE_MAPE, ONEDRIVE_VIDEI } fro
 import { DRIVE_MAPE_TRENINGI, DRIVE_MAPE_VIDEI, DRIVE_PREDAVANJA, DRIVE_DOKUMENTI_VAJE, DRIVE_TRENINGI_SEZONE, DRIVE_VIDEI, type Povezava } from "@/lib/drive-gradivo";
 import * as OB from "@/lib/obramba-metodika";
 import * as BB from "@/lib/bocni-branilci";
+import * as DP from "@/lib/vaja-dva-prostora";
+import VajaKartica from "../components/VajaKartica";
 import TakticniDiagram from "../components/TakticniDiagram";
 import { treningiPomlad } from "@/lib/treningi-pomlad";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
@@ -43,7 +45,7 @@ const skriptaIskanje = String.raw`
     });
   }
   v.addEventListener("input", filtriraj); f.addEventListener("change", filtriraj);
-  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"], a[href="#obramba-metodika"], a[href="#bocni-branilci"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"], a[href="#obramba-metodika"], a[href="#bocni-branilci"], a[href="#dva-prostora"]').forEach(function (a) {
     a.addEventListener("click", function () { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.open = true; });
   });
   var h = location.hash.slice(1), cilj = h && document.getElementById(h);
@@ -199,6 +201,7 @@ export default function TreningiPage() {
             { href: "#drive-gradivo", ikona: "▶", naslov: "Videi in mape", opis: "115 videov, sezone", barva: "text-violet-300" },
             { href: "#onedrive-gradivo", ikona: "☁", naslov: "OneDrive", opis: `${ONEDRIVE_DOKUMENTI.reduce((n, g) => n + g.povezave.length, 0)} dokumentov, ${ONEDRIVE_VIDEI.reduce((n, g) => n + g.videi.length, 0)} videov`, barva: "text-sky-300" },
             { href: "#obramba-metodika", ikona: "⛨", naslov: "Metodika obrambe", opis: `${OB.LESTVICA.length} stopenj, 1:1 → tekma`, barva: "text-orange-300" },
+            { href: "#dva-prostora", ikona: "⇄", naslov: "Prehodi: 2 prostora", opis: `6 proti 6 na 8 vrat, ${DP.STOPNJE_DVA_PROSTORA.length} stopenj`, barva: "text-lime-300" },
             { href: "#bocni-branilci", ikona: "⇗", naslov: "Bočni branilec", opis: `${BB.BB_VZORCI.length} vzorci teka, ${BB.BB_VAJE.length} vaje`, barva: "text-cyan-300" },
           ].map((x) =>
             x.href.startsWith("#") ? (
@@ -361,6 +364,34 @@ export default function TreningiPage() {
               <p className="mt-2 flex flex-wrap gap-1 text-xs">{s.kode.map((k) => <span key={k} className="rounded bg-slate-800 px-1.5 py-0.5 font-semibold text-orange-200">{k}</span>)}</p>
             </details>
           ))}
+        </details>
+        <details id="dva-prostora" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Prehodi med dvema prostoroma – 6 proti 6 na 8 malih vrat <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-400">
+            Igra za prehode, pogled na dva prostora hkrati in hitro novo organizacijo. Kdor prej prepozna, kam gre igra, ustvari premoč, še preden žoga pride. Primerno za MD-4 in MD-3 (U13 do članov).
+          </p>
+          <VajaKartica v={DP.VAJA_DVA_PROSTORA} predpona="dp" />
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Napredovanje – 7 stopenj</h3>
+              <dl className="mt-2 space-y-1">{DP.STOPNJE_DVA_PROSTORA.map(([a, b]) => <div key={a}><dt className="font-semibold text-lime-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Kako spremenim obremenitev</h3>
+              <dl className="mt-2 space-y-1">{DP.OBREMENITEV_DVA_PROSTORA.map(([a, b]) => <div key={a}><dt className="font-semibold text-lime-200">{a}</dt><dd className="text-slate-300">→ {b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Kje v tednu</h3>
+              <dl className="mt-2 space-y-1">{DP.TEDEN_DVA_PROSTORA.map(([a, b]) => <div key={a}><dt className="font-semibold text-lime-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Vprašanja med serijami</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{DP.VPRASANJA_DVA_PROSTORA.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
         </details>
         <details id="bocni-branilci" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
