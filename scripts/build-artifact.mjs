@@ -31,7 +31,7 @@ function potIzDatoteke(f) {
 
 function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
-    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || sidro === "#kopija")) return `href="${sidro}"`;
+    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
     return `href="#${oznaka(pot)}"`;
   });
@@ -118,6 +118,8 @@ ${strani}
       vecG.setAttribute("aria-expanded", String(o));
       vecG.textContent = o ? "Manj ▴" : "Več ▾";
     }
+    // Cilj v zaprtem razdelku (details): odpri njega in vse nadrejene.
+    for (let d = cilj; d && d !== stran; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NOVOSTI, POSODOBLJENO } from "@/lib/novosti";
 import Navbar from "./components/Navbar";
 import { EKIPA, razvojniPoudarek } from "@/lib/sistem";
 import { treningi } from "@/lib/treningi";
@@ -56,6 +57,19 @@ export default function Home() {
           <h1 className="mt-1 text-3xl font-extrabold">Ta teden</h1>
         </div>
         <h1 className="sr-only max-lg:hidden">Ta teden</h1>
+        <section id="novo" className="mb-6 rounded-2xl border border-amber-500/60 bg-amber-950/20 p-4">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-amber-300">Novo · posodobljeno {POSODOBLJENO}</h2>
+          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {NOVOSTI.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="block rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 hover:border-amber-400">
+                  <span className="block font-semibold text-slate-100">{n.naslov}</span>
+                  <span className="block text-xs text-slate-400">{n.kje} →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="grid gap-5 lg:grid-cols-2">
           <Okvir naslov="Naslednji trening" povezava={{ href: "/treningi", naslov: "Vsi treningi" }}>
