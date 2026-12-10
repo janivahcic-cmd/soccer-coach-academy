@@ -42,7 +42,7 @@ export default function PeriodizacijaPage() {
         <Link href="/treningi" className="text-sm text-blue-400 hover:underline">← Treningi</Link>
         <h1 className="mt-2 text-3xl font-extrabold">Periodizacija – sezona 2026/27</h1>
         <p className="mt-1 text-sm text-slate-400">
-          {SKUPAJ} datiranih treningov + načrt tekmovalnega dela. Dva pogleda: po <b>sklopih</b> (kondicija, tehnika, uigranost, sezona) ali <b>po času</b> (obdobja → tedni). Klikni naslov, da se odpre. <Link href="/razvoj#rz-temelj" className="text-emerald-300 hover:underline">Temelj: teorija treniranja →</Link> <Link href="/treningi#obramba-metodika" className="text-orange-300 hover:underline">Metodika obrambe →</Link>
+          {SKUPAJ} datiranih treningov + načrt tekmovalnega dela. Dva pogleda: po <b>sklopih</b> (kondicija, tehnika, uigranost, sezona) ali <b>po času</b> (obdobja → tedni). Klikni naslov, da se odpre. <Link href="/razvoj#rz-temelj" className="text-emerald-300 hover:underline">Temelj: teorija treniranja →</Link> <Link href="/treningi#obramba-metodika" className="text-orange-300 hover:underline">Metodika obrambe →</Link> <Link href="/treningi#bocni-branilci" className="text-cyan-300 hover:underline">Bočni branilec →</Link>
         </p>
 
         <section id="sklopi" className="mt-6 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">

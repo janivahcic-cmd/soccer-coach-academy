@@ -12,6 +12,8 @@ import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
 import { ONEDRIVE_DOKUMENTI, ONEDRIVE_KOREN, ONEDRIVE_MAPE, ONEDRIVE_VIDEI } from "@/lib/onedrive-gradivo";
 import { DRIVE_MAPE_TRENINGI, DRIVE_MAPE_VIDEI, DRIVE_PREDAVANJA, DRIVE_DOKUMENTI_VAJE, DRIVE_TRENINGI_SEZONE, DRIVE_VIDEI, type Povezava } from "@/lib/drive-gradivo";
 import * as OB from "@/lib/obramba-metodika";
+import * as BB from "@/lib/bocni-branilci";
+import TakticniDiagram from "../components/TakticniDiagram";
 import { treningiPomlad } from "@/lib/treningi-pomlad";
 import { SKLOP_PROGRAM, programTrikotniki } from "@/lib/program-trikotniki";
 
@@ -41,7 +43,7 @@ const skriptaIskanje = String.raw`
     });
   }
   v.addEventListener("input", filtriraj); f.addEventListener("change", filtriraj);
-  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"], a[href="#obramba-metodika"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#vaje-drive"], a[href="#drive-gradivo"], a[href="#onedrive-gradivo"], a[href="#obramba-metodika"], a[href="#bocni-branilci"]').forEach(function (a) {
     a.addEventListener("click", function () { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.open = true; });
   });
   var h = location.hash.slice(1), cilj = h && document.getElementById(h);
@@ -197,6 +199,7 @@ export default function TreningiPage() {
             { href: "#drive-gradivo", ikona: "▶", naslov: "Videi in mape", opis: "115 videov, sezone", barva: "text-violet-300" },
             { href: "#onedrive-gradivo", ikona: "☁", naslov: "OneDrive", opis: `${ONEDRIVE_DOKUMENTI.reduce((n, g) => n + g.povezave.length, 0)} dokumentov, ${ONEDRIVE_VIDEI.reduce((n, g) => n + g.videi.length, 0)} videov`, barva: "text-sky-300" },
             { href: "#obramba-metodika", ikona: "⛨", naslov: "Metodika obrambe", opis: `${OB.LESTVICA.length} stopenj, 1:1 → tekma`, barva: "text-orange-300" },
+            { href: "#bocni-branilci", ikona: "⇗", naslov: "Bočni branilec", opis: `${BB.BB_VZORCI.length} vzorci teka, ${BB.BB_VAJE.length} vaje`, barva: "text-cyan-300" },
           ].map((x) =>
             x.href.startsWith("#") ? (
               <a key={x.href} href={x.href} className="rounded-xl border border-slate-700 bg-slate-900 p-3 hover:border-blue-500">
@@ -356,6 +359,66 @@ export default function TreningiPage() {
                 <div><h4 className="font-semibold text-orange-200">Napredovanje</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{s.napredovanje.map((x) => <li key={x}>{x}</li>)}</ul></div>
               </div>
               <p className="mt-2 flex flex-wrap gap-1 text-xs">{s.kode.map((k) => <span key={k} className="rounded bg-slate-800 px-1.5 py-0.5 font-semibold text-orange-200">{k}</span>)}</p>
+            </details>
+          ))}
+        </details>
+        <details id="bocni-branilci" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Sodobni bočni branilec – notranji tek, zunanji tek, prehod <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-400">
+            {BB.BB_UVOD} Povzeto s svojimi besedami po analizi mednarodnega mladinskega turnirja U-17 (2026) in preneseno na naš model igre.{" "}
+            <Link href="/game-model" className="text-cyan-300 hover:underline">Model igre →</Link>
+          </p>
+          <h3 className="mt-4 text-sm font-bold text-slate-200">Kaj se spreminja</h3>
+          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {BB.BB_OPAZANJA.map((k) => (
+              <li key={k.naslov} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <span className="font-semibold text-cyan-200">{k.naslov}</span>
+                <span className="mt-1 block text-slate-400">{k.opis}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Trije vzorci</h3>
+          {BB.BB_VZORCI.map((v) => (
+            <details key={v.id} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">{v.naslov}</summary>
+              <div className="mt-3 grid gap-4 lg:grid-cols-2">
+                <div className="space-y-2 text-sm">
+                  <p><span className="font-semibold text-cyan-200">Sprožilec: </span><span className="text-slate-300">{v.sprozilec}</span></p>
+                  <div><h4 className="font-semibold text-cyan-200">Kako</h4><ol className="mt-1 list-decimal space-y-1 pl-5 text-slate-300">{v.kako.map((x) => <li key={x}>{x}</li>)}</ol></div>
+                  <p><span className="font-semibold text-cyan-200">Kaj ustvari: </span><span className="text-slate-300">{v.ustvari}</span></p>
+                  <div><h4 className="font-semibold text-cyan-200">Napake</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{v.napake.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                  <p className="flex flex-wrap gap-1 text-xs">{v.kode.map((k) => <span key={k} className="rounded bg-slate-800 px-1.5 py-0.5 font-semibold text-cyan-200">{k}</span>)}</p>
+                </div>
+                <TakticniDiagram d={v.diagram} id={`bb-${v.id}`} />
+              </div>
+            </details>
+          ))}
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+              <h3 className="font-bold text-slate-200">Odločitev bočnega: ČE → POTEM</h3>
+              <dl className="mt-2 space-y-2">{BB.BB_ODLOCITVE.map(([a, b]) => <div key={a}><dt className="text-slate-300">{a}</dt><dd className="font-semibold text-cyan-200">→ {b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+              <h3 className="font-bold text-slate-200">Prenos na naš model in U-15</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{BB.BB_U15.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Vaje – {BB.BB_VAJE.length}</h3>
+          {BB.BB_VAJE.map((s) => (
+            <details key={s.naslov} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">
+                {s.naslov} <span className="text-sm font-normal text-slate-400">· {s.kdaj}</span>
+              </summary>
+              <p className="mt-2 text-sm text-slate-300">{s.organizacija}</p>
+              <div className="mt-2 grid gap-3 text-sm md:grid-cols-3">
+                <div><h4 className="font-semibold text-cyan-200">Pravila</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{s.pravila.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                <div><h4 className="font-semibold text-cyan-200">Poudarki</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{s.poudarki.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                <div><h4 className="font-semibold text-cyan-200">Napredovanje</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{s.napredovanje.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              </div>
+              <p className="mt-2 flex flex-wrap gap-1 text-xs">{s.kode.map((k) => <span key={k} className="rounded bg-slate-800 px-1.5 py-0.5 font-semibold text-cyan-200">{k}</span>)}</p>
             </details>
           ))}
         </details>
