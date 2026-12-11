@@ -299,7 +299,7 @@ function TemeljRazvoja() {
         Vse v aplikaciji sloni na istem krogu: ugotovimo stanje, načrtujemo, izberemo vaje, izvedemo, preverimo, analiziramo in popravimo.
         Spodaj so ključna načela, povzeta s svojimi besedami in prenesena na naš teden (MD-4 · MD-3 · MD-1 · tekma).{" "}
         <a href={T.TEMELJ_VIR} target="_blank" rel="noopener noreferrer" className="text-emerald-300 hover:underline">Celotna skripta (OneDrive) →</a>{" "}
-        <Link href="/treningi#obramba-metodika" className="text-emerald-300 hover:underline">Metodika obrambe →</Link>
+        <Link href="/metodika#obramba-metodika" className="text-emerald-300 hover:underline">Metodika obrambe →</Link>
       </p>
 
       <ol className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-7">

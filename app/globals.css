@@ -133,15 +133,15 @@ main textarea:focus {
 .stranska .cikel {
   display: none;
 }
-/* Telefon: vidna samo »Ta teden«, ostalo pod »Več«. */
-.skupina.dodatna {
+/* Telefon: vidna glavna povezava vsakega segmenta, podstrani pod »Več«. */
+.skupina a.pod {
   display: none;
 }
 .skupine {
   flex-wrap: wrap;
 }
-.stranska.odprto .skupina.dodatna {
-  display: contents;
+.stranska.odprto .skupina a.pod {
+  display: flex;
 }
 .vec {
   white-space: nowrap;
@@ -213,18 +213,12 @@ main textarea:focus {
     display: block;
     margin-bottom: 10px;
   }
-  /* Tudi na računalniku: dodatne strani so pod »Več«. */
-  .skupina.dodatna {
-    display: none;
-  }
-  .stranska.odprto .skupina.dodatna {
-    display: block;
+  /* Računalnik: vsi segmenti in podstrani so vedno vidni. */
+  .skupina a.pod {
+    display: flex;
   }
   .vec {
-    display: block;
-    width: 100%;
-    margin-top: 4px;
-    text-align: left;
+    display: none;
   }
   .skupina .oznaka {
     display: block;
