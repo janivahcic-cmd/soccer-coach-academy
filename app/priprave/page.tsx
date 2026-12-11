@@ -3,6 +3,8 @@ import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import * as PP from "@/lib/priprave-primerjava";
+import { VAJA_STAFETA, UPORABA_STAFETE } from "@/lib/aktivacija-podaje";
+import VajaKartica from "../components/VajaKartica";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } from "@/lib/ogrevanje";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
@@ -381,6 +383,10 @@ export default function PripravePage() {
                 {ogrevanjePravila.map((v) => <li key={v}>{v}</li>)}
               </ul>
             </article>
+          </div>
+          <div id="aktivacija-stafeta" className="scroll-mt-20">
+            <p className="mt-6 text-sm text-slate-300"><b className="text-blue-300">Tekmovalna aktivacija:</b> {UPORABA_STAFETE}</p>
+            <VajaKartica v={VAJA_STAFETA} predpona="st" />
           </div>
         </section>
 

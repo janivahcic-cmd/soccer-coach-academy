@@ -1,5 +1,5 @@
 // Zadnje dodano v aplikacijo – okvir »Novo« na začetni strani.
-export const POSODOBLJENO = "10. 12. 2026";
+export const POSODOBLJENO = "11. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
   { href: "/treningi/2026-12-11", naslov: "Petek 11. 12.: razvoj igre v globino (MD-1)", kje: "Treningi" },
@@ -7,5 +7,6 @@ export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
   { href: "/treningi#dva-prostora", naslov: "Prehodi med dvema prostoroma – 6 proti 6 na 8 vrat", kje: "Treningi" },
   { href: "/obremenitev#kalkulator", naslov: "Kalkulator intervalov 30-15 in hitrostnih con", kje: "Obremenitev" },
   { href: "/priprave#primerjava-okvir", naslov: "Preverjanje priprav proti 6-tedenskemu okviru", kje: "Priprave" },
+  { href: "/priprave#aktivacija-stafeta", naslov: "Tekmovalna aktivacija: štafeta podaj z enim dotikom (MD-1)", kje: "Priprave → Ogrevanje" },
   { href: "/razvoj#rz-naloge", naslov: "Ista igra, različna naloga + 6-tedenski cikel s samooceno", kje: "Razvoj igralcev" },
 ];
