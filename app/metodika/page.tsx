@@ -9,6 +9,7 @@ import * as OB from "@/lib/obramba-metodika";
 import * as BB from "@/lib/bocni-branilci";
 import * as DP from "@/lib/vaja-dva-prostora";
 import * as OD from "@/lib/metoda-odlocanje";
+import * as VO from "@/lib/vaje-odlocanje";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
 
@@ -95,6 +96,20 @@ export default function MetodikaPage() {
               <h3 className="font-bold text-red-300">Tveganja metode</h3>
               <dl className="mt-2 space-y-1">{OD.ODL_TVEGANJA.map(([a, b]) => <div key={a}><dt className="font-semibold text-slate-200">{a}</dt><dd className="text-slate-300">→ {b}</dd></div>)}</dl>
             </div>
+          </div>
+          <h3 id="vaje-odlocanje" className="mt-6 text-sm font-bold uppercase tracking-wide text-amber-300">Vaje po stopnjah</h3>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">{VO.DOZA_ODLOCANJE}</p>
+          {VO.VAJE_ODLOCANJE.map(({ stopnja, vaja }) => (
+            <details key={vaja.st} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">
+                <span className="mr-2 text-xs font-bold text-amber-300">{stopnja}</span>{vaja.naslov}
+              </summary>
+              <VajaKartica v={vaja} predpona={`odl${vaja.st}`} />
+            </details>
+          ))}
+          <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+            <h3 className="font-bold text-slate-200">Kognitivni del brez žoge</h3>
+            <dl className="mt-2 space-y-1">{VO.KOGNITIVNO_ODLOCANJE.map(([a, b]) => <div key={a}><dt className="font-semibold text-amber-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
           </div>
           <p className="mt-4 max-w-3xl rounded-xl border border-amber-800 bg-amber-950/30 p-3 text-sm text-amber-100"><strong>Ključno sporočilo:</strong> {OD.ODL_SPOROCILO}</p>
         </details>
