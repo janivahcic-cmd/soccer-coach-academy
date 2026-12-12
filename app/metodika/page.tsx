@@ -8,6 +8,7 @@ import TakticniDiagram from "../components/TakticniDiagram";
 import * as OB from "@/lib/obramba-metodika";
 import * as BB from "@/lib/bocni-branilci";
 import * as DP from "@/lib/vaja-dva-prostora";
+import * as OD from "@/lib/metoda-odlocanje";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
 
@@ -44,6 +45,59 @@ export default function MetodikaPage() {
           ))}
         </nav>
         <h2 className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Metodike po temah</h2>
+        <details id="racionalno-odlocanje" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-amber-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Racionalno odločanje pod pritiskom – metoda v 5 stopnjah <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{OD.ODL_UVOD}</p>
+          <p className="mt-2 max-w-3xl text-sm text-slate-400"><strong className="text-slate-200">Veščina (opazljivo):</strong> {OD.ODL_VESCINA}</p>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Štiri vprašanja pred sprejemom</h3>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-slate-300">{OD.ODL_VPRASANJA.map(([a, b]) => <li key={a}><strong className="text-amber-200">{a}</strong>{b ? " " + b : ""}</li>)}</ol>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Kratki trenerski klici</h3>
+              <dl className="mt-2 space-y-1">{OD.ODL_KLICI.map(([a, b]) => <div key={a}><dt className="inline font-semibold text-amber-200">{a}</dt> <dd className="inline text-slate-300">– {b}</dd></div>)}</dl>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Stopnje razvoja</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Stopnja</th><th className="py-1 pr-3">Poudarek</th><th className="py-1 pr-3">Učno okolje</th><th className="py-1 pr-3">Omejitev</th><th className="py-1">Kriterij za prehod</th></tr></thead>
+              <tbody>{OD.ODL_STOPNJE.map((r) => <tr key={r.st} className="border-t border-slate-800"><td className="py-1 pr-3 font-semibold text-amber-200">{r.st}</td><td className="py-1 pr-3 text-slate-300">{r.poudarek}</td><td className="py-1 pr-3 text-slate-300">{r.okolje}</td><td className="py-1 pr-3 text-slate-300">{r.omejitev}</td><td className="py-1 text-slate-300">{r.kriterij}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-slate-400">{OD.ODL_STOPNJE_OPOMBA}</p>
+          <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+            <h3 className="font-bold text-slate-200">Načela metode</h3>
+            <ul className="mt-2 space-y-1 text-slate-300">{OD.ODL_NACELA.map(([a, b]) => <li key={a}><strong className="text-amber-200">{a}</strong> {b}</li>)}</ul>
+          </div>
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Blok šestih tednov (zima)</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Poudarek</th><th className="py-1 pr-3">Ključna vaja</th><th className="py-1">Preverba</th></tr></thead>
+              <tbody>{OD.ODL_BLOK.map((r) => <tr key={r.teden} className="border-t border-slate-800"><td className="py-1 pr-3 font-semibold text-amber-200">{r.teden}</td><td className="py-1 pr-3 text-slate-300">{r.poudarek}</td><td className="py-1 pr-3 text-slate-300">{r.vaja}</td><td className="py-1 text-slate-300">{r.preverba}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-slate-400">{OD.ODL_BLOK_OPOMBA}</p>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-3">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Spremljanje napredka</h3>
+              <dl className="mt-2 space-y-1">{OD.ODL_SPREMLJANJE.map(([a, b]) => <div key={a}><dt className="font-semibold text-amber-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Prilagoditve po ravneh in pozicijah</h3>
+              <dl className="mt-2 space-y-1">{OD.ODL_INDIVIDUALIZACIJA.map(([a, b]) => <div key={a}><dt className="font-semibold text-amber-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-red-800 bg-red-950/30 p-3">
+              <h3 className="font-bold text-red-300">Tveganja metode</h3>
+              <dl className="mt-2 space-y-1">{OD.ODL_TVEGANJA.map(([a, b]) => <div key={a}><dt className="font-semibold text-slate-200">{a}</dt><dd className="text-slate-300">→ {b}</dd></div>)}</dl>
+            </div>
+          </div>
+          <p className="mt-4 max-w-3xl rounded-xl border border-amber-800 bg-amber-950/30 p-3 text-sm text-amber-100"><strong>Ključno sporočilo:</strong> {OD.ODL_SPOROCILO}</p>
+        </details>
         <details id="obramba-metodika" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-orange-300">
             <span className="transition group-open:rotate-90">▸</span>

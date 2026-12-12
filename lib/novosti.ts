@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "12. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/metodika#racionalno-odlocanje", naslov: "Racionalno odločanje pod pritiskom: 5 stopenj, klici, zimski blok 6 tednov", kje: "Igra in metodika" },
   { href: "/obremenitev#obremenitev-tekme", naslov: "Obremenitev tekme: 6 plasti, 5 podatkov, dnevi po tekmi + samodejno opozorilo tekma–trening", kje: "Igralci → Obremenitev" },
   { href: "/treningi/2026-12-11", naslov: "Petek 11. 12.: razvoj igre v globino (MD-1)", kje: "Treningi" },
   { href: "/metodika#bocni-branilci", naslov: "Sodobni bočni branilec – 3 vzorci, odločitve, 3 vaje", kje: "Igra in metodika" },
