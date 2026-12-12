@@ -48,6 +48,24 @@ export const skriptaObremenitve = String.raw`
     });
     return r;
   }
+  function tekmaVsTrening(pid, pon) {
+    // RPE tekme v tednu proti povprečju RPE treningov zadnjih 4 tednov (do konca tedna).
+    var konec = plus(pon, 6), od = plus(pon, -21), v = [], out = [];
+    D.seznam.forEach(function (t) {
+      if (t.datum < od || t.datum > konec) return;
+      var z = t.ig[pid]; if (!z || z.p !== "ok" || z.rpe === "" || z.rpe === undefined) return;
+      v.push(Number(z.rpe));
+    });
+    if (v.length < 2) return out;
+    var avg = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+    tekme().forEach(function (t) {
+      if (!t.datum || t.datum < pon || t.datum > konec) return;
+      var z = (t.ocene || {})[pid]; if (!z || !Number(z.min) || z.rpe === "" || z.rpe === undefined) return;
+      var r = Number(z.rpe), raz = r - avg;
+      if (raz >= 3) out.push("tekma " + kratko(t.datum) + " RPE " + r + " vs. treningi Ø " + avg.toFixed(1) + " (+" + raz.toFixed(1) + ") → MD+1 regeneracija, preveri počutje, MD-4/MD-3 bolj tekmovalno");
+    });
+    return out;
+  }
   function prisotnost(x) {
     var vsi = 0, ok = 0;
     D.seznam.forEach(function (t) { if (!pricakovan(t, x)) return; vsi++; if ((t.ig[x.id] || {}).p === "ok") ok++; });
@@ -128,6 +146,7 @@ export const skriptaObremenitve = String.raw`
       if (b.au > 0 && a.au > 0) sp = Math.round(100 * (a.au / b.au - 1));
       if (sp !== null && sp > porast + N.prag) o.push("porast +" + sp + " %");
       a.preseg.forEach(function (m) { o.push("minute " + m); });
+      tekmaVsTrening(x.id, pon).forEach(function (m) { o.push(m); });
       if (a.brezRpe) o.push(a.brezRpe + "× manjka RPE");
       if (pr !== null && pr < 80 && D.seznam.length >= 4) o.push("prisotnost " + pr + " %");
       if (a.au) { vsota.a += a.au; vsota.n++; } if (b.au) { vsota.b += b.au; vsota.nb++; }

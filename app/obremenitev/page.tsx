@@ -17,6 +17,7 @@ import {
 } from "@/lib/obremenitev";
 import { skriptaObremenitve } from "./skripta";
 import Kalkulator, { skriptaKalkulator } from "./kalkulator";
+import { TEKMA_UVOD, DIMENZIJE_TEKME, PET_PODATKOV, PO_TEKMI, OPOZORILO_TEKMA_TRENING } from "@/lib/obremenitev-tekme";
 
 export const metadata: Metadata = {
   title: `Prisotnost in obremenitev – ${IME_STRANI}`,
@@ -111,6 +112,61 @@ export default function ObremenitevPage() {
             <div id="ob-tabela" className="mt-4" />
           </section>
         </div>
+
+        <section id="obremenitev-tekme" className="mt-12 rounded-xl border border-violet-800 bg-slate-900 p-5">
+          <h2 className="text-xl font-semibold text-violet-300">Obremenitev tekme – kaj tekma res stane</h2>
+          <p className="mt-2 text-sm text-slate-300">{TEKMA_UVOD}</p>
+
+          <h3 className="mt-5 font-semibold">6 plasti obremenitve (kontrolni seznam po tekmi)</h3>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {DIMENZIJE_TEKME.map((d) => (
+              <div key={d.ime} className="rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm">
+                <p className="font-semibold text-violet-200">☐ {d.ime}</p>
+                <p className="mt-1 text-slate-300">{d.kaj}</p>
+                <p className="mt-1 text-xs text-slate-400">Znak: {d.znak}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="mt-5 font-semibold">Naš minimum: 5 podatkov</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400">
+                <tr><th className="py-1 pr-3">Podatek</th><th className="py-1 pr-3">Kdaj</th><th className="py-1">Zakaj</th></tr>
+              </thead>
+              <tbody>
+                {PET_PODATKOV.map((p) => (
+                  <tr key={p.podatek} className="border-t border-slate-800">
+                    <td className="py-1.5 pr-3 font-medium">{p.podatek}</td>
+                    <td className="py-1.5 pr-3 text-slate-300">{p.kdaj}</td>
+                    <td className="py-1.5 text-slate-300">{p.zakaj}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="mt-5 font-semibold">Dnevi po tekmi</h3>
+          <ul className="mt-2 space-y-1 text-sm">
+            {PO_TEKMI.map((p) => (
+              <li key={p.dan + p.kdo}>
+                <strong className="text-violet-200">{p.dan}</strong> · <span className="text-slate-400">{p.kdo}:</span>{" "}
+                <span className="text-slate-300">{p.kaj}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 rounded-lg border border-red-800 bg-red-950/30 p-4 text-sm">
+            <p className="font-semibold text-red-300">⚠️ Opozorilo tekma–trening (samodejno v pregledu zgoraj)</p>
+            <p className="mt-1 text-slate-300">{OPOZORILO_TEKMA_TRENING.pravilo}</p>
+            <p className="mt-1 text-slate-400">Pomen: {OPOZORILO_TEKMA_TRENING.pomen}</p>
+            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-slate-300">
+              {OPOZORILO_TEKMA_TRENING.ukrepi.map((u) => (
+                <li key={u}>{u}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <Kalkulator />
 
