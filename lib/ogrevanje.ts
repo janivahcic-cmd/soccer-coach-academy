@@ -179,7 +179,7 @@ export const ogrevanjeDecembra: Record<string, [Zaporedje, TipPriprave]> = {
   "2026-12-09": ["B", "Vzdržljivost"],
   "2026-12-11": ["B", "Pred igro (praksa)"],
   "2026-12-15": ["A", "Sprememba smeri"],
-  "2026-12-16": ["B", "Vzdržljivost"],
+  "2026-12-17": ["B", "Vzdržljivost"],
   "2026-12-18": ["C", "Pred igro (praksa)"],
 };
 

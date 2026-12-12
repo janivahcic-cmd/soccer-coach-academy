@@ -1,16 +1,16 @@
 // Teden 14.–20. 12. 2026 po dejanskem urniku in Prilogi C (načrtovanje po blokih):
 // tema A1 (gradnja) ↔ protitema D3 (visok pritisk), tri podteme po vedenju nasprotnika.
-// Tor 16:50–18:00 (70 min) podtema 1 · sre 19:45–21:00 (75 min) podtema 2 + kontrolna meritev ·
-// pet 18:00–19:00 (60 min) podtema 3 + tehnični izzivi in zaključek pred odmorom (19. 12. – 10. 1., ni tekme).
+// Po novem urniku (objava kluba 14.–18. 12.): tor 17:00–18:00 (60 min) podtema 1 · sre 19:15 tekma zimske lige (Modri) ·
+// čet 16:30–18:00 MU (90 min) podtema 2 + kontrolna meritev (prej sreda) · petek podtema 3 + tehnični izzivi (termin potrdi).
 // 31 igralcev (28 + 3 vratarji), 65 × 30 m. Diagrami iz predlog »Visok pritisk« in »Pozicijska igra«. Brez imen igralcev.
 import type { Trening } from "./treningi.ts";
 import { dDolga, dIgraPritisk, dPodtema1, dPodtema2 } from "./trening-visok-pritisk.ts";
 import { dGradnja } from "./trening-pozicijska-igra.ts";
 
 const PREDPOSTAVKE = [
-  "Teden: tor 15. 12. MD-4 (16:50–18:00), sre 16. 12. MD-3 (19:45–21:00), čet prosto, pet 18. 12. (18:00–19:00) zadnji trening pred odmorom; sobota 19. 12. ni tekme – začne se odmor (do 10. 1.).",
+  "Teden po novem urniku: pon prosto, tor 15. 12. 17:00–18:00 (MD-1 za Modre), sre 16. 12. ob 19:15 tekma zimske lige (Modri), čet 17. 12. 16:30–18:00 MU, pet 18. 12. po urniku kluba brez treninga (potrdi); odmor od 19. 12. do 10. 1.",
   "31 igralcev (28 v polju + 3 vratarji), 65 × 30 m (VU 1/2); 3 trenerji + trener vratarjev; oprema: 35 žog, ~90 stožcev, 2 velika + 1 prenosljiv gol, 6 malih golov, majice v 3 barvah.",
-  "Načrt po Prilogi C: tema A1 (gradnja) ↔ protitema D3 (visok pritisk); torek podtema 1, sreda podtema 2, petek podtema 3 z majhnim obsegom.",
+  "Načrt po Prilogi C: tema A1 (gradnja) ↔ protitema D3 (visok pritisk); torek podtema 1, četrtek podtema 2 (prestavljeno s srede zaradi tekme), podtema 3 z majhnim obsegom.",
 ];
 
 const POSEBNOSTI = [
@@ -45,14 +45,14 @@ const ohlajanje = (st: number, zacetek: string, konec: string, vprasanja: { A: s
   povezavaSTekmo: povezava,
 });
 
-// ============================== TOREK 15. 12. (MD-4, 70 min) ==============================
+// ============================== TOREK 15. 12. (17:00–18:00, 60 min; MD-1 za Modre) ==============================
 
 export const trening20261215: Trening = {
   id: "2026-12-15",
   sklop: "December · teden 14.–20. 12. (Priloga C)",
   datum: "Torek, 15. 12. 2026",
-  ura: "16:50–18:00",
-  trajanje: 70,
+  ura: "17:00–18:00",
+  trajanje: 60,
   lokacija: "VU, 65 × 30 m (1/2 igrišča)",
   vreme: "Hladno (predvidoma)",
   igralci: "31 igralcev: 28 v polju + 3 vratarji",
@@ -64,10 +64,14 @@ export const trening20261215: Trening = {
   ucniIzidi: {
     kaj: "Sprožilci pritiska (podaja vratarja na centralnega, podaja nazaj, slab sprejem) in vloge: 9 v loku, krilo v senci bočnega, 8 na vezista; zadnja linija: zaprta žoga = GOR, odprta = NAZAJ.",
     odlocitev: "Kdaj iti GOR skupaj in kdaj počakati; po osvojitvi takoj naprej ali varovati žogo.",
-    prenos: "Na prvi tekmi po odmoru štejemo osvojitve v napadalni tretjini in zaključke v 8 s po osvojitvi.",
+    prenos: "Na tekmi zimske lige v sredo (Modri) in na prvi tekmi po odmoru štejemo osvojitve v napadalni tretjini in zaključke v 8 s po osvojitvi.",
   },
   predpostavke: PREDPOSTAVKE,
-  posebnosti: [...POSEBNOSTI, "MD-4 = intenziven dan: kratki maksimalni napori pritiska, dovolj odmora med serijami."],
+  posebnosti: [
+    ...POSEBNOSTI,
+    "Modri imajo v sredo ob 19:15 tekmo zimske lige – zanje je danes MD-1: kratke serije s polnim odmorom, v igri (vaja 4) največ 2 seriji, nato na postajo; brez nordijskega upogiba in dodatnih šprintov (sRPE 4–5). Ostali polna intenzivnost.",
+    "Na koncu 1 min za Modre: zbor za sredo, obrok 3 h pred tekmo, spanje; načrt brez žoge »GOR skupaj«.",
+  ],
   vaje: [
     {
       st: 1,
@@ -79,14 +83,14 @@ export const trening20261215: Trening = {
         { napaka: "Oba branilca tečeta na žogo.", popravek: "»Eden na žogo, drugi v senco – zapri sredino.«" },
         { napaka: "Pritisk na vsako podajo, brez sprožilca.", popravek: "»Čakaj slab sprejem, podajo nazaj ali hrbet – potem GOR.«" },
       ],
-      zacetek: "16:50",
-      konec: "17:02",
+      zacetek: "17:00",
+      konec: "17:10",
       cilj: "Ogrevanje z žogo in prepoznavanje sprožilcev pritiska.",
       kognitivniCilj: "Branilec prepozna sprožilec, preden žoga pride do igralca, in reagira skupaj s soigralcem.",
       prostor: "4 polja 12 × 12 m.",
       igralci: "28 v 4 skupinah po 7; vratarji s trenerjem vratarjev (igra z nogo pod pritiskom).",
       oprema: ["16 stožcev", "8 žog"],
-      intervali: "4 min mobilnost z žogo + 8 min ronda (3 × 2,5 min, 30 s odmora).",
+      intervali: "3 min mobilnost z žogo + 7 min ronda (3 × 2 min, 20 s odmora).",
       rotacije: "Branilca menjata po 2,5 min ali ob osvojitvi.",
       potek: ["4 min tek, mobilnost, kratke podaje.", "Rondo 5v2; trener vmes zakliče sprožilec (»NAZAJ!«), branilca v 2 s skupaj pritisneta."],
       pravila: ["2 dotika na robu.", "Osvojitev po sprožilcu = 2 točki za branilca."],
@@ -109,14 +113,14 @@ export const trening20261215: Trening = {
         { napaka: "Krilo skoči prezgodaj – bočni je prost za hrbtom.", popravek: "»Skoči, ko je žoga na poti k bočnemu.«" },
         { napaka: "Ekipa v gradnji po izgubi stoji.", popravek: "»Izguba = 5 s protipritisk najbližjih treh (PO2).«" },
       ],
-      zacetek: "17:02",
-      konec: "17:20",
+      zacetek: "17:10",
+      konec: "17:25",
       cilj: "Pritisk proti gradnji z dvema centralnima branilcema: usmeriti k avtu in ujeti; ekipa v gradnji išče +1 in ob izgubi protipritisne.",
       kognitivniCilj: "9 pred pritiskom preveri, kje je 6 nasprotnika, in izbere lok, ki ga zapre; igralec v gradnji prepozna, s koliko igralci nasprotnik pritiska.",
       prostor: "2 polji 32 × 30 m; ciljna cona 8 × 30 m na strani brez gola.",
       igralci: "2 × (7 + vratar proti 5) = 24 + 2 vratarja; 4 v rotaciji (2 na polje); tretji vratar menja po 2 serijah.",
       oprema: ["2 velika gola", "16 stožcev", "Majice", "Žoge pri vratarjih"],
-      intervali: "4 × 3 min, 1 min odmora; 3 min menjava vlog in voda po 2. seriji.",
+      intervali: "4 × 2,5 min, 1 min odmora; 2 min menjava vlog in voda po 2. seriji.",
       rotacije: "Po vsaki seriji 2 igralca iz rotacije vstopita; po 2 serijah ekipi zamenjata vlogi (gradnja ↔ pritisk).",
       potek: ["Vsaka akcija se začne pri vratarju ekipe v gradnji.", "Pritisk sme šele po prvi podaji vratarja (sprožilec)."],
       pravila: [
@@ -143,8 +147,8 @@ export const trening20261215: Trening = {
         { napaka: "Po osvojitvi podaja nazaj ali vodenje v pritisk.", popravek: "»Prvi pogled naprej – kdo je za linijo?«" },
         { napaka: "Po izgubi vsi tečejo na žogo.", popravek: "»Trije najbližji pritisnejo, ostali zaprejo sredino.«" },
       ],
-      zacetek: "17:20",
-      konec: "17:34",
+      zacetek: "17:25",
+      konec: "17:37",
       cilj: "Prehod v napad po osvojitvi (TA2/TA3) in protipritisk po izgubi (TD2/TD3) – blok, ki ga v matriki skoraj ni.",
       kognitivniCilj: "V trenutku osvojitve igralec ve, ali je pot naprej odprta (protinapad) ali zaprta (varovanje žoge).",
       prostor: "2 polji 32 × 30 m, 4 mali goli na polje.",
@@ -172,14 +176,14 @@ export const trening20261215: Trening = {
         { napaka: "Pritisk le prvih treh – zadaj prevelika razdalja.", popravek: "»Ko gre prva linija, gre cela ekipa – razdalja ≤ 35 m (O3).«" },
         { napaka: "Po osvojitvi podaja nazaj.", popravek: "»Prvi pogled naprej – 8 s!«" },
       ],
-      zacetek: "17:34",
-      konec: "17:56",
+      zacetek: "17:37",
+      konec: "17:55",
       cilj: "Prenos podteme 1 v igro: skupni pritisk, usmerjanje in zaključek po osvojitvi.",
       kognitivniCilj: "Ekipa skupaj prepozna sprožilec in gre GOR hkrati.",
       prostor: "48 × 30 m s tretjino 16 m; postaja 15 × 21 m ob strani.",
       igralci: "8v8 + vratar (17) + postaja 12 z vratarjem; tretji vratar na postaji.",
       oprema: ["1 velik gol", "1 prenosljiv gol", "2 mala gola", "24 stožcev", "Majice v 3 barvah"],
-      intervali: "4 × 4 min, 1 min menjave; 2 min voda po 2. seriji.",
+      intervali: "4 × 3 min, 1 min menjave; 2 min voda po 2. seriji. Modri največ 2 seriji, nato na postajo.",
       rotacije: "Po vsaki seriji ena ekipa (8) zamenja 8 igralcev s postaje; vloga pritiska se menja po 2 serijah.",
       potek: ["Vsak začetek pri vratarju ekipe v gradnji.", "Serija 1–2 gradnja z dvema centralnima; serija 3–4 gradnja sme izbrati dolgo."],
       pravila: ["Gol v 8 s po osvojitvi v označeni tretjini = 2.", "Ekipa v gradnji: gol v mali gol = 1.", "Ofsajd velja."],
@@ -194,7 +198,7 @@ export const trening20261215: Trening = {
     },
     ohlajanje(
       5,
-      "17:56",
+      "17:55",
       "18:00",
       {
         A: "»Kdaj je bil pritisk prepozen – kaj je bil signal, ki smo ga zamudili?«",
@@ -206,28 +210,28 @@ export const trening20261215: Trening = {
     ),
   ],
   vratarji: [
-    "16:50–17:02: aktivacija, igra z nogo pod pritiskom (izbira kratko/dolgo).",
-    "17:02–17:20: vratar ekipe v gradnji je +1 (sprožilec je njegova podaja); 17:20–17:34 vratarja v golih pri liniji štirih (komunikacija z linijo, izhod na podajo za linijo), tretji menja po 2 serijah.",
-    "17:34 dalje: v igri; tretji vratar na postaji.",
+    "17:00–17:10: aktivacija, igra z nogo pod pritiskom (izbira kratko/dolgo).",
+    "17:10–17:25: vratar ekipe v gradnji je +1 (sprožilec je njegova podaja); 17:25–17:37 vratarja v golih pri liniji štirih (komunikacija z linijo, izhod na podajo za linijo), tretji menja po 2 serijah.",
+    "17:37 dalje: v igri; tretji vratar na postaji. Vratar Modrih (tekma v sredo) brez dolgih serij skokov.",
   ],
   kontrolaKakovosti: [
     { kriterij: "Povezanost s ciljem", cilj: "Od sprožilcev (vaja 1) prek podteme 1 in linije štirih (poudarek 1 – zadnja linija) do igre." },
-    { kriterij: "Obremenitev", cilj: "70 min, MD-4 (torek); visoka obremenitev, sRPE 6–7." },
-    { kriterij: "Aktivni čas igralcev", cilj: "≥ 50 od 70 min; čakanje ≤ 1 min." },
+    { kriterij: "Obremenitev", cilj: "60 min; Modri MD-1 (sRPE 4–5), ostali visoka obremenitev (sRPE 6–7)." },
+    { kriterij: "Aktivni čas igralcev", cilj: "≥ 42 od 60 min; čakanje ≤ 1 min." },
     { kriterij: "Kakovost odločanja", cilj: "Skupen sprožilec namesto posamičnega pritiska." },
     { kriterij: "Prenos v tekmo", cilj: "Osvojitve v napadalni tretjini in zaključki v 8 s." },
   ],
 };
 
-// ============================== SREDA 16. 12. (MD-3, 75 min) ==============================
+// ============================== ČETRTEK 17. 12. (16:30–18:00 MU, 90 min; prej sreda) ==============================
 
-export const trening20261216: Trening = {
-  id: "2026-12-16",
+export const trening20261217: Trening = {
+  id: "2026-12-17",
   sklop: "December · teden 14.–20. 12. (Priloga C)",
-  datum: "Sreda, 16. 12. 2026",
-  ura: "19:45–21:00",
-  trajanje: 75,
-  lokacija: "VU, 65 × 30 m (1/2 igrišča)",
+  datum: "Četrtek, 17. 12. 2026",
+  ura: "16:30–18:00",
+  trajanje: 90,
+  lokacija: "MU (velikost prostora potrdi; vaje so načrtovane za 65 × 30 m)",
   vreme: "Hladno (predvidoma)",
   igralci: "31 igralcev: 28 v polju + 3 vratarji",
   prioriteta: 1,
@@ -243,8 +247,9 @@ export const trening20261216: Trening = {
   predpostavke: PREDPOSTAVKE,
   posebnosti: [
     ...POSEBNOSTI,
-    "Vaja 4 je kontrolna igra: pomožni trener šteje kazalnike z obrazcem (stran Vrednotenje); telefon na stativu za posnetek.",
-    "Trening se konča ob 21:00 – četrtek prost, petek kratek (60 min).",
+    "Modri so v sredo zvečer igrali tekmo zimske lige (MD+1, manj kot 24 h): 16:30–17:10 ločena regeneracija s pomožnim trenerjem (lahek tek, mobilnost, rondo brez pritiska, RPE ≤ 3), 17:10–17:20 pogovor o tekmi; v vajah 2–4 ne sodelujejo. Kdor je v sredo igral < 30 min, se pridruži ostalim.",
+    "Ostali (brez Modrih): preštej igralce pred začetkom – pri ≤ 16 igralcih vaje 2 in 3 na enem polju, kontrolna igra z dvema ekipama namesto treh.",
+    "Vaja 4 je kontrolna igra: pomožni trener šteje kazalnike z obrazcem (stran Vrednotenje); telefon na stativu za posnetek. Za Modre je izhodišče meritev s tekme zimske lige v sredo.",
   ],
   vaje: [
     {
@@ -257,14 +262,14 @@ export const trening20261216: Trening = {
         { napaka: "Trije igralci v isti liniji – ni podajnega kota.", popravek: "»Trikotnik – en višje, en nižje.«" },
         { napaka: "Sprejem z zaprto držo.", popravek: "»Odpri boke proti nadaljevanju.«" },
       ],
-      zacetek: "19:45",
-      konec: "19:55",
+      zacetek: "16:30",
+      konec: "16:42",
       cilj: "Ogrevanje z žogo; trikotniki in rombi, pravilni koti in razdalje.",
       kognitivniCilj: "Pred sprejemom igralec ve, kje je naslednji prosti soigralec.",
       prostor: "4 polja 15 × 15 m.",
       igralci: "28 v 4 skupinah po 7; vratarji s trenerjem vratarjev.",
       oprema: ["16 stožcev", "8 žog"],
-      intervali: "3 min mobilnost z žogo + 7 min vzorci (2 × 3 min, 1 min odmora).",
+      intervali: "4 min mobilnost z žogo + 8 min vzorci (2 × 3,5 min, 1 min odmora).",
       rotacije: "Po 3 min igralci iz sredine na romb.",
       potek: ["3 min mobilnost in kratke podaje.", "Vzorec: romb → igralec v sredini → tretji igralec na drugi strani romba."],
       pravila: ["2 dotika."],
@@ -286,14 +291,14 @@ export const trening20261216: Trening = {
         { napaka: "6 se spusti, bočna ostaneta nizko – ni prostora.", popravek: "»Ko gre 6 dol, gresta bočna visoko in široko.«" },
         { napaka: "Proti trem se spustita 6 in 8 hkrati – sredina prazna.", popravek: "»Eden dol, drugi ostane za prvo linijo.«" },
       ],
-      zacetek: "19:55",
-      konec: "20:11",
+      zacetek: "16:42",
+      konec: "17:00",
       cilj: "Prilagoditi prvo linijo številu napadalcev (+1) in z vodenjem centralnega branilca privabiti nasprotnika.",
       kognitivniCilj: "Koliko jih pritiska? Proti dvema se 6 spusti, proti trem 8 – odločitev pred prvo podajo vratarja.",
       prostor: "2 polji 32 × 30 m; ciljna cona 8 × 30 m.",
       igralci: "2 × (7 + vratar proti 5) = 24 + 2 vratarja; 4 v rotaciji; tretji vratar menja po 2 serijah.",
       oprema: ["2 velika gola", "16 stožcev", "Majice", "Žoge pri vratarjih"],
-      intervali: "4 × 2,5 min, 1 min odmora; 3 min menjava vlog in voda po 2. seriji.",
+      intervali: "4 × 3 min, 1 min odmora; 3 min menjava vlog in voda po 2. seriji.",
       rotacije: "Po vsaki seriji 2 igralca iz rotacije vstopita; po 2 serijah rdeči in modri zamenjajo vlogi.",
       potek: ["Vsaka akcija se začne pri vratarju modrih.", "Serija 1: rdeči pritiskajo z dvema; serija 2: s tremi; po menjavi vlog enako."],
       pravila: ["Točka: žoga pod nadzorom v ciljni coni.", "Dvojna točka, če je centralni branilec z vodenjem privabil nasprotnika.", "Rdeči po osvojitvi 6 s za gol."],
@@ -316,8 +321,8 @@ export const trening20261216: Trening = {
         { napaka: "Krilo pritiska od znotraj – bočni ostane prost.", popravek: "»Od zunaj navznoter – bočni v senci.«" },
         { napaka: "8 skoči, 6 ne pokrije prostora za njim.", popravek: "»Ko gre 8 naprej, 6 zapre prostor za njim (O4).«" },
       ],
-      zacetek: "20:11",
-      konec: "20:27",
+      zacetek: "17:00",
+      konec: "17:18",
       cilj: "Pritisk proti gradnji s tremi brez prostega igralca med linijami.",
       kognitivniCilj: "Igralec prepozna, ali je 6 nasprotnika med centralnima branilcema, in prilagodi pritisk.",
       prostor: "2 polji 32 × 30 m.",
@@ -346,14 +351,14 @@ export const trening20261216: Trening = {
         { napaka: "Trener ustavlja in korigira – meritev ni veljavna.", popravek: "Trener med igro molči; vprašanje ekipi šele po tekmi." },
         { napaka: "Ekipa po vodstvu samo brani.", popravek: "Pravilo: gol po osvojitvi v napadalni tretjini = 2 – pritisk se splača."},
       ],
-      zacetek: "20:27",
-      konec: "20:55",
+      zacetek: "17:18",
+      konec: "17:50",
       cilj: "Igra brez navodil; izhodiščna meritev kazalnikov pred odmorom (gradnja, pritisk, prehodi).",
       kognitivniCilj: "Igralci sami prepoznajo, kako nasprotnik gradi, in izberejo pritisk iz podtem 1–2.",
       prostor: "48 × 30 m z velikima goloma; postaja 15 × 21 m ob strani.",
       igralci: "3 ekipe po 9–10 + vratar; 8 + vratar na igrišču, menjave rotirajo vsake 2 min.",
       oprema: ["2 velika gola", "Majice v 3 barvah", "Obrazec za štetje ali telefon", "Stativ"],
-      intervali: "6 tekem × 4 min, 30 s menjave (vsaka ekipa 4 tekme); voda med tekmama 3 in 4.",
+      intervali: "6 tekem × 4,5 min, 30 s menjave (vsaka ekipa 4 tekme); 2 min voda med tekmama 3 in 4. Pri dveh ekipah: 5 × 5 min, 1 min odmora.",
       rotacije: "Zmagovalec ostane, največ 2 tekmi zapored; menjave v ekipi vsake 2 min.",
       potek: [
         "Vsaka ekipa odigra 4 tekme po 4 min; čakajoča ekipa rondo na postaji.",
@@ -370,8 +375,8 @@ export const trening20261216: Trening = {
     },
     ohlajanje(
       5,
-      "20:55",
-      "21:00",
+      "17:50",
+      "18:00",
       {
         A: "»Kako smo spremenili pritisk, ko je 6 šel med centralna branilca?«",
         B: "»Kdaj se spusti 6 in kdaj 8?«",
@@ -382,13 +387,13 @@ export const trening20261216: Trening = {
     ),
   ],
   vratarji: [
-    "19:45–19:55: aktivacija s trenerjem vratarjev, igra z nogo pod pritiskom.",
-    "19:55–20:11: vratar modrih je +1 v gradnji; 20:11–20:27: vratar rdečih gradi pod pritiskom (kratko/dolgo).",
-    "20:27 dalje: vratarji v kontrolni igri; tretji vratar na postaji, menja vsako tekmo.",
+    "16:30–16:42: aktivacija s trenerjem vratarjev, igra z nogo pod pritiskom. Vratar, ki je v sredo branil, ima regeneracijo.",
+    "16:42–17:00: vratar ekipe v gradnji je +1; 17:00–17:18: vratar rdečih gradi pod pritiskom (kratko/dolgo).",
+    "17:18 dalje: vratarji v kontrolni igri; prosti vratar na postaji, menja vsako tekmo.",
   ],
   kontrolaKakovosti: [
     { kriterij: "Povezanost s ciljem", cilj: "Gradnja (vaja 2) ↔ pritisk (vaja 3) ↔ igra z meritvijo (vaja 4)." },
-    { kriterij: "Obremenitev", cilj: "75 min, MD-3 (sreda); srednje visoka obremenitev, sRPE 5–6." },
+    { kriterij: "Obremenitev", cilj: "90 min; ostali srednje visoka obremenitev (sRPE 6); Modri MD+1 regeneracija (RPE ≤ 3)." },
     { kriterij: "Aktivni čas igralcev", cilj: "Vzporedna polja, čakanje ≤ 1 min." },
     { kriterij: "Merjenje", cilj: "Podatki za 3 kazalnike za vsako ekipo." },
     { kriterij: "Prenos v tekmo", cilj: "Primerjava kazalnikov po pripravah." },

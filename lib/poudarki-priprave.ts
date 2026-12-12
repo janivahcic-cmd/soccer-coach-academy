@@ -46,7 +46,7 @@ const PRAVILO_TROJKA = "Gol po akciji, v kateri so sodelovali vsi trije vezisti 
 const POUDARKI_TROJKA = ["Trojka v trikotniku, nikoli v liniji.", "Širina in globina: en vezist med linijami, eden pod žogo."];
 
 export const poudarkiPriprave: Record<string, Vnos[]> = {
-  // December, teden 14.–20. 12. (Priloga D: torek zadnja linija, sreda vezna trojka; tema A1 ↔ D3 ostane)
+  // December, teden 14.–20. 12. (Priloga D: torek zadnja linija, četrtek vezna trojka; tema A1 ↔ D3 ostane)
   "2026-12-15": [
     {
       poudarek: "zadnja-linija",
@@ -88,7 +88,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 4 – pravilo zavarovanje 3 + 1 in nalogi zadnje linije ter vezne trojke.",
     },
   ],
-  "2026-12-16": [
+  "2026-12-17": [
     {
       poudarek: "vezna-trojka",
       st: 2,

@@ -344,7 +344,7 @@ export const modulVeznaTrojka: Modul = {
   ],
   povezaniTreningi: [
     { id: "predloga-pozicijska-igra", opis: "Vaja 3 – struktura 3-5 in pet koridorjev." },
-    { id: "2026-12-16", opis: "Vaja 3 – skok 8 in kritje 6 (pritisk)." },
+    { id: "2026-12-17", opis: "Vaja 3 – skok 8 in kritje 6 (pritisk)." },
   ],
   vaje,
 };

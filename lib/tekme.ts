@@ -72,4 +72,14 @@ export const koledarTekem: TekmaKoledar[] = [
     tekmovanje: "Zimska liga – Modri (A ekipa), 2. krog",
     sklop: "December · prioriteta 1",
   },
+  {
+    datum: "2026-12-16",
+    dan: "Sreda, 16. 12. 2026",
+    ura: "19:15",
+    domaci: "NK Ljubljana U-15 Modri (A)",
+    gostje: "nasprotnik še ni znan",
+    ekipa: "A",
+    tekmovanje: "Zimska liga – Modri (A ekipa)",
+    sklop: "December · teden 14.–20. 12. (Priloga C)",
+  },
 ];

@@ -217,7 +217,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralci v igri sami kličejo GOR / STOJ – trener le ob prekinitvi.",
     trendi: ["cla", "pregled", "5c"],
   },
-  "2026-12-16": {
+  "2026-12-17": {
     fokus: { COG: 3, TAC: 3, PSY: 1, TEAM: 1, TECH: 1 },
     izziv: "Preden vratar poda, preštej: koliko jih pritiska – in se postavi.",
     opazuj: ["Pravilen spust 6 ali 8 glede na pritisk.", "Samostojna odločitev v kontrolni igri brez opozorila trenerja."],
