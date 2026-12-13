@@ -60,9 +60,9 @@ export const tedni: Teden[] = [
       { datum: "2026-12-14", dan: "Ponedeljek, 14. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Prost dan." },
       { datum: "2026-12-15", dan: "Torek, 15. 12.", vrsta: "trening", ura: "17:00–18:00", md: "MD-1 (Modri)", obremenitev: "visoka", namen: "Podtema 1: nasprotnik gradi z dvema centralnima branilcema – sprožilci, lok 9, linija štirih, igra 8v8. Modri (tekma v sredo) krajše serije, v igri največ 2 seriji." },
       { datum: "2026-12-16", dan: "Sreda, 16. 12.", vrsta: "tekma", ura: "19:15", md: "MD", obremenitev: "tekma", namen: "Tekma zimske lige – Modri. Ostali prosto." },
-      { datum: "2026-12-17", dan: "Četrtek, 17. 12.", vrsta: "trening", ura: "16:30–18:00 MU", md: "MD+1 (Modri)", obremenitev: "srednja", namen: "Podtema 2: 6 med centralnima branilcema – »salida« in trojka na trojko; kontrolna igra z meritvijo. Modri regeneracija in pogovor o tekmi." },
-      { datum: "2026-12-18", dan: "Petek, 18. 12.", vrsta: "trening", ura: "18:00–19:00", obremenitev: "nizka", namen: "Tehnični izzivi, podtema 3 (dolga in druga žoga) z majhnim obsegom, turnir; program med odmorom." },
-      { datum: "2026-12-19", dan: "Sobota, 19. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Začetek odmora (do 10. 1.) – ni tekme." },
+      { datum: "2026-12-17", dan: "Četrtek, 17. 12.", vrsta: "trening", ura: "16:30–18:00 MU", md: "MD+1 (Modri)", obremenitev: "srednja", namen: "Zadnji trening pred odmorom. Podtema 2: »salida« in trojka na trojko; kontrolna igra z meritvijo; program za odmor. Modri regeneracija in pogovor o tekmi." },
+      { datum: "2026-12-18", dan: "Petek, 18. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Ni treninga (urnik kluba). Začetek odmora." },
+      { datum: "2026-12-19", dan: "Sobota, 19. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Odmor (do 10. 1.) – ni tekme." },
       { datum: "2026-12-20", dan: "Nedelja, 20. 12.", vrsta: "prosto", obremenitev: "prosto", namen: "Odmor." },
     ],
     poudarki: [
@@ -76,5 +76,8 @@ export const tedni: Teden[] = [
 
 /** Teden, ki na dan `danes` (ISO) še traja ali je naslednji; sicer zadnji vneseni. */
 export function aktualniTeden(danes: string): Teden | undefined {
-  return tedni.find((t) => t.dnevi[t.dnevi.length - 1].datum >= danes) ?? tedni[tedni.length - 1];
+  // Ob nedeljah že pokaži prihodnji teden (trener ga takrat pripravlja).
+  const d = new Date(danes + "T12:00:00Z");
+  const dan = d.getUTCDay() === 0 ? new Date(d.getTime() + 864e5).toISOString().slice(0, 10) : danes;
+  return tedni.find((t) => t.dnevi[t.dnevi.length - 1].datum >= dan) ?? tedni[tedni.length - 1];
 }

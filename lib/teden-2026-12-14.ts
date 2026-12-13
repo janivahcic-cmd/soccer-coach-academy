@@ -1,14 +1,15 @@
 // Teden 14.–20. 12. 2026 po dejanskem urniku in Prilogi C (načrtovanje po blokih):
 // tema A1 (gradnja) ↔ protitema D3 (visok pritisk), tri podteme po vedenju nasprotnika.
 // Po novem urniku (objava kluba 14.–18. 12.): tor 17:00–18:00 (60 min) podtema 1 · sre 19:15 tekma zimske lige (Modri) ·
-// čet 16:30–18:00 MU (90 min) podtema 2 + kontrolna meritev (prej sreda) · petek podtema 3 + tehnični izzivi (termin potrdi).
+// čet 16:30–18:00 MU (90 min) podtema 2 + kontrolna meritev (prej sreda), zadnji pred odmorom · pet brez treninga.
+// trening20261218 (podtema 3, tehnični izzivi) ni v urniku – ostane za ponovno uporabo.
 // 31 igralcev (28 + 3 vratarji), 65 × 30 m. Diagrami iz predlog »Visok pritisk« in »Pozicijska igra«. Brez imen igralcev.
 import type { Trening } from "./treningi.ts";
 import { dDolga, dIgraPritisk, dPodtema1, dPodtema2 } from "./trening-visok-pritisk.ts";
 import { dGradnja } from "./trening-pozicijska-igra.ts";
 
 const PREDPOSTAVKE = [
-  "Teden po novem urniku: pon prosto, tor 15. 12. 17:00–18:00 (MD-1 za Modre), sre 16. 12. ob 19:15 tekma zimske lige (Modri), čet 17. 12. 16:30–18:00 MU, pet 18. 12. po urniku kluba brez treninga (potrdi); odmor od 19. 12. do 10. 1.",
+  "Teden po novem urniku: pon prosto, tor 15. 12. 17:00–18:00 (MD-1 za Modre), sre 16. 12. ob 19:15 tekma zimske lige (Modri), čet 17. 12. 16:30–18:00 MU, pet 18. 12. brez treninga (urnik kluba); četrtek je zadnji trening pred odmorom (do 10. 1.).",
   "31 igralcev (28 v polju + 3 vratarji), 65 × 30 m (VU 1/2); 3 trenerji + trener vratarjev; oprema: 35 žog, ~90 stožcev, 2 velika + 1 prenosljiv gol, 6 malih golov, majice v 3 barvah.",
   "Načrt po Prilogi C: tema A1 (gradnja) ↔ protitema D3 (visok pritisk); torek podtema 1, četrtek podtema 2 (prestavljeno s srede zaradi tekme), podtema 3 z majhnim obsegom.",
 ];
@@ -248,6 +249,7 @@ export const trening20261217: Trening = {
   posebnosti: [
     ...POSEBNOSTI,
     "Modri so v sredo zvečer igrali tekmo zimske lige (MD+1, manj kot 24 h): 16:30–17:10 ločena regeneracija s pomožnim trenerjem (lahek tek, mobilnost, rondo brez pritiska, RPE ≤ 3), 17:10–17:20 pogovor o tekmi; v vajah 2–4 ne sodelujejo. Kdor je v sredo igral < 30 min, se pridruži ostalim.",
+    "Zadnji trening pred odmorom: v analizi (vaja 5) vsak igralec dobi program za odmor (Načrt → Priprave → Odmor) in si zapiše osebni cilj za januar.",
     "Ostali (brez Modrih): preštej igralce pred začetkom – pri ≤ 16 igralcih vaje 2 in 3 na enem polju, kontrolna igra z dvema ekipama namesto treh.",
     "Vaja 4 je kontrolna igra: pomožni trener šteje kazalnike z obrazcem (stran Vrednotenje); telefon na stativu za posnetek. Za Modre je izhodišče meritev s tekme zimske lige v sredo.",
   ],

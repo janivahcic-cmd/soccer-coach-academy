@@ -14,7 +14,7 @@ import { treningVisokPritisk } from "./trening-visok-pritisk.ts";
 import { treningHitrost, uskladitevHitrosti } from "./hitrost-priprave.ts";
 import { uporabiPoudarke } from "./poudarki-priprave.ts";
 import { uporabiOgrevanje } from "./ogrevanje.ts";
-import { trening20261215, trening20261217, trening20261218 } from "./teden-2026-12-14.ts";
+import { trening20261215, trening20261217 } from "./teden-2026-12-14.ts";
 import { treningiProgram } from "./program-trikotniki.ts";
 import { treningCentralOverload } from "./trening-central-overload.ts";
 import { treningiCO } from "./treningi-co.ts";
@@ -1119,7 +1119,7 @@ export const treningi: Trening[] = [
   // Teden 14.–20. 12. po urniku in Prilogi C (tema A1 ↔ protitema D3): lib/teden-2026-12-14.ts
   trening20261215,
   trening20261217,
-  trening20261218,
+  // Petek 18. 12. po urniku kluba odpade (trening20261218 ostane v lib/teden-2026-12-14.ts za ponovno uporabo).
   // ===================== PRIPRAVE · TEDEN 1 (11. – 17. 1. 2027) =====================
   {
     id: "2027-01-11",

@@ -119,22 +119,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 4 – kontrolna igra meri tudi kazalnike Priloge D (akcije vseh treh vezistov, podaje za linijo).",
     },
   ],
-  "2026-12-18": [
-    {
-      poudarek: "zadnja-linija",
-      st: 2,
-      dodajPoudarke: ["Vezna trojka: pri drugi žogi 6 pod žogo, 8-a zožita (≤ 10 m do linije)."],
-      opomba: "Vaja 2 – klici zadnje linije in druga žoga z nalogo vezne trojke.",
-    },
-    {
-      poudarek: "vezna-trojka",
-      st: 3,
-      dodajPoudarke: [
-        "Pravila na izbiro za kapetana vključujejo: gol po akciji vseh treh vezistov = 2; gol ne šteje brez 3 + 1 za žogo.",
-      ],
-      opomba: "Vaja 3 – kapetani lahko izberejo pravilo vezne trojke ali zavarovanje.",
-    },
-  ],
+  // Petek 18. 12. po urniku kluba odpade – poudarki za trening20261218 odstranjeni.
   // T1
   "2027-01-13": [
     {

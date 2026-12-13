@@ -420,7 +420,6 @@ export const modulZadnjaLinija: Modul = {
   ],
   povezaniTreningi: [
     { id: "predloga-visok-pritisk", opis: "Vaja 4 – klici zadnje linije in druga žoga (podtema 3)." },
-    { id: "2026-12-18", opis: "Vaja 2 – dolga žoga in druga žoga." },
   ],
   vaje,
 };
