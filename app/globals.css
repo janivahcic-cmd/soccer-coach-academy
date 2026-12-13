@@ -152,8 +152,11 @@ main textarea:focus {
   border-top: 1px solid #1f3654;
 }
 .pod-strani a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
   white-space: nowrap;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   font-size: 13px;
   color: #9cb0c8;
@@ -170,14 +173,22 @@ main textarea:focus {
 }
 .skupina a.glavna {
   display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
   white-space: nowrap;
-  padding: 7px 12px;
+  padding: 6px 4px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 13px;
   color: #c2d0e1;
   border: 1px solid transparent;
+}
+.stranska a:focus-visible {
+  outline: 2px solid var(--cian);
+  outline-offset: 2px;
 }
 .skupina a.glavna:hover {
   background: #ffffff0a;
@@ -250,6 +261,11 @@ main textarea:focus {
     text-transform: uppercase;
   }
   .skupina a.glavna {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 14px;
     padding: 8px 12px;
     margin: 1px 0;
   }

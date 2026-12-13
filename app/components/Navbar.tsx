@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// 5 zavihkov; vsak ima svoje podstrani (prikazane le pri aktivnem zavihku).
+// 5 zavihkov po pogostosti uporabe; podstrani so razvrščene od najpogostejše do najredkejše.
 const skupine = [
   {
-    naslov: "Ta teden",
+    naslov: "Teden",
     ikona: "◆",
     povezave: [
       { href: "/", naslov: "Pregled" },
@@ -24,12 +24,13 @@ const skupine = [
     ],
   },
   {
-    naslov: "Načrt sezone",
-    ikona: "▤",
+    naslov: "Igralci",
+    ikona: "♟",
     povezave: [
-      { href: "/treningi/periodizacija", naslov: "Periodizacija" },
-      { href: "/priprave", naslov: "Priprave" },
-      { href: "/prioritete", naslov: "Prioritete" },
+      { href: "/obremenitev", naslov: "Obremenitev" },
+      { href: "/ekipe", naslov: "Ekipe" },
+      { href: "/razvoj", naslov: "Razvoj" },
+      { href: "/analiza-tekme", naslov: "Analiza tekme" },
     ],
   },
   {
@@ -42,13 +43,12 @@ const skupine = [
     ],
   },
   {
-    naslov: "Igralci",
-    ikona: "♟",
+    naslov: "Načrt",
+    ikona: "▤",
     povezave: [
-      { href: "/ekipe", naslov: "Ekipe" },
-      { href: "/obremenitev", naslov: "Obremenitev" },
-      { href: "/razvoj", naslov: "Razvoj" },
-      { href: "/analiza-tekme", naslov: "Analiza tekme" },
+      { href: "/treningi/periodizacija", naslov: "Periodizacija" },
+      { href: "/priprave", naslov: "Priprave" },
+      { href: "/prioritete", naslov: "Prioritete" },
     ],
   },
 ];

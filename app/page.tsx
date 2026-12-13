@@ -57,19 +57,6 @@ export default function Home() {
           <h1 className="mt-1 text-3xl font-extrabold">Ta teden</h1>
         </div>
         <h1 className="sr-only max-lg:hidden">Ta teden</h1>
-        <section id="novo" className="mb-6 rounded-2xl border border-amber-500/60 bg-amber-950/20 p-4">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-amber-300">Novo · posodobljeno {POSODOBLJENO}</h2>
-          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {NOVOSTI.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="block rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 hover:border-amber-400">
-                  <span className="block font-semibold text-slate-100">{n.naslov}</span>
-                  <span className="block text-xs text-slate-400">{n.kje} →</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <div className="grid gap-5 lg:grid-cols-2">
           <Okvir naslov="Naslednji trening" povezava={{ href: "/treningi", naslov: "Vsi treningi" }}>
@@ -114,6 +101,20 @@ export default function Home() {
 
         </div>
 
+        <nav aria-label="Hitri dostop" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { href: "/obremenitev", naslov: "Vnesi trening", opis: "prisotnost in RPE" },
+            { href: "/tekme", naslov: "Vnesi tekmo", opis: "minute, RPE, ocene" },
+            { href: "/nov-trening", naslov: "Nov trening", opis: "sestavi iz vaj" },
+            { href: "/treningi/arhiv", naslov: "Knjižnica vaj", opis: "poišči vajo" },
+          ].map((h) => (
+            <Link key={h.href} href={h.href} className="flex min-h-16 flex-col justify-center rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+              <span className="font-semibold text-slate-100">{h.naslov} →</span>
+              <span className="text-xs text-slate-400">{h.opis}</span>
+            </Link>
+          ))}
+        </nav>
+
         {tedenZdaj && (
           <section className="mt-8">
             <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
@@ -128,6 +129,19 @@ export default function Home() {
           </section>
         )}
 
+        <section id="novo" className="mt-8 rounded-2xl border border-amber-500/60 bg-amber-950/20 p-4">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-amber-300">Novo · posodobljeno {POSODOBLJENO}</h2>
+          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {NOVOSTI.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="block rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 hover:border-amber-400">
+                  <span className="block font-semibold text-slate-100">{n.naslov}</span>
+                  <span className="block text-xs text-slate-400">{n.kje} →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section className="mt-8">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
             <h2 className="text-xl font-bold">Razvojni poudarek</h2>
