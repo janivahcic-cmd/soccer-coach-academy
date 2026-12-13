@@ -1,67 +1,67 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 
+// 5 zavihkov; vsak ima svoje podstrani (prikazane le pri aktivnem zavihku).
 const skupine = [
   {
     naslov: "Ta teden",
+    ikona: "◆",
     povezave: [
-      { href: "/", naslov: "Ta teden", ikona: "◆" },
-      { href: "/urnik", naslov: "Urnik", ikona: "▥" },
-      { href: "/tekme", naslov: "Tekme", ikona: "⚑" },
+      { href: "/", naslov: "Pregled" },
+      { href: "/urnik", naslov: "Urnik" },
+      { href: "/tekme", naslov: "Tekme" },
     ],
   },
   {
     naslov: "Treningi",
+    ikona: "▦",
     povezave: [
-      { href: "/treningi", naslov: "Treningi", ikona: "▦" },
-      { href: "/nov-trening", naslov: "Nov trening", ikona: "＋" },
+      { href: "/treningi", naslov: "Vsi treningi" },
+      { href: "/nov-trening", naslov: "Nov trening" },
+      { href: "/treningi/arhiv", naslov: "Knjižnica vaj" },
+      { href: "/gradivo", naslov: "Gradivo" },
     ],
   },
   {
     naslov: "Načrt sezone",
+    ikona: "▤",
     povezave: [
-      { href: "/treningi/periodizacija", naslov: "Periodizacija", ikona: "▤" },
-      { href: "/priprave", naslov: "Priprave", ikona: "⚡" },
-      { href: "/prioritete", naslov: "Prioritete", ikona: "▲" },
+      { href: "/treningi/periodizacija", naslov: "Periodizacija" },
+      { href: "/priprave", naslov: "Priprave" },
+      { href: "/prioritete", naslov: "Prioritete" },
     ],
   },
   {
-    naslov: "Igra in metodika",
+    naslov: "Igra",
+    ikona: "◎",
     povezave: [
-      { href: "/metodika", naslov: "Metodika", ikona: "◎" },
-      { href: "/game-model", naslov: "Model igre", ikona: "◉" },
-      { href: "/moduli", naslov: "Razvojni moduli", ikona: "◈" },
-      { href: "/treningi/arhiv", naslov: "Knjižnica vaj", ikona: "▣" },
+      { href: "/metodika", naslov: "Metodika" },
+      { href: "/game-model", naslov: "Model igre" },
+      { href: "/moduli", naslov: "Razvojni moduli" },
     ],
   },
   {
     naslov: "Igralci",
+    ikona: "♟",
     povezave: [
-      { href: "/ekipe", naslov: "Ekipe A / B / C", ikona: "♟" },
-      { href: "/obremenitev", naslov: "Obremenitev", ikona: "⌁" },
-      { href: "/razvoj", naslov: "Razvoj igralcev", ikona: "↗" },
-      { href: "/analiza-tekme", naslov: "Analiza tekme", ikona: "◷" },
+      { href: "/ekipe", naslov: "Ekipe" },
+      { href: "/obremenitev", naslov: "Obremenitev" },
+      { href: "/razvoj", naslov: "Razvoj" },
+      { href: "/analiza-tekme", naslov: "Analiza tekme" },
     ],
-  },
-  {
-    naslov: "Gradivo",
-    povezave: [{ href: "/gradivo", naslov: "Gradivo", ikona: "☁" }],
   },
 ];
 
 /** Stranski meni (na telefonu vrstica na vrhu). V artifaktu aktivno povezavo nastavi skripta ob menjavi strani. */
 export default function Navbar() {
   const pot = usePathname() ?? "/";
-  const [odprto, setOdprto] = useState(false);
   const posebne = ["/treningi/periodizacija", "/treningi/arhiv"];
   const aktivna = (href: string) => (href === "/" ? pot === "/" : pot === href || (href === "/treningi" && pot.startsWith("/treningi/") && !posebne.includes(pot)));
-  const naslovStrani = pot.startsWith("/treningi/")
-    ? "Trening"
-    : (skupine.flatMap((s) => s.povezave).find((p) => p.href === pot)?.naslov ?? "Pregled");
+  const vse = skupine.flatMap((s) => s.povezave);
+  const naslovStrani = pot.startsWith("/treningi/") && !posebne.includes(pot) ? "Trening" : (vse.find((p) => p.href === pot)?.naslov ?? "Pregled");
   return (
-    <nav className={`stranska print:hidden${odprto ? " odprto" : ""}`} aria-label="Glavni meni">
+    <nav className="stranska print:hidden" aria-label="Glavni meni">
       <Link href="/" className="znamka">
         <span className="znak">SCA</span>
         <span>
@@ -70,20 +70,24 @@ export default function Navbar() {
         </span>
       </Link>
       <div className="skupine">
-        {skupine.map((s) => (
-          <div key={s.naslov} className="skupina">
-            <p className="oznaka">{s.naslov}</p>
-            {s.povezave.map((p, i) => (
-              <Link key={p.href} href={p.href} className={i > 0 ? "pod" : undefined} aria-current={aktivna(p.href) ? "page" : undefined}>
-                <span className="ikona" aria-hidden="true">{p.ikona}</span>
-                {p.naslov}
+        {skupine.map((s) => {
+          const odprta = s.povezave.some((p) => aktivna(p.href));
+          return (
+            <div key={s.naslov} className="skupina" data-odprta={odprta ? "" : undefined}>
+              <Link href={s.povezave[0].href} className="glavna" aria-current={odprta ? "page" : undefined}>
+                <span className="ikona" aria-hidden="true">{s.ikona}</span>
+                {s.naslov}
               </Link>
-            ))}
-          </div>
-        ))}
-        <button type="button" className="vec" data-vec="" aria-expanded={odprto} onClick={() => setOdprto(!odprto)}>
-          {odprto ? "Manj ▴" : "Več ▾"}
-        </button>
+              <div className="pod-strani">
+                {s.povezave.map((p) => (
+                  <Link key={p.href} href={p.href} aria-current={aktivna(p.href) ? "page" : undefined}>
+                    {p.naslov}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
       <div className="zgornja">
         <div>

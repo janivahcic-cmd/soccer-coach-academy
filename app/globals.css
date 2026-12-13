@@ -133,27 +133,42 @@ main textarea:focus {
 .stranska .cikel {
   display: none;
 }
-/* Telefon: vidna glavna povezava vsakega segmenta, podstrani pod »Več«. */
-.skupina a.pod {
-  display: none;
-}
+/* Telefon: 5 zavihkov v vrsti, pod njimi podstrani aktivnega zavihka. */
 .skupine {
   flex-wrap: wrap;
 }
-.stranska.odprto .skupina a.pod {
+.pod-strani {
+  display: none;
+}
+.skupina[data-odprta] .pod-strani {
   display: flex;
+  order: 99;
+  flex-basis: 100%;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: 6px;
+  margin-top: 4px;
+  border-top: 1px solid #1f3654;
 }
-.vec {
+.pod-strani a {
   white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #5ce1d2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #9cb0c8;
   border: 1px solid #1f3654;
-  background: transparent;
 }
-.skupina a {
+.pod-strani a:hover {
+  color: #fff;
+}
+.pod-strani a[aria-current="page"] {
+  color: #061629;
+  background: var(--cian);
+  border-color: var(--cian);
+  font-weight: 600;
+}
+.skupina a.glavna {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -164,11 +179,11 @@ main textarea:focus {
   color: #c2d0e1;
   border: 1px solid transparent;
 }
-.skupina a:hover {
+.skupina a.glavna:hover {
   background: #ffffff0a;
   color: #fff;
 }
-.skupina a[aria-current="page"] {
+.skupina a.glavna[aria-current="page"] {
   background: linear-gradient(90deg, #1f4c7d, #15325a);
   border-color: #3d9cf555;
   color: #fff;
@@ -180,7 +195,7 @@ main textarea:focus {
   color: #5db3ff;
   font-size: 13px;
 }
-.skupina a[aria-current="page"] .ikona {
+.skupina a.glavna[aria-current="page"] .ikona {
   color: var(--cian);
 }
 
@@ -213,12 +228,17 @@ main textarea:focus {
     display: block;
     margin-bottom: 10px;
   }
-  /* Računalnik: vsi segmenti in podstrani so vedno vidni. */
-  .skupina a.pod {
-    display: flex;
+  /* Računalnik: podstrani aktivnega zavihka zamaknjene pod njim. */
+  .skupina[data-odprta] .pod-strani {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 0 6px 30px;
+    margin: 0;
+    border-top: 0;
   }
-  .vec {
-    display: none;
+  .pod-strani a {
+    border-radius: 8px;
+    border-color: transparent;
   }
   .skupina .oznaka {
     display: block;
@@ -229,11 +249,11 @@ main textarea:focus {
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
-  .skupina a {
+  .skupina a.glavna {
     padding: 8px 12px;
     margin: 1px 0;
   }
-  .skupina a[aria-current="page"] {
+  .skupina a.glavna[aria-current="page"] {
     box-shadow: inset 3px 0 0 var(--cian);
   }
   .stranska .cikel {

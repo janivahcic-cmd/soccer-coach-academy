@@ -105,28 +105,23 @@ const skripta = (privzeta) => `<script>
     for (const s of strani) s.hidden = s !== stran;
     document.title = stran.dataset.naslov || "U-15 Jani Vahčič";
     const kljuc = "#" + (stran.id.startsWith("trening-") && stran.id !== "trening-periodizacija" && stran.id !== "trening-arhiv" ? "treningi" : stran.id);
-    for (const a of document.querySelectorAll(".stranska .skupina a")) {
-      if (sidroMenija(a) === kljuc) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    let akt = null;
+    for (const sk of document.querySelectorAll(".stranska .skupina")) {
+      let ima = false;
+      for (const a of sk.querySelectorAll(".pod-strani a")) {
+        if (sidroMenija(a) === kljuc) { a.setAttribute("aria-current", "page"); ima = true; akt = a; } else a.removeAttribute("aria-current");
+      }
+      if (ima) sk.setAttribute("data-odprta", ""); else sk.removeAttribute("data-odprta");
+      const g = sk.querySelector("a.glavna");
+      if (g) { if (ima) g.setAttribute("aria-current", "page"); else g.removeAttribute("aria-current"); }
     }
-    const akt = document.querySelector(".stranska .skupina a[aria-current]");
     const ns = document.querySelector("[data-naslov-strani]");
-    if (ns) ns.textContent = stran.id.startsWith("trening-2") || stran.id.startsWith("trening-p") && !stran.id.startsWith("trening-periodizacija") ? "Trening" : stran.id === "domov" ? "Ta teden" : akt ? akt.textContent.replace(akt.querySelector(".ikona")?.textContent ?? "", "").trim() : (stran.dataset.naslov || "").split(" – ")[0];
-    // Meni »Več« (samo telefon) se ob menjavi strani zapre.
-    const vecG = document.querySelector("[data-vec]");
-    const navG = document.querySelector(".stranska");
-    if (vecG && navG) { navG.classList.remove("odprto"); vecG.setAttribute("aria-expanded", "false"); vecG.textContent = "Več ▾"; }
+    if (ns) ns.textContent = stran.id.startsWith("trening-2") || stran.id.startsWith("trening-p") && !stran.id.startsWith("trening-periodizacija") ? "Trening" : akt ? akt.textContent.trim() : (stran.dataset.naslov || "").split(" – ")[0];
     // Cilj v zaprtem razdelku (details): odpri njega in vse nadrejene.
     for (let d = cilj; d && d !== stran; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }
-  const vec = document.querySelector("[data-vec]");
-  const nav = document.querySelector(".stranska");
-  if (vec && nav) vec.addEventListener("click", () => {
-    const o = nav.classList.toggle("odprto");
-    vec.setAttribute("aria-expanded", String(o));
-    vec.textContent = o ? "Manj ▴" : "Več ▾";
-  });
   window.addEventListener("hashchange", pokazi);
   pokazi();
   // Brskalnik ob nalaganju sam skoči na sidro – položaj popravimo po nalaganju.
