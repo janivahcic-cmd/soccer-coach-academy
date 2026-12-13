@@ -77,7 +77,7 @@ export const koledarTekem: TekmaKoledar[] = [
     dan: "Sreda, 16. 12. 2026",
     ura: "19:15",
     domaci: "NK Ljubljana U-15 Modri (A)",
-    gostje: "nasprotnik še ni znan",
+    gostje: "NK Črnuče",
     ekipa: "A",
     tekmovanje: "Zimska liga – Modri (A ekipa)",
     sklop: "December · teden 14.–20. 12. (Priloga C)",
