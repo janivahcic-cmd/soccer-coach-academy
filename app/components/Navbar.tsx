@@ -3,6 +3,8 @@ import Link from "next/link";
 const POVEZAVE = [
   { href: "/", ime: "Domov" },
   { href: "/pozicije", ime: "Pozicije 1-4-3-3" },
+  { href: "/sezona", ime: "Sezona" },
+  { href: "/ocenjevanje", ime: "Ocenjevanje" },
   { href: "#", ime: "Treningi" },
   { href: "#", ime: "Video" },
   { href: "#", ime: "AI Trener" },
