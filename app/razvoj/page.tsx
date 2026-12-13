@@ -14,6 +14,7 @@ import { EKIPE_TEKME } from "@/lib/ekipe";
 import * as T from "@/lib/temelj-razvoja";
 import * as RN from "@/lib/razvojne-naloge";
 import * as POZ from "@/lib/profili-pozicij";
+import IkonaLastnosti from "../components/IkonaLastnosti";
 import { PODROCJA, razvojTreningov, trendi, pravilaAnalize, signaliIgralcev, type KodaPodrocja } from "@/lib/razvoj";
 
 export const metadata: Metadata = { title: `Razvoj igralcev – ${IME_STRANI}` };
@@ -91,7 +92,24 @@ export default function RazvojPage() {
         <section id="rz-pozicije" className="mt-12 scroll-mt-20 rounded-xl border border-cyan-800 bg-slate-900 p-5">
           <h2 className="text-2xl font-semibold">Profili pozicij – kaj opazujemo</h2>
           <p className="mt-2 max-w-3xl text-sm text-slate-300">{POZ.POZ_UVOD}</p>
-          <div className="mt-4 grid gap-3 lg:grid-cols-2">
+          <div id="rz-plakat" className="mt-4 grid gap-px overflow-hidden rounded-xl border border-slate-700 bg-slate-700 sm:grid-cols-2 lg:grid-cols-3">
+            {POZ.POZ_PROFILI.map((p, pi) => (
+              <article key={p.id} className="bg-slate-950 p-4">
+                <h3 className="text-2xl font-black uppercase leading-none tracking-tight text-white">{p.pozicija}</h3>
+                <div className="mt-2 h-1 w-24 rounded" style={{ background: ["#16a34a", "#2563eb", "#dc2626", "#eab308", "#dc2626", "#16a34a"][pi % 6] }} />
+                <ul className="mt-3 space-y-3">
+                  {p.lastnosti.map((l, i) => (
+                    <li key={l.ime} className="flex items-start gap-3">
+                      <IkonaLastnosti ikona={l.ikona} barva={pi + i} />
+                      <p className="text-sm leading-snug"><span className="font-bold text-white">{l.ime}:</span> <span className="text-slate-300">{l.igralcu}</span></p>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-cyan-300">Za trenerja: vprašanje za opazovanje in merilo</h3>
+          <div className="mt-2 grid gap-3 lg:grid-cols-2">
             {POZ.POZ_PROFILI.map((p) => (
               <details key={p.id} id={`poz-${p.id}`} className="rounded-xl border border-slate-700 bg-slate-950/50 p-4">
                 <summary className="cursor-pointer font-semibold text-slate-100">
