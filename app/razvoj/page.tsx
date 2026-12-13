@@ -13,6 +13,7 @@ import { kazalniki } from "@/lib/vrednotenje";
 import { EKIPE_TEKME } from "@/lib/ekipe";
 import * as T from "@/lib/temelj-razvoja";
 import * as RN from "@/lib/razvojne-naloge";
+import * as POZ from "@/lib/profili-pozicij";
 import { PODROCJA, razvojTreningov, trendi, pravilaAnalize, signaliIgralcev, type KodaPodrocja } from "@/lib/razvoj";
 
 export const metadata: Metadata = { title: `Razvoj igralcev – ${IME_STRANI}` };
@@ -86,6 +87,38 @@ export default function RazvojPage() {
             <div id="rz-igralci" className="mt-3 text-sm text-slate-400">Nalagam …</div>
           </section>
         </div>
+
+        <section id="rz-pozicije" className="mt-12 scroll-mt-20 rounded-xl border border-cyan-800 bg-slate-900 p-5">
+          <h2 className="text-2xl font-semibold">Profili pozicij – kaj opazujemo</h2>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{POZ.POZ_UVOD}</p>
+          <div className="mt-4 grid gap-3 lg:grid-cols-2">
+            {POZ.POZ_PROFILI.map((p) => (
+              <details key={p.id} id={`poz-${p.id}`} className="rounded-xl border border-slate-700 bg-slate-950/50 p-4">
+                <summary className="cursor-pointer font-semibold text-slate-100">
+                  <span className="mr-2 rounded bg-cyan-700 px-2 py-0.5 text-xs text-white">{p.stevilke}</span>{p.pozicija}
+                  <span className="ml-2 text-xs font-normal text-slate-400">{p.lastnosti.map((l) => l.ime).join(" · ")}</span>
+                </summary>
+                <ol className="mt-3 space-y-3 text-sm">
+                  {p.lastnosti.map((l, i) => (
+                    <li key={l.ime}>
+                      <p className="font-semibold text-cyan-200">{i + 1}. {l.ime}</p>
+                      <p className="text-slate-300">{l.vprasanje}</p>
+                      <p className="text-xs text-slate-400">Merilo: {l.merilo}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-3 flex flex-wrap gap-2 text-xs">
+                  <span className="text-slate-400">Vaje:</span>
+                  {p.vaje.map((v) => <Link key={v.href} href={v.href} className="rounded border border-cyan-700 px-2 py-0.5 text-cyan-200 hover:bg-cyan-950/40">{v.naslov} →</Link>)}
+                </p>
+              </details>
+            ))}
+          </div>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-slate-300">
+            {POZ.POZ_U15.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+          <p className="mt-2 text-xs text-slate-400">Naloge po pozicijah v posesti in brez nje: <Link href="/game-model" className="text-cyan-300 underline">Model igre</Link>.</p>
+        </section>
 
         <section id="rz-zapisi" data-zacetni={zacetniSeznam()} data-podrocja={JSON.stringify(razvojnaPodrocja)} className="mt-12">
           <h2 className="text-2xl font-semibold">Razvojni zapisi posameznikov (IDP)</h2>

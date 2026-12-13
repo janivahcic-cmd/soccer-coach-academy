@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "13. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvoj#rz-pozicije", naslov: "Profili pozicij: 3 ključne lastnosti, vprašanje za opazovanje in merilo za vsako pozicijo", kje: "Igralci → Razvoj" },
   { href: "/priprave#hitrost-z-zogo-priprave", naslov: "Hitrost z žogo v pripravah: razpored T1–T9, test T1/T8, 6 vaj", kje: "Načrt → Priprave" },
   { href: "/metodika#hitrost-z-zogo", naslov: "Hitrost z žogo: 6 sestavin, test, 6 vaj od reakcije do igre", kje: "Igra → Metodika" },
   { href: "/metodika#vaje-odlocanje", naslov: "6 vaj za racionalno odločanje po stopnjah + kognitivni del brez žoge", kje: "Igra in metodika" },
