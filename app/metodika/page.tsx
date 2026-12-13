@@ -11,6 +11,7 @@ import * as DP from "@/lib/vaja-dva-prostora";
 import * as OD from "@/lib/metoda-odlocanje";
 import * as VO from "@/lib/vaje-odlocanje";
 import * as HZ from "@/lib/hitrost-z-zogo";
+import * as P3 from "@/lib/proti-343";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
 
@@ -52,6 +53,10 @@ export default function MetodikaPage() {
             <span className="transition group-open:rotate-90">▸</span>
             Racionalno odločanje pod pritiskom – metoda v 5 stopnjah <span className="h-px flex-1 bg-slate-800" />
           </summary>
+          <div className="mt-2 max-w-3xl rounded-xl border border-amber-600/60 bg-amber-950/20 p-3 text-sm">
+            <p className="text-xs font-bold uppercase tracking-wide text-amber-300">Naša opredelitev racionalnosti v igri</p>
+            <p className="mt-1 text-slate-200">{P3.RACIONALNOST_OPREDELITEV}</p>
+          </div>
           <p className="mt-2 max-w-3xl text-sm text-slate-300">{OD.ODL_UVOD}</p>
           <p className="mt-2 max-w-3xl text-sm text-slate-400"><strong className="text-slate-200">Veščina (opazljivo):</strong> {OD.ODL_VESCINA}</p>
           <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
@@ -113,6 +118,41 @@ export default function MetodikaPage() {
             <dl className="mt-2 space-y-1">{VO.KOGNITIVNO_ODLOCANJE.map(([a, b]) => <div key={a}><dt className="font-semibold text-amber-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
           </div>
           <p className="mt-4 max-w-3xl rounded-xl border border-amber-800 bg-amber-950/30 p-3 text-sm text-amber-100"><strong>Ključno sporočilo:</strong> {OD.ODL_SPOROCILO}</p>
+        </details>
+        <details id="proti-343" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Naš 1-4-3-3 proti 1-3-4-3 – izhod v coni 1 (3 vaje) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{P3.P343_IDEJA}</p>
+          <div className="mt-4 grid gap-3 text-sm lg:grid-cols-3">
+            {P3.P343_SITUACIJE.map((x, i) => (
+              <div key={i} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <p className="font-bold text-sky-200">Situacija {i + 1}</p>
+                <p className="mt-1 text-slate-300"><strong className="text-slate-200">Problem:</strong> {x.problem}</p>
+                <p className="mt-1 text-slate-300"><strong className="text-slate-200">Rešitev:</strong> {x.resitev}</p>
+                <p className="mt-1 text-amber-100/90"><strong className="text-amber-300">Racionalnost:</strong> {x.racionalnost}</p>
+                <p className="mt-1 text-xs text-slate-400">Merilo: {x.merilo}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-sky-300">Vaje</h3>
+          {P3.P343_VAJE.map((vaja) => (
+            <details key={vaja.st} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-sky-300">Situacija {vaja.st}</span>{vaja.naslov}</summary>
+              <VajaKartica v={vaja} predpona={`p343${vaja.st}`} />
+            </details>
+          ))}
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Teme za celoten načrt proti 1-3-4-3</h3>
+              <dl className="mt-2 space-y-1">{P3.P343_TEME.map(([a, b]) => <div key={a}><dt className="inline font-semibold text-sky-200">{a}:</dt> <dd className="inline text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-emerald-800 bg-emerald-950/20 p-3">
+              <h3 className="font-bold text-emerald-300">U-15: prilagoditve</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{P3.P343_U15.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
         </details>
         <details id="hitrost-z-zogo" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-rose-300">
