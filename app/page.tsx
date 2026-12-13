@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "./components/Navbar";
 
 export default function Home() {
@@ -18,7 +19,7 @@ export default function Home() {
       >
         <h1
           style={{
-            fontSize: "64px",
+            fontSize: "clamp(36px, 8vw, 64px)",
             marginBottom: "20px",
           }}
         >
@@ -44,20 +45,19 @@ export default function Home() {
           treningi, video analizo in umetno inteligenco.
         </p>
 
-        <button
+        <Link
+          href="/pozicije"
           style={{
             marginTop: "40px",
             padding: "16px 40px",
             fontSize: "20px",
             background: "#2563eb",
             color: "white",
-            border: "none",
             borderRadius: "12px",
-            cursor: "pointer",
           }}
         >
-          Začni brezplačno
-        </button>
+          Pozicije v sistemu 1-4-3-3
+        </Link>
       </main>
     </>
   );
