@@ -1,7 +1,8 @@
 // Zadnje dodano v aplikacijo – okvir »Novo« na začetni strani.
-export const POSODOBLJENO = "12. 12. 2026";
+export const POSODOBLJENO = "13. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/metodika#hitrost-z-zogo", naslov: "Hitrost z žogo: 6 sestavin, test, 6 vaj od reakcije do igre", kje: "Igra → Metodika" },
   { href: "/metodika#vaje-odlocanje", naslov: "6 vaj za racionalno odločanje po stopnjah + kognitivni del brez žoge", kje: "Igra in metodika" },
   { href: "/metodika#racionalno-odlocanje", naslov: "Racionalno odločanje pod pritiskom: 5 stopenj, klici, zimski blok 6 tednov", kje: "Igra in metodika" },
   { href: "/obremenitev#obremenitev-tekme", naslov: "Obremenitev tekme: 6 plasti, 5 podatkov, dnevi po tekmi + samodejno opozorilo tekma–trening", kje: "Igralci → Obremenitev" },

@@ -10,6 +10,7 @@ import * as BB from "@/lib/bocni-branilci";
 import * as DP from "@/lib/vaja-dva-prostora";
 import * as OD from "@/lib/metoda-odlocanje";
 import * as VO from "@/lib/vaje-odlocanje";
+import * as HZ from "@/lib/hitrost-z-zogo";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
 
@@ -112,6 +113,54 @@ export default function MetodikaPage() {
             <dl className="mt-2 space-y-1">{VO.KOGNITIVNO_ODLOCANJE.map(([a, b]) => <div key={a}><dt className="font-semibold text-amber-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
           </div>
           <p className="mt-4 max-w-3xl rounded-xl border border-amber-800 bg-amber-950/30 p-3 text-sm text-amber-100"><strong>Ključno sporočilo:</strong> {OD.ODL_SPOROCILO}</p>
+        </details>
+        <details id="hitrost-z-zogo" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-rose-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Hitrost z žogo – od reakcije do igre (6 vaj) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{HZ.HZ_UVOD}</p>
+          <h3 className="mt-4 text-sm font-bold text-slate-200">Šest sestavin hitrosti z žogo</h3>
+          <div className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {HZ.HZ_SESTAVINE.map((x) => (
+              <div key={x.ime} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <p className="font-semibold text-rose-200">{x.ime}</p>
+                <p className="mt-1 text-slate-300">{x.kaj}</p>
+                <p className="mt-1 text-xs text-slate-400">Merilo: {x.merilo}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Načela</h3>
+              <ul className="mt-2 space-y-1 text-slate-300">{HZ.HZ_NACELA.map(([a, b]) => <li key={a}><strong className="text-rose-200">{a}</strong> {b}</li>)}</ul>
+            </div>
+            <div className="rounded-xl border border-emerald-800 bg-emerald-950/20 p-3">
+              <h3 className="font-bold text-emerald-300">U-15: varnost in obseg</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{HZ.HZ_U15.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Merjenje napredka</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Test</th><th className="py-1 pr-3">Izvedba</th><th className="py-1">Zapis</th></tr></thead>
+              <tbody>{HZ.HZ_TEST.map((r) => <tr key={r.test} className="border-t border-slate-800"><td className="py-1 pr-3 font-semibold text-rose-200">{r.test}</td><td className="py-1 pr-3 text-slate-300">{r.izvedba}</td><td className="py-1 text-slate-300">{r.zapis}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-slate-400">{HZ.HZ_TEST_OPOMBA}</p>
+          <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-rose-300">Vaje od reakcije do igre</h3>
+          {HZ.HZ_VAJE.map(({ stopnja, vaja }) => (
+            <details key={vaja.st} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">
+                <span className="mr-2 text-xs font-bold text-rose-300">{vaja.st} · {stopnja}</span>{vaja.naslov}
+              </summary>
+              <VajaKartica v={vaja} predpona={`hz${vaja.st}`} />
+            </details>
+          ))}
+          <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+            <h3 className="font-bold text-slate-200">Kje v tednu</h3>
+            <dl className="mt-2 space-y-1">{HZ.HZ_TEDEN.map(([a, b]) => <div key={a}><dt className="inline font-semibold text-rose-200">{a}:</dt> <dd className="inline text-slate-300">{b}</dd></div>)}</dl>
+          </div>
         </details>
         <details id="obramba-metodika" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-orange-300">

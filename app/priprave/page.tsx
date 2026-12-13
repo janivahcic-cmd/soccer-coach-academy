@@ -396,7 +396,10 @@ export default function PripravePage() {
               <h2 className="text-2xl font-semibold">Hitrost – program priprav (U-15)</h2>
               <p className="mt-1 text-sm text-slate-400">Pospešek 0–20 m, sprememba smeri, krivuljni šprint, največja hitrost, ponavljajoči šprinti in upor – prilagojeno U-15.</p>
             </div>
-            <Link href="/treningi/predloga-hitrost" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">Predloga treninga hitrosti (MD-2) →</Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/treningi/predloga-hitrost" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">Predloga treninga hitrosti (MD-2) →</Link>
+              <Link href="/metodika#hitrost-z-zogo" className="rounded-xl border border-rose-500/60 px-4 py-2 text-sm font-semibold text-rose-200 hover:bg-rose-950/40">Hitrost z žogo – 6 vaj →</Link>
+            </div>
           </div>
 
           <div className="mt-4 grid gap-3 md:grid-cols-2">
