@@ -483,3 +483,27 @@ export const HZ_TEDEN: [string, string][] = [
   ["MD-1", "Samo aktivacija: 3–4 kratki starti z žogo (vaja 1, 10–15 m), polni odmor."],
   ["Blok 6 tednov", "T1–2 tehnika in vodenje (vaje 1–3) · T3–4 pod pritiskom (vaja 4) · T5–6 igra (vaji 5–6) · test na začetku in koncu."],
 ];
+
+// ---------- Zimske priprave T1–T9 (11. 1. – 13. 3. 2027) ----------
+// Hitrost z žogo je del dneva hitrosti (MD-2 oz. trening 3), takoj po ogrevanju in prvih korakih brez žoge.
+export const HZ_PRIPRAVE_UVOD =
+  "V pripravah hitrost z žogo sledi programu hitrosti brez žoge: najprej tehnika in reakcija, nato pod pritiskom, na koncu v igri. Izvaja se na dan hitrosti takoj po prvih korakih brez žoge, ko so igralci še sveži.";
+
+export const HZ_PRIPRAVE_PRAVILA: string[] = [
+  "Šteje v volumen hitrosti tedna: za vsako ponovitev z žogo ena ponovitev brez žoge manj, skupni metri ostanejo kot v razporedu zgoraj.",
+  "Igralci v obdobju hitre rasti: polovica ponovitev pri vajah 3 in 4 (rezi, zaviranje), brez omejitev pri vajah 1, 2 in 6.",
+  "Serija se konča, ko čas pade ali žoga uide iz nadzora – takrat je vaja postala kondicija.",
+  "Na MD-1 v pripravah samo vaja 1 kot aktivacija (3–4 starti 10–15 m).",
+];
+
+export const HZ_PRIPRAVE: { teden: string; kdaj: string; vaje: string; odmerek: string }[] = [
+  { teden: "T1", kdaj: "MD-2 + test", vaje: "Vaja 1 (vodenje na signal). Test 20 m z vodenjem takoj za testom 30 m na drugem treningu.", odmerek: "2 × 4 po 15 m, odmor 45 s" },
+  { teden: "T2", kdaj: "Trening 3 (hitrost)", vaje: "Vaja 1 + vaja 2 (prvi dotik v prostor, lovec 3 m zadaj).", odmerek: "2 × 4 + 2 × 4" },
+  { teden: "T3", kdaj: "MD-2", vaje: "Vaja 2 + vaja 3 (proga s tremi rezi, rez 45°).", odmerek: "2 × 4 + 2 × 3 v vsako smer" },
+  { teden: "T4", kdaj: "Trening 3", vaje: "Vaja 3 (rez 90°) + vaja 4 (1 proti 1 iz zaostanka).", odmerek: "2 × 3 v vsako smer + 2 × 4" },
+  { teden: "T5", kdaj: "MD-2", vaje: "Vaja 4 + vaja 5 (protinapad 3 proti 2 + lovec) – prenos hitrosti v protinapad.", odmerek: "1 × 4 + 3 serije × 3′" },
+  { teden: "T6", kdaj: "Razbremenitev", vaje: "Samo vaja 1; intenzivnost ostane, volumen −40 %.", odmerek: "1 × 4" },
+  { teden: "T7", kdaj: "MD-2 + MD-3", vaje: "MD-2: vaja 5. MD-3: vaja 6 (7 proti 7, bonus za vodenje čez srednjo cono) kot ena od igralnih oblik.", odmerek: "3 × 3′ · 3 × 5′" },
+  { teden: "T8", kdaj: "Trening 3 + ponovni test", vaje: "Ponovni test 20 m z vodenjem in proga s 3 rezi, nato kratko vaja 2.", odmerek: "test + 1 × 4" },
+  { teden: "T9", kdaj: "MD-2 pred prvenstvom", vaje: "Vaja 1 (reakcija) + vaja 6 v kratkih serijah – svežina in hitrost igre.", odmerek: "1 × 4 + 2 × 4′" },
+];

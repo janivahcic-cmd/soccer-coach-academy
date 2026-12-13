@@ -174,6 +174,12 @@ export const testi: Test[] = [
     kdaj: "T1 (drugi trening, po popolnem ogrevanju) in T8",
     opomba: "Brez fotocelic: počasni posnetek z dveh telefonov – na 10 m (vmesni čas, pospešek 0–10 m je prednostno območje) in na cilju 30 m; start iz mirovanja 0,5 m za črto. Štoparica je prenenatančna za primerjavo med testiranji.",
   },
+  {
+    test: "Šprint 20 m z vodenjem žoge + proga s 3 rezi",
+    kaj: "Hitrost z žogo in primanjkljaj žoge (čas z žogo − čas brez žoge na prvih 20 m)",
+    kdaj: "T1 (drugi trening, takoj za šprintom 30 m) in T8",
+    opomba: "Isti start in isti posnetek s telefona; žoga mora prečkati cilj pod nadzorom (do 2 m od igralca). Proga s 3 rezi: 4 × 5 m, levo in desno, zapiši čas in napake.",
+  },
 ];
 
 // --- Periodizacija ----------------------------------------------------------

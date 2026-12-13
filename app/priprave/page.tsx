@@ -7,6 +7,7 @@ import { VAJA_STAFETA, UPORABA_STAFETE } from "@/lib/aktivacija-podaje";
 import VajaKartica from "../components/VajaKartica";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } from "@/lib/ogrevanje";
+import * as HZ from "@/lib/hitrost-z-zogo";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
@@ -398,7 +399,7 @@ export default function PripravePage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/treningi/predloga-hitrost" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">Predloga treninga hitrosti (MD-2) →</Link>
-              <Link href="/metodika#hitrost-z-zogo" className="rounded-xl border border-rose-500/60 px-4 py-2 text-sm font-semibold text-rose-200 hover:bg-rose-950/40">Hitrost z žogo – 6 vaj →</Link>
+              <a href="#hitrost-z-zogo-priprave" className="rounded-xl border border-rose-500/60 px-4 py-2 text-sm font-semibold text-rose-200 hover:bg-rose-950/40">Hitrost z žogo ↓</a>
             </div>
           </div>
 
@@ -464,6 +465,37 @@ export default function PripravePage() {
                 ))}
               </ul>
             </article>
+          </div>
+
+          <div id="hitrost-z-zogo-priprave" className="mt-10 scroll-mt-20 rounded-xl border border-rose-800/70 bg-rose-950/10 p-4">
+            <h3 className="text-lg font-semibold text-rose-200">Hitrost z žogo – razpored v pripravah (T1–T9)</h3>
+            <p className="mt-1 max-w-3xl text-sm text-slate-300">{HZ.HZ_PRIPRAVE_UVOD}</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {HZ.HZ_PRIPRAVE.map((t) => (
+                <article key={t.teden} className="rounded-lg border border-slate-700 bg-slate-900 p-3">
+                  <p className="text-sm font-semibold"><span className="mr-2 rounded bg-rose-600 px-2 py-0.5 text-xs">{t.teden}</span>{t.kdaj}</p>
+                  <p className="mt-1 text-sm text-slate-300">{t.vaje}</p>
+                  <p className="mt-1 text-xs text-slate-400">Odmerek: {t.odmerek}</p>
+                </article>
+              ))}
+            </div>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">
+              {HZ.HZ_PRIPRAVE_PRAVILA.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+            <h4 className="mt-5 text-sm font-semibold text-slate-200">Test (T1 in T8)</h4>
+            <ul className="mt-1 space-y-1 text-sm">
+              {HZ.HZ_TEST.map((r) => <li key={r.test}><span className="font-medium text-rose-200">{r.test}:</span> <span className="text-slate-300">{r.izvedba} ({r.zapis})</span></li>)}
+            </ul>
+            <h4 className="mt-5 text-sm font-semibold text-slate-200">Šest vaj</h4>
+            {HZ.HZ_VAJE.map(({ stopnja, vaja }) => (
+              <details key={vaja.st} className="mt-2 rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <summary className="cursor-pointer font-semibold text-slate-100">
+                  <span className="mr-2 text-xs font-bold text-rose-300">Vaja {vaja.st} · {stopnja}</span>{vaja.naslov}
+                </summary>
+                <VajaKartica v={vaja} predpona={`hzp${vaja.st}`} />
+              </details>
+            ))}
+            <p className="mt-3 text-xs text-slate-400">Sestavine in načela: <Link href="/metodika#hitrost-z-zogo" className="text-rose-300 underline">Metodika → Hitrost z žogo</Link>.</p>
           </div>
         </section>
 
