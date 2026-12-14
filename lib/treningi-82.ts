@@ -377,7 +377,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
 
   "2027-01-14": {
     ucniIzidi: {
-      kaj: "Tehnika osnovnih vaj moči in izhodiščne vrednosti šprinta 30 m in CMJ.",
+      kaj: "Tehnika osnovnih vaj moči in izhodiščne vrednosti šprinta 30 m, 20 m z vodenjem, proge s 3 rezi in CMJ.",
       odlocitev: "V 3v3 + 1: povratna podaja jokerju, nato napad prostora namesto duela.",
       prenos: "Meritve se ponovijo v T8; v 3v3 štejemo uspešne uporabe jokerja.",
     },
@@ -386,16 +386,16 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       2: {
         del: "glavni",
         kognitivniCilj: "Igralec ve, da test zahteva največji napor, in se zbere pred vsakim poskusom.",
-        intervali: "3 postaje × 7 min, vključno z 2 min prehoda na program moči.",
-        zacetniPolozaji: "3 skupine po 12 ob postajah (šprint, CMJ, aktivna postaja).",
-        vloge: "Tekač/skakalec, merilec (telefon na stativu), čakajoči na aktivni postaji.",
+        intervali: "5 min vodenje na signal (2 × 4 po 15 m) + 3 postaje × 7 min, vključno z 2 min prehoda na program moči.",
+        zacetniPolozaji: "Vodenje: 6 prog po 6 igralcev. Testi: 3 skupine po 12 ob postajah (šprint 30 m, hitrost z žogo, CMJ).",
+        vloge: "Tekač/skakalec, merilec (telefon na stativu, štoparica pri progi s 3 rezi), čakajoči pri CMJ podajajo v trikotniku.",
         rotacije: "Skupine vsakih 7 min.",
         napake: [
           { napaka: "Start s premikom nazaj.", popravek: "Start iz mirovanja 0,5 m za črto, brez zibanja." },
           { napaka: "CMJ z zamahom kolen ob doskoku.", popravek: "Roke na bokih, doskok na isto mesto." },
         ],
         abc: { A: "Enako za vse.", B: "Enako za vse.", C: "Enako; rezultat primerjamo z biološko starostjo, ne z A." },
-        merila: ["Vsi igralci 2 šprinta in 3 CMJ.", "Snemanje pravokotno na ciljno črto."],
+        merila: ["Vsi igralci 2 šprinta 30 m, 2 × 20 m z vodenjem, proga s 3 rezi (L + D) in 3 CMJ.", "Snemanje pravokotno na ciljno črto.", "Primanjkljaj žoge izračunan za vsakega igralca (vpiši v Razvoj igralca)."],
       },
       3: programMoci("Osnovni program"),
       4: {
