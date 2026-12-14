@@ -232,7 +232,7 @@ export const tedni: Teden[] = [
   { st: 6, datumi: "15. – 21. 2.", mezocikel: 2, obremenitev: 70, fokusTelesni: "Razbremenitev: volumen −30–40 %, intenzivnost ostane", fokusNogomet: "Tehnika, finta, zaključek; individualni cilji (IDP)", tekma: "Brez tekme – razbremenitev (3 treningi + prost vikend)" },
   { st: 7, datumi: "22. – 28. 2.", mezocikel: 3, obremenitev: 100, fokusTelesni: "Moč-hitrost (kontrastne vaje), visoka intenzivnost", fokusNogomet: "Celoten model igre; standardne situacije v napadu", tekma: "Zimska liga 27./28. 2." },
   { st: 8, datumi: "1. – 7. 3.", mezocikel: 3, obremenitev: 90, fokusTelesni: "Ponovno testiranje; vzdrževanje moči, največja hitrost", fokusNogomet: "Standardne situacije v obrambi; generalka v strukturi prvenstvene tekme", tekma: "Brez tekme – priporočena prijateljska tekma 6./7. 3. (generalka)" },
-  { st: 9, datumi: "8. – 13. 3.", mezocikel: 3, obremenitev: 75, fokusTelesni: "Zmanjševanje volumna (Zmanjševanje obremenitve), svežina", fokusNogomet: "Priprava na nasprotnika", tekma: "PRVENSTVO 13. 3." },
+  { st: 9, datumi: "8. – 13. 3.", mezocikel: 3, obremenitev: 60, fokusTelesni: "Zmanjševanje volumna za 40–50 %, intenzivnost ostane; svežina, brez testov", fokusNogomet: "Priprava na nasprotnika", tekma: "PRVENSTVO 13. 3." },
 ];
 
 // --- Tedenski mikrocikel (taktična periodizacija) ---------------------------

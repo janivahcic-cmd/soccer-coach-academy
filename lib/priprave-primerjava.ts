@@ -50,7 +50,7 @@ export const UGOTOVITVE: { tema: string; okvir: string; mi: string; ocena: "ok" 
   {
     tema: "Zaključek in ponovni test",
     okvir: "Zadnji teden ~80 %, ponovni test, kratko in hitro pred 1. krogom.",
-    mi: "Ponovni test v T8 (90 %), T9 75 % pred 13. 3. Test ni v tednu prve tekme – dobro.",
+    mi: "Ponovni test v T8 (90 %), T9 60 % pred 13. 3. Test ni v tednu prve tekme – dobro.",
     ocena: "ok",
   },
   {

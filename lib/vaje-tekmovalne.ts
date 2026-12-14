@@ -10,6 +10,7 @@ export const TV_UVOD =
 export const TV_PRAVILA: string[] = [
   "Ena vaja = glavni problem treninga; pred njo aktivacija s pogledom pred sprejemom (8–10′), po njej igra s točkovanjem teme.",
   "MD-4 in MD-3: vaja v polni dozi. MD-1: le kratka različica (2 × 3′) ali nič – svežina pred tekmo.",
+  "Pri 36 igralcih na treningu vaje tečejo v 2 skupinah vzporedno (vsaka na polovici igrišča) ali na 3 postajah po 12.",
   "Številke igralcev so za 14–18 igralcev + vratarja; pri manj igralcih zmanjšaj prostor za ~10 % na igralca manj ali odvzemi enega rdečega.",
   "Merilo iz vaje šteješ tudi na tekmi tistega tedna – tako vidiš prenos.",
   "Racionalnost: pogled pred sprejemom, 2 dotika, pod pritiskom povratna, širina, globina ali dvojna. Izjemi: 1 proti 1 krila v zadnji tretjini in vodenje prostega branilca v prazen prostor.",

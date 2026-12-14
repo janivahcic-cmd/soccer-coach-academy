@@ -9,6 +9,7 @@ import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } from "@/lib/ogrevanje";
 import * as HZ from "@/lib/hitrost-z-zogo";
 import * as TV from "@/lib/vaje-tekmovalne";
+import * as F from "@/lib/forma-13-3";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
@@ -181,6 +182,75 @@ export default function PripravePage() {
               </tbody>
             </table>
             <p className="mt-2 text-xs text-slate-400">Obremenitev = % ciljne tekmovalne tedenske obremenitve (sRPE).</p>
+          </div>
+        </section>
+
+        <section id="forma-13-3" className="mt-12 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/20 p-5">
+          <h2 className="text-2xl font-semibold">Pot do vrhunske forme 13. 3.</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">{F.FORMA_UVOD}</p>
+          <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-emerald-300">Val obremenitve (% ciljne tekmovalne obremenitve)</h3>
+          <div className="mt-2 flex h-40 items-end gap-2" role="img" aria-label="Val obremenitve po tednih T1 do T9">
+            {F.VAL.map((v) => (
+              <div key={v.t} className="flex h-full flex-1 flex-col items-center justify-end">
+                <span className="text-xs text-slate-300">{v.proc}</span>
+                <div className={`w-full rounded-t ${v.t === "T6" || v.t === "T9" ? "bg-sky-500" : v.proc >= 100 ? "bg-rose-500" : "bg-emerald-500"}`} style={{ height: `${v.proc}%` }} />
+                <span className="mt-1 text-xs font-semibold text-slate-200">{v.t}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Faza</th><th className="py-1">Tekma / igra</th></tr></thead>
+              <tbody>{F.VAL.map((v) => <tr key={v.t} className="border-t border-slate-800"><td className="py-1 pr-3"><span className="font-semibold text-emerald-200">{v.t}</span> <span className="text-xs text-slate-500">{v.datumi}</span></td><td className="py-1 pr-3 text-slate-300">{v.faza}</td><td className="py-1 text-slate-300">{v.tekma}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">{F.PRAVILO_VALA.map((x) => <li key={x}>{x}</li>)}</ul>
+
+          <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-emerald-300">Zadnji teden T9 – po dnevih</h3>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {F.ZADNJI_TEDEN.map((d) => (
+              <article key={d.dan} className="rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm">
+                <p className="font-semibold"><span className="mr-2 rounded bg-emerald-700 px-2 py-0.5 text-xs">{d.md}</span>{d.dan} <span className="text-xs text-slate-400">· {d.min}</span></p>
+                <p className="mt-1 text-slate-300">{d.vsebina}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-1 text-xs text-slate-400">Dneve prilagodi dejanskemu urniku; MD-1 je vedno dan pred tekmo, brez kondicije.</p>
+
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+              <h3 className="font-semibold text-emerald-300">Kako vemo, da smo v formi</h3>
+              <dl className="mt-2 space-y-1 text-sm">{F.KAZALNIKI_FORME.map(([a, b]) => <div key={a}><dt className="inline font-semibold text-slate-100">{a}:</dt> <dd className="inline text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+              <h3 className="font-semibold text-emerald-300">Minute na tekmah</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">{F.MINUTE.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+
+          <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-emerald-300">Nadzor: odločitev po več signalih</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Signal</th><th className="py-1 pr-3">Kdaj</th><th className="py-1">Odločitev</th></tr></thead>
+              <tbody>{F.SIGNALI.map(([a, b, c]) => <tr key={a} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 text-slate-200">{a}</td><td className="py-1 pr-3 text-slate-400">{b}</td><td className="py-1 text-slate-300">{c}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-sm text-slate-300"><strong className="text-emerald-200">Nedeljski pregled:</strong> {F.NEDELJSKI_PREGLED}</p>
+          <p className="mt-1 text-sm text-slate-300"><strong className="text-emerald-200">Merilo kakovosti vaj:</strong> {F.MERILO_KAKOVOSTI}</p>
+
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+              <h3 className="font-semibold text-amber-300">Pred 11. 1. potrdi</h3>
+              <ul className="mt-2 space-y-1 text-sm">{F.POTRDITVE.map(([a, b]) => <li key={a}><span className="text-slate-100">☐ {a}</span><br /><span className="text-xs text-slate-400">{b}</span></li>)}</ul>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+              <h3 className="font-semibold text-sky-300">Če se načrt spremeni</h3>
+              <dl className="mt-2 space-y-1 text-sm">{F.PRILAGODITVE.map(([a, b]) => <div key={a}><dt className="font-semibold text-slate-100">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+            <div className="rounded-xl border border-red-800 bg-red-950/20 p-4">
+              <h3 className="font-semibold text-red-300">Česa ne delamo</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">{F.CESA_NE.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
           </div>
         </section>
 
