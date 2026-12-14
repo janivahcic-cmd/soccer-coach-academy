@@ -248,6 +248,7 @@ function OkvirPomladi() {
         <div><h4 className="text-sm font-semibold text-slate-100">Spremljanje igralcev</h4><ul className="mt-1 list-disc space-y-1 pl-4">{PRO_STANDARD.spremljanje.map((x) => <li key={x}>{x}</li>)}</ul></div>
         <div><h4 className="text-sm font-semibold text-slate-100">Tekma</h4><ul className="mt-1 list-disc space-y-1 pl-4">{PRO_STANDARD.tekma.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div>
+      <p className="mt-3 rounded-lg border border-lime-700/60 bg-lime-950/20 p-2 text-xs text-lime-100">Dodatne tekmovalne vaje po tednih (P1–P11, 12 vaj z diagrami): <Link href="/metodika#tekmovalne-vaje" className="font-semibold underline">Metodika → Tekmovalne vaje</Link>.</p>
       <h4 className="mt-3 text-sm font-semibold text-slate-100">Učni izidi po tednih</h4>
       <ol className="mt-1 space-y-1 text-xs text-slate-300">
         {PRO_TEDNI.map((t) => <li key={t.st}><span className="font-semibold text-amber-200">P{t.st}</span> – {t.kaj}</li>)}

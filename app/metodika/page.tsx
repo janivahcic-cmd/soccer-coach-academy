@@ -12,6 +12,7 @@ import * as OD from "@/lib/metoda-odlocanje";
 import * as VO from "@/lib/vaje-odlocanje";
 import * as HZ from "@/lib/hitrost-z-zogo";
 import * as P3 from "@/lib/proti-343";
+import * as TV from "@/lib/vaje-tekmovalne";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
 
@@ -118,6 +119,45 @@ export default function MetodikaPage() {
             <dl className="mt-2 space-y-1">{VO.KOGNITIVNO_ODLOCANJE.map(([a, b]) => <div key={a}><dt className="font-semibold text-amber-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
           </div>
           <p className="mt-4 max-w-3xl rounded-xl border border-amber-800 bg-amber-950/30 p-3 text-sm text-amber-100"><strong>Ključno sporočilo:</strong> {OD.ODL_SPOROCILO}</p>
+        </details>
+        <details id="tekmovalne-vaje" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Tekmovalne vaje – pomlad P1–P12 (12 vaj) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{TV.TV_UVOD}</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Dan</th><th className="py-1 pr-3">Model igre</th><th className="py-1 pr-3">Vaja</th><th className="py-1">Kdaj</th></tr></thead>
+              <tbody>{TV.TV_VAJE.map((r, i) => (
+                <tr key={i} className="border-t border-slate-800 align-top">
+                  <td className="py-1 pr-3 font-semibold text-lime-200">{r.teden}</td>
+                  <td className="py-1 pr-3 text-slate-300">{r.md}</td>
+                  <td className="py-1 pr-3 text-slate-400">{r.koda}</td>
+                  <td className="py-1 pr-3"><a href={r.drugje ? r.drugje : `#tv-${i}`} className="text-slate-100 underline decoration-slate-600 hover:text-lime-200">{r.vaja.naslov}</a></td>
+                  <td className="py-1 text-slate-300">{r.kdaj}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Pravila uporabe</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{TV.TV_PRAVILA.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Izbira po nasprotniku</h3>
+              <dl className="mt-2 space-y-1">{TV.TV_IZBIRA.map(([a, b]) => <div key={a}><dt className="font-semibold text-lime-200">{a}</dt><dd className="text-slate-300">{b}</dd></div>)}</dl>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-lime-300">Vaje</h3>
+          {TV.TV_VAJE.map((r, i) => r.drugje ? null : (
+            <details key={i} id={`tv-${i}`} className="mt-2 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-lime-300">{r.teden} · {r.md}</span>{r.vaja.naslov}</summary>
+              <VajaKartica v={r.vaja} predpona={`tv${i}`} />
+            </details>
+          ))}
+          <p className="mt-2 text-xs text-slate-400">Vaje za P1 in P10 (izhod z vratarjem in 6, prosti branilec, preskok na 9) so v razdelku <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a>.</p>
         </details>
         <details id="proti-343" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
