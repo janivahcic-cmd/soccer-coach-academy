@@ -757,3 +757,42 @@ export const TV_IZBIRA: [string, string][] = [
   ["Nasprotnik je nevaren v prehodu", "Hiter izhod po osvojitvi · protinapad prek 9 · hiter napad (in protipritisk 5 s iz programa)"],
   ["P7, P12, P13", "P7 razbremenitev, P12 načrt za tekmo (izberi po tej tabeli), P13 igra in testi – brez novih vaj."],
 ];
+
+// ---------- Priprave T1–T9 (11. 1. – 13. 3. 2027): pot do igralne forme ----------
+// Vsaka vaja se v pripravah najprej nauči (C), nato igra pod obremenitvijo (B), na koncu v tekmovalni obliki (A).
+// Ista vaja nosi tudi kondicijski namen dneva: MD-4 / trening 1 = moč in napetost (majhen prostor, kratke serije),
+// MD-3 / trening 2 = vzdržljivost (večji prostor, daljše serije), MD-2 / trening 3 = hitrost (kratko, poln odmor).
+
+export const TV_FAZE: { faza: string; tedni: string; cilj: string; raven: string }[] = [
+  { faza: "1 · Učenje in osnova", tedni: "T1–T2 (11.–24. 1.)", cilj: "Vzorec vaje, pogled pred sprejemom, aerobna osnova prek daljših serij z nižjo intenzivnostjo.", raven: "C → B" },
+  { faza: "2 · Razvoj pod obremenitvijo", tedni: "T3–T5 (25. 1.–14. 2.)", cilj: "Iste odločitve pod večjim pritiskom in utrujenostjo; specialna vzdržljivost in ponavljajoči šprinti prek vaj.", raven: "B" },
+  { faza: "3 · Razbremenitev", tedni: "T6 (15.–21. 2.)", cilj: "Tehnika in zaključek v nizkem volumnu; intenzivnost ostane.", raven: "B" },
+  { faza: "4 · Prenos v tekmovanje", tedni: "T7–T8 (22. 2.–7. 3.)", cilj: "Tekmovalna oblika vaj, največja intenzivnost, krajše serije; povezava trenutkov v 11 proti 11.", raven: "A" },
+  { faza: "5 · Vrh forme", tedni: "T9 (8.–13. 3.)", cilj: "Malo volumna, visoka kakovost; vaja izbrana po nasprotniku prve tekme 13. 3.", raven: "A, kratko" },
+];
+
+/** i = indeks v TV_VAJE (za povezavo na kartico). */
+export const TV_PRIPRAVE: { teden: string; datumi: string; dan: string; i: number; raven: "A" | "B" | "C"; doza: string; kondicija: string }[] = [
+  { teden: "T1", datumi: "11.–17. 1.", dan: "MD-3 · vzdržljivost", i: 0, raven: "C", doza: "3 × 5′ / 1,5′", kondicija: "Aerobna osnova: daljše serije, nižji pritisk (5 proti 2), veliko dotikov z žogo." },
+  { teden: "T2", datumi: "18.–24. 1.", dan: "Trening 1 · moč", i: 1, raven: "C", doza: "4 × 3′ / 1,5′", kondicija: "Napetost: kratki dvoboji prostega branilca, zaviranje in vstop z vodenjem." },
+  { teden: "T2", datumi: "18.–24. 1.", dan: "Trening 2 · vzdržljivost", i: 5, raven: "C", doza: "4 × 5′ / 1,5′", kondicija: "Aerobna moč v igri: veliko polje 48 × 55 m, stalno premikanje bloka (namesto dela teka 15/15)." },
+  { teden: "T3", datumi: "25.–31. 1.", dan: "MD-4 · moč", i: 2, raven: "B", doza: "5 × 3′ / 2′", kondicija: "Specialna vzdržljivost (SSG): 40 × 42 m, tretji igralec pod pritiskom, visoka gostota akcij." },
+  { teden: "T3", datumi: "25.–31. 1.", dan: "MD-3 · vzdržljivost", i: 3, raven: "B", doza: "4 × 4′ / 1,5′", kondicija: "Prehod iz obrambe v napad: ponavljajoči se teki naprej po osvojitvi (PO2 in PN1)." },
+  { teden: "T4", datumi: "1.–7. 2.", dan: "Trening 1 · moč", i: 9, raven: "B", doza: "5 × 2,5′ / 1,5′", kondicija: "Ponavljajoči šprinti v pritisku: vsak sprožilec = šprint 5–15 m; nadomesti del RST brez žoge." },
+  { teden: "T4", datumi: "1.–7. 2.", dan: "Trening 3 · hitrost", i: 6, raven: "B", doza: "3 × 5 ponovitev / 2′", kondicija: "Hitrost: protinapad ~12 s, poln odmor 40–60 s med ponovitvami." },
+  { teden: "T5", datumi: "8.–14. 2.", dan: "MD-3 · vzdržljivost", i: 8, raven: "B", doza: "4 × 4′ / 1,5′", kondicija: "Največja obremenitev priprav: celotna linija + 6 v izhodu proti pritisku, nato igra 11 proti 11." },
+  { teden: "T5", datumi: "8.–14. 2.", dan: "MD-2 · hitrost", i: 4, raven: "B", doza: "3 × 4′ (ponovitve 20–30 s)", kondicija: "Največja hitrost na krilu: 2 proti 1 in šprinti do osnovne črte s polnim odmorom." },
+  { teden: "T6", datumi: "15.–21. 2.", dan: "Trening 3 (razbremenitev)", i: 11, raven: "B", doza: "2 × 4′ / 1,5′", kondicija: "Razbremenitev: zaključek in povratna podaja, volumen −40 %, intenzivnost ostane." },
+  { teden: "T7", datumi: "22.–28. 2.", dan: "MD-4 · moč-hitrost", i: 9, raven: "A", doza: "4 × 2,5′ / 2′", kondicija: "Kontrast: visok pritisk v tekmovalni obliki (dolga žoga rdečih, druga žoga)." },
+  { teden: "T7", datumi: "22.–28. 2.", dan: "MD-3 · vzdržljivost", i: 7, raven: "A", doza: "3 × 5′ / 2′", kondicija: "Povezava 4 trenutkov v 8 proti 8: osvojitev → napad v 10 s ali zavarovanje." },
+  { teden: "T8", datumi: "1.–7. 3.", dan: "Trening 2 (generalka)", i: 10, raven: "A", doza: "3 × 4′ / 2′", kondicija: "Tekmovalna oblika proti visokemu pritisku; nato igra 11 proti 11 v strukturi prvenstvene tekme." },
+  { teden: "T9", datumi: "8.–13. 3.", dan: "MD-3 (priprava na nasprotnika)", i: -1, raven: "A", doza: "2 × 3′ / 2′", kondicija: "Svežina: ena vaja po izbiri glede na nasprotnika prve tekme (tabela »Izbira po nasprotniku«). MD-1 brez vaj – le aktivacija." },
+];
+
+export const TV_PRIPRAVE_OPOMBE: string[] = [
+  "Vaje ne dodajajo obremenitve: nadomestijo del kondicijskega dela istega dne (npr. del teka 15/15 v T2, del ponavljajočih šprintov v T4).",
+  "Raven C/B/A je zapisana na kartici vsake vaje – v pripravah napreduješ od C proti A, ne preskakuj.",
+  "Tekme zimske lige (T1, T3, T5, T7) so preverjanje: merilo vaje tistega tedna šteješ tudi na tekmi.",
+  "Hitrost z žogo (6 vaj) teče vzporedno na dan hitrosti – glej Priprave → Hitrost.",
+  "Od 13. 3. naprej iste vaje vzdržujejo formo po tednih P1–P11 (Metodika → Tekmovalne vaje).",
+];

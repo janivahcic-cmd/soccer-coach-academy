@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "13. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/priprave#vaje-priprave", naslov: "Taktične vaje po tednih priprav T1–T9: od učenja do igralne forme 13. 3., s kondicijskim namenom", kje: "Načrt → Priprave" },
   { href: "/metodika#tekmovalne-vaje", naslov: "Tekmovalne vaje za pomlad: 12 vaj po tednih P1–P11 z natančnimi diagrami in izbiro po nasprotniku", kje: "Igra → Metodika" },
   { href: "/metodika#proti-343", naslov: "Naš 1-4-3-3 proti 1-3-4-3: 3 situacije izhoda v coni 1 z vajami + naša opredelitev racionalnosti", kje: "Igra → Metodika" },
   { href: "/razvoj#rz-pozicije", naslov: "Profili pozicij: 3 ključne lastnosti, vprašanje za opazovanje in merilo za vsako pozicijo", kje: "Igralci → Razvoj" },

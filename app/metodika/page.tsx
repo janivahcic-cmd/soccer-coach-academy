@@ -123,9 +123,39 @@ export default function MetodikaPage() {
         <details id="tekmovalne-vaje" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
             <span className="transition group-open:rotate-90">▸</span>
-            Tekmovalne vaje – pomlad P1–P12 (12 vaj) <span className="h-px flex-1 bg-slate-800" />
+            Tekmovalne vaje – od priprav (T1–T9) do pomladi (P1–P11) <span className="h-px flex-1 bg-slate-800" />
           </summary>
           <p className="mt-2 max-w-3xl text-sm text-slate-300">{TV.TV_UVOD}</p>
+          <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-lime-300">Priprave 11. 1. – 13. 3.: pot do igralne forme</h3>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {TV.TV_FAZE.map((f) => (
+              <div key={f.faza} className="rounded-lg border border-slate-700 bg-slate-900/60 p-2 text-xs">
+                <p className="font-semibold text-lime-200">{f.faza}</p>
+                <p className="text-slate-400">{f.tedni} · raven {f.raven}</p>
+                <p className="mt-1 text-slate-300">{f.cilj}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Dan</th><th className="py-1 pr-3">Vaja</th><th className="py-1 pr-3">Raven</th><th className="py-1 pr-3">Doza</th><th className="py-1">Kondicijski namen</th></tr></thead>
+              <tbody>{TV.TV_PRIPRAVE.map((r, k) => {
+                const t = r.i >= 0 ? TV.TV_VAJE[r.i] : null;
+                return (
+                  <tr key={k} className="border-t border-slate-800 align-top">
+                    <td className="py-1 pr-3 whitespace-nowrap"><span className="font-semibold text-lime-200">{r.teden}</span> <span className="text-xs text-slate-500">{r.datumi}</span></td>
+                    <td className="py-1 pr-3 text-slate-300">{r.dan}</td>
+                    <td className="py-1 pr-3">{t ? <a href={t.drugje ?? `#tv-${r.i}`} className="text-slate-100 underline decoration-slate-600 hover:text-lime-200">{t.vaja.naslov}</a> : <span className="text-slate-300">Po nasprotniku</span>}</td>
+                    <td className="py-1 pr-3 font-semibold text-slate-200">{r.raven}</td>
+                    <td className="py-1 pr-3 whitespace-nowrap text-slate-300">{r.doza}</td>
+                    <td className="py-1 text-slate-400">{r.kondicija}</td>
+                  </tr>
+                );
+              })}</tbody>
+            </table>
+          </div>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">{TV.TV_PRIPRAVE_OPOMBE.map((x) => <li key={x}>{x}</li>)}</ul>
+          <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-lime-300">Tekmovalni del od 13. 3.: vzdrževanje po tednih</h3>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Dan</th><th className="py-1 pr-3">Model igre</th><th className="py-1 pr-3">Vaja</th><th className="py-1">Kdaj</th></tr></thead>

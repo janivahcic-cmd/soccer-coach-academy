@@ -8,6 +8,7 @@ import VajaKartica from "../components/VajaKartica";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } from "@/lib/ogrevanje";
 import * as HZ from "@/lib/hitrost-z-zogo";
+import * as TV from "@/lib/vaje-tekmovalne";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
@@ -315,6 +316,39 @@ export default function PripravePage() {
             <TabelaProgresije naslov="Hitrost in eksplozivnost (MD-2)" data={progresijaHitrosti} />
             <TabelaProgresije naslov="Vzdržljivost in specialna vzdržljivost" data={progresijaVzdrzljivosti} />
           </div>
+        </section>
+
+        <section id="vaje-priprave" className="mt-12 scroll-mt-20 rounded-xl border border-lime-800/70 bg-lime-950/10 p-5">
+          <h2 className="text-2xl font-semibold">Taktične vaje po tednih – do igralne forme 13. 3.</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Vsaka vaja nosi taktično temo tedna in kondicijski namen dneva. Od T1 do T9 napreduje od učenja (raven C) do tekmovalne oblike (raven A). Kartice z diagrami: Metodika → Tekmovalne vaje.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {TV.TV_FAZE.map((f) => (
+              <div key={f.faza} className="rounded-lg border border-slate-700 bg-slate-900/60 p-2 text-xs">
+                <p className="font-semibold text-lime-200">{f.faza}</p>
+                <p className="text-slate-400">{f.tedni} · raven {f.raven}</p>
+                <p className="mt-1 text-slate-300">{f.cilj}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Dan</th><th className="py-1 pr-3">Vaja</th><th className="py-1 pr-3">Raven</th><th className="py-1 pr-3">Doza</th><th className="py-1">Kondicijski namen</th></tr></thead>
+              <tbody>{TV.TV_PRIPRAVE.map((r, k) => {
+                const t = r.i >= 0 ? TV.TV_VAJE[r.i] : null;
+                return (
+                  <tr key={k} className="border-t border-slate-800 align-top">
+                    <td className="py-1 pr-3 whitespace-nowrap"><span className="font-semibold text-lime-200">{r.teden}</span> <span className="text-xs text-slate-500">{r.datumi}</span></td>
+                    <td className="py-1 pr-3 text-slate-300">{r.dan}</td>
+                    <td className="py-1 pr-3">{t ? <a href={t.drugje ?? `/metodika#tv-${r.i}`} className="text-slate-100 underline decoration-slate-600 hover:text-lime-200">{t.vaja.naslov}</a> : <span className="text-slate-300">Po nasprotniku</span>}</td>
+                    <td className="py-1 pr-3 font-semibold text-slate-200">{r.raven}</td>
+                    <td className="py-1 pr-3 whitespace-nowrap text-slate-300">{r.doza}</td>
+                    <td className="py-1 text-slate-400">{r.kondicija}</td>
+                  </tr>
+                );
+              })}</tbody>
+            </table>
+          </div>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">{TV.TV_PRIPRAVE_OPOMBE.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
 
         <section id="ogrevanje" className="mt-12 scroll-mt-20">
