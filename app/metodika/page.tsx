@@ -193,41 +193,54 @@ export default function MetodikaPage() {
         <details id="rotacija-prostor" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
             <span className="transition group-open:rotate-90">▸</span>
-            Ustvarjanje prostora – rotacija trikotnika vezist, napadalec, bočni (3 vzorci + vaja) <span className="h-px flex-1 bg-slate-800" />
+            Ustvarjanje prostora – rotiraj skupaj: vezist, napadalec, bočni (zaporedje 1-2-3, 4 vaje) <span className="h-px flex-1 bg-slate-800" />
           </summary>
           <p className="mt-2 max-w-3xl text-sm text-slate-300">{ROT.ROT_IDEJA}</p>
-          <div className="mt-4 grid gap-3 text-sm lg:grid-cols-3">
-            {ROT.ROT_VLOGE.map((x) => (
-              <div key={x.kdo} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
-                <p className="font-bold text-lime-200">{x.kdo}</p>
+          <h3 className="mt-4 text-sm font-bold text-slate-200">Zaporedje 1-2-3 (skoraj hkrati)</h3>
+          <div className="mt-2 grid gap-3 text-sm lg:grid-cols-3">
+            {ROT.ROT_ZAPOREDJE.map((x) => (
+              <div key={x.korak} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <p className="font-bold text-lime-200"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-lime-400 text-xs text-slate-900">{x.korak}</span>{x.kdo}</p>
                 <p className="mt-1 text-slate-300"><strong className="text-slate-200">Kaj:</strong> {x.kaj}</p>
-                <p className="mt-1 text-slate-300"><strong className="text-slate-200">Zakaj:</strong> {x.zakaj}</p>
+                <p className="mt-1 text-slate-300"><strong className="text-slate-200">Učinek:</strong> {x.ucinek}</p>
               </div>
             ))}
           </div>
           <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-amber-800/60 bg-amber-950/10 p-3">
+              <h3 className="font-bold text-amber-300">Racionalna odločitev: kaj naredi branilec?</h3>
+              <table className="mt-2 w-full text-left">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Če</th><th className="py-1">Potem</th></tr></thead>
+                <tbody>{ROT.ROT_ODLOCITEV.map((x) => <tr key={x.ce} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-amber-100">{x.ce}</td><td className="py-1 text-slate-300">{x.potem}</td></tr>)}</tbody>
+              </table>
+            </div>
             <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
-              <h3 className="font-bold text-slate-200">Pravila sinhronizacije</h3>
+              <h3 className="font-bold text-slate-200">Pravila</h3>
               <ul className="mt-2 space-y-1 text-slate-300">{ROT.ROT_PRAVILA.map(([a, b]) => <li key={a}><strong className="text-lime-200">{a}</strong> {b}</li>)}</ul>
             </div>
-            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
-              <h3 className="font-bold text-slate-200">Trije vzorci</h3>
-              <ul className="mt-2 space-y-2 text-slate-300">{ROT.ROT_VZORCI.map((v) => <li key={v.ime}><strong className="text-lime-200">{v.ime}:</strong> {v.potek} <span className="block text-xs text-slate-400">Znak za sprožitev: {v.znak}</span></li>)}</ul>
-            </div>
           </div>
-          <details className="mt-4 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
-            <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-lime-300">Vaja</span>{ROT.VAJA_ROTACIJA.naslov}</summary>
-            <VajaKartica v={ROT.VAJA_ROTACIJA} predpona="rot" />
-          </details>
+          <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-lime-300">Vaje – od zaporedja do igre</h3>
+          {ROT.ROT_VAJE.map((vaja) => (
+            <details key={vaja.st} id={`rot-${vaja.st}`} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-lime-300">Vaja {vaja.st}</span>{vaja.naslov}</summary>
+              <VajaKartica v={vaja} predpona={`rot${vaja.st}`} />
+            </details>
+          ))}
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Kdaj v načrtu</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Kdaj</th><th className="py-1 pr-3">Vaje</th><th className="py-1 pr-3">Raven</th><th className="py-1">Doza</th></tr></thead>
+              <tbody>{ROT.ROT_NACRT.map((r) => <tr key={r.kdaj} className="border-t border-slate-800"><td className="py-1 pr-3 font-semibold text-lime-200">{r.kdaj}</td><td className="py-1 pr-3 text-slate-300">{r.vaje}</td><td className="py-1 pr-3 text-slate-300">{r.raven}</td><td className="py-1 text-slate-300">{r.doza}</td></tr>)}</tbody>
+            </table>
+          </div>
           <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
             <div className="rounded-xl border border-emerald-800 bg-emerald-950/20 p-3">
               <h3 className="font-bold text-emerald-300">U-15: prilagoditve</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{ROT.ROT_U15.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
             <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
-              <h3 className="font-bold text-slate-200">Kdaj v načrtu</h3>
-              <p className="mt-2 text-slate-300">{ROT.ROT_UPORABA}</p>
-              <p className="mt-2 text-xs text-slate-400">Povezano: <a href="#tekmovalne-vaje" className="text-sky-300 underline">Tekmovalne vaje</a> (polprostor, hiter napad) · <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a></p>
+              <h3 className="font-bold text-slate-200">Povezano</h3>
+              <p className="mt-2 text-slate-300"><a href="#tekmovalne-vaje" className="text-sky-300 underline">Tekmovalne vaje</a> (polprostor, hiter napad) · <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Racionalno odločanje</a></p>
             </div>
           </div>
         </details>
