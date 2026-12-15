@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "15. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/analiziraj", naslov: "Analiziraj problem: od problema na tekmi do hipoteze, vaje iz aplikacije in merila; preizkusi se shranijo zasebno in primerjajo po ponovitvah", kje: "Igra → Analiziraj problem" },
   { href: "/treningi/2027-01-18", naslov: "Priprave T2 (18.–23. 1.): prosti centralni branilec (pon), menjava strani prek šestice na velikem polju (sre), hitrost z žogo (pet)", kje: "Treningi → Priprave T2" },
   { href: "/metodika#rotacija-prostor", naslov: "Ustvarjanje prostora: zaporedje 1-2-3 (vezist – napadalec – bočni), odločitev branilca, 4 vaje od sektorja do igre in umestitev T5–T8", kje: "Igra → Metodika" },
   { href: "/treningi/2027-01-13", naslov: "Priprave T1 (11.–15. 1.): sreda z izhodom z vratarjem in šestico (raven C), četrtek s testom 20 m z vodenjem in progo s 3 rezi", kje: "Treningi → Priprave T1" },

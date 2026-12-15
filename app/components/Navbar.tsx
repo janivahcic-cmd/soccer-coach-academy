@@ -40,6 +40,7 @@ const skupine = [
       { href: "/metodika", naslov: "Metodika" },
       { href: "/game-model", naslov: "Model igre" },
       { href: "/moduli", naslov: "Razvojni moduli" },
+      { href: "/analiziraj", naslov: "Analiziraj problem" },
     ],
   },
   {

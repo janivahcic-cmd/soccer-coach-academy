@@ -72,7 +72,7 @@ sekcije.sort((a, b) => (a.id === "domov" ? -1 : b.id === "domov" ? 1 : a.id.loca
 /** Datoteka za stran: segmenti in obdobja periodizacije. */
 function datoteka(id) {
   if (["trening-periodizacija", "prioritete", "priprave", "odmor", "priprave-individualizacija"].includes(id)) return "nacrt";
-  if (["game-model", "moduli", "metodika", "trening-arhiv", "nov-trening"].includes(id)) return "metodika";
+  if (["game-model", "moduli", "metodika", "trening-arhiv", "nov-trening", "analiziraj"].includes(id)) return "metodika";
   if (/^trening-(2026-|predloga-|program-)/.test(id)) return "december";
   if (/^trening-2027-/.test(id)) return id < "trening-2027-03-14" ? "zima" : "pomlad";
   return "index";

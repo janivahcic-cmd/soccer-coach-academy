@@ -1,0 +1,145 @@
+import type { Metadata } from "next";
+import Navbar from "../components/Navbar";
+import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import { skriptaShramba } from "../components/shramba";
+import { skriptaVzroki } from "./skripta";
+import { IME_STRANI, EKIPA } from "@/lib/sistem";
+import { HIPOTEZE, OPAZANJA, POSTEN, PRITISK, PROBLEMI, VZROKI_VERZIJA } from "@/lib/vzroki";
+
+export const metadata: Metadata = {
+  title: `Analiziraj problem – ${IME_STRANI}`,
+  description: `Od problema na tekmi do hipoteze, vaje in merila za ${EKIPA}`,
+};
+
+const KORAKI = [
+  ["1", "Problem", "Kaj se ponavlja na tekmah?"],
+  ["2", "Opažanja", "Kaj si dejansko videl – brez razlage."],
+  ["3", "Hipoteze", "Možni vzroki z drugimi razlagami in manjkajočimi podatki."],
+  ["4", "Preizkus", "Vaja iz aplikacije in merilo pred in po."],
+  ["5", "Ponovitve", "Sklep šele po več preizkusih v podobnih pogojih."],
+];
+
+export default function AnalizirajPage() {
+  const opazanja = Object.fromEntries(OPAZANJA.map((o) => [o.id, o.besedilo]));
+  return (
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-5xl px-6 py-12">
+        <section className="scroll-mt-6">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Igra · orodje {VZROKI_VERZIJA}</p>
+          <h1 className="mt-2 text-4xl font-bold">Analiziraj problem</h1>
+          <p className="mt-4 max-w-3xl text-lg text-slate-300">
+            Od problema na tekmi do preverljive hipoteze, konkretne vaje in merila. Sistem predlaga po pravilih, ti odločaš.
+          </p>
+
+          <ol className="mt-6 grid gap-2 sm:grid-cols-5">
+            {KORAKI.map(([st, naslov, opis]) => (
+              <li key={st} className="rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2">
+                <p className="text-sm font-bold text-emerald-300">{st}. {naslov}</p>
+                <p className="mt-1 text-xs text-slate-400">{opis}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div
+            id="vz-orodje"
+            className="mt-8"
+            data-problemi={JSON.stringify(PROBLEMI)}
+            data-hipoteze={JSON.stringify(HIPOTEZE)}
+            data-opazanja={JSON.stringify(opazanja)}
+          >
+            <div className="grid gap-4 rounded-2xl border border-slate-700 bg-slate-900/40 p-4 md:grid-cols-2">
+              <label className="text-sm" data-vhod="">
+                <span className="font-bold text-slate-300">Problem</span>
+                <select id="vz-problem" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2">
+                  <option value="">– izberi –</option>
+                  {PROBLEMI.map((p) => (
+                    <option key={p.id} value={p.id}>{p.faza}: {p.naslov}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-sm" data-vhod="">
+                <span className="font-bold text-slate-300">Nasprotnik je igral</span>
+                <select id="vz-pritisk" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2">
+                  {PRITISK.map((p) => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+              </label>
+              <fieldset className="md:col-span-2" data-vhod="">
+                <legend className="text-sm font-bold text-slate-300">Kaj si videl? (označi vse, kar se je ponavljalo)</legend>
+                <div className="mt-2 grid gap-1 sm:grid-cols-2">
+                  {OPAZANJA.map((o) => (
+                    <label key={o.id} className="flex items-start gap-2 text-sm">
+                      <input type="checkbox" data-op={o.id} className="mt-1" />
+                      <span>{o.besedilo}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+
+            <h2 className="mt-8 text-2xl font-bold">Možni vzroki</h2>
+            <p className="mt-1 text-sm text-slate-400">Razvrščeno po ujemanju s problemom, opažanji in pritiskom nasprotnika. Prikazanih je največ 5.</p>
+            <div id="vz-hipoteze" className="mt-3">
+              <p className="text-sm text-slate-400">Izberi problem ali vsaj eno opažanje.</p>
+            </div>
+
+            <div id="vz-obrazec" className="mt-6 hidden rounded-2xl border border-emerald-800 bg-emerald-950/20 p-4">
+              <p className="text-sm font-bold uppercase tracking-wide text-emerald-300">Zapiši preizkus</p>
+              <p id="vz-o-naslov" className="mt-1 text-lg font-bold" />
+              <p className="text-sm text-slate-400">Merilo: <span id="vz-o-merilo" /></p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                <label className="text-sm">Datum<input id="vz-o-datum" type="date" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Merilo pred<input id="vz-o-pred" type="number" step="any" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Merilo po<input id="vz-o-po" type="number" step="any" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Velikost vzorca (npr. 10 sprejemov)<input id="vz-o-n" type="number" min="0" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Tvoj sklep
+                  <select id="vz-o-sklep" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5">
+                    <option value="nejasno">nejasno</option>
+                    <option value="potrjuje">potrjuje</option>
+                    <option value="ne potrjuje">ne potrjuje</option>
+                  </select>
+                </label>
+                <label className="text-sm">Pogoji (tekma/trening, raven, igrišče)<input id="vz-o-kontekst" type="text" maxLength={120} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm sm:col-span-3">Opomba<input id="vz-o-opomba" type="text" maxLength={200} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+              </div>
+              <p className="mt-2 text-xs text-amber-300">Ne vpisuj imen igralcev – zapis velja za ekipo ali linijo.</p>
+              <p id="vz-o-napaka" className="text-sm text-red-300" />
+              <div className="mt-3 flex gap-2">
+                <button id="vz-o-shrani" type="button" className="rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-bold hover:bg-emerald-600">Shrani</button>
+                <button id="vz-o-preklici" type="button" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm">Prekliči</button>
+              </div>
+            </div>
+
+            <h2 className="mt-10 text-2xl font-bold">Preizkusi in ponovitve</h2>
+            <p data-shramba-stanje="" className="mt-1 text-sm text-slate-400" />
+            <div id="vz-preizkusi" className="mt-2" />
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/30 p-4">
+            <h2 className="text-lg font-bold">Pravila poštenosti</h2>
+            <ul className="mt-2 ml-5 list-disc text-sm text-slate-300">
+              {POSTEN.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </div>
+
+          <details className="group mt-6 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+            <summary className="cursor-pointer text-sm font-bold uppercase tracking-wide text-sky-300">Knjižnica hipotez ({HIPOTEZE.length})</summary>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {HIPOTEZE.map((h) => (
+                <div key={h.id} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+                  <p className="font-bold">{h.naslov}</p>
+                  <p className="mt-1 text-slate-300">{h.mehanizem}</p>
+                  <p className="mt-1"><span className="text-slate-400">Merilo:</span> {h.merilo}</p>
+                  <p className="mt-1"><a className="text-sky-300 underline" href={h.vaja.href}>{h.vaja.naslov} →</a></p>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaVzroki} />
+      </main>
+    </>
+  );
+}
