@@ -1,7 +1,8 @@
 // Zadnje dodano v aplikacijo – okvir »Novo« na začetni strani.
-export const POSODOBLJENO = "14. 12. 2026";
+export const POSODOBLJENO = "15. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/metodika#rotacija-prostor", naslov: "Ustvarjanje prostora: rotacija vezist – napadalec – bočni, 3 vzorci, pravila sinhronizacije in vaja z diagramom", kje: "Igra → Metodika" },
   { href: "/treningi/2027-01-13", naslov: "Priprave T1 (11.–15. 1.): sreda z izhodom z vratarjem in šestico (raven C), četrtek s testom 20 m z vodenjem in progo s 3 rezi", kje: "Treningi → Priprave T1" },
   { href: "/priprave#forma-13-3", naslov: "Pot do vrhunske forme 13. 3.: val obremenitve, zadnji teden po dnevih, kazalniki forme, minute, nadzor", kje: "Načrt → Priprave" },
   { href: "/priprave#vaje-priprave", naslov: "Taktične vaje po tednih priprav T1–T9: od učenja do igralne forme 13. 3., s kondicijskim namenom", kje: "Načrt → Priprave" },

@@ -12,6 +12,7 @@ import * as OD from "@/lib/metoda-odlocanje";
 import * as VO from "@/lib/vaje-odlocanje";
 import * as HZ from "@/lib/hitrost-z-zogo";
 import * as P3 from "@/lib/proti-343";
+import * as ROT from "@/lib/rotacija-prostor";
 import * as TV from "@/lib/vaje-tekmovalne";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
@@ -188,6 +189,47 @@ export default function MetodikaPage() {
             </details>
           ))}
           <p className="mt-2 text-xs text-slate-400">Vaje za P1 in P10 (izhod z vratarjem in 6, prosti branilec, preskok na 9) so v razdelku <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a>.</p>
+        </details>
+        <details id="rotacija-prostor" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Ustvarjanje prostora – rotacija trikotnika vezist, napadalec, bočni (3 vzorci + vaja) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{ROT.ROT_IDEJA}</p>
+          <div className="mt-4 grid gap-3 text-sm lg:grid-cols-3">
+            {ROT.ROT_VLOGE.map((x) => (
+              <div key={x.kdo} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <p className="font-bold text-lime-200">{x.kdo}</p>
+                <p className="mt-1 text-slate-300"><strong className="text-slate-200">Kaj:</strong> {x.kaj}</p>
+                <p className="mt-1 text-slate-300"><strong className="text-slate-200">Zakaj:</strong> {x.zakaj}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Pravila sinhronizacije</h3>
+              <ul className="mt-2 space-y-1 text-slate-300">{ROT.ROT_PRAVILA.map(([a, b]) => <li key={a}><strong className="text-lime-200">{a}</strong> {b}</li>)}</ul>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Trije vzorci</h3>
+              <ul className="mt-2 space-y-2 text-slate-300">{ROT.ROT_VZORCI.map((v) => <li key={v.ime}><strong className="text-lime-200">{v.ime}:</strong> {v.potek} <span className="block text-xs text-slate-400">Znak za sprožitev: {v.znak}</span></li>)}</ul>
+            </div>
+          </div>
+          <details className="mt-4 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+            <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-lime-300">Vaja</span>{ROT.VAJA_ROTACIJA.naslov}</summary>
+            <VajaKartica v={ROT.VAJA_ROTACIJA} predpona="rot" />
+          </details>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-emerald-800 bg-emerald-950/20 p-3">
+              <h3 className="font-bold text-emerald-300">U-15: prilagoditve</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{ROT.ROT_U15.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Kdaj v načrtu</h3>
+              <p className="mt-2 text-slate-300">{ROT.ROT_UPORABA}</p>
+              <p className="mt-2 text-xs text-slate-400">Povezano: <a href="#tekmovalne-vaje" className="text-sky-300 underline">Tekmovalne vaje</a> (polprostor, hiter napad) · <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a></p>
+            </div>
+          </div>
         </details>
         <details id="proti-343" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
