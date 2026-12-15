@@ -3,6 +3,7 @@
 // največja hitrost, ponavljajoči šprinti, šprint z uporom) – povzeto s svojimi besedami in prilagojeno U-15
 // (biološka zrelost, brez sani in fotocelic, tekma vsakih 14 dni). Brez imen igralcev.
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
+import { HZ_VAJE } from "./hitrost-z-zogo.ts";
 
 // --- Načela -------------------------------------------------------------------
 
@@ -491,14 +492,18 @@ export const treningHitrost: Trening = {
 export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> = {
   "2027-01-22": {
     2: {
-      naslov: "Pospešek, reakcija in uvod v krivuljni šprint",
-      intervali: "4 × 5–10 m, 2 × lovljenje, 2 × 20 m, 2 × krivuljni 20 m (levo, desno); popoln odmor (hoja nazaj, valovi po skupinah).",
+      naslov: "Pospešek, reakcija in hitrost z žogo (vodenje na signal, prvi dotik v prostor)",
+      intervali: "3 × 5–10 m brez žoge, 2 × 4 vodenje na signal (15 m), 2 × 4 prvi dotik v prostor z lovcem, 1 × krivuljni 20 m na stran; odmor 45–60 s (valovi po skupinah).",
       potek: [
-        "Prvi koraki: 4 × 5–10 m iz različnih položajev (naprej, bočno, nazaj z obratom, iz sede).",
-        "2 × lovljenje v paru: igralec spredaj odide na signal, igralec 2 m zadaj ga lovi 15 m.",
-        "2 × polni pospešek 20 m iz stoje.",
-        "2 × krivuljni šprint 20 m ob stožcih v loku – 1 v levo, 1 v desno (tehnika nagiba).",
+        "Prvi koraki: 3 × 5–10 m iz različnih položajev (naprej, bočno, nazaj z obratom).",
+        "Hitrost z žogo, vaja 1 – vodenje na signal: 2 serije × 4 po 15 m; trener za igralcema pokaže barvo vratc (Metodika → Hitrost z žogo).",
+        "Hitrost z žogo, vaja 2 – prvi dotik v prostor: 2 serije × 4; podaja od spredaj, lovec 3 m zadaj (T2), prvi dotik naprej v prostor in pospešek skozi vratca.",
+        "1 × krivuljni šprint 20 m na stran (levo, desno) – tehnika nagiba.",
       ],
+      cilj: "Tehnika pospeška in reakcija na vizualni signal – brez žoge in z njo (prvi dotik naprej v prostor, vodenje v polni hitrosti).",
+      prostor: "6 prog po 20–25 m; na koncu vsake 3 vratca (2 m) v treh barvah.",
+      oprema: ["24 stožcev", "Vratca v 3 barvah (ali obarvani stožci)", "18 žog"],
+      diagram: HZ_VAJE[1].vaja.diagram,
       progresija: ["T3: sprememba smeri 90°, upor partnerja in prvi leteči šprinti (program Hitrost)."],
     },
   },

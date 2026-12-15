@@ -445,7 +445,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
 
   "2027-01-18": {
     ucniIzidi: {
-      kaj: "Sprejem z odprtim telesom in prvi dotik stran od pritiska.",
+      kaj: "Sprejem z odprtim telesom in prvi dotik stran od pritiska; vstop prostega centralnega branilca z vodenjem.",
       odlocitev: "Obrat, ko je prostor, povratna podaja, ko je branilec preblizu.",
       prenos: "Na naslednji tekmi štejemo izgube žoge po sprejemu pod pritiskom.",
     },
@@ -490,9 +490,9 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
 
   "2027-01-20": {
     ucniIzidi: {
-      kaj: "Gradnja 1-4-3-3 proti pritisku: številčna prednost, povratna podaja vratarju, tretji igralec.",
+      kaj: "Racionalna igra v posesti v večjem prostoru: tretji igralec, pravočasen vtek in menjava strani prek šestice.",
       odlocitev: "Kdaj vtek v globino (odprta žoga) in kdaj povratna podaja in menjava strani.",
-      prenos: "Na interni igri 23. 1. štejemo kombinacije do obrnjenega igralca in nepotrebne duele.",
+      prenos: "Na interni igri 23. 1. štejemo kombinacije do obrnjenega igralca, menjave strani z nadaljevanjem napada in nepotrebne duele.",
     },
     vaje: {
       1: {
@@ -557,7 +557,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
 
   "2027-01-22": {
     ucniIzidi: {
-      kaj: "Pospešek in reakcija; odločanje v prehodu v napad v številčni prednosti.",
+      kaj: "Pospešek, reakcija in hitrost z žogo (vodenje na signal, prvi dotik v prostor); odločanje v prehodu v napad v številčni prednosti.",
       odlocitev: "Vezati branilca z vodenjem in podati ob pravem trenutku.",
       prenos: "Na interni igri štejemo prehode z zaključkom v 10 s.",
     },
