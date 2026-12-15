@@ -249,3 +249,125 @@ export const POSTEN = [
   "Če podatkov ni dovolj, sistem to pove in ne ugiba.",
   "Odloča trener: hipotezo izbere, preizkusi in potrdi ali zavrže.",
 ];
+
+// ─── Generator vaj: vajo sestavi sam iz oblike, hipoteze in okoliščin (brez zunanjih virov). ───
+// Koordinate so deleži igrišča (0–1); napad od leve proti desni, desna stran (2, 7) spodaj.
+type Tocka = [number, number, string?];
+export type Oblika = {
+  id: string;
+  ime: string;
+  jedro: { A: number; B: number; N: number; GK: number };
+  dolzina: number; // m pri jedru (vodoravno)
+  sirina: number; // m pri jedru (navpično)
+  delo: number; // min na serijo
+  dodajN: boolean; // ostanek igralcev kot nevtralci
+  obramba?: boolean; // vaja za naše branjenje (pritisk, prehod)
+  A: Tocka[]; B: Tocka[]; N: Tocka[]; GK: Tocka[];
+  cone?: { x: number; y: number; s: number; v: number; oznaka?: string; poudarjena?: boolean }[];
+  goli?: { x: number; y: number; v: number; navpicen?: boolean }[];
+  puscice?: { od: [string, number]; do: [string, number] | [number, number]; vrsta: "podaja" | "tek" | "vodenje"; oznaka?: string }[];
+  igra: string;
+};
+
+export const OBLIKE: Oblika[] = [
+  {
+    id: "posest", ime: "Posest s smerjo", jedro: { A: 4, B: 4, N: 3, GK: 0 }, dolzina: 30, sirina: 24, delo: 3, dodajN: true,
+    A: [[0.28, 0.25, "6"], [0.3, 0.78, "8"], [0.62, 0.3, "10"], [0.6, 0.74, "4"], [0.45, 0.1, "2"], [0.45, 0.9, "3"]],
+    B: [[0.4, 0.5], [0.45, 0.22], [0.52, 0.8], [0.72, 0.5], [0.2, 0.5], [0.8, 0.2]],
+    N: [[0.02, 0.5, "N"], [0.98, 0.5, "N"], [0.5, 0.5, "N"], [0.5, 0.02, "N"], [0.5, 0.98, "N"]],
+    GK: [],
+    puscice: [{ od: ["N", 0], do: ["A", 0], vrsta: "podaja", oznaka: "1" }, { od: ["A", 0], do: ["N", 2], vrsta: "podaja", oznaka: "2" }, { od: ["N", 2], do: ["N", 1], vrsta: "podaja", oznaka: "3" }],
+    igra: "Ekipa v posesti z nevtralci igra od enega končnega nevtralca do drugega; nevtralci igrajo z ekipo v posesti. Ob izgubi se vlogi zamenjata takoj.",
+  },
+  {
+    id: "izhod", ime: "Izhod proti pritisku", jedro: { A: 7, B: 3, N: 0, GK: 1 }, dolzina: 42, sirina: 45, delo: 4, dodajN: false,
+    A: [[0.18, 0.32, "5"], [0.18, 0.68, "4"], [0.32, 0.1, "3"], [0.32, 0.9, "2"], [0.36, 0.5, "6"], [0.9, 0.35, "8"], [0.9, 0.65, "10"]],
+    B: [[0.27, 0.5, "9"], [0.3, 0.26], [0.3, 0.74], [0.5, 0.5], [0.52, 0.25], [0.52, 0.75]],
+    N: [], GK: [[0.03, 0.5, "GK"]],
+    cone: [{ x: 0.82, y: 0, s: 0.18, v: 1, oznaka: "ciljna cona", poudarjena: true }],
+    goli: [{ x: 0, y: 0.5, v: 7.32, navpicen: true }],
+    puscice: [{ od: ["GK", 0], do: ["A", 1], vrsta: "podaja", oznaka: "1" }, { od: ["A", 1], do: ["A", 4], vrsta: "podaja", oznaka: "2" }, { od: ["A", 4], do: ["A", 5], vrsta: "podaja", oznaka: "3" }],
+    igra: "Vratar začne izhod; naši igrajo do podaje v ciljno cono k osmici ali desetki. Branilci ob osvojitvi napadajo velika vrata.",
+  },
+  {
+    id: "tretji", ime: "Napredovanje v treh conah", jedro: { A: 6, B: 4, N: 0, GK: 1 }, dolzina: 45, sirina: 36, delo: 4, dodajN: true,
+    A: [[0.1, 0.33, "5"], [0.1, 0.67, "4"], [0.3, 0.5, "6"], [0.5, 0.28, "8"], [0.5, 0.72, "10"], [0.82, 0.5, "9"], [0.3, 0.08, "3"], [0.3, 0.92, "2"]],
+    B: [[0.4, 0.5], [0.58, 0.45], [0.66, 0.24], [0.66, 0.76], [0.42, 0.25], [0.42, 0.75]],
+    N: [[0.5, 0.02, "N"], [0.5, 0.98, "N"]], GK: [[0.98, 0.5, "GK"]],
+    cone: [{ x: 0, y: 0, s: 0.33, v: 1, oznaka: "cona 1" }, { x: 0.33, y: 0, s: 0.34, v: 1, oznaka: "cona 2" }, { x: 0.67, y: 0, s: 0.33, v: 1, oznaka: "cona 3" }],
+    goli: [{ x: 1, y: 0.5, v: 5, navpicen: true }],
+    puscice: [{ od: ["A", 2], do: ["A", 5], vrsta: "podaja", oznaka: "gor" }, { od: ["A", 5], do: ["A", 3], vrsta: "podaja", oznaka: "nazaj" }, { od: ["A", 4], do: [0.86, 0.78], vrsta: "tek" }, { od: ["A", 3], do: [0.86, 0.78], vrsta: "podaja", oznaka: "skozi" }],
+    igra: "Naši začnejo v coni 1 in napadajo gol v coni 3; branilci po osvojitvi igrajo na črto cone 1.",
+  },
+  {
+    id: "sirina", ime: "Napad s prenosom igre", jedro: { A: 7, B: 5, N: 0, GK: 1 }, dolzina: 55, sirina: 48, delo: 4, dodajN: false,
+    A: [[0.18, 0.35, "5"], [0.18, 0.65, "4"], [0.34, 0.5, "6"], [0.48, 0.25, "8"], [0.48, 0.7, "10"], [0.62, 0.08, "11"], [0.62, 0.92, "7"], [0.75, 0.5, "9"]],
+    B: [[0.45, 0.18], [0.56, 0.26], [0.52, 0.42], [0.68, 0.3], [0.74, 0.5], [0.8, 0.7]],
+    N: [], GK: [[0.98, 0.5, "GK"]],
+    cone: [{ x: 0, y: 0, s: 1, v: 0.16, oznaka: "koridor" }, { x: 0, y: 0.84, s: 1, v: 0.16, oznaka: "koridor" }],
+    goli: [{ x: 1, y: 0.5, v: 5, navpicen: true }],
+    puscice: [{ od: ["A", 3], do: ["A", 2], vrsta: "podaja", oznaka: "1" }, { od: ["A", 2], do: ["A", 6], vrsta: "podaja", oznaka: "2 menjava" }, { od: ["A", 6], do: [0.85, 0.88], vrsta: "vodenje" }],
+    igra: "Naši napadajo gol z vratarjem; branilci se pomikajo na stran žoge in po osvojitvi igrajo na črto za sredinsko linijo.",
+  },
+  {
+    id: "zakljucek", ime: "Napad v zadnjo tretjino", jedro: { A: 6, B: 4, N: 0, GK: 1 }, dolzina: 40, sirina: 45, delo: 4, dodajN: false,
+    A: [[0.2, 0.5, "6"], [0.36, 0.3, "8"], [0.36, 0.7, "10"], [0.58, 0.5, "9"], [0.55, 0.9, "7"], [0.55, 0.1, "11"], [0.2, 0.15, "3"], [0.2, 0.85, "2"]],
+    B: [[0.76, 0.28], [0.74, 0.43], [0.74, 0.57], [0.76, 0.72], [0.55, 0.65], [0.55, 0.35]],
+    N: [], GK: [[0.98, 0.5, "GK"]],
+    cone: [{ x: 0.67, y: 0, s: 0.33, v: 1, oznaka: "zadnja tretjina", poudarjena: true }],
+    goli: [{ x: 1, y: 0.5, v: 7.32, navpicen: true }],
+    puscice: [{ od: ["A", 0], do: ["A", 4], vrsta: "podaja", oznaka: "1" }, { od: ["A", 1], do: [0.86, 0.4], vrsta: "tek" }, { od: ["A", 2], do: [0.86, 0.62], vrsta: "tek" }, { od: ["A", 3], do: [0.9, 0.5], vrsta: "tek" }],
+    igra: "Napad od sredine na gol z vratarjem; branilci po osvojitvi igrajo na dvoje malih vrat na sredinski črti.",
+  },
+  {
+    id: "pritisk", ime: "Visok pritisk na izhod", jedro: { A: 5, B: 5, N: 0, GK: 1 }, dolzina: 45, sirina: 50, delo: 4, dodajN: false, obramba: true,
+    A: [[0.7, 0.45, "9"], [0.64, 0.12, "11"], [0.64, 0.88, "7"], [0.52, 0.32, "8"], [0.52, 0.68, "10"], [0.4, 0.5, "6"]],
+    B: [[0.86, 0.36], [0.86, 0.64], [0.8, 0.1], [0.8, 0.9], [0.68, 0.55], [0.6, 0.5]],
+    N: [], GK: [[0.97, 0.5, "GK"]],
+    cone: [{ x: 0.6, y: 0, s: 0.4, v: 1, oznaka: "cona pritiska", poudarjena: true }],
+    goli: [{ x: 1, y: 0.5, v: 7.32, navpicen: true }, { x: 0, y: 0.3, v: 3, navpicen: true }, { x: 0, y: 0.7, v: 3, navpicen: true }],
+    puscice: [{ od: ["GK", 0], do: ["B", 3], vrsta: "podaja", oznaka: "sprožilec" }, { od: ["A", 2], do: [0.78, 0.84], vrsta: "tek" }, { od: ["A", 0], do: [0.82, 0.62], vrsta: "tek", oznaka: "senca" }, { od: ["A", 4], do: [0.68, 0.6], vrsta: "tek" }],
+    igra: "Nasprotnik (rdeči) začne izhod pri svojem vratarju in napada dvoje malih vrat na naši strani; mi pritiskamo in po osvojitvi napademo veliki gol.",
+  },
+  {
+    id: "prehod", ime: "Igra s prehodi na štiri vrata", jedro: { A: 6, B: 6, N: 0, GK: 0 }, dolzina: 40, sirina: 32, delo: 3, dodajN: true, obramba: true,
+    A: [[0.2, 0.3, "4"], [0.2, 0.7, "5"], [0.42, 0.5, "6"], [0.6, 0.25, "8"], [0.6, 0.75, "10"], [0.78, 0.5, "9"], [0.4, 0.1, "3"]],
+    B: [[0.85, 0.35], [0.85, 0.65], [0.66, 0.5], [0.5, 0.3], [0.5, 0.7], [0.3, 0.5], [0.6, 0.92]],
+    N: [[0.5, 0.02, "N"], [0.5, 0.98, "N"]], GK: [],
+    goli: [{ x: 1, y: 0.25, v: 3, navpicen: true }, { x: 1, y: 0.75, v: 3, navpicen: true }, { x: 0, y: 0.25, v: 3, navpicen: true }, { x: 0, y: 0.75, v: 3, navpicen: true }],
+    puscice: [{ od: ["A", 3], do: ["B", 3], vrsta: "tek", oznaka: "takoj" }, { od: ["A", 2], do: [0.5, 0.42], vrsta: "tek", oznaka: "zavaruj" }, { od: ["A", 4], do: ["B", 4], vrsta: "tek" }],
+    igra: "Vsaka ekipa napada dvoje malih vrat; igra teče brez ustavljanja, trener ob izgubi takoj vrže novo žogo, če gre žoga ven.",
+  },
+];
+
+// Kaj vsaka hipoteza doda obliki: pravila, točkovanje (različice), klic, napako, težje/lažje, uvod.
+export const GRADNIKI: Record<string, { oblika: string; fokus: string; uvod: string; pravila: string[]; tocke: string[]; klic: string; napaka: [string, string]; tezje: string; lazje: string }> = {
+  pregled: { oblika: "posest", fokus: "pogled pred sprejemom", uvod: "Trener pred podajo dvigne prste ali pokaže barvo; sprejemalec jo pove na glas, preden se dotakne žoge.", pravila: ["Igralec, ki dobi žogo, mora pred sprejemom pogledati čez ramo – pomočnik glasno pove, če pogleda ni bilo.", "Podaja v sredino je dovoljena samo igralcu, ki je pogledal."], tocke: ["Prehod od končnega do končnega nevtralca = 1 točka; prek srednjega nevtralca = 2 točki.", "1 točka za 6 zaporednih podaj; 3 točke, če je vmes podaja naprej po pogledu čez ramo."], klic: "»Poglej – sprejmi – igraj.«", napaka: ["Igralec pogleda šele, ko je žoga že pri njem.", "Pogled takrat, ko soigralec pripravlja podajo (ne ko je žoga na poti)."], tezje: "Signal trenerja šele, ko je žoga na poti; največ 2 dotika.", lazje: "Branilci pasivni prvih 30 sekund serije; ni omejitve dotikov." },
+  orientacija: { oblika: "posest", fokus: "odprto telo pri sprejemu", uvod: "Prva serija brez branilcev: podaja v sredino, sprejem s stopalom, ki je dlje od žoge, in obrat naprej.", pravila: ["Sprejem v sredini velja samo, če igralec po sprejemu gleda naprej (ne nazaj k podajalcu).", "Podaja nazaj takoj po sprejemu ni dovoljena v sredini polja."], tocke: ["Prehod od nevtralca do nevtralca z obratom v sredini = 2 točki, brez obrata = 1.", "Točka za vsak sprejem z odprtim telesom, ki mu sledi podaja naprej."], klic: "»Odpri boke – žogo na daljšo nogo.«", napaka: ["Igralec stoji vzporedno s podajalcem in sprejme s hrbtom proti igri.", "Pred sprejemom korak vstran, boki proti prostoru, sprejem z dalnjo nogo."], tezje: "Branilec sme takoj za sprejemalcem; največ 2 dotika.", lazje: "Večje polje (+20 %) in en nevtralec več v sredini." },
+  dotik: { oblika: "posest", fokus: "prvi dotik v prostor", uvod: "Pari ob strani: podaja – prvi dotik mimo stožca levo ali desno, po klicu trenerja.", pravila: ["Prvi dotik mora premakniti žogo vsaj korak v prostor (ne ustaviti na mestu).", "Največ 2 dotika v sredini polja."], tocke: ["Prehod od nevtralca do nevtralca = 1 točka; z obratom po prvem dotiku = 2.", "Točka za vsak prvi dotik, ki preide branilca brez drugega dotika."], klic: "»Prvi dotik je že naslednja poteza.«", napaka: ["Žoga obstane pod stopalom in branilec pride zraven.", "Dotik z notranjim delom stopala v smeri, kamor igralec želi naprej."], tezje: "1 dotik v sredini, 2 drugod.", lazje: "3 dotiki, branilec začne 3 m dlje." },
+  koti: { oblika: "izhod", fokus: "podporni koti v izhodu", uvod: "Prve 2 minuti branilci hodijo; trener ustavi igro, ko nosilec nima dveh možnosti, in igralci sami popravijo položaj.", pravila: ["Nosilec mora imeti vedno vsaj dve bližnji možnosti podaje – če ju ni, trener ustavi in igralci popravijo kot.", "Šestica ne sme stati v isti liniji z branilcem in nosilcem."], tocke: ["Podaja v ciljno cono = 2 točki; izhod po tleh brez izgube 10 sekund = 1 točka.", "Točka za vsako podajo šestici med dvema branilcema; 3 točke za podajo v ciljno cono."], klic: "»Pokaži se med njimi, ne za njimi.«", napaka: ["Soigralci stojijo za branilcem in nosilec nima podaje.", "Korak vstran ali nazaj, da se odpre kot podaje (diagonala)."], tezje: "Četrti branilec v sredini in omejitev 2 dotikov.", lazje: "Branilci dva; vratar sme igrati dolgo brez kazni." },
+  razdalje: { oblika: "sirina", fokus: "razdalje med linijami", uvod: "Igralci se ob žvižgu zamrznejo; trener s koraki preveri razdaljo med zadnjo in prvo linijo.", pravila: ["Razdalja med zadnjo in prvo linijo naj ne bo večja od 25 m – trener ustavi, ko je večja.", "Ko žoga gre naprej, se zadnja linija pomakne najmanj do črte koridorja."], tocke: ["Gol = 1 točka; gol, ko so vse linije v zadnjih 30 m = 3 točke.", "Točka za vsako osvojitev v 5 sekundah po izgubi (možno le, če so razdalje kratke)."], klic: "»Premikamo se skupaj – kot elastika.«", napaka: ["Branilci ostanejo zadaj, ko gre žoga naprej.", "Ob vsaki podaji naprej korak naprej celotne linije."], tezje: "Polje daljše (+10 m), brez zmanjšanja števila branilcev.", lazje: "Trener po vsaki seriji pokaže zamrznjen položaj in skupaj ga popravimo." },
+  tretji: { oblika: "tretji", fokus: "tretji igralec", uvod: "Brez branilcev: vzorec gor–nazaj–skozi 3 ponovitve na vsako stran.", pravila: ["V cono 3 se sme vstopiti samo s podajo, ki pride po odbitku (gor–nazaj–skozi).", "Devetka igra v coni 3 z največ 2 dotikoma."], tocke: ["Gol po kombinaciji s tretjim igralcem = 3 točke, drugače 1.", "Vstop v cono 3 s tretjim igralcem = 1 točka, gol = 2 dodatni točki."], klic: "»Ko je žoga pri devetki – kdo gre skozi?«", napaka: ["Igralec po odbitku spet išče devetko namesto prostega soigralca v teku.", "Pred podajo gor že pogledaj, kdo bo tekel skozi."], tezje: "Branilci 5 in en vezist več v coni 2.", lazje: "Devetka ne sme biti napadena od zadaj." },
+  gibanje: { oblika: "tretji", fokus: "ustvarjanje prostora z rotacijo", uvod: "Brez branilcev: zaporedje vezist – napadalec – bočni; vsak ve, kdo odide in kdo zapolni prostor.", pravila: ["Ko igralec zapusti svoj prostor, ga mora v 3 sekundah zapolniti drug (rotacija).", "Podaja v prostor, ki ga je odprl tek soigralca, šteje dvojno."], tocke: ["Gol po rotaciji (en odpre, drugi zapolni) = 3 točke, drugače 1.", "Točka za vsak vstop v cono 3 v prostor, ki ga je odprl tek brez žoge."], klic: "»Odpelji ga – in kdo pride noter?«", napaka: ["Vsi čakajo na žogo, nihče ne odpre prostora.", "Prvi gre v globino in odpelje branilca, drugi takoj zapolni prazen prostor."], tezje: "Branilci smejo predajati igralce (sledijo ali ostanejo po lastni presoji).", lazje: "Branilci vedno sledijo – rotacija vedno odpre prostor." },
+  sirina: { oblika: "sirina", fokus: "širina in prenos igre", uvod: "Brez branilcev: menjava strani prek šestice v največ 3 podajah, krilo v koridorju vedno ob črti.", pravila: ["V vsakem koridorju je vedno en naš igralec (krilo ali bočni).", "Menjava strani mora iti prek šestice ali osrednjega branilca."], tocke: ["Gol po menjavi strani v največ 3 podajah = 3 točke, drugače 1.", "Točka za vsako podajo v koridor na prosti strani, ki je ne prestreže branilec."], klic: "»Zgosti – in menjaj.«", napaka: ["Krila pridejo noter in prosta stran ostane prazna.", "Krilo stoji v koridorju in čaka, dokler žoga ne pride na sredino."], tezje: "Šestica največ 1 dotik; branilci 6.", lazje: "Branilci ne smejo v koridor." },
+  cona: { oblika: "zakljucek", fokus: "prihod v zadnjo tretjino", uvod: "Brez branilcev: napad z vsemi igralci, ob podaji na krilo trije v kazenski prostor (bližnja vratnica, sredina, daljša vratnica).", pravila: ["Gol velja samo, če so ob strelu vsaj trije naši v zadnji tretjini.", "Napad se mora končati v 12 sekundah od prve podaje naprej."], tocke: ["Gol = 2 točki; strel v okvir = 1 točka.", "Gol s tremi v kazenskem prostoru = 3 točke, drugače 1."], klic: "»Bližnja – sredina – daljša!«", napaka: ["Igralci tečejo v isti prostor ali pridejo prepozno.", "Vsak ima svoj prostor – zaženi se ob podaji na krilo, ne ob predložku."], tezje: "Branilci 5; napad v 10 sekundah.", lazje: "Branilci 3 in brez časovne omejitve." },
+  sprozilec: { oblika: "pritisk", fokus: "skupni pritisk na sprožilec", uvod: "Trener poda žogo nasprotnikovemu igralcu po izbiri; ob sprožilcu (podaja na bočnega) se vsi premaknejo hkrati – najprej hoja.", pravila: ["Pritisk se začne samo ob dogovorjenem sprožilcu (podaja na bočnega ali slab sprejem).", "V 2 sekundah po sprožilcu morajo biti vsaj trije naši v pritisku."], tocke: ["Osvojitev v coni pritiska = 2 točki; gol po osvojitvi = 3 dodatne.", "Nasprotnikov gol v mala vrata = 2 točki zanj; naš skupni pritisk brez osvojitve = 1 točka za nas."], klic: "»Zdaj!« – vsi hkrati.", napaka: ["Devetka steče sama, ostali stojijo.", "Pritisk šele ob klicu; kdor je bližje, zapre sredino."], tezje: "Nasprotnik ima še enega vezista (6 proti 5).", lazje: "Nasprotnik igra z največ 2 dotikoma." },
+  podpora: { oblika: "pritisk", fokus: "podpora prvemu pritiskajočemu", uvod: "Pari: prvi napade žogo, drugi stoji 5–8 m za njim in zapira najbližjo podajo; menjava vlog po vsaki akciji.", pravila: ["Prvi pritiskajoči sme napasti žogo samo, če drugi že zapira najbližjo podajo.", "Pritisk prek šibkejše noge – v senci zapri podajo v sredino."], tocke: ["Osvojitev v coni pritiska = 2 točki; nasprotnik, ki nas preigra z eno podajo = 1 točka zanj.", "Točka za vsako prisiljeno dolgo žogo nasprotnika."], klic: "»Pokrij me!« – drugi odgovori »Imam!«", napaka: ["Prvi napade, drugi gleda.", "Drugi se postavi diagonalno za prvega in zapre sredino."], tezje: "Nasprotnik sme igrati prek vratarja brez omejitev.", lazje: "Polje ožje za 10 m." },
+  varovanje: { oblika: "prehod", fokus: "varovanje ob napadu", uvod: "Trener ob žvižgu prekine igro; ekipa v napadu pokaže, kdo varuje za žogo.", pravila: ["Ekipa v napadu ima vedno vsaj dva igralca za žogo.", "Gol po protinapadu, ko varovanja ni bilo, šteje dvojno."], tocke: ["Gol = 1 točka; osvojitev v 5 sekundah po izgubi = 1 točka.", "Gol po protinapadu = 2 točki; napad z varovanjem do strela = 1 točka."], klic: "»Kdo je za žogo?«", napaka: ["Vsi so pred žogo, ko jo izgubimo.", "Šestica in najbližji branilec ostaneta za linijo žoge."], tezje: "Igra 5 proti 5 (manj igralcev za varovanje).", lazje: "En nevtralec vedno brani z ekipo, ki je izgubila žogo." },
+  reakcija: { oblika: "prehod", fokus: "prvih 5 sekund po izgubi", uvod: "Trener ob izgubi glasno šteje do 5; najbližji igralec napade žogo, drugi zapreta podaji.", pravila: ["Ob izgubi najbližji igralec takoj napade žogo (brez koraka nazaj).", "Osvojitev v 5 sekundah šteje kot gol."], tocke: ["Osvojitev v 5 sekundah = 1 točka; gol = 1 točka.", "Osvojitev v 5 sekundah in gol v naslednjih 10 = 3 točke."], klic: "»Pet!« – vsi naprej.", napaka: ["Igralec po izgubi obstane in gleda.", "Prvi korak po izgubi je proti žogi, ne nazaj."], tezje: "Polje večje (+15 %), nasprotnik ima več prostora.", lazje: "Ekipa, ki osvoji žogo, mora narediti 2 podaji, preden napade." },
+  prenos: { oblika: "prehod", fokus: "prva podaja naprej po osvojitvi", uvod: "Trener vrže žogo v igro, ekipa jo osvoji in v 3 sekundah poda naprej ali v vrata.", pravila: ["Po osvojitvi mora prva podaja iti naprej ali vstran naprej, razen če je igralec pod pritiskom.", "Gol v 8 sekundah po osvojitvi šteje dvojno."], tocke: ["Gol v 8 sekundah po osvojitvi = 3 točke, drugače 1.", "Točka za vsako prvo podajo naprej po osvojitvi, ki pride do soigralca."], klic: "»Naprej, preden se postavijo!«", napaka: ["Igralec po osvojitvi vodi nazaj ali poda nazaj brez pritiska.", "Že pred osvojitvijo poglej, kdo je naprej prost."], tezje: "Gol velja samo v 6 sekundah.", lazje: "Ekipa, ki izgubi žogo, se mora najprej dotakniti svoje črte." },
+};
+
+// Pri obrambnih oblikah je težje večje polje in nasprotnik z več svobode.
+export const RAVNI: Record<string, { ime: string; faktor: number; pravilo: string; obramba: string }> = {
+  A: { ime: "A – lažje", faktor: 1.15, pravilo: "Brez omejitve dotikov; branilci prvih 20 sekund serije samo zapirajo, ne odvzemajo.", obramba: "Polje manjše za 15 %; nasprotnik igra z največ 2 dotikoma." },
+  B: { ime: "B – osnovno", faktor: 1, pravilo: "Največ 3 dotiki.", obramba: "Največ 3 dotiki za obe ekipi." },
+  C: { ime: "C – težje", faktor: 0.85, pravilo: "Največ 2 dotika; branilci začnejo 2 m bližje.", obramba: "Polje večje za 15 %; nasprotnik brez omejitve dotikov, mi največ 3." },
+};
+
+export const PRITISK_PRAVILA: Record<string, { napad: string; obramba: string }> = {
+  "visok pritisk": { napad: "Branilci začnejo visoko in pritiskajo takoj – kot nasprotnik, ki ga analiziraš.", obramba: "Nasprotnik izhaja kratko in hitro, kot ekipe, ki igrajo iz zadaj." },
+  "srednji blok": { napad: "Branilci počakajo na sredini polja in zapirajo sredino.", obramba: "Nasprotnik igra potrpežljivo; pritisk sprožimo samo ob sprožilcu." },
+  "nizek blok": { napad: "Branilci se postavijo nizko; polje je krajše za 10 % – manj prostora za linijo.", obramba: "Nasprotnik igra dolgo; drugi igralec pobira odbite žoge." },
+  nejasno: { napad: "1. serija: branilci visoko; 2. serija: srednji blok; nato izmenično.", obramba: "Nasprotnik menja kratek in dolg izhod po vsaki seriji." },
+};

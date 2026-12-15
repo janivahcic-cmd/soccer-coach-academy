@@ -4,7 +4,7 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaVzroki } from "./skripta";
 import { IME_STRANI, EKIPA } from "@/lib/sistem";
-import { HIPOTEZE, OPAZANJA, POSTEN, PRITISK, PROBLEMI, VZROKI_VERZIJA } from "@/lib/vzroki";
+import { GRADNIKI, HIPOTEZE, OBLIKE, OPAZANJA, POSTEN, PRITISK, PRITISK_PRAVILA, PROBLEMI, RAVNI, VZROKI_VERZIJA } from "@/lib/vzroki";
 
 export const metadata: Metadata = {
   title: `Analiziraj problem – ${IME_STRANI}`,
@@ -15,8 +15,8 @@ const KORAKI = [
   ["1", "Problem", "Kaj se ponavlja na tekmah?"],
   ["2", "Opažanja", "Kaj si dejansko videl – brez razlage."],
   ["3", "Hipoteze", "Možni vzroki z drugimi razlagami in manjkajočimi podatki."],
-  ["4", "Preizkus", "Vaja iz aplikacije in merilo pred in po."],
-  ["5", "Ponovitve", "Sklep šele po več preizkusih v podobnih pogojih."],
+  ["4", "Vaja", "Sistem jo sestavi sam – za tvoje igralce, čas in raven."],
+  ["5", "Preizkus", "Merilo pred in po; sklep šele po več ponovitvah."],
 ];
 
 export default function AnalizirajPage() {
@@ -29,7 +29,7 @@ export default function AnalizirajPage() {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Igra · orodje {VZROKI_VERZIJA}</p>
           <h1 className="mt-2 text-4xl font-bold">Analiziraj problem</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-300">
-            Od problema na tekmi do preverljive hipoteze, konkretne vaje in merila. Sistem predlaga po pravilih, ti odločaš.
+            Od problema na tekmi do preverljive hipoteze, konkretne vaje in merila. Sistem predlaga po pravilih in za vsako hipotezo sam sestavi vajo z diagramom – po številu igralcev, času, ravni in nasprotniku. Ti odločaš.
           </p>
 
           <ol className="mt-6 grid gap-2 sm:grid-cols-5">
@@ -47,6 +47,10 @@ export default function AnalizirajPage() {
             data-problemi={JSON.stringify(PROBLEMI)}
             data-hipoteze={JSON.stringify(HIPOTEZE)}
             data-opazanja={JSON.stringify(opazanja)}
+            data-oblike={JSON.stringify(OBLIKE)}
+            data-gradniki={JSON.stringify(GRADNIKI)}
+            data-ravni={JSON.stringify(RAVNI)}
+            data-pritiskp={JSON.stringify(PRITISK_PRAVILA)}
           >
             <div className="grid gap-4 rounded-2xl border border-slate-700 bg-slate-900/40 p-4 md:grid-cols-2">
               <label className="text-sm" data-vhod="">
@@ -85,9 +89,32 @@ export default function AnalizirajPage() {
               <p className="text-sm text-slate-400">Izberi problem ali vsaj eno opažanje.</p>
             </div>
 
+
+            <div id="vz-gen" className="mt-6 hidden rounded-2xl border border-sky-800 bg-sky-950/20 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wide text-sky-300">Ustvari vajo</p>
+                  <p className="text-sm text-slate-400">Za hipotezo: <span id="vz-g-hipoteza" className="text-slate-200" /> · vajo sestavi sistem iz tvojih okoliščin.</p>
+                </div>
+                <button id="vz-g-zapri" type="button" className="rounded-lg border border-slate-600 px-2 py-1 text-xs">Zapri</button>
+              </div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-4">
+                <label className="text-sm">Igralci v polju<input id="vz-g-igralci" type="number" defaultValue={16} min={4} max={30} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Vratarji<input id="vz-g-vratarji" type="number" defaultValue={2} min={0} max={4} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Čas (min)<input id="vz-g-cas" type="number" defaultValue={20} min={8} max={40} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Raven
+                  <select id="vz-g-raven" defaultValue="B" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5">
+                    {Object.entries(RAVNI).map(([k, r]) => <option key={k} value={k}>{r.ime}</option>)}
+                  </select>
+                </label>
+              </div>
+              <div id="vz-g-izhod" className="mt-4" />
+            </div>
+
             <div id="vz-obrazec" className="mt-6 hidden rounded-2xl border border-emerald-800 bg-emerald-950/20 p-4">
               <p className="text-sm font-bold uppercase tracking-wide text-emerald-300">Zapiši preizkus</p>
               <p id="vz-o-naslov" className="mt-1 text-lg font-bold" />
+              <p className="text-sm text-slate-400">Vaja: <span id="vz-o-vaja" /></p>
               <p className="text-sm text-slate-400">Merilo: <span id="vz-o-merilo" /></p>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 <label className="text-sm">Datum<input id="vz-o-datum" type="date" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
