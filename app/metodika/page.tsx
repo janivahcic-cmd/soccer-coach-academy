@@ -13,6 +13,7 @@ import * as VO from "@/lib/vaje-odlocanje";
 import * as HZ from "@/lib/hitrost-z-zogo";
 import * as P3 from "@/lib/proti-343";
 import * as ROT from "@/lib/rotacija-prostor";
+import * as PL from "@/lib/prosta-linija";
 import * as TV from "@/lib/vaje-tekmovalne";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
@@ -243,6 +244,50 @@ export default function MetodikaPage() {
               <p className="mt-2 text-slate-300"><a href="#tekmovalne-vaje" className="text-sky-300 underline">Tekmovalne vaje</a> (polprostor, hiter napad) · <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Racionalno odločanje</a></p>
             </div>
           </div>
+        </details>
+        <details id="prosti-pas" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Prosti pas za zaslonom – igra 4 proti 4 (sprejemalec, zaslon, 3 vaje) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{PL.PL_IDEJA}</p>
+          <div className="mt-4 grid gap-3 text-sm lg:grid-cols-3">
+            {PL.PL_VLOGE.map((x) => (
+              <div key={x.vloga} className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <p className="font-bold text-cyan-200">{x.vloga}</p>
+                <p className="mt-1 text-xs text-slate-400">{x.kje}</p>
+                <p className="mt-1 text-slate-300">{x.naloga}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+            <div className="rounded-xl border border-amber-800/60 bg-amber-950/10 p-3">
+              <h3 className="font-bold text-amber-300">Racionalna odločitev podajalca</h3>
+              <table className="mt-2 w-full text-left">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Če</th><th className="py-1">Potem</th></tr></thead>
+                <tbody>{PL.PL_ODLOCITEV.map((x) => <tr key={x.ce} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-amber-100">{x.ce}</td><td className="py-1 text-slate-300">{x.potem}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+              <h3 className="font-bold text-slate-200">Pravila</h3>
+              <ul className="mt-2 space-y-1 text-slate-300">{PL.PL_PRAVILA.map(([a, b]) => <li key={a}><strong className="text-cyan-200">{a}</strong> {b}</li>)}</ul>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-cyan-300">Vaje – od igre 4 proti 4 do igre na gol</h3>
+          {PL.PL_VAJE.map((vaja) => (
+            <details key={vaja.st} id={`pas-${vaja.st}`} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-cyan-300">Vaja {vaja.st}</span>{vaja.naslov}</summary>
+              <VajaKartica v={vaja} predpona={`pas${vaja.st}`} />
+            </details>
+          ))}
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Kdaj v načrtu</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Kdaj</th><th className="py-1 pr-3">Vaja</th><th className="py-1">Namen</th></tr></thead>
+              <tbody>{PL.PL_NACRT.map((r) => <tr key={r.kdaj} className="border-t border-slate-800"><td className="py-1 pr-3 font-semibold text-cyan-200">{r.kdaj}</td><td className="py-1 pr-3 text-slate-300">{r.vaja}</td><td className="py-1 text-slate-300">{r.namen}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#rotacija-prostor" className="text-sky-300 underline">Ustvarjanje prostora z rotacijo</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Racionalno odločanje</a> · <a href="#tv-5" className="text-sky-300 underline">Menjava strani prek šestice</a></p>
         </details>
         <details id="proti-343" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
