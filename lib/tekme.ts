@@ -80,6 +80,7 @@ export const koledarTekem: TekmaKoledar[] = [
     gostje: "NK Črnuče",
     ekipa: "A",
     tekmovanje: "Zimska liga – Modri (A ekipa)",
+    rezultat: "6:2",
     sklop: "December · teden 14.–20. 12. (Priloga C)",
   },
 ];
