@@ -15,6 +15,7 @@ import * as P3 from "@/lib/proti-343";
 import * as ROT from "@/lib/rotacija-prostor";
 import * as PL from "@/lib/prosta-linija";
 import * as P52 from "@/lib/proti-352";
+import * as ZN from "@/lib/izhod-zunaj-notri";
 import * as TV from "@/lib/vaje-tekmovalne";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
@@ -289,6 +290,45 @@ export default function MetodikaPage() {
             </table>
           </div>
           <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#rotacija-prostor" className="text-sky-300 underline">Ustvarjanje prostora z rotacijo</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Racionalno odločanje</a> · <a href="#tv-5" className="text-sky-300 underline">Menjava strani prek šestice</a></p>
+        </details>
+        <details id="izhod-zunaj-notri" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Izhod zunaj–notri – gor, nazaj, skozi: 8 proti 3, notranja iz sence (3 vaje) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{ZN.ZN_IDEJA}</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Kdo</th><th className="py-1 pr-3">Naloga</th><th className="py-1">Klic</th></tr></thead>
+              <tbody>{ZN.ZN_VLOGE.map((r) => <tr key={r.kdo} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-teal-200">{r.kdo}</td><td className="py-1 pr-3 text-slate-300">{r.naloga}</td><td className="py-1 text-slate-300">{r.klic}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <div className="mt-4 rounded-xl border border-amber-800/60 bg-amber-950/10 p-3 text-sm">
+            <h3 className="font-bold text-amber-300">Odločitev notranjega igralca</h3>
+            <table className="mt-2 w-full text-left">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Če</th><th className="py-1">Potem</th></tr></thead>
+              <tbody>{ZN.ZN_ODLOCITEV.map((x) => <tr key={x.ce} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-amber-100">{x.ce}</td><td className="py-1 text-slate-300">{x.potem}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-teal-300">Vaje – od izhoda proti 3 do igre</h3>
+          {ZN.ZN_VAJE.map((vaja) => (
+            <details key={vaja.st} id={`zn-${vaja.st}`} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-teal-300">Vaja {vaja.st}</span>{vaja.naslov}</summary>
+              <VajaKartica v={vaja} predpona={`zn${vaja.st}`} />
+            </details>
+          ))}
+          <h3 className="mt-5 text-sm font-bold text-slate-200">Kdaj v načrtu</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Kdaj</th><th className="py-1 pr-3">Vaja</th><th className="py-1">Namen</th></tr></thead>
+              <tbody>{ZN.ZN_NACRT.map((r) => <tr key={r.kdaj} className="border-t border-slate-800"><td className="py-1 pr-3 font-semibold text-teal-200">{r.kdaj}</td><td className="py-1 pr-3 text-slate-300">{r.vaja}</td><td className="py-1 text-slate-300">{r.namen}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <div className="mt-4 rounded-xl border border-emerald-800 bg-emerald-950/20 p-3 text-sm">
+            <h3 className="font-bold text-emerald-300">U-15</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{ZN.ZN_U15.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#proti-352" className="text-sky-300 underline">Proti 1-3-5-2 (izhod 3 proti 2)</a> · <a href="#prosti-pas" className="text-sky-300 underline">Prosti pas za zaslonom</a> · <a href="#rotacija-prostor" className="text-sky-300 underline">Ustvarjanje prostora</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Racionalno odločanje</a></p>
         </details>
         <details id="proti-343" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">

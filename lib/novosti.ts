@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "18. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/metodika#izhod-zunaj-notri", naslov: "Izhod zunaj–notri: gor – nazaj – skozi (8 proti 3 na dveh polovicah s pasom), notranja iz sence, izmenjava notranji–bočni in igra s prvo tretjino (3 vaje)", kje: "Igra → Metodika" },
   { href: "/metodika#proti-352", naslov: "Naš 1-4-3-3 proti 1-3-5-2: moči in slabosti nasprotnika, naš odgovor in 3 vaje (izhod 3 proti 2, v hrbet bočnega vezista, pritisk trojka na trojko)", kje: "Igra → Metodika" },
   { href: "/metodika#prosti-pas", naslov: "Prosti pas za zaslonom: igra 4 proti 4 s sprejemalci in zasloni, zavajanje in zamenjava smeri, prenos v igro 7 proti 7 + vratarja", kje: "Igra → Metodika" },
   { href: "/analiziraj", naslov: "Analiziraj problem: od problema na tekmi do hipoteze; za vsako hipotezo sistem sam ustvari vajo z diagramom (igralci, čas, raven, nasprotnik); preizkusi se shranijo zasebno in primerjajo po ponovitvah", kje: "Igra → Analiziraj problem" },
