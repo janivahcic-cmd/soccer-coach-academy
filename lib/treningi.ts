@@ -1981,6 +1981,7 @@ export const treningi: Trening[] = [
         poudarki: [
           "»Privabi, da premakneš blok.« – »Hitrost podaje je del taktike.«",
           "6 sprejema z odprtim telesom in že ve, kje je prosta stran.",
+          "Klica: »Sredina!« – menjava prek šestice; »Okrog!« – ko je šestica zaprta, prek centralnih branilcev.",
           "Kondicijski namen T2: veliko polje in stalno premikanje bloka nadomestita del teka 15/15.",
         ],
         progresija: ["T5 in pomlad (P5): raven B in A – Metodika → Tekmovalne vaje."],
