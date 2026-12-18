@@ -22,6 +22,7 @@ import { trening20261209 } from "./trening-2026-12-09.ts";
 import { treningiPomlad } from "./treningi-pomlad.ts";
 import { P343_VAJE } from "./proti-343.ts";
 import { TV_VAJE } from "./vaje-tekmovalne.ts";
+import { VAJA_ZN_1 } from "./izhod-zunaj-notri.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -2274,7 +2275,7 @@ export const treningi: Trening[] = [
     vreme: "Zima – predvidoma hladno",
     igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
-    tema: "Moč in napetost: tretji igralec pod pritiskom, enonožna moč, 4v4 + 4 jokerji s protipritiskom",
+    tema: "Moč in napetost: tretji igralec pod pritiskom, enonožna moč, gor – nazaj – skozi 8 proti 3 s protipritiskom",
     ciljTreninga:
       "Kombinacijo s tretjim igralcem izvesti pod aktivnim pritiskom in po izgubi žoge v 5 s preiti v protipritisk; razvoj enonožne moči.",
     predpostavke: [
@@ -2354,29 +2355,28 @@ export const treningi: Trening[] = [
         povezavaSTekmo: "Enonožni odriv in zaviranje – vsak šprint, sprememba smeri in duel.",
       },
       {
+        ...VAJA_ZN_1,
         st: 4,
-        naslov: "4v4 + 4 jokerji: tretji igralec in protipritisk 5 s",
+        naslov: "Gor – nazaj – skozi: 8 proti 3 na dveh polovicah s pasom, protipritisk 5 s",
         zacetek: "47'",
         konec: "69'",
-        cilj: "Specialna vzdržljivost v igri visoke intenzivnosti; tretji igralec v posesti (N2) in takojšen protipritisk po izgubi (PO2).",
-        prostor: "3 igrišča 30 × 25 m (na VU1/2: 3 × 28 × 22 m).",
-        igralci: "3 igrišča, na vsakem 12 igralcev: 4v4 + 2 stranska + 2 končna jokerja; jokerji se zamenjajo z eno ekipo po vsaki seriji.",
-        oprema: ["36 stožcev", "18 žog", "Majice v 3 barvah"],
-        potek: ["5 serij × 3 min, odmor 2 min (specialna vzdržljivost)."],
+        cilj: "Tretji igralec pod pritiskom (N2, N3): gor do notranjega v pasu, nazaj do obrnjenega, skozi do zunanjega, ki vteče; po izgubi takoj protipritisk (PO2).",
+        prostor: "3 polja 32 × 18 m (dve polovici 14 m + pas 4 m), v vsakem kotu mali gol. Na VU1/2 3 polja ena ob drugem po širini.",
+        igralci: "3 polja po 12 igralcev: 8 modrih (6 zunaj, 2 notri) proti 3 rdečim, 1 čaka; vsak vratar je zunanji igralec na koncu svojega polja.",
+        oprema: ["12 malih golov (4 na polje)", "36 stožcev", "18 žog", "Majice v 3 barvah"],
+        intervali: "5 serij × 3 min, odmor 1,5 min; vključno z 2 min prehoda in razlage.",
+        rotacije: "Po vsaki seriji: rdeča trojka ven, 3 modri (2 zunanja + 1 notranji) gredo pritiskat, čakajoči vstopi – vsak igralec je v 5 serijah vsaj enkrat v pritisku.",
         pravila: [
-          "Točka: podaja od enega končnega jokerja do drugega.",
-          "Dvojna točka, če pride do končnega jokerja po kombinaciji s tretjim igralcem.",
-          "Ekipa, ki izgubi žogo: točka, če jo osvoji nazaj v 5 s (trener glasno šteje).",
-          "Jokerji 2 dotika, končni joker 1 dotik.",
+          ...VAJA_ZN_1.pravila,
+          "Modri po izgubi: točka, če žogo osvojijo nazaj v 5 s (trener glasno šteje).",
         ],
         poudarki: [
-          "Po izgubi: najbližji takoj napade žogo in ji zapre pot naprej, druga in tretja linija se strneta in zapreta najbližje podaje (PO2).",
-          "Umik in zaščita sredine (PO3), ko nosilec žoge ni pod pritiskom, smo v manjšini ali po 5 s brez osvojitve.",
-          "Tretji igralec: kdo se odpre, ko je soigralec pod pritiskom?",
+          ...VAJA_ZN_1.poudarki,
+          "Po izgubi: najbližji takoj na žogo, ostali zaprejo pot do malih golov (PO2).",
         ],
-        principi: ["N2", "N3", "PO2", "PO3"],
-        progresija: ["T4: 5v5 + 2 z visokim presingom na sprožilec."],
-        regresija: ["4 serije × 3 min."],
+        principi: ["N2", "N3", "PO2"],
+        progresija: ["T4–T5: notranja 1 dotik, rdeči 4.", "T7: prenos v igro – vaja 3 razdelka Izhod zunaj–notri."],
+        regresija: ["4 serije × 3 min.", "Rdeči 2."],
         povezavaSTekmo: "Kazalnik prioritete 1 (kombinacije s tretjim) in prehod v obrambo (PO2) na tekmi 30./31. 1.",
       },
       {
@@ -2401,7 +2401,7 @@ export const treningi: Trening[] = [
       "0'–15': FIFA 11+ z ekipo.",
       "15'–28': igra z nogo kot stena: povratna podaja z 1 dotikom pod pritiskom trenerja (3 × 8).",
       "28'–45': program moči z ekipo + ramena.",
-      "47'–69': vratarski blok – strel s 16 m po kombinaciji, odbitki (3 × 6), nato končni jokerji v 4v4.",
+      "47'–69': vratar je zunanji igralec na koncu polja v 8 proti 3 (igra z nogo, »Okrog!«); v odmorih strel s 16 m in odbitki (3 × 6).",
     ],
     kontrolaKakovosti: [
       { kriterij: "Povezanost s ciljem", cilj: "Tretji igralec pod pritiskom + protipritisk." },

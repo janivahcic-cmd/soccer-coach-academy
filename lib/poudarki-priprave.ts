@@ -29,7 +29,7 @@ const TEME: Record<string, string> = {
   "2027-01-13": "Vzdržljivost: intervalni tek po VIFT, pozicijski rondo vezne trojke, izhod z vratarjem in šestico (tekmovalna vaja, raven C)",
   "2027-01-14": "Testi CMJ in šprint 30 m, osnovni program moči, 1v1 v kanalu (pokrivanje in odvzem)",
   "2027-01-18": "Moč in napetost: aktivacija zadnje linije (drža, koraki, izbijanje z glavo), program moči (stopnja 2), prosti centralni branilec",
-  "2027-01-25": "Moč in napetost: 1v1 v kanalu z drsnim startom, enonožna moč, 4v4 + 4 jokerji s protipritiskom",
+  "2027-01-25": "Moč in napetost: 1v1 v kanalu z drsnim startom, enonožna moč, gor – nazaj – skozi 8 proti 3 s protipritiskom",
   "2027-01-27": "Vzdržljivost: vezna trojka v fazi branjenja, gradnja proti pritisku s protipritiskom, igra 10v10",
   "2027-02-01": "Moč in napetost: izbijanje pred napadalcem z nogo in glavo, program moči (razvoj), 5v5 + 2 s presingom na sprožilec",
   "2027-02-08": "Moč in napetost: linija štirih (zaprta in odprta žoga), program moči (največji volumen), 5v5 + 2 s presingom",

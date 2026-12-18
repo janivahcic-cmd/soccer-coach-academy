@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "18. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/treningi/2027-01-25", naslov: "Priprave T3, pon 25. 1.: glavna vaja je zdaj gor – nazaj – skozi (8 proti 3 na 3 poljih) s protipritiskom 5 s", kje: "Treningi → Priprave T3" },
   { href: "/metodika#izhod-zunaj-notri", naslov: "Izhod zunaj–notri: gor – nazaj – skozi (8 proti 3 na dveh polovicah s pasom), notranja iz sence, izmenjava notranji–bočni in igra s prvo tretjino (3 vaje)", kje: "Igra → Metodika" },
   { href: "/metodika#proti-352", naslov: "Naš 1-4-3-3 proti 1-3-5-2: moči in slabosti nasprotnika, naš odgovor in 3 vaje (izhod 3 proti 2, v hrbet bočnega vezista, pritisk trojka na trojko)", kje: "Igra → Metodika" },
   { href: "/metodika#prosti-pas", naslov: "Prosti pas za zaslonom: igra 4 proti 4 s sprejemalci in zasloni, zavajanje in zamenjava smeri, prenos v igro 7 proti 7 + vratarja", kje: "Igra → Metodika" },
