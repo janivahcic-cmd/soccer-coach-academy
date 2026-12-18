@@ -93,7 +93,7 @@ export const VAJA_P352_IZHOD: Vaja = {
     "Dolga žoga čez vse ne šteje (proti trem centralnim nima smisla).",
     "Rdeči po osvojitvi 6 s za gol.",
   ],
-  poudarki: ["»Dva spredaj – šest dol!«", "»Vodi, dokler te ne napade – nato podaj.«", "Bočna: »visoko in široko, ko gre 6 dol«."],
+  poudarki: ["»Dva spredaj – šest dol!«", "»Vodi, dokler te ne napade – nato podaj.«", "Bočna: »visoko in široko, ko gre 6 dol«.", "Ko je ena stran zaprta: »Okrog!« – prek treh zadaj na drugo stran; »Sredina!« – prek šestice."],
   principi: ["N1", "N2", "N3"],
   progresija: ["Rdeči dobijo tretjega igralca v pritisku – spusti se 8 namesto 6.", "Modri 2 dotika razen vodenja centralnega."],
   regresija: ["Rdeči samo 1 napadalec v pritisku.", "Ciljna cona 8 m."],

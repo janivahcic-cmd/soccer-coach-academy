@@ -39,6 +39,8 @@ export const ODL_KLICI: [string, string][] = [
   ["»Odpri!«", "odprta orientacija telesa"],
   ["»Pripravi!«", "prvi dotik v smer podaje"],
   ["»Nazaj / Čez / Skozi / Ena-dve!«", "povratna / v širino ali sprememba strani / v globino / dvojna"],
+  ["»Okrog!«", "zamenjava smeri prek zadnje linije: centralni – centralni (ali vratar) – na drugo stran"],
+  ["»Sredina!«", "zamenjava smeri prek vezne linije: prek šestice ali osmice na drugo stran"],
   ["»Ekipa!«", "najboljša rešitev za ekipo, ne zame"],
 ];
 

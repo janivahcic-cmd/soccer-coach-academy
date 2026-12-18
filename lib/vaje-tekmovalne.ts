@@ -326,7 +326,7 @@ const VAJA_MENJAVA: Vaja = {
     "6 sprejema z odprtim telesom; če je zaprta – povratna ali druga osmica.",
     "Krilo na prosti strani ne sme v sredino pred prenosom (drži širino).",
   ],
-  poudarki: ["»Privabi, da premakneš blok.«", "»Hitrost podaje je del taktike.«", "»Prosti sprejme naprej.«"],
+  poudarki: ["»Privabi, da premakneš blok.«", "»Hitrost podaje je del taktike.«", "»Prosti sprejme naprej.«", "Klica za zamenjavo smeri: »Sredina!« – prek šestice; »Okrog!« – ko je šestica zaprta, prek centralnih branilcev."],
   principi: ["N5", "N6", "N2"],
   progresija: ["Rdeči dodajo drugega wingbacka.", "6 in osmici največ 2 dotika."],
   regresija: ["Rdeči brez wingbacka.", "Menjava v 4 podajah."],

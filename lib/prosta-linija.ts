@@ -17,7 +17,7 @@ export const PL_VLOGE: { vloga: string; kje: string; naloga: string }[] = [
 export const PL_ODLOCITEV: { ce: string; potem: string }[] = [
   { ce: "Zaslon stoji v liniji med mano in sprejemalcem", potem: "Ne silim – podaja soigralcu v sredini ali vodenje v širino, da se kot spremeni." },
   { ce: "Sprejemalec je zaslon potegnil na eno stran", potem: "Takoj podaja v pas na drugi strani – žoga gre tja, kamor sprejemalec teče, ne tja, kjer stoji." },
-  { ce: "Na tem koncu je pas zaprt, na drugem odprt", potem: "Zamenjam smer: podaja nazaj ali v širino in napad na drugi konec." },
+  { ce: "Na tem koncu je pas zaprt, na drugem odprt", potem: "Zamenjam smer: »Sredina!« (prek soigralca v sredini) ali »Okrog!« (nazaj in po strani) in napad na drugi konec." },
   { ce: "Srednji branilec bere mojo podajo", potem: "Zavedem s telesom (pogled ena stran, podaja druga) ali odigram prek soigralca (tretji igralec)." },
   { ce: "Izgubimo žogo", potem: "Sprejemalec takoj v notranji pas (zaslon), srednja igralca zapreta najbližjo podajo." },
 ];
@@ -181,7 +181,7 @@ export const VAJA_PL_2: Vaja = {
     "Zaslon ostane v svojem pasu in ne odvzema.",
     "Ob izgubi takojšnja zamenjava sprejemalcev in zaslonov.",
   ],
-  poudarki: ["»Potegni – odpri – zdaj!«", "Podajalec: »Ne glej sprejemalca – glej zaslon.«", "»Zaprto tu? Drugi konec.«"],
+  poudarki: ["»Potegni – odpri – zdaj!«", "Podajalec: »Ne glej sprejemalca – glej zaslon.«", "»Zaprto tu? Drugi konec.«", "Klica za zamenjavo smeri: »Sredina!« – prek soigralca v sredini; »Okrog!« – nazaj in po strani na drugi konec."],
   principi: ["N3", "N4", "N5"],
   progresija: ["Zaslon sme v obeh pasovih na svojem koncu (težje).", "Sredina 3 proti 2 za ekipo brez žoge v zadnji seriji."],
   regresija: ["Brez dvojne točke; dovolj je ena smer.", "Srednji igralci prosto število dotikov."],
