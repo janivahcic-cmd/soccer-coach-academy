@@ -42,4 +42,5 @@ export const VS_PRINCIPI = fazeIgre.flatMap((f) =>
 
 /** Ločeno vrednotenje: odločitev ≠ izvedba ≠ izid (dober izid lahko skrije slabo odločitev in obratno). */
 export const VS_OCENE = ["ustrezna", "delno ustrezna", "neustrezna", "ni mogoče oceniti"];
+export const VS_POTRDITEV = ["čaka na potrditev", "potrjeno", "popravljeno", "zavrnjeno"];
 export const VS_IZIDI = ["uspešna", "neuspešna", "nevtralna"];

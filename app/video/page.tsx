@@ -4,7 +4,7 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaVideo } from "./skripta";
 import { IME_STRANI, EKIPA } from "@/lib/sistem";
-import { VS_IZIDI, VS_OCENE, VS_ORODJA, VS_PRINCIPI, VS_VERZIJA, VS_VRSTE } from "@/lib/video-studio";
+import { VS_IZIDI, VS_POTRDITEV, VS_OCENE, VS_ORODJA, VS_PRINCIPI, VS_VERZIJA, VS_VRSTE } from "@/lib/video-studio";
 
 export const metadata: Metadata = {
   title: `Video studio – ${IME_STRANI}`,
@@ -17,12 +17,12 @@ const blok = "rounded-2xl border border-slate-700 bg-slate-900/40 p-4";
 const naslovBloka = "text-sm font-bold uppercase tracking-[0.14em] text-sky-300";
 
 /** Taktična tabla (ko posnetek ni odprt): igrišče 1000 × 562, napadamo v desno. */
-function Igrisce() {
+function Igrisce({ prazno = false }: { prazno?: boolean }) {
   const mi = [[60, 281], [210, 120], [200, 230], [200, 335], [210, 445], [390, 300], [470, 180], [480, 400], [650, 90], [690, 290], [650, 475]];
   const oni = [[940, 281], [800, 150], [810, 260], [810, 350], [800, 430], [600, 250], [610, 360], [520, 300], [430, 230], [440, 380], [360, 260]];
   const oz = ["1", "2", "4", "5", "3", "6", "8", "10", "7", "9", "11"];
   return (
-    <g id="vr-igrisce">
+    <g id={prazno ? undefined : "vr-igrisce"}>
       <rect width="1000" height="562" fill="#14532d" />
       {Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 100} width="50" height="562" fill="#166534" />)}
       <g fill="none" stroke="#dcfce7" strokeOpacity="0.7" strokeWidth="2">
@@ -32,14 +32,14 @@ function Igrisce() {
         <rect x="10" y="141" width="120" height="280" /><rect x="870" y="141" width="120" height="280" />
         <rect x="10" y="221" width="40" height="120" /><rect x="950" y="221" width="40" height="120" />
       </g>
-      {oni.map(([x, y], i) => <circle key={`o${i}`} cx={x} cy={y} r="11" fill="#ef4444" stroke="#fff" strokeWidth="2" />)}
-      {mi.map(([x, y], i) => (
+      {!prazno && oni.map(([x, y], i) => <circle key={`o${i}`} cx={x} cy={y} r="11" fill="#ef4444" stroke="#fff" strokeWidth="2" />)}
+      {!prazno && mi.map(([x, y], i) => (
         <g key={`m${i}`}>
           <circle cx={x} cy={y} r="12" fill="#2563eb" stroke="#fff" strokeWidth="2" />
           <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{oz[i]}</text>
         </g>
       ))}
-      <circle cx="372" cy="288" r="6" fill="#fff" stroke="#111" />
+      {!prazno && <circle cx="372" cy="288" r="6" fill="#fff" stroke="#111" />}
     </g>
   );
 }
@@ -147,6 +147,22 @@ export default function VideoPage() {
             </div>
           </section>
 
+          {/* Taktično igrišče: postavitev v istem trenutku kot kader */}
+          <section className={blok}>
+            <p className={naslovBloka}>Postavitev v trenutku · taktično igrišče</p>
+            <p className="mt-1 text-xs text-slate-400">Prenesi situacijo s kadra na igrišče: klikni, kje so bili igralci in žoga ob <span id="vr-poz-cas" className="font-bold text-white">00:00.0</span>. Napadamo v desno. Klik na obstoječo oznako jo izbere, vlečenje jo premakne.</p>
+            <div className="mt-3 grid gap-4 lg:grid-cols-[1fr_220px]">
+              <svg id="vr-postavitev" viewBox="0 0 1000 562" className="w-full touch-none rounded-xl border border-slate-700"><Igrisce prazno /><g id="vr-poz" /></svg>
+              <div className="grid content-start gap-2 text-sm">
+                <label>Kdo<select id="vr-poz-ekipa" className={vnos}><option value="m">NK Ljubljana (modri)</option><option value="o">Nasprotnik (rdeči)</option><option value="z">Žoga</option></select></label>
+                <label>Številka<input id="vr-poz-st" inputMode="numeric" maxLength={2} placeholder="npr. 6" className={vnos} /></label>
+                <div className="flex gap-2"><button type="button" data-v="poz-razveljavi" className={gumb}>↶</button><button type="button" data-v="poz-pocisti" className={gumb}>Počisti</button><button type="button" data-v="poz-izbrisi" className={gumb}>Izbriši izbrano</button></div>
+                <p id="vr-poz-stanje" className="text-xs text-slate-400">0 položajev</p>
+                <p className="text-xs text-slate-500">Analizirani igralec ima rumen obroč. Položaji so ročni – ni samodejnega sledenja.</p>
+              </div>
+            </div>
+          </section>
+
           {/* 3–4. Dogodek in model igre */}
           <section className={blok}>
             <p className={naslovBloka}>3 · Dogodek in povezava z modelom igre</p>
@@ -170,6 +186,12 @@ export default function VideoPage() {
               </label>
               <p id="vr-diagnoza" className="self-end text-xs text-sky-200" />
               <label className="text-sm sm:col-span-4">Opis opaženega (dejstvo, brez razlage)<textarea id="vr-opis" rows={2} maxLength={400} placeholder="npr. Pred sprejemom ni pogledal čez ramo; sprejel z zaprtim telesom proti lastnemu golu." className={vnos} /></label>
+              <label className="text-sm sm:col-span-2">Taktična posledica<textarea id="vr-posledica" rows={2} maxLength={300} placeholder="npr. Izguba žoge v sredini, nasprotnik v protinapadu 3 proti 2." className={vnos} /></label>
+              <label className="text-sm sm:col-span-2">Možni vzrok – hipoteza, ne dejstvo<textarea id="vr-vzrok" rows={2} maxLength={300} placeholder="npr. Ne preveri prostora pred sprejemom? Slaba podpora soigralca?" className={vnos} /></label>
+              <label className="text-sm">Potrditev trenerja
+                <select id="vr-potrditev" className={vnos}>{VS_POTRDITEV.map((o) => <option key={o}>{o}</option>)}</select>
+              </label>
+              <p className="self-end text-xs text-slate-400 sm:col-span-3">Hipotezo preveri na več dogodkih ali s preizkusom na treningu → <a href="/analiziraj" className="text-sky-300 underline">Diagnostika problemov</a>.</p>
             </div>
             <p className="mt-2 text-xs text-amber-300">Samo številka igralca – imena ne piši v zapise.</p>
           </section>
@@ -199,6 +221,7 @@ export default function VideoPage() {
           <section className={blok}>
             <p className={naslovBloka}>5 · Trenerjeva razlaga</p>
             <textarea id="vr-razlaga" rows={3} maxLength={600} placeholder="Kaj povem igralcu: vprašanje najprej, nato ena ključna stvar." className={vnos} />
+            <label className="mt-3 block text-sm">Vadbena usmeritev (kaj na naslednjem treningu)<textarea id="vr-usmeritev" rows={2} maxLength={300} placeholder="npr. Rondo 4 proti 2 z obveznim pogledom čez ramo pred sprejemom; igra 6 proti 6 + 2 s točko za sprejem z odprtim telesom." className={vnos} /></label>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" data-v="shrani" id="vr-shrani" className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500">Shrani videoanalizo</button>
               <button type="button" data-v="nova" className={gumb}>Nova analiza</button>
