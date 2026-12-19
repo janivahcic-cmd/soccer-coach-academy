@@ -79,9 +79,10 @@ export const skriptaVzroki = String.raw`
     var s = izbrano();
     D.preizkusi.push({ id: S.nid(), datum: $("vz-o-datum").value, problem: s.problem, hipoteza: izbrana, pritisk: s.pritisk,
       kontekst: $("vz-o-kontekst").value.trim(), pred: pred, po: po, n: parseInt($("vz-o-n").value, 10) || 0,
-      sklep: $("vz-o-sklep").value, vaja: izbranaVaja, opomba: $("vz-o-opomba").value.trim() });
+      sklep: $("vz-o-sklep").value, vaja: izbranaVaja, opomba: $("vz-o-opomba").value.trim(),
+      spremenljivka: $("vz-o-spremenljivka").value.trim(), enako: $("vz-o-enako").value.trim() });
     S.nastavi("vzroki", D);
-    ["vz-o-pred", "vz-o-po", "vz-o-n", "vz-o-kontekst", "vz-o-opomba"].forEach(function (i) { $(i).value = ""; });
+    ["vz-o-pred", "vz-o-po", "vz-o-n", "vz-o-kontekst", "vz-o-opomba", "vz-o-spremenljivka", "vz-o-enako"].forEach(function (i) { $(i).value = ""; });
     $("vz-obrazec").classList.add("hidden");
     izrisi();
   }
@@ -109,7 +110,7 @@ export const skriptaVzroki = String.raw`
           var d = izboljsanje(x);
           return '<tr class="border-t border-slate-800"><td class="pr-3">' + esc(x.datum.split("-").reverse().join(". ")) + '</td><td class="pr-3">' + esc(x.pritisk) + '</td>' +
             '<td class="pr-3">' + x.pred + ' → ' + x.po + ' <span class="' + (d > 0 ? "text-green-300" : d < 0 ? "text-red-300" : "text-slate-400") + '">(' + (d > 0 ? "bolje" : d < 0 ? "slabše" : "enako") + ')</span></td>' +
-            '<td class="pr-3">' + (x.n || "–") + '</td><td class="pr-3">' + esc(x.sklep) + '</td><td class="pr-3 text-xs">' + esc([x.vaja, x.kontekst, x.opomba].filter(Boolean).join(" · ")) + '</td>' +
+            '<td class="pr-3">' + (x.n || "–") + '</td><td class="pr-3">' + esc(x.sklep) + '</td><td class="pr-3 text-xs">' + esc([x.vaja, x.spremenljivka && "spremenjeno: " + x.spremenljivka, x.enako && "enako: " + x.enako, x.kontekst, x.opomba].filter(Boolean).join(" · ")) + '</td>' +
             '<td><button type="button" data-brisi="' + x.id + '" class="text-xs text-red-300 hover:underline">briši</button></td></tr>';
         }).join("") + '</tbody></table></div>' +
         '<p class="mt-2 text-sm ' + sk[1] + '">' + esc(sk[0]) + '</p></div>';

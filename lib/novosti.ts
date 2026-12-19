@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/analiziraj", naslov: "Preizkus hipoteze: zapiši še, kaj spremeniš (ena spremenljivka) in kaj ostane enako – sklep je zanesljivejši", kje: "Diagnostika problemov" },
   { href: "/treningi/2027-02-05", naslov: "Pet 5. 2.: vaja 4 je zdaj 2 proti 1 na boku → 3 proti 2 (hitra krila, prekrivanje bočnega)", kje: "Treningi → Priprave T4" },
   { href: "/treningi/2027-02-25", naslov: "Čet 25. 2.: vaja 2 je zdaj leteči šprinti + sprejmi – vrni – za hrbet (hitra krila)", kje: "Treningi → Priprave T7" },
   { href: "/agenti", naslov: "AI Trener Jani: nov meni z 11 razdelki, novi strani Komunikacija (klici, predloge sporočil, vprašanja po treningu, pogovor z igralcem) in AI agenti (6 lokalnih pomočnikov)", kje: "Meni → AI Trener Jani" },

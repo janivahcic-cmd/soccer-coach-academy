@@ -129,6 +129,8 @@ export default function AnalizirajPage() {
                   </select>
                 </label>
                 <label className="text-sm">Pogoji (tekma/trening, raven, igrišče)<input id="vz-o-kontekst" type="text" maxLength={120} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Kaj spremeniš (ena spremenljivka)<input id="vz-o-spremenljivka" type="text" maxLength={120} placeholder="npr. obvezen pogled pred sprejemom" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm sm:col-span-2">Kaj ostane enako<input id="vz-o-enako" type="text" maxLength={120} placeholder="npr. prostor, število igralcev, pritisk" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
                 <label className="text-sm sm:col-span-3">Opomba<input id="vz-o-opomba" type="text" maxLength={200} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
               </div>
               <p className="mt-2 text-xs text-amber-300">Ne vpisuj imen igralcev – zapis velja za ekipo ali linijo.</p>
