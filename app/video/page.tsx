@@ -4,7 +4,7 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaVideo } from "./skripta";
 import { IME_STRANI, EKIPA } from "@/lib/sistem";
-import { VS_IZIDI, VS_POTRDITEV, VS_OCENE, VS_ORODJA, VS_PRINCIPI, VS_VERZIJA, VS_VRSTE } from "@/lib/video-studio";
+import { VS_IZIDI, VS_POTRDITEV, VS_KOLEKTIV, VS_KOLEKTIV_OCENE, VS_ODGOVORNOST, VS_OCENE, VS_ORODJA, VS_PRINCIPI, VS_VERZIJA, VS_VRSTE } from "@/lib/video-studio";
 
 export const metadata: Metadata = {
   title: `Video studio – ${IME_STRANI}`,
@@ -61,6 +61,7 @@ export default function VideoPage() {
           data-principi={JSON.stringify(VS_PRINCIPI)}
           data-vrste={JSON.stringify(VS_VRSTE)}
           data-orodja={JSON.stringify(VS_ORODJA)}
+          data-kolektiv={JSON.stringify({ v: VS_KOLEKTIV, o: VS_KOLEKTIV_OCENE })}
         >
           {/* 1. Tekma in posnetek */}
           <section className={blok}>
@@ -197,6 +198,16 @@ export default function VideoPage() {
               <label className="text-sm">Potrditev trenerja
                 <select id="vr-potrditev" className={vnos}>{VS_POTRDITEV.map((o) => <option key={o}>{o}</option>)}</select>
               </label>
+              <details id="vr-kolektiv-blok" className="rounded-xl border border-amber-800/60 bg-amber-950/10 p-3 sm:col-span-4">
+                <summary className="cursor-pointer text-sm font-bold text-amber-200">Kolektivna kontrola – ne iščemo krivca samo pri enem igralcu <span id="vr-kolektiv-povzetek" className="font-normal text-amber-100/80" /></summary>
+                <p id="vr-kolektiv-faza" className="mt-2 text-xs text-slate-400" />
+                <div id="vr-kolektiv" className="mt-2 grid gap-2" />
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <label className="text-sm">Odgovornost<select id="vr-odgovornost" className={vnos}>{VS_ODGOVORNOST.map((o) => <option key={o}>{o}</option>)}</select></label>
+                  <label className="text-sm sm:col-span-2">Alternativna razlaga (kaj bi še lahko pojasnilo dogodek?)<textarea id="vr-alternativa" rows={2} maxLength={300} placeholder="npr. Soigralec ni pokril prostora, zato je moral izstopiti; posnetek ne pokaže, kaj je videl." className={vnos} /></label>
+                </div>
+                <p className="mt-2 text-xs text-slate-500">Pravilo: najprej to, kar je na posnetku vidno, nato hipoteza o vzroku, šele po širšem kontekstu odgovornost in cilj treninga.</p>
+              </details>
               <p className="self-end text-xs text-slate-400 sm:col-span-3">Hipotezo preveri na več dogodkih ali s preizkusom na treningu → <a href="/analiziraj" className="text-sky-300 underline">Diagnostika problemov</a>.</p>
             </div>
             <p className="mt-2 text-xs text-amber-300">Samo številka igralca – imena ne piši v zapise.</p>

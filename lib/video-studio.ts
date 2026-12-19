@@ -44,3 +44,37 @@ export const VS_PRINCIPI = fazeIgre.flatMap((f) =>
 export const VS_OCENE = ["ustrezna", "delno ustrezna", "neustrezna", "ni mogoče oceniti"];
 export const VS_POTRDITEV = ["čaka na potrditev", "potrjeno", "popravljeno", "zavrnjeno"];
 export const VS_IZIDI = ["uspešna", "neuspešna", "nevtralna"];
+
+/** Kolektivna kontrola: pred oceno posameznika preveri ekipo. Vprašanja po fazi igre (predpona kode principa). */
+export const VS_KOLEKTIV: Record<string, string[]> = {
+  N: [
+    "Ponudba: je imel nosilec žoge vsaj dve možnosti podaje (naprej in ob strani)?",
+    "Širina in globina: sta krilo in napadalec raztegnila obrambo?",
+    "Zavarovanje: je za žogo ostalo 3 + 1 za primer izgube?",
+    "Gibanje brez žoge: je kdo pravočasno stekel v prostor za hrbet?",
+    "Komunikacija: je soigralec pomagal z informacijo (»čas«, »obrni«, »za tabo«)?",
+  ],
+  O: [
+    "Pritisk na žogo: je kdo napadel nosilca in ga usmeril?",
+    "Kompaktnost: je bila razdalja med linijami kratka (okoli 10–15 m)?",
+    "Kritje: je bil najbližji soigralec v kritju za igralcem v pritisku?",
+    "Oddaljena stran: so se igralci na nasprotni strani zožili proti žogi?",
+    "Komunikacija: je bilo slišati, kdo pritiska in kdo pokriva?",
+  ],
+  PN: [
+    "Prva podaja: je bila možna podaja naprej in je bila izbrana?",
+    "Teki v globino: je ob osvojitvi takoj stekel vsaj en igralec?",
+    "Podpora: je bil igralec ob/za žogo za varno podajo?",
+    "Zavarovanje: je ob protinapadu nekdo ostal za žogo?",
+    "Skupno branje: je ekipa skupaj presodila »hitro naprej« ali »zadrži«?",
+  ],
+  PO: [
+    "Prvi pritisk: je kdo v 5 sekundah napadel nosilca žoge?",
+    "Zaščita sredine: sta št. 6 in najbližji vezist zaprla osrednji koridor?",
+    "Zadnja linija: je bila razdalja do vezne linije primerna?",
+    "Oddaljena stran: sta krilna igralca zožila prostor in pokrila notranje podaje?",
+    "Skupna reakcija: je ekipa reagirala usklajeno ali vsak zase?",
+  ],
+};
+export const VS_KOLEKTIV_OCENE = ["da", "delno", "ne", "ni vidno"];
+export const VS_ODGOVORNOST = ["še ni določeno", "posameznik", "skupina (več igralcev)", "organizacija ekipe"];
