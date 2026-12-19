@@ -80,9 +80,9 @@ export const skriptaVzroki = String.raw`
     D.preizkusi.push({ id: S.nid(), datum: $("vz-o-datum").value, problem: s.problem, hipoteza: izbrana, pritisk: s.pritisk,
       kontekst: $("vz-o-kontekst").value.trim(), pred: pred, po: po, n: parseInt($("vz-o-n").value, 10) || 0,
       sklep: $("vz-o-sklep").value, vaja: izbranaVaja, opomba: $("vz-o-opomba").value.trim(),
-      spremenljivka: $("vz-o-spremenljivka").value.trim(), enako: $("vz-o-enako").value.trim() });
+      spremenljivka: $("vz-o-spremenljivka").value.trim(), enako: $("vz-o-enako").value.trim(), odlocitev: $("vz-o-odl").value });
     S.nastavi("vzroki", D);
-    ["vz-o-pred", "vz-o-po", "vz-o-n", "vz-o-kontekst", "vz-o-opomba", "vz-o-spremenljivka", "vz-o-enako"].forEach(function (i) { $(i).value = ""; });
+    ["vz-o-pred", "vz-o-po", "vz-o-n", "vz-o-kontekst", "vz-o-opomba", "vz-o-spremenljivka", "vz-o-enako"].forEach(function (i) { $(i).value = ""; }); $("vz-o-odl").value = "";
     $("vz-obrazec").classList.add("hidden");
     izrisi();
   }
@@ -110,13 +110,57 @@ export const skriptaVzroki = String.raw`
           var d = izboljsanje(x);
           return '<tr class="border-t border-slate-800"><td class="pr-3">' + esc(x.datum.split("-").reverse().join(". ")) + '</td><td class="pr-3">' + esc(x.pritisk) + '</td>' +
             '<td class="pr-3">' + x.pred + ' → ' + x.po + ' <span class="' + (d > 0 ? "text-green-300" : d < 0 ? "text-red-300" : "text-slate-400") + '">(' + (d > 0 ? "bolje" : d < 0 ? "slabše" : "enako") + ')</span></td>' +
-            '<td class="pr-3">' + (x.n || "–") + '</td><td class="pr-3">' + esc(x.sklep) + '</td><td class="pr-3 text-xs">' + esc([x.vaja, x.spremenljivka && "spremenjeno: " + x.spremenljivka, x.enako && "enako: " + x.enako, x.kontekst, x.opomba].filter(Boolean).join(" · ")) + '</td>' +
+            '<td class="pr-3">' + (x.n || "–") + '</td><td class="pr-3">' + esc(x.sklep) + '</td><td class="pr-3 text-xs">' + esc([x.vaja, x.spremenljivka && "spremenjeno: " + x.spremenljivka, x.enako && "enako: " + x.enako, x.odlocitev && "odločitev: " + x.odlocitev, x.kontekst, x.opomba].filter(Boolean).join(" · ")) + '</td>' +
             '<td><button type="button" data-brisi="' + x.id + '" class="text-xs text-red-300 hover:underline">briši</button></td></tr>';
         }).join("") + '</tbody></table></div>' +
         '<p class="mt-2 text-sm ' + sk[1] + '">' + esc(sk[0]) + '</p></div>';
     }).join("");
   }
-  function izrisi() { izrisiHipoteze(); izrisiPreizkuse(); }
+  // Lastne hipoteze trenerja: shranjene v "vzroki" (D.lastne), v HP z oznako l-…
+  function vpisiLastne() {
+    (D.lastne || []).forEach(function (l) {
+      HP[l.id] = { id: l.id, naslov: l.naslov, mehanizem: l.mehanizem, alternativne: [], podatki: [], neveljavna: l.neveljavna, merilo: l.merilo, smer: l.smer, vaja: { naslov: "lastna vaja", href: "#" }, lastna: true };
+    });
+  }
+  function izrisiLastne() {
+    var L = D.lastne || [], el = $("vz-lastne");
+    if (!L.length) { el.innerHTML = ""; return; }
+    el.innerHTML = '<p class="text-sm font-bold text-violet-200">Tvoje hipoteze</p>' + L.map(function (l) {
+      var pon = ponovitve(l.id).length;
+      return '<div class="mt-2 rounded-xl border border-violet-800 bg-slate-900/60 p-3 text-sm"><p class="font-bold">' + esc(l.naslov) + (pon ? ' <span class="text-xs font-normal text-slate-400">· preizkušeno ' + pon + '×</span>' : "") + '</p>' +
+        (l.mehanizem ? '<p class="mt-1"><b class="text-slate-300">Mehanizem:</b> ' + esc(l.mehanizem) + '</p>' : "") +
+        (l.dokazi ? '<p class="mt-1"><b class="text-slate-300">Dokazi:</b> ' + esc(l.dokazi) + '</p>' : "") +
+        '<p class="mt-1"><b class="text-slate-300">Ne drži, če:</b> ' + esc(l.neveljavna) + '</p>' +
+        '<p class="mt-1"><b class="text-slate-300">Merilo:</b> ' + esc(l.merilo) + ' (' + (l.smer === "vec" ? "več je bolje" : "manj je bolje") + ')</p>' +
+        '<div class="mt-2 flex gap-3"><button type="button" data-preizkusi="' + l.id + '" class="rounded-lg border border-emerald-700 px-3 py-1 text-sm font-bold text-emerald-300">Zapiši preizkus</button>' +
+        '<button type="button" data-brisi-l="' + l.id + '" class="text-xs text-red-300 hover:underline">izbriši</button></div></div>';
+    }).join("");
+  }
+  function shraniLastno() {
+    var n = $("vz-l-naslov").value.trim(), ne = $("vz-l-ne").value.trim(), m = $("vz-l-merilo").value.trim();
+    if (!n || !ne || !m) { $("vz-l-napaka").textContent = "Vpiši vzrok, kdaj ne drži in merilo."; return; }
+    $("vz-l-napaka").textContent = "";
+    D.lastne = D.lastne || [];
+    D.lastne.push({ id: "l-" + S.nid(), naslov: n, mehanizem: $("vz-l-meh").value.trim(), dokazi: $("vz-l-dokazi").value.trim(), neveljavna: ne, merilo: m, smer: $("vz-l-smer").value, problem: $("vz-problem").value, datum: new Date().toISOString().slice(0, 10) });
+    S.nastavi("vzroki", D);
+    ["vz-l-naslov", "vz-l-meh", "vz-l-dokazi", "vz-l-ne", "vz-l-merilo"].forEach(function (i) { $(i).value = ""; });
+    $("vz-l").open = false; izrisi();
+  }
+  $("vz-l-shrani").addEventListener("click", shraniLastno);
+  // Učni krog: števci iz preizkusov in razvojnih zapisov.
+  var RZ = null;
+  function izrisiKrog() {
+    var sk = {}; D.preizkusi.forEach(function (x) { (sk[x.hipoteza] = sk[x.hipoteza] || []).push(x); });
+    var hip = 0, zdrzi = 0;
+    Object.keys(sk).forEach(function (k) { var c = sklepSkupine(sk[k])[1]; if (c === "text-green-300") zdrzi++; else if (c !== "text-red-300") hip++; });
+    $("k-hip").textContent = hip; $("k-pre").textContent = D.preizkusi.length; $("k-zdrzi").textContent = zdrzi;
+    var z = (RZ && RZ.seznam) || [];
+    $("k-razvoj").textContent = RZ ? z.filter(function (x) { return !x.stanje; }).length : "–";
+    $("k-ocene").textContent = RZ ? z.filter(function (x) { return x.stanje; }).length : "–";
+  }
+  S.nalozi("razvoj-zapisi").then(function (r) { RZ = r || { seznam: [] }; izrisiKrog(); });
+  S.naSpremembo("razvoj-zapisi", function () { RZ = S.dobi("razvoj-zapisi") || RZ; izrisiKrog(); });
+  function izrisi() { vpisiLastne(); izrisiHipoteze(); izrisiLastne(); izrisiPreizkuse(); izrisiKrog(); }
 
   // ─── Generator: vajo sestavi iz oblike, hipoteze in okoliščin. ───
   var OB = {}; JSON.parse(koren.dataset.oblike).forEach(function (o) { OB[o.id] = o; });
@@ -279,6 +323,8 @@ export const skriptaVzroki = String.raw`
   koren.addEventListener("click", function (e) {
     var u = e.target.closest("[data-ustvari]"); if (u) { odpriGen(u.dataset.ustvari); return; }
     var b = e.target.closest("[data-preizkusi]"); if (b) { odpriObrazec(b.dataset.preizkusi); return; }
+    var bl = e.target.closest("[data-brisi-l]");
+    if (bl) { if (ponovitve(bl.dataset.brisiL).length && !confirm("Hipoteza ima zapisane preizkuse – vseeno izbrišem hipotezo (preizkusi ostanejo)?")) return; if (!confirm("Izbrišem to hipotezo?")) return; D.lastne = (D.lastne || []).filter(function (x) { return x.id !== bl.dataset.brisiL; }); S.nastavi("vzroki", D); izrisi(); return; }
     var d = e.target.closest("[data-brisi]");
     if (d && confirm("Izbrišem ta preizkus?")) { D.preizkusi = D.preizkusi.filter(function (x) { return x.id !== d.dataset.brisi; }); S.nastavi("vzroki", D); izrisi(); }
   });

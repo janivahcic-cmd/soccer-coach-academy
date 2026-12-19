@@ -52,6 +52,20 @@ export default function AnalizirajPage() {
             data-ravni={JSON.stringify(RAVNI)}
             data-pritiskp={JSON.stringify(PRITISK_PRAVILA)}
           >
+            <div id="vz-krog" className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label="Učni krog">
+              {[
+                ["k-hip", "Hipoteze v preverjanju"],
+                ["k-pre", "Zapisani preizkusi"],
+                ["k-zdrzi", "Hipoteze, ki zdržijo"],
+                ["k-razvoj", "Odprti razvojni cilji"],
+                ["k-ocene", "Ponovne ocene"],
+              ].map(([id, t]) => (
+                <div key={id} className="rounded-xl border border-slate-700 bg-slate-900/60 px-3 py-2">
+                  <p id={id} className="text-2xl font-extrabold text-white">–</p>
+                  <p className="text-xs text-slate-400">{t}</p>
+                </div>
+              ))}
+            </div>
             <div className="grid gap-4 rounded-2xl border border-slate-700 bg-slate-900/40 p-4 md:grid-cols-2">
               <label className="text-sm" data-vhod="">
                 <span className="font-bold text-slate-300">Problem</span>
@@ -107,6 +121,23 @@ export default function AnalizirajPage() {
               <p className="text-sm text-slate-400">Izberi problem ali vsaj eno opažanje.</p>
             </div>
 
+            <div id="vz-lastne" className="mt-3" />
+            <details id="vz-l" className="mt-3 rounded-xl border border-violet-800 bg-violet-950/20 p-3">
+              <summary className="cursor-pointer text-sm font-bold text-violet-200">＋ Dodaj lastno hipotezo (ko noben vzrok s seznama ne ustreza)</summary>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="text-sm sm:col-span-2">Možni vzrok<input id="vz-l-naslov" type="text" maxLength={140} placeholder="npr. 6 se ponudi prepozno, ko centralni dobi žogo" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Mehanizem – zakaj bi to povzročilo problem?<textarea id="vz-l-meh" rows={2} maxLength={300} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Dokazi za in proti<textarea id="vz-l-dokazi" rows={2} maxLength={300} placeholder="ZA: … / PROTI: …" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Hipoteza ne drži, če …<input id="vz-l-ne" type="text" maxLength={200} placeholder="npr. izgube ostanejo, tudi ko se 6 ponudi pravočasno" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Merilo (kaj štejemo)<input id="vz-l-merilo" type="text" maxLength={140} placeholder="npr. uspešni izhodi skozi 6 na 10 poskusov" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
+                <label className="text-sm">Smer merila
+                  <select id="vz-l-smer" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"><option value="vec">več je bolje</option><option value="manj">manj je bolje</option></select>
+                </label>
+              </div>
+              <p className="mt-2 text-xs text-amber-300">Brez imen igralcev – hipoteza velja za ekipo, linijo ali vlogo.</p>
+              <div className="mt-2 flex items-center gap-3"><button id="vz-l-shrani" type="button" className="rounded-lg bg-violet-700 px-3 py-1.5 text-sm font-bold hover:bg-violet-600">Shrani hipotezo</button><span id="vz-l-napaka" className="text-sm text-red-300" /></div>
+            </details>
+
 
             <div id="vz-gen" className="mt-6 hidden rounded-2xl border border-sky-800 bg-sky-950/20 p-4">
               <div className="flex items-start justify-between gap-3">
@@ -155,6 +186,15 @@ export default function AnalizirajPage() {
                     <option value="nejasno">nejasno</option>
                     <option value="potrjuje">potrjuje</option>
                     <option value="ne potrjuje">ne potrjuje</option>
+                  </select>
+                </label>
+                <label className="text-sm">Odločitev trenerja
+                  <select id="vz-o-odl" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5">
+                    <option value="">še ne</option>
+                    <option value="nadaljuj enako">nadaljuj enako</option>
+                    <option value="spremeni eno spremenljivko">spremeni eno spremenljivko</option>
+                    <option value="prenesi na tekmo">prenesi na tekmo</option>
+                    <option value="opusti hipotezo">opusti hipotezo</option>
                   </select>
                 </label>
                 <label className="text-sm">Pogoji (tekma/trening, raven, igrišče)<input id="vz-o-kontekst" type="text" maxLength={120} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5" /></label>
