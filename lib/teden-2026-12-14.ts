@@ -249,7 +249,7 @@ export const trening20261217: Trening = {
   posebnosti: [
     ...POSEBNOSTI,
     "Modri so v sredo zvečer igrali tekmo zimske lige (MD+1, manj kot 24 h): 16:30–17:10 ločena regeneracija s pomožnim trenerjem (lahek tek, mobilnost, rondo brez pritiska, RPE ≤ 3), 17:10–17:20 pogovor o tekmi; v vajah 2–4 ne sodelujejo. Kdor je v sredo igral < 30 min, se pridruži ostalim.",
-    "Zadnji trening pred odmorom: v analizi (vaja 5) vsak igralec dobi program za odmor (Načrt → Priprave → Odmor) in si zapiše osebni cilj za januar.",
+    "Zadnji trening pred odmorom: v analizi (vaja 5) vsak igralec dobi program za odmor (Tedenski načrt → Priprave → Odmor) in si zapiše osebni cilj za januar.",
     "Ostali (brez Modrih): preštej igralce pred začetkom – pri ≤ 16 igralcih vaje 2 in 3 na enem polju, kontrolna igra z dvema ekipama namesto treh.",
     "Vaja 4 je kontrolna igra: pomožni trener šteje kazalnike z obrazcem (stran Vrednotenje); telefon na stativu za posnetek. Za Modre je izhodišče meritev s tekme zimske lige v sredo.",
   ],

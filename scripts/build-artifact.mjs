@@ -115,8 +115,10 @@ const skripta = (privzeta) => `<script>
       const g = sk.querySelector("a.glavna");
       if (g) { if (ima) g.setAttribute("aria-current", "page"); else g.removeAttribute("aria-current"); }
     }
-    const ns = document.querySelector("[data-naslov-strani]");
-    if (ns) ns.textContent = stran.id.startsWith("trening-2") || stran.id.startsWith("trening-p") && !stran.id.startsWith("trening-periodizacija") ? "Trening" : akt ? akt.textContent.trim() : (stran.dataset.naslov || "").split(" – ")[0];
+    // Telefon: aktivni razdelek pomakni v vidni del vrstice menija.
+    const ag = document.querySelector(".stranska a.glavna[aria-current]"), vr = ag && ag.closest(".skupine");
+    if (vr && vr.scrollWidth > vr.clientWidth) vr.scrollLeft = Math.max(0, ag.getBoundingClientRect().left - vr.getBoundingClientRect().left + vr.scrollLeft - 12);
+    for (const ns of document.querySelectorAll("[data-naslov-strani]")) ns.textContent = stran.id.startsWith("trening-2") || stran.id.startsWith("trening-p") && !stran.id.startsWith("trening-periodizacija") ? "Trening" : akt ? akt.textContent.trim() : (stran.dataset.naslov || "").split(" – ")[0];
     // Cilj v zaprtem razdelku (details): odpri njega in vse nadrejene.
     for (let d = cilj; d && d !== stran; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
     if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });

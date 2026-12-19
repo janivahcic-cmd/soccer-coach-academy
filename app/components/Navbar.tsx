@@ -2,82 +2,90 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// 5 zavihkov po pogostosti uporabe; podstrani so razvrščene od najpogostejše do najredkejše.
-const skupine = [
+// AI ŠTAB: 11 delovnih razdelkov. Vsak razdelek ima glavno stran in (po potrebi) podstrani.
+export const RAZDELKI = [
+  { naslov: "Nadzorna plošča", kratko: "Plošča", ikona: "◆", povezave: [{ href: "/", naslov: "Nadzorna plošča" }] },
   {
-    naslov: "Teden",
-    ikona: "◆",
-    povezave: [
-      { href: "/", naslov: "Pregled" },
-      { href: "/urnik", naslov: "Urnik" },
-      { href: "/tekme", naslov: "Tekme" },
-    ],
-  },
-  {
-    naslov: "Treningi",
-    ikona: "▦",
-    povezave: [
-      { href: "/treningi", naslov: "Vsi treningi" },
-      { href: "/nov-trening", naslov: "Nov trening" },
-      { href: "/treningi/arhiv", naslov: "Knjižnica vaj" },
-      { href: "/gradivo", naslov: "Gradivo" },
-    ],
-  },
-  {
-    naslov: "Igralci",
-    ikona: "♟",
-    povezave: [
-      { href: "/obremenitev", naslov: "Obremenitev" },
-      { href: "/ekipe", naslov: "Ekipe" },
-      { href: "/razvoj", naslov: "Razvoj" },
-      { href: "/analiza-tekme", naslov: "Analiza tekme" },
-    ],
-  },
-  {
-    naslov: "Igra",
-    ikona: "◎",
-    povezave: [
-      { href: "/metodika", naslov: "Metodika" },
-      { href: "/game-model", naslov: "Model igre" },
-      { href: "/moduli", naslov: "Razvojni moduli" },
-      { href: "/analiziraj", naslov: "Analiziraj problem" },
-    ],
-  },
-  {
-    naslov: "Načrt",
+    naslov: "Tedenski načrt",
+    kratko: "Teden",
     ikona: "▤",
     povezave: [
+      { href: "/urnik", naslov: "Urnik tedna" },
       { href: "/treningi/periodizacija", naslov: "Periodizacija" },
       { href: "/priprave", naslov: "Priprave" },
       { href: "/prioritete", naslov: "Prioritete" },
     ],
   },
+  {
+    naslov: "Treningi",
+    kratko: "Treningi",
+    ikona: "▦",
+    povezave: [
+      { href: "/treningi", naslov: "Vsi treningi" },
+      { href: "/nov-trening", naslov: "Nov trening" },
+    ],
+  },
+  { naslov: "Arhiv vaj", kratko: "Vaje", ikona: "▣", povezave: [{ href: "/treningi/arhiv", naslov: "Arhiv vaj" }] },
+  {
+    naslov: "Analiza tekem",
+    kratko: "Tekme",
+    ikona: "◎",
+    povezave: [
+      { href: "/tekme", naslov: "Tekme in rezultati" },
+      { href: "/analiza-tekme", naslov: "Analiza tekme" },
+    ],
+  },
+  { naslov: "Diagnostika problemov", kratko: "Diagnoza", ikona: "✚", povezave: [{ href: "/analiziraj", naslov: "Diagnostika problemov" }] },
+  {
+    naslov: "Razvoj igralcev",
+    kratko: "Igralci",
+    ikona: "♟",
+    povezave: [
+      { href: "/razvoj", naslov: "Razvoj igralcev" },
+      { href: "/obremenitev", naslov: "Obremenitev" },
+      { href: "/ekipe", naslov: "Ekipe" },
+    ],
+  },
+  { naslov: "Komunikacija", kratko: "Sporočila", ikona: "✉", povezave: [{ href: "/komunikacija", naslov: "Komunikacija" }] },
+  {
+    naslov: "Soccer Coach Academy",
+    kratko: "Akademija",
+    ikona: "★",
+    povezave: [
+      { href: "/metodika", naslov: "Metodika" },
+      { href: "/game-model", naslov: "Model igre" },
+      { href: "/moduli", naslov: "Razvojni moduli" },
+    ],
+  },
+  { naslov: "AI agenti", kratko: "Agenti", ikona: "⚙", povezave: [{ href: "/agenti", naslov: "AI agenti" }] },
+  { naslov: "Dokumenti in podatki", kratko: "Dokumenti", ikona: "▥", povezave: [{ href: "/gradivo", naslov: "Dokumenti in podatki" }] },
 ];
 
-/** Stranski meni (na telefonu vrstica na vrhu). V artifaktu aktivno povezavo nastavi skripta ob menjavi strani. */
+/** Stranski meni (na telefonu vrstica na vrhu) in zgornja vrstica. V artifaktu aktivno povezavo nastavi skripta ob menjavi strani. */
 export default function Navbar() {
   const pot = usePathname() ?? "/";
   const posebne = ["/treningi/periodizacija", "/treningi/arhiv"];
   const aktivna = (href: string) => (href === "/" ? pot === "/" : pot === href || (href === "/treningi" && pot.startsWith("/treningi/") && !posebne.includes(pot)));
-  const vse = skupine.flatMap((s) => s.povezave);
-  const naslovStrani = pot.startsWith("/treningi/") && !posebne.includes(pot) ? "Trening" : (vse.find((p) => p.href === pot)?.naslov ?? "Pregled");
+  const vse = RAZDELKI.flatMap((s) => s.povezave);
+  const naslovStrani = pot.startsWith("/treningi/") && !posebne.includes(pot) ? "Trening" : (vse.find((p) => p.href === pot)?.naslov ?? "Nadzorna plošča");
   return (
     <nav className="stranska print:hidden" aria-label="Glavni meni">
       <Link href="/" className="znamka">
-        <span className="znak">SCA</span>
+        <span className="znak">NKL</span>
         <span>
-          <strong>SOCCER COACH</strong>
-          <small>Academy · U-15</small>
+          <strong>AI ŠTAB</strong>
+          <small>NK Ljubljana · U-15</small>
         </span>
       </Link>
       <div className="skupine">
-        {skupine.map((s) => {
+        {RAZDELKI.map((s) => {
           const odprta = s.povezave.some((p) => aktivna(p.href));
           return (
-            <div key={s.naslov} className="skupina" data-odprta={odprta ? "" : undefined}>
+            <div key={s.naslov} className="skupina" data-odprta={odprta ? "" : undefined} data-ena={s.povezave.length === 1 ? "" : undefined}>
               <Link href={s.povezave[0].href} className="glavna" aria-current={odprta ? "page" : undefined}>
                 <span className="ikona" aria-hidden="true">{s.ikona}</span>
-                {s.naslov}
+                <span className="dolgo">{s.naslov}</span>
+                <span className="kratko">{s.kratko}</span>
               </Link>
               <div className="pod-strani">
                 {s.povezave.map((p) => (
@@ -92,11 +100,15 @@ export default function Navbar() {
       </div>
       <div className="zgornja">
         <div>
-          <p className="obrv">NK Ljubljana · uspešnost in razvoj</p>
+          <p className="obrv">Delovno okolje <span aria-hidden="true">/</span> <span data-naslov-strani="">{naslovStrani}</span></p>
           <p className="naslov-strani" data-naslov-strani="">{naslovStrani}</p>
         </div>
         <div className="dejanja">
+          <span className="cip lokalni" title="Vaši zapisi (RPE, preizkusi, opombe) so shranjeni samo v tem brskalniku – nič se ne pošilja drugam.">
+            <span className="pika" aria-hidden="true">●</span> Lokalni način
+          </span>
           <Link href="/nov-trening" className="gumb glavni">＋ Nov trening</Link>
+          <span className="avatar" title="Trener">JV</span>
         </div>
       </div>
     </nav>

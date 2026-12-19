@@ -26,8 +26,8 @@ export default function AnalizirajPage() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-12">
         <section className="scroll-mt-6">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Igra · orodje {VZROKI_VERZIJA}</p>
-          <h1 className="mt-2 text-4xl font-bold">Analiziraj problem</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Diagnostika · orodje {VZROKI_VERZIJA}</p>
+          <h1 className="mt-2 text-4xl font-bold">Diagnostika problemov</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-300">
             Od problema na tekmi do preverljive hipoteze, konkretne vaje in merila. Sistem predlaga po pravilih in za vsako hipotezo sam sestavi vajo z diagramom – po številu igralcev, času, ravni in nasprotniku. Ti odločaš.
           </p>

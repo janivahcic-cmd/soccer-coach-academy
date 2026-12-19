@@ -33,7 +33,7 @@ const skriptaOdpri = String.raw`
 const POVEZAVE = [
   { href: "/game-model", ikona: "◎", naslov: "Model igre", opis: "načela N, O, PN, PO" },
   { href: "/moduli", ikona: "◈", naslov: "Razvojni moduli", opis: "tematski sklopi z vajami" },
-  { href: "/treningi/arhiv", ikona: "▣", naslov: "Knjižnica vaj", opis: "pretekli treningi in vaje" },
+  { href: "/treningi/arhiv", ikona: "▣", naslov: "Arhiv vaj", opis: "pretekli treningi in vaje" },
   { href: "/priprave#ogrevanje", ikona: "↻", naslov: "Ogrevanje A / B / C", opis: "+ štafeta podaj (MD-1)" },
   { href: "/priprave#hitrost", ikona: "⚡", naslov: "Hitrost", opis: "program za U-15" },
   { href: "/nov-trening", ikona: "＋", naslov: "Nov trening", opis: "sestavi iz vaj" },

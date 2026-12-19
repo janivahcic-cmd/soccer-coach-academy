@@ -106,7 +106,7 @@ export default function Home() {
             { href: "/obremenitev", naslov: "Vnesi trening", opis: "prisotnost in RPE" },
             { href: "/tekme", naslov: "Vnesi tekmo", opis: "minute, RPE, ocene" },
             { href: "/nov-trening", naslov: "Nov trening", opis: "sestavi iz vaj" },
-            { href: "/treningi/arhiv", naslov: "Knjižnica vaj", opis: "poišči vajo" },
+            { href: "/treningi/arhiv", naslov: "Arhiv vaj", opis: "poišči vajo" },
           ].map((h) => (
             <Link key={h.href} href={h.href} className="flex min-h-16 flex-col justify-center rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
               <span className="font-semibold text-slate-100">{h.naslov} →</span>
