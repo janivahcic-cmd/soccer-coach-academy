@@ -1,5 +1,15 @@
 import Navbar from "./components/Navbar";
 
+const modules = [
+  { href: "/index.html", label: "Nadzorna plošča U-15" },
+  { href: "/metodika.html", label: "Metodika" },
+  { href: "/nacrt.html", label: "Načrt" },
+  { href: "/december.html", label: "Treningi · december" },
+  { href: "/zima.html", label: "Treningi · zima" },
+  { href: "/pomlad.html", label: "Treningi · pomlad" },
+  { href: "/fcis-51.html", label: "FCIS 5.1 · Diagnostika" },
+];
+
 export default function Home() {
   return (
     <>
@@ -59,21 +69,35 @@ export default function Home() {
           Začni brezplačno
         </button>
 
-        {/* Statična stran iz public/ – navaden <a>, ne next/link */}
-        <a
-          href="/fcis-51.html"
+        {/* Statične strani iz public/ – navadni <a>, ne next/link */}
+        <nav
+          aria-label="Moduli"
           style={{
             marginTop: "20px",
-            padding: "14px 32px",
-            fontSize: "18px",
-            color: "#60a5fa",
-            border: "1px solid #60a5fa",
-            borderRadius: "12px",
-            textDecoration: "none",
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: "12px",
+            maxWidth: "700px",
           }}
         >
-          FCIS 5.1 · Diagnostika
-        </a>
+          {modules.map((m) => (
+            <a
+              key={m.href}
+              href={m.href}
+              style={{
+                padding: "14px 28px",
+                fontSize: "18px",
+                color: "#60a5fa",
+                border: "1px solid #60a5fa",
+                borderRadius: "12px",
+                textDecoration: "none",
+              }}
+            >
+              {m.label}
+            </a>
+          ))}
+        </nav>
       </main>
     </>
   );
