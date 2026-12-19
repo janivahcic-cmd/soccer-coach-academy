@@ -291,7 +291,7 @@ main textarea:focus {
   }
 }
 
-/* AI ŠTAB: kratke oznake na telefonu, polne na računalniku. */
+/* AI Trener Jani: kratke oznake na telefonu, polne na računalniku. */
 .skupina .kratko { display: none; }
 .skupina[data-ena] .pod-strani { display: none !important; }
 @media (max-width: 1023px) {

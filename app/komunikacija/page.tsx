@@ -20,7 +20,7 @@ export default function KomunikacijaPage() {
     <>
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">AI štab · komunikacija</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">AI Trener Jani · komunikacija</p>
         <h1 className="mt-2 text-4xl font-bold">Komunikacija</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">{KOM_UVOD}</p>
         <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Na tej strani">

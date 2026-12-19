@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// AI ŠTAB: 11 delovnih razdelkov. Vsak razdelek ima glavno stran in (po potrebi) podstrani.
+// AI Trener Jani: 11 delovnih razdelkov. Vsak razdelek ima glavno stran in (po potrebi) podstrani.
 export const RAZDELKI = [
   { naslov: "Nadzorna plošča", kratko: "Plošča", ikona: "◆", povezave: [{ href: "/", naslov: "Nadzorna plošča" }] },
   {
@@ -73,7 +73,7 @@ export default function Navbar() {
       <Link href="/" className="znamka">
         <span className="znak">NKL</span>
         <span>
-          <strong>AI ŠTAB</strong>
+          <strong>AI Trener Jani</strong>
           <small>NK Ljubljana · U-15</small>
         </span>
       </Link>

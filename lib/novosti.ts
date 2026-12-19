@@ -2,7 +2,7 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
-  { href: "/agenti", naslov: "AI štab: nov meni z 11 razdelki, novi strani Komunikacija (klici, predloge sporočil, vprašanja po treningu, pogovor z igralcem) in AI agenti (6 lokalnih pomočnikov)", kje: "Meni → AI štab" },
+  { href: "/agenti", naslov: "AI Trener Jani: nov meni z 11 razdelki, novi strani Komunikacija (klici, predloge sporočil, vprašanja po treningu, pogovor z igralcem) in AI agenti (6 lokalnih pomočnikov)", kje: "Meni → AI Trener Jani" },
   { href: "/obremenitev#minute-gostota", naslov: "Minute × gostota: kaj na MD+1 za igralca po odigranih minutah in gostoti igre (RPE, štetje šprintov brez GPS-a)", kje: "Razvoj igralcev → Obremenitev" },
   { href: "/metodika#menjava-strani", naslov: "Menjava strani: kdaj menjati in igra 6 proti 5 na dva poševna mala gola s protinapadom skozi vratca", kje: "Soccer Coach Academy → Metodika" },
   { href: "/metodika#hitra-krila", naslov: "Hitra krila: odločitev krila in klici, 3 vaje (sprejmi – vrni – za hrbet, valovi 5 proti 3 z bočnima pasovoma, 2 proti 1 na boku → 3 proti 2)", kje: "Soccer Coach Academy → Metodika" },

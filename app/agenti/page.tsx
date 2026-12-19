@@ -70,7 +70,7 @@ export default function AgentiPage() {
     <>
       <Navbar />
       <main className="mx-auto max-w-5xl px-6 py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">AI štab · pomočniki</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">AI Trener Jani · pomočniki</p>
         <h1 className="mt-2 text-4xl font-bold">AI agenti</h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
           Šest pomočnikov za trenerja. Delujejo po pravilih metodike v tem brskalniku: nič se ne pošilja drugam, vsak predlog ima razlago, odločitev ostane trenerju.
