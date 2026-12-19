@@ -162,6 +162,17 @@ export default function RazvojPage() {
             <label className={oz}>Razlaga – hipoteza<textarea name="razlaga" rows={2} className={polje} /></label>
             <label className={oz}>Razvojni cilj (kadar je smiseln)<textarea name="cilj" rows={2} className={polje} /></label>
             <label className={oz}>Priporočilo / naslednji korak<textarea name="korak" rows={2} className={polje} /></label>
+            <label className={oz}>
+              Stanje ob ponovni oceni
+              <select name="stanje" className={polje}>
+                <option value="">odprto (še ni ponovne ocene)</option>
+                <option value="napreduje">napreduje</option>
+                <option value="brez sprememb">brez sprememb</option>
+                <option value="nazaduje">nazaduje</option>
+                <option value="cilj dosežen">cilj dosežen</option>
+              </select>
+            </label>
+            <label className={`${oz} md:col-span-2`}>Rezultat ponovne ocene (isto merilo kot na začetku)<textarea name="rezultat" rows={2} className={polje} placeholder="npr. 6/10 sprejemov s pogledom (prej 3/10)" /></label>
             <div className="flex gap-3 md:col-span-3">
               <button id="rz-z-shrani" type="submit" className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-500">Shrani zapis</button>
               <button id="rz-z-preklici" type="button" className="text-sm text-slate-400 hover:underline">Počisti</button>
@@ -170,6 +181,7 @@ export default function RazvojPage() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <select id="rz-z-filter" aria-label="Filter" className="rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sm text-slate-100" />
             <span id="rz-z-povzetek" className="text-sm text-slate-400" />
+            <button id="rz-z-txt" type="button" className="rounded-lg border border-slate-600 px-3 py-1 text-sm hover:border-purple-500 print:hidden">Izvozi pregled (TXT)</button>
           </div>
           <div id="rz-z-seznam" className="mt-3 grid gap-3 md:grid-cols-2 text-sm text-slate-400">Nalagam …</div>
         </section>

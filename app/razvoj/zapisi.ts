@@ -1,5 +1,5 @@
 // Vanilla JS: razvojni zapisi posameznikov (8.3, pogl. 14 – obvezni elementi ocene).
-// Podatki: U15Shramba ključ "razvoj-zapisi" = { seznam: [{ id, pid, podrocje, datum, definicija, metoda, dokaz, razlaga, cilj, korak, ponovno }] }.
+// Podatki: U15Shramba ključ "razvoj-zapisi" = { seznam: [{ id, pid, podrocje, datum, definicija, metoda, dokaz, razlaga, cilj, korak, ponovno, stanje, rezultat }] }.
 // Imena so samo v zasebni shrambi (ključ "ekipe"); zapis hrani id igralca.
 export const skriptaRazvojZapisi = String.raw`
 (function () {
@@ -27,12 +27,11 @@ export const skriptaRazvojZapisi = String.raw`
   }
   function izrisi() {
     var fl = $("rz-z-filter").value, d = danes();
-    var s = D.seznam.filter(function (z) { return !fl || (fl === "!" ? z.ponovno && z.ponovno <= d : z.pid === fl); })
-      .sort(function (a, b) { return String(b.datum).localeCompare(String(a.datum)); });
-    var zap = D.seznam.filter(function (z) { return z.ponovno && z.ponovno <= d; }).length;
+    var s = izbrani().sort(function (a, b) { return String(b.datum).localeCompare(String(a.datum)); });
+    var zap = D.seznam.filter(function (z) { return z.ponovno && z.ponovno <= d && !z.stanje; }).length;
     $("rz-z-povzetek").textContent = D.seznam.length + " zapisov" + (zap ? " · " + zap + " s zapadlo ponovno oceno" : "");
     $("rz-z-seznam").innerHTML = s.length ? s.map(function (z) {
-      var zapadlo = z.ponovno && z.ponovno <= d;
+      var zapadlo = z.ponovno && z.ponovno <= d && !z.stanje;
       return '<article class="rounded-lg border ' + (zapadlo ? "border-amber-600" : "border-slate-700") + ' bg-slate-950/50 p-3 text-sm" data-id="' + z.id + '">' +
         '<div class="flex flex-wrap items-baseline justify-between gap-2"><strong>' + esc(ime(z.pid)) + ' · <span class="text-purple-300">' + esc(pod(z.podrocje)) + "</span></strong>" +
         '<span class="text-xs text-slate-400">' + esc(z.datum) + (z.ponovno ? " → ponovno " + esc(z.ponovno) + (zapadlo ? " ⚠" : "") : "") +
@@ -41,9 +40,31 @@ export const skriptaRazvojZapisi = String.raw`
         '<p class="mt-1"><span class="text-slate-400">Opažanje / dokaz:</span> ' + esc(z.dokaz) + "</p>" +
         (z.razlaga ? '<p class="mt-1"><span class="text-slate-400">Razlaga (hipoteza):</span> ' + esc(z.razlaga) + "</p>" : "") +
         (z.cilj ? '<p class="mt-1"><span class="text-slate-400">Razvojni cilj:</span> ' + esc(z.cilj) + "</p>" : "") +
-        (z.korak ? '<p class="mt-1 text-green-200"><span class="text-slate-400">Naslednji korak:</span> ' + esc(z.korak) + "</p>" : "") + "</article>";
+        (z.korak ? '<p class="mt-1 text-green-200"><span class="text-slate-400">Naslednji korak:</span> ' + esc(z.korak) + "</p>" : "") +
+        (z.stanje || z.rezultat ? '<p class="mt-1"><span class="text-slate-400">Ponovna ocena:</span> ' + (z.stanje ? '<strong class="' + (BARVA[z.stanje] || "") + '">' + esc(z.stanje) + "</strong> " : "") + esc(z.rezultat || "") + "</p>" : "") + "</article>";
     }).join("") : '<p class="text-slate-400">Še ni zapisov.</p>';
   }
+  var BARVA = { "napreduje": "text-green-300", "cilj dosežen": "text-emerald-300", "brez sprememb": "text-amber-300", "nazaduje": "text-red-300" };
+  function izbrani() {
+    var fl = $("rz-z-filter").value, d = danes();
+    return D.seznam.filter(function (z) { return !fl || (fl === "!" ? z.ponovno && z.ponovno <= d && !z.stanje : z.pid === fl); })
+      .sort(function (a, b) { return ime(a.pid).localeCompare(ime(b.pid), "sl") || String(a.datum).localeCompare(String(b.datum)); });
+  }
+  function pregledTxt() {
+    var s = izbrani(), L = ["RAZVOJNI PREGLED – zasebno, ne deli naprej", "Izvoženo: " + danes() + " · zapisov: " + s.length, ""];
+    s.forEach(function (z) {
+      L.push(ime(z.pid) + " · " + pod(z.podrocje) + " · " + z.datum + (z.ponovno ? " → ponovno " + z.ponovno : ""));
+      [["Kaj ocenjujemo", z.definicija], ["Metoda", z.metoda], ["Izhodišče (opažanje)", z.dokaz], ["Razlaga (hipoteza)", z.razlaga], ["Cilj", z.cilj], ["Naslednji korak", z.korak], ["Stanje", z.stanje || "odprto"], ["Rezultat", z.rezultat]]
+        .forEach(function (x) { if (x[1]) L.push("  " + x[0] + ": " + x[1]); });
+      L.push("");
+    });
+    return L.join("\n");
+  }
+  $("rz-z-txt").addEventListener("click", function () {
+    if (!D || !D.seznam.length) { alert("Ni zapisov za izvoz."); return; }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pregledTxt()], { type: "text/plain;charset=utf-8" }));
+    a.download = "razvojni-pregled-" + danes() + ".txt"; document.body.appendChild(a); a.click(); a.remove();
+  });
   function pocisti() {
     urejam = null; f.reset(); f.datum.value = danes(); f.ponovno.value = cez(28);
     $("rz-z-shrani").textContent = "Shrani zapis";
@@ -52,7 +73,7 @@ export const skriptaRazvojZapisi = String.raw`
     e.preventDefault();
     if (!f.pid.value || !f.dokaz.value.trim()) { alert("Izberi igralca in vpiši opažanje / dokaz."); return; }
     var z = urejam ? D.seznam.find(function (x) { return x.id === urejam; }) : { id: S.nid() };
-    ["pid", "podrocje", "datum", "definicija", "metoda", "dokaz", "razlaga", "cilj", "korak", "ponovno"].forEach(function (k) { z[k] = f[k].value.trim(); });
+    ["pid", "podrocje", "datum", "definicija", "metoda", "dokaz", "razlaga", "cilj", "korak", "ponovno", "stanje", "rezultat"].forEach(function (k) { z[k] = f[k].value.trim(); });
     if (!urejam) D.seznam.push(z);
     S.nastavi("razvoj-zapisi", D); pocisti(); izrisi();
   });
@@ -63,7 +84,7 @@ export const skriptaRazvojZapisi = String.raw`
     var id = b.closest("[data-id]").dataset.id, z = D.seznam.find(function (x) { return x.id === id; });
     if (b.hasAttribute("data-brisi")) { if (!confirm("Izbrišem zapis?")) return; D.seznam = D.seznam.filter(function (x) { return x !== z; }); S.nastavi("razvoj-zapisi", D); izrisi(); }
     if (b.hasAttribute("data-uredi")) {
-      urejam = id; ["pid", "podrocje", "datum", "definicija", "metoda", "dokaz", "razlaga", "cilj", "korak", "ponovno"].forEach(function (k) { f[k].value = z[k] || ""; });
+      urejam = id; ["pid", "podrocje", "datum", "definicija", "metoda", "dokaz", "razlaga", "cilj", "korak", "ponovno", "stanje", "rezultat"].forEach(function (k) { f[k].value = z[k] || ""; });
       $("rz-z-shrani").textContent = "Shrani spremembe"; f.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });

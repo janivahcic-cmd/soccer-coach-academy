@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvoj#rz-zapisi", naslov: "Razvojni zapisi: stanje in rezultat ob ponovni oceni (napreduje / brez sprememb / nazaduje / cilj dosežen) ter izvoz razvojnega pregleda v TXT", kje: "Razvoj igralcev" },
   { href: "/analiziraj", naslov: "Prenos v trening: iz opažanja (vir tekma/trening/video), hipoteze in ustvarjene vaje sistem sestavi osnutek za naslednji trening – kopiraj ali prenesi TXT", kje: "Diagnostika problemov" },
   { href: "/analiziraj", naslov: "Preizkus hipoteze: zapiši še, kaj spremeniš (ena spremenljivka) in kaj ostane enako – sklep je zanesljivejši", kje: "Diagnostika problemov" },
   { href: "/treningi/2027-02-05", naslov: "Pet 5. 2.: vaja 4 je zdaj 2 proti 1 na boku → 3 proti 2 (hitra krila, prekrivanje bočnega)", kje: "Treningi → Priprave T4" },
