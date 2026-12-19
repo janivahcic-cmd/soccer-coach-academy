@@ -132,6 +132,23 @@ export const skriptaVideo = String.raw`
     sporocilo("Pravilna rešitev: " + $("vr-zaporedje").value);
   }
 
+  // Korak za korakom: zaporedje pravilne izvedbe (ločeno z →) + zelene puščice po vrsti.
+  var korak = -1;
+  function koraki() { return $("vr-zaporedje").value.split(/→|->|\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function naslednjiKorak() {
+    if (imaVideo() && !video.paused) video.pause();
+    var k = koraki(), zelene = risbe.filter(function (r) { return r.t === "pravilno"; });
+    var n = Math.max(k.length, zelene.length);
+    if (!n) { sporocilo("Vpiši zaporedje (koraki ločeni z →) ali nariši puščice »Pravilna smer«.", true); return; }
+    korak = (korak + 1) % n;
+    plast.innerHTML = "";
+    risbe.forEach(function (r) { if (r.t !== "pravilno") { var g = narisi(r, plast); if (r.t === "napaka" || r.t === "gibanje") g.style.opacity = "0.35"; } });
+    zelene.forEach(function (r, i) { if (i < korak) narisi(r, plast); else if (i === korak) narisi(r, plast, true, 100); });
+    var p = $("vr-korak"); p.classList.remove("hidden");
+    p.textContent = "Korak " + (korak + 1) + "/" + n + ": " + (k[korak] || "(puščica " + (korak + 1) + ")") + (korak === n - 1 ? "  ✓ zadnji korak – naslednji klik začne znova" : "");
+  }
+  $("vr-zaporedje").addEventListener("input", function () { korak = -1; $("vr-korak").classList.add("hidden"); });
+
   // ─── primerjava z dobrim primerom ───
   function primeri() { var k = $("vr-princip").value; return D.analize.filter(function (a) { return VRK[a.vrsta] && VRK[a.vrsta].dober && a.princip === k && a.id !== urejam; }); }
   function osveziPrimere() {
@@ -175,12 +192,12 @@ export const skriptaVideo = String.raw`
     else { z.id = S.nid(); z.ustvarjeno = new Date().toISOString().slice(0, 10); D.analize.push(z); urejam = z.id; }
     S.nastavi("video", D); sporocilo("Shranjeno."); izrisiSeznam(); osveziPrimere();
   }
-  function nova() {
+  function nova() { korak = -1; $("vr-korak").classList.add("hidden");
     urejam = null; risbe = []; ["vr-cas", "vr-od", "vr-do", "vr-igralec", "vr-opis", "vr-razlaga"].forEach(function (i) { $(i).value = ""; });
     $("vr-vrsta").selectedIndex = 0; $("vr-odlocitev").selectedIndex = 0; $("vr-izvedba").selectedIndex = 0; $("vr-izid").selectedIndex = 0; diagnoza(); predlogaResitve(true); izrisiRisbe(); sporocilo(""); $("vr-shrani").textContent = "Shrani videoanalizo";
     $("vr-primerjava").classList.add("hidden");
   }
-  function odpri(a) {
+  function odpri(a) { korak = -1; $("vr-korak").classList.add("hidden");
     urejam = a.id; risbe = (a.risbe || []).slice();
     $("vr-tekma").value = a.tekma || ""; $("vr-datum").value = a.datum || ""; $("vr-cas").value = fmt(a.cas); $("vr-od").value = fmt(a.od); $("vr-do").value = fmt(a.do);
     $("vr-igralec").value = a.igralec || ""; $("vr-vrsta").value = a.vrsta;
@@ -258,6 +275,16 @@ export const skriptaVideo = String.raw`
       return fmt(od) + " – " + fmt(d) + " · " + (VRK[a.vrsta] || {}).naslov + " · " + a.princip + (a.igralec ? " · št. " + a.igralec : "") + (a.datoteka ? " · " + a.datoteka : "");
     })).join("\n");
   }
+  function izsekiCsv() {
+    var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var s = izbrane().filter(function (a) { return a.od != null || a.cas != null; });
+    var vr = [["zap", "od", "do", "trajanje_s", "polcas", "tekma", "datum", "igralec_st", "vrsta", "princip", "odlocitev", "izvedba", "izid", "datoteka"]];
+    s.forEach(function (a, i) {
+      var od = a.od != null ? a.od : Math.max(0, a.cas - 4), d = a.do != null ? a.do : od + 8;
+      vr.push([i + 1, fmt(od), fmt(d), Math.round((d - od) * 10) / 10, a.polcas || "", a.tekma || "", a.datum || "", a.igralec || "", (VRK[a.vrsta] || {}).naslov || a.vrsta, a.princip, a.odlocitev || "", a.izvedba || "", a.izid || "", a.datoteka || ""]);
+    });
+    return "\ufeff" + vr.map(function (r) { return r.map(q).join(";"); }).join("\r\n");
+  }
   function slika() {
     var c = document.createElement("canvas"); c.width = 1280; c.height = 720; var x = c.getContext("2d");
     var src = imaVideo() ? video : null;
@@ -294,6 +321,8 @@ export const skriptaVideo = String.raw`
     else if (v === "razveljavi") { risbe.pop(); izrisiRisbe(); }
     else if (v === "pocisti") { risbe = []; izrisiRisbe(); }
     else if (v === "animiraj") animiraj();
+    else if (v === "korak") naslednjiKorak();
+    else if (v === "izseki-csv") { if (!D.analize.length) { sporocilo("Ni analiz.", true); return; } S.prenesi("izseki.csv", izsekiCsv()).then(function (m) { sporocilo(m, m !== "Preneseno."); }); }
     else if (v === "primerjaj") primerjaj();
     else if (v === "shrani") shrani();
     else if (v === "nova") nova();

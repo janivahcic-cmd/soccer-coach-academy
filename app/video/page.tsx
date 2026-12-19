@@ -179,9 +179,11 @@ export default function VideoPage() {
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" data-v="animiraj" className="rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-emerald-600">▶ Animiraj pravilno rešitev na tabli</button>
+              <button type="button" data-v="korak" className={gumb}>Korak za korakom ▸</button>
               <select id="vr-primer" aria-label="Dober primer za primerjavo" className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm" />
               <button type="button" data-v="primerjaj" className={gumb}>⇆ Primerjaj z dobrim primerom</button>
             </div>
+            <p id="vr-korak" className="mt-2 hidden rounded-lg border border-emerald-800 bg-emerald-950/40 px-3 py-2 text-sm text-emerald-100" />
             <p id="vr-primer-sporocilo" className="mt-2 text-xs text-slate-400" />
             <div id="vr-primerjava" className="mt-3 hidden grid gap-3 md:grid-cols-2">
               <figure><figcaption className="mb-1 text-xs font-bold text-rose-300">Naša izvedba</figcaption><video id="vr-v1" className="w-full rounded-lg border border-rose-800" muted playsInline /></figure>
@@ -214,6 +216,7 @@ export default function VideoPage() {
                 <select id="vr-filter" aria-label="Filter po igralcu" className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm" />
                 <button type="button" data-v="porocilo" className={gumb}>Poročilo igralca (TXT)</button>
                 <button type="button" data-v="izseki" className={gumb}>Seznam izsekov (TXT)</button>
+                <button type="button" data-v="izseki-csv" className={gumb}>Izseki (CSV)</button>
                 <button type="button" data-v="kopiraj" className={gumb}>Kopiraj vse</button>
               </div>
             </div>
