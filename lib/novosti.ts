@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/kakovost", naslov: "Center kakovosti: aplikacija sama preveri vseh 91 treningov po 11 merilih (časovnica, progresija, diagram, principi …) in pokaže, kje ne drži; ročna merila potrdiš z dokazom", kje: "Dokumenti in podatki → Center kakovosti" },
   { href: "/analiziraj", naslov: "Učni krog: števci (hipoteze v preverjanju, preizkusi, hipoteze, ki zdržijo, razvojni cilji), lastna hipoteza trenerja z dokazi in pogojem ovržbe, odločitev trenerja po preizkusu", kje: "Diagnostika problemov" },
   { href: "/razvoj#rz-zapisi", naslov: "Razvojni zapisi: stanje in rezultat ob ponovni oceni (napreduje / brez sprememb / nazaduje / cilj dosežen) ter izvoz razvojnega pregleda v TXT", kje: "Razvoj igralcev" },
   { href: "/analiziraj", naslov: "Prenos v trening: iz opažanja (vir tekma/trening/video), hipoteze in ustvarjene vaje sistem sestavi osnutek za naslednji trening – kopiraj ali prenesi TXT", kje: "Diagnostika problemov" },

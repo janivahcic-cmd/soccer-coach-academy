@@ -58,7 +58,15 @@ export const RAZDELKI = [
     ],
   },
   { naslov: "AI agenti", kratko: "Agenti", ikona: "⚙", povezave: [{ href: "/agenti", naslov: "AI agenti" }] },
-  { naslov: "Dokumenti in podatki", kratko: "Dokumenti", ikona: "▥", povezave: [{ href: "/gradivo", naslov: "Dokumenti in podatki" }] },
+  {
+    naslov: "Dokumenti in podatki",
+    kratko: "Dokumenti",
+    ikona: "▥",
+    povezave: [
+      { href: "/gradivo", naslov: "Dokumenti in gradivo" },
+      { href: "/kakovost", naslov: "Center kakovosti" },
+    ],
+  },
 ];
 
 /** Stranski meni (na telefonu vrstica na vrhu) in zgornja vrstica. V artifaktu aktivno povezavo nastavi skripta ob menjavi strani. */
