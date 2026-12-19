@@ -3,6 +3,7 @@
 // Napisani neposredno po MASTER PROMPT 8.2 (vsa polja). Brez imen igralcev.
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
 import { VAJA_KR_1 } from "./hitra-krila.ts";
+import { VAJA_ZN_3 } from "./izhod-zunaj-notri.ts";
 
 // --- Diagrami -------------------------------------------------------------------
 
@@ -484,7 +485,7 @@ export const treningiModelIgre: Trening[] = [
     vreme: "Zima – predvidoma hladno",
     igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 1,
-    tema: "Trenutek 1 – organizirani napad: gradnja od zadaj, igra skozi linije, širina in globina, trikotniki in tretji igralec",
+    tema: "Trenutek 1 – organizirani napad: gradnja od zadaj, igra skozi linije, širina in globina, trikotniki in tretji igralec, izhod prek notranjega v igri",
     ciljTreninga:
       "Gradnja od zadaj (stoperja široko, 6 med linijami, vratar kot 11. igralec), prva misel naprej – podaja skozi linijo pred podajo ob strani; vsak z žogo ima vsaj dve rešitvi.",
     ucniIzidi: {
@@ -571,36 +572,19 @@ export const treningiModelIgre: Trening[] = [
         merila: ["≥ 4 podaje skozi linijo na serijo.", "≤ 2 izgubi v lastni tretjini na serijo."],
       },
       {
+        ...VAJA_ZN_3,
         st: 4,
-        del: "glavni",
-        naslov: "Igra 10v10 na velika gola: celoten organizirani napad (širina, globina, skozi linije)",
+        naslov: "Igra s prvo tretjino: izhod prek notranjega šteje – gradnja proti pritisku treh, 5 s po izgubi",
         zacetek: "58'",
         konec: "83'",
-        cilj: "Povezati gradnjo, progresijo in zaključek: krila ob črti, en igralec vedno v globini, igra skozi linije.",
-        prostor: "VU med kazenskima prostoroma (~70 × 64 m).",
-        igralci: "2 ekipi 10 + vratar; tretja ekipa (14) v 2 rondih 6v1 ob igrišču, menjava po seriji.",
-        oprema: ["2 velika gola", "Majice 3 barv", "Žoge ob golih"],
-        potek: [
-          "Prosta igra 10v10 v 1-4-3-3.",
-          "Gol po napadu z vsaj eno podajo skozi linijo = 2 točki.",
-        ],
-        pravila: ["Brez dolgih podaj iz lastne tretjine, razen vratarja ob zaprtih kratkih."],
-        poudarki: ["Krila ob črti – širina (N5).", "En igralec vedno v globini.", "Vsak z žogo ima dve rešitvi."],
-        principi: ["N1", "N4", "N5", "N6", "N8"],
-        progresija: ["Omejitev 3 dotikov v srednji tretjini."],
-        regresija: ["Podaja skozi linijo prinese točko tudi brez gola."],
-        povezavaSTekmo: "Celoten trenutek 1 v strukturi tekme.",
-        kognitivniCilj: "Igralec izbira med »skozi linijo« in »privabi« glede na položaj nasprotnika.",
-        intervali: "3 serije × 7 min, 1,5 min odmora; vključno z 2 min prehoda.",
-        rotacije: "Tretja ekipa vstopi po vsaki seriji namesto ekipe z manj točkami.",
-        zacetniPolozaji: "1-4-3-3 proti 1-4-3-3; začetek pri vratarju.",
-        vloge: "Vloge po pozicijah (profil pozicije); vratar je 11. igralec.",
-        napake: [
-          { napaka: "Krilo pride v sredino in vzame prostor.", popravek: "Ob črti – širina za 8 in 9." },
-          { napaka: "Brez igralca v globini.", popravek: "9 ali krilo vedno ogroža prostor za obrambo." },
-        ],
-        abc: { A: "3 dotiki v sredini.", B: "Prosta igra.", C: "Jasna pozicija ob črti ali v globini." },
-        merila: ["≥ 6 podaj skozi linijo na serijo na ekipo.", "≥ 2 zaključka na serijo na ekipo."],
+        cilj: "Prenos gradnje (vaja 3) in izmenjave zunaj–notri (8. 2.) v igro: izhod prek obrnjenega notranjega, ko je mogoč, dolga žoga samo kot odločitev; po izgubi v prvi tretjini 5 s protipritisk (N1, N2, N3, PO1, PO2).",
+        intervali: "4 × 5 min, 1,5 min odmora; vključno z 0,5 min prehoda.",
+        prostor: "Polje 64 × 46 m (med kazenskima prostoroma), 2 velika gola, prva tretjina 18 m na vsaki strani; ob njem postaja: 2 polji 32 × 18 m z malimi goli.",
+        igralci: "Na igrišču vratar + 8 proti 8 + vratar (16 + 2); na postaji 20 igralcev + 1 vratar v vaji »gor – nazaj – skozi« (2 polji, 7 proti 3); menjava po 2 serijah.",
+        rotacije: "Po 2 serijah igrišče ↔ postaja; vloge v sredini po seriji (6 ↔ 8 ↔ 10).",
+        principi: ["N1", "N2", "N3", "PO1", "PO2"],
+        progresija: [...(VAJA_ZN_3.progresija ?? []), "Pomlad MD-4: vaja 1 ali 2 izhoda zunaj–notri (10–12 min), ko nasprotnik pritiska visoko s tremi."],
+        povezavaSTekmo: "Na tekmi 27./28. 2.: izhodi prek notranjega in delež dolgih žog iz prve tretjine – primerjava z izhodiščem zimske lige.",
       },
       ohlajanje(5, "83'", "90'", "kdaj smo igrali skozi linijo in kdaj smo morali najprej privabiti pritisk?", ["N1", "N2"]),
     ],
@@ -608,16 +592,16 @@ export const treningiModelIgre: Trening[] = [
       "0'–15': aktivacija, igra z nogo, kratke podaje pod pritiskom.",
       "15'–35': vratarji kot tretji joker v 8v8 (igra z nogo).",
       "35'–58': vratar modrih je 11. igralec pri gradnji; vratar rdečih: zaključki rdečih po osvojitvi.",
-      "58'–83': igra 10v10 – položaj za podajo nazaj, dolga podaja samo ob zaprtih kratkih.",
+      "58'–83': igra s prvo tretjino – vratar začne vsako akcijo, tretji centralni za žogo; dolga podaja samo ob zaprtih kratkih. Tretji vratar na postaji (vaja 1 izhoda zunaj–notri).",
     ],
     kontrolaKakovosti: kontrola(
       "Gradnja, skozi linije, trikotniki.",
-      "Gradnja proti pritisku in 10v10 v 1-4-3-3.",
+      "Gradnja proti pritisku in igra s prvo tretjino (izhod prek notranjega).",
       "Srednja do visoka (RPE ekipe 6–7).",
       "≥ 60 od 90 min.",
       "Vsak branilec ≥ 15 začetkov gradnje.",
       "Pravilna izbira skozi/privabi ≥ 70 %.",
-      "Vsak igralec ≥ 1 podaja skozi linijo v igri.",
+      "Bonus točke (izhod prek notranjega) ≥ 2 na serijo; dolge žoge iz prve tretjine ≤ 30 %.",
       "Na tekmi 27./28. 2.: podaje skozi linijo in kombinacije s tretjim igralcem – primerjava z izhodiščem zimske lige.",
     ),
   },

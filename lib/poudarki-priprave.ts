@@ -32,8 +32,8 @@ const TEME: Record<string, string> = {
   "2027-01-25": "Moč in napetost: 1v1 v kanalu z drsnim startom, enonožna moč, gor – nazaj – skozi 8 proti 3 s protipritiskom",
   "2027-01-27": "Vzdržljivost: vezna trojka v fazi branjenja, gradnja proti pritisku s protipritiskom, igra 10v10",
   "2027-02-01": "Moč in napetost: izbijanje pred napadalcem z nogo in glavo, program moči (razvoj), 5v5 + 2 s presingom na sprožilec",
-  "2027-02-08": "Moč in napetost: linija štirih (zaprta in odprta žoga), program moči (največji volumen), 5v5 + 2 s presingom",
-  "2027-02-24": "Trenutek 1 – organizirani napad: vezna trojka v strukturi 3-5 (širina, globina, koridorji), gradnja od zadaj, igra 10v10"
+  "2027-02-08": "Moč in napetost: linija štirih (zaprta in odprta žoga), program moči (največji volumen), izmenjava zunaj–notri proti presingu",
+  "2027-02-24": "Trenutek 1 – organizirani napad: vezna trojka v strukturi 3-5 (širina, globina, koridorji), gradnja od zadaj, igra s prvo tretjino (izhod prek notranjega)"
 };
 
 const OZNAKA: Record<Poudarek, string> = {

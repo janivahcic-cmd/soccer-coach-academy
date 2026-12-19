@@ -966,9 +966,9 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
 
   "2027-02-08": {
     ucniIzidi: {
-      kaj: "Tretji igralec brez vzorca; presing na sprožilec visoko.",
-      odlocitev: "Kdaj je tretji igralec prava rešitev in kdaj se obrnem sam.",
-      prenos: "Na tekmi 13./14. 2. štejemo kombinacije s tretjim igralcem in osvojitve na nasprotnikovi polovici.",
+      kaj: "Tretji igralec brez vzorca; izmenjava zunaj–notri proti pokrivanju človek na človeka.",
+      odlocitev: "Kdaj je tretji igralec prava rešitev in kdaj se obrnem sam; kdaj notranji odpelje pokrivalca ven in bočni vstopi.",
+      prenos: "Na tekmi 13./14. 2. štejemo kombinacije s tretjim igralcem in izhode prek notranjega po izmenjavi zunaj–notri.",
     },
     vaje: {
       1: fifa11("1. in 2. del, stopnja 3"),
@@ -987,20 +987,6 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         merila: ["≥ 50 % akcij do ciljne cone.", "Pravilna izbira (kombinacija/obrat) ≥ 70 %."],
       },
       3: { ...programMoci("Največji volumen (T5)"), intervali: "3 serije po programu, vključno z 2 min prehoda." },
-      4: {
-        del: "glavni",
-        kognitivniCilj: "Ekipa skupaj prepozna sprožilec in stopi visoko.",
-        intervali: "6 serij × 2,5 min, odmor 1,5 min.",
-        zacetniPolozaji: "5v5 v polju, stranska jokerja, sredinska črta označena.",
-        vloge: "Najbližji pritiska, drugi kritje, zadnja vrsta naprej.",
-        rotacije: "Jokerji vsake serije.",
-        napake: [
-          { napaka: "Zadnja vrsta ostane – razdalja med linijami velika.", popravek: "Zadnja vrsta stopi naprej skupaj s pritiskom." },
-          { napaka: "Po osvojitvi zadrževanje.", popravek: "Prvi pogled naprej, zaključek v 6 s." },
-        ],
-        abc: { A: "Osvojitev na nasprotnikovi polovici šteje dvojno.", B: "Enako.", C: "Sprožilec kliče trener." },
-        merila: ["≥ 2 osvojitvi na nasprotnikovi polovici na serijo.", "Zaključek v 6 s ≥ 1 na serijo."],
-      },
       5: ohlajanje("kateri sprožilec smo najpogosteje izkoristili"),
     },
   },

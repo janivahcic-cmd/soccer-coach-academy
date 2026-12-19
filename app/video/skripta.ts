@@ -431,6 +431,61 @@ export const skriptaVideo = String.raw`
     L.push("", "DOGODKI"); s.forEach(function (a, i) { L.push((i + 1) + ". " + besedilo(a).split("\n").join("\n   "), ""); });
     return L.join("\n");
   }
+  // Natisljivo poročilo (HTML za tisk ali »Shrani kot PDF« v brskalniku).
+  function miniIgrisce(a) {
+    var l = (a.trenutki || [a.postavitev || []]).filter(function (x) { return x && x.length; })[0];
+    if (!l) return "";
+    var g = '<rect width="1000" height="562" fill="#166534"/><g fill="none" stroke="#dcfce7" stroke-opacity=".7" stroke-width="3"><rect x="10" y="10" width="980" height="542"/><line x1="500" y1="10" x2="500" y2="552"/><circle cx="500" cy="281" r="60"/><rect x="10" y="141" width="120" height="280"/><rect x="870" y="141" width="120" height="280"/></g>';
+    var c = l.filter(function (q) { return q.e === "c"; })[0], j = l.filter(function (q) { return q.e === "m" && q.n === a.igralec; })[0];
+    if (c && j) g += '<line x1="' + j.x + '" y1="' + j.y + '" x2="' + c.x + '" y2="' + c.y + '" stroke="#facc15" stroke-width="5" stroke-dasharray="12 8"/>';
+    l.forEach(function (q) {
+      if (q.e === "c") g += '<circle cx="' + q.x + '" cy="' + q.y + '" r="26" fill="none" stroke="#6ee7b7" stroke-width="4" stroke-dasharray="8 6"/>';
+      else if (q.e === "z") g += '<circle cx="' + q.x + '" cy="' + q.y + '" r="9" fill="#fff" stroke="#111" stroke-width="2"/>';
+      else g += (q.e === "m" && q.n === a.igralec ? '<circle cx="' + q.x + '" cy="' + q.y + '" r="24" fill="none" stroke="#facc15" stroke-width="5"/>' : "") + '<circle cx="' + q.x + '" cy="' + q.y + '" r="16" fill="' + (q.e === "m" ? "#2563eb" : "#dc2626") + '" stroke="#fff" stroke-width="3"/><text x="' + q.x + '" y="' + (q.y + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">' + esc(q.n || "") + "</text>";
+    });
+    return '<svg viewBox="0 0 1000 562" class="igr">' + g + "</svg>";
+  }
+  function porociloHtml() {
+    var f = $("vr-filter").value, s = izbrane();
+    if (!s.length) return null;
+    var po = {}; s.forEach(function (a) { var k = a.princip; po[k] = po[k] || { n: 0, d: 0 }; if (VRK[a.vrsta] && VRK[a.vrsta].dober) po[k].d++; else po[k].n++; });
+    var odl = s.filter(function (a) { return a.odlocitev === "neustrezna" || a.odlocitev === "delno ustrezna"; }).length;
+    var izv = s.filter(function (a) { return a.odlocitev === "ustrezna" && a.izvedba && a.izvedba !== "ustrezna" && a.izvedba !== "ni mogoče oceniti"; }).length;
+    var dob = s.filter(function (a) { return VRK[a.vrsta] && VRK[a.vrsta].dober; }).length;
+    var cilj = Object.keys(po).sort(function (a, b) { return po[b].n - po[a].n; })[0];
+    var kv = {};
+    s.forEach(function (a) { var V = KOL.v[predpona(a.princip)] || []; Object.keys(a.kolektiv || {}).forEach(function (i) { var o = a.kolektiv[i]; if (V[i] && (o === "ne" || o === "delno")) { var k = V[i].split(":")[0]; kv[k] = (kv[k] || 0) + 1; } }); });
+    var usm = s.filter(function (a) { return a.usmeritev && a.potrditev !== "zavrnjeno"; });
+    var tekme = {}; s.forEach(function (a) { if (a.tekma) tekme[a.tekma] = 1; });
+    var H = [];
+    H.push('<!DOCTYPE html><html lang="sl"><head><meta charset="utf-8"><title>Video poročilo' + (f ? " – igralec št. " + esc(f) : "") + '</title><style>',
+      '@page{size:A4;margin:14mm}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0f172a;margin:0;font-size:11pt;line-height:1.4}',
+      'header{border-bottom:3px solid #0b6b3a;padding-bottom:8px;margin-bottom:12px}h1{font-size:20pt;margin:0}h2{break-after:avoid;font-size:12pt;color:#0b6b3a;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}',
+      '.pod{color:#475569;font-size:9.5pt}.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpi div{border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px}.kpi b{display:block;font-size:18pt}',
+      'table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border-bottom:1px solid #e2e8f0;padding:4px 6px;text-align:left}th{background:#f1f5f9}',
+      '.cilj{border-left:5px solid #0b6b3a;background:#f0fdf4;padding:8px 10px;border-radius:6px}.dog{break-inside:avoid;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:1fr 210px;gap:10px}',
+      '.dog h3{margin:0 0 4px;font-size:11pt}.dog p{margin:2px 0}.k{color:#64748b}.ok{color:#047857}.ne{color:#b91c1c}.igr{width:210px;border-radius:6px}.ni{grid-template-columns:1fr}',
+      'footer{margin-top:14px;font-size:8.5pt;color:#64748b;border-top:1px solid #e2e8f0;padding-top:6px}@media screen{body{max-width:820px;margin:20px auto;padding:0 16px}}',
+      '</style></head><body>');
+    H.push('<header><div class="pod">NK Ljubljana U-15 · Video studio · zasebno – deli samo z igralcem</div><h1>Video poročilo ' + (f ? "igralca št. " + esc(f) : "ekipe") + '</h1><div class="pod">' + esc(Object.keys(tekme).join(" · ") || "") + " · pripravljeno " + new Date().toLocaleDateString("sl-SI") + "</div></header>");
+    H.push('<div class="kpi"><div><b>' + s.length + '</b>dogodkov</div><div><b>' + dob + '</b>dobrih primerov</div><div><b>' + odl + '</b>odločitev za izboljšati</div><div><b>' + izv + "</b>izvedb pod pritiskom</div></div>");
+    if (cilj && po[cilj].n) H.push("<h2>Učni cilj</h2><div class=\"cilj\"><b>" + esc(cilj + " – " + PRK[cilj].naslov) + "</b><br>" + esc(odl > izv ? "Poudarek: odločanje – zaznava in izbira možnosti." : izv > odl ? "Poudarek: izvedba pod pritiskom – tehnika v igralnih oblikah." : "Poudarek: zberi še nekaj dogodkov.") + '<br><span class="k">Kazalnik:</span> ' + esc(PRK[cilj].kazalnik) + "</div>");
+    H.push("<h2>Pregled po principih</h2><table><tr><th>Princip</th><th>Za izboljšati</th><th>Dobri primeri</th></tr>" + Object.keys(po).map(function (k) { return "<tr><td>" + esc(k + " – " + (PRK[k] ? PRK[k].naslov : "")) + "</td><td>" + po[k].n + "</td><td>" + po[k].d + "</td></tr>"; }).join("") + "</table>");
+    if (usm.length) H.push("<h2>Na naslednjem treningu</h2><ul>" + usm.map(function (a) { return "<li>" + esc(a.princip + ": " + a.usmeritev) + "</li>"; }).join("") + "</ul>");
+    var kk = Object.keys(kv); if (kk.length) H.push('<h2>Ekipa – ne samo ti</h2><p class="k">Kje je imela težave ekipa v istih situacijah:</p><ul>' + kk.map(function (k) { return "<li>" + esc(k) + " (" + kv[k] + "×)</li>"; }).join("") + "</ul>");
+    H.push("<h2>Dogodki</h2>");
+    s.forEach(function (a, i) {
+      var v = VRK[a.vrsta] || { naslov: a.vrsta }, ig = miniIgrisce(a);
+      H.push('<div class="dog' + (ig ? "" : " ni") + '"><div><h3>' + (i + 1) + ". " + esc((fmt(a.cas) || "–") + " · " + v.naslov) + '</h3><p class="k">' + esc([a.tekma, a.polcas, a.princip + " – " + ((PRK[a.princip] || {}).naslov || "")].filter(Boolean).join(" · ")) + "</p>" +
+        (a.opis ? '<p><span class="' + (v.dober ? "ok" : "ne") + '">' + (v.dober ? "Dobro:" : "Videli smo:") + "</span> " + esc(a.opis) + "</p>" : "") +
+        (a.odlocitev ? '<p class="k">Odločitev ' + esc(a.odlocitev) + " · izvedba " + esc(a.izvedba) + " · izid " + esc(a.izid) + "</p>" : "") +
+        (a.resitev ? '<p><span class="ok">Pravilno:</span> ' + esc(a.resitev) + "</p>" : "") +
+        (a.zaporedje ? '<p class="k">' + esc(a.zaporedje) + "</p>" : "") +
+        (a.razlaga ? "<p><b>Vprašanje zate:</b> " + esc(a.razlaga) + "</p>" : "") + "</div>" + ig + "</div>");
+    });
+    H.push("<footer>Poročilo temelji na ročno označenih dogodkih in oceni trenerja. Hipoteze o vzrokih so preverjene na treningu, ne v tem dokumentu. Natisni ali shrani kot PDF (Ctrl/Cmd + P).</footer></body></html>");
+    return H.join("");
+  }
   function izseki() {
     var s = izbrane().filter(function (a) { return a.od != null || a.cas != null; });
     return ["SEZNAM IZSEKOV ZA REZANJE", ""].concat(s.map(function (a) {
@@ -560,6 +615,7 @@ export const skriptaVideo = String.raw`
     else if (v === "shrani") shrani();
     else if (v === "nova") nova();
     else if (v === "slika") slika();
+    else if (v === "porocilo-tisk") { var ht = porociloHtml(); if (!ht) { sporocilo("Ni analiz za poročilo.", true); return; } S.prenesi("video-porocilo" + ($("vr-filter").value ? "-st-" + $("vr-filter").value : "") + ".html", ht).then(function (m) { sporocilo(m === "Preneseno." ? "Preneseno – odpri datoteko in natisni ali shrani kot PDF." : m, m !== "Preneseno."); }); }
     else if (v === "porocilo") { var t = porocilo(); if (!t) { sporocilo("Ni analiz za poročilo.", true); return; } S.prenesi("porocilo-video" + ($("vr-filter").value ? "-st-" + $("vr-filter").value : "") + ".txt", t).then(function (m) { sporocilo(m, m !== "Preneseno."); }); }
     else if (v === "izseki") { if (!D.analize.length) { sporocilo("Ni analiz.", true); return; } S.prenesi("izseki.txt", izseki()).then(function (m) { sporocilo(m, m !== "Preneseno."); }); }
     else if (v === "kopiraj") { var vse = izbrane().map(besedilo).join("\n\n"); (navigator.clipboard ? navigator.clipboard.writeText(vse) : Promise.reject()).then(function () { sporocilo("Kopirano."); }, function () { sporocilo("Kopiranje ni uspelo.", true); }); }

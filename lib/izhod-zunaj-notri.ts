@@ -32,8 +32,8 @@ export const ZN_U15: string[] = [
 
 export const ZN_NACRT: { kdaj: string; vaja: string; namen: string }[] = [
   { kdaj: "Priprave T3 – pon 25. 1.", vaja: "Vaja 1 (gor – nazaj – skozi, 8 proti 3)", namen: "Učenje: zunanji dajejo kot, notranja iz sence; nadgradnja izhoda z vratarjem in šestico (T1)." },
-  { kdaj: "Priprave T4–T5", vaja: "Vaja 2 (izmenjava zunaj–notri)", namen: "Bočni vstopi notri, notranji ven – nasprotnik ne ve, koga pokriti." },
-  { kdaj: "Priprave T6–T8", vaja: "Vaja 3 (igra s prvo tretjino)", namen: "Prenos v igro: točka za izhod prek notranjega, protinapad po izgubi." },
+  { kdaj: "Priprave T5 – pon 8. 2. (vstavljeno, vaja 4)", vaja: "Vaja 2 (izmenjava zunaj–notri)", namen: "Bočni vstopi notri, notranji ven – nasprotnik ne ve, koga pokriti." },
+  { kdaj: "Priprave T7 – sre 24. 2. (vstavljeno, vaja 4)", vaja: "Vaja 3 (igra s prvo tretjino)", namen: "Prenos v igro: točka za izhod prek notranjega, protinapad po izgubi." },
   { kdaj: "Pomlad, MD-4", vaja: "Vaja 1 ali 2 (10–12 min)", namen: "Ko nasprotnik pritiska visoko s tremi." },
 ];
 

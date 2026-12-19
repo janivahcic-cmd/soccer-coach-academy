@@ -3,6 +3,7 @@
 // Diagrami so podatki (enote = metri), izriše jih komponenta TaktičniDiagram.
 
 import { dopolnitve82, prehodi82, type Dopolnitev } from "./treningi-82.ts";
+import { DOPOLNITVE_KAKOVOST } from "./diagrami-kakovost.ts";
 import { treningiModelIgre } from "./treningi-model-igre.ts";
 import { treningiRazbremenitev } from "./treningi-razbremenitev.ts";
 import { treningiT9 } from "./treningi-t9.ts";
@@ -22,7 +23,7 @@ import { trening20261209 } from "./trening-2026-12-09.ts";
 import { treningiPomlad } from "./treningi-pomlad.ts";
 import { P343_VAJE } from "./proti-343.ts";
 import { TV_VAJE } from "./vaje-tekmovalne.ts";
-import { VAJA_ZN_1 } from "./izhod-zunaj-notri.ts";
+import { VAJA_ZN_1, VAJA_ZN_2 } from "./izhod-zunaj-notri.ts";
 import { VAJA_KR_3 } from "./hitra-krila.ts";
 
 export type Tocka = { x: number; y: number };
@@ -2930,6 +2931,7 @@ export const treningi: Trening[] = [
         progresija: ["T5: 6 serij; točka za osvojitev samo na nasprotnikovi polovici igrišča."],
         regresija: ["4 serije × 3 min; brez časovne omejitve 6 s."],
         povezavaSTekmo: "Skupni sprožilci presinga – osnova za presing 1-4-3-3 v T4-2 in T4-4.",
+        diagram: diagram5v5Cone,
       },
       {
         st: 5,
@@ -3382,7 +3384,7 @@ export const treningi: Trening[] = [
     vreme: "Zima – predvidoma hladno",
     igralci: "36 igralcev + 3 vratarji (A, B, C skupaj)",
     prioriteta: 2,
-    tema: "Moč in napetost: 3v2 s tretjim igralcem, program moči (največji volumen), 5v5 + 2 s presingom na nasprotnikovi polovici",
+    tema: "Moč in napetost: 3v2 s tretjim igralcem, program moči (največji volumen), izmenjava zunaj–notri proti presingu (pokrivanje človek na človeka)",
     ciljTreninga:
       "Tretjega igralca uporabiti brez vzorca, ko ga igra ponudi (prioriteta 1), in presing na sprožilec izvesti visoko na nasprotnikovi polovici (prioriteta 2); največji volumen moči in pliometrije v pripravah.",
     predpostavke: [
@@ -3466,31 +3468,23 @@ export const treningi: Trening[] = [
         povezavaSTekmo: "Enonožni odriv in zaviranje – vsak šprint v presingu, sprememba smeri in duel.",
       },
       {
+        ...VAJA_ZN_2,
         st: 4,
-        naslov: "5v5 + 2: presing na sprožilec na nasprotnikovi polovici",
+        naslov: "Izmenjava zunaj–notri proti pokrivanju človek na človeka: notranji gre ven, bočni vstopi – rdeči pritiskajo na sprožilec",
         zacetek: "48'",
         konec: "70'",
-        cilj: "Skupni presing na sprožilec (O1, O4) z osvojitvijo visoko – na nasprotnikovi polovici igrišča – in takojšen prehod v napad (PN1).",
-        prostor: "3 igrišča 32 × 25 m s končnima conama 3 m in označeno sredinsko črto (na VU1/2: 3 × 30 × 22 m).",
-        igralci: "3 igrišča, na vsakem 12 igralcev: 5v5 + 2 stranska jokerja (rotacija vsake serije).",
-        oprema: ["36 stožcev", "18 žog", "Majice v 3 barvah"],
-        potek: ["6 serij × 2,5 min, odmor 1,5 min (specialna vzdržljivost)."],
-        pravila: [
-          "Ekipa v posesti: točka s sprejemom v končni coni.",
-          "Ekipa brez žoge: 2 točki, če žogo osvoji na nasprotnikovi polovici v 6 s po sprožilcu; osvojitev na lastni polovici ne šteje.",
-          "Jokerja igrata z ekipo v posesti, 2 dotika.",
-        ],
+        prostor: "3 polja 40 × 44 m: velik gol z vratarjem modrih na levi, ciljna cona 6 m na desni (na VU1/2: 3 × 36 × 40 m).",
+        igralci: "3 polja × (vratar + 7 proti 5) = 36 igralcev + 3 vratarji; rdeči in modri zamenjajo po 2 serijah.",
+        rotacije: "Brez čakajočih: po 2 serijah 5 rdečih zamenja s 5 modrimi (2 notranja, 2 bočna, 9); centralna ostaneta, vratarji ostanejo.",
+        cilj: "Z izmenjavo notranjega (6, 8) in bočnega ustvariti prostega igralca v sredini, ko nasprotnik pokriva človek na človeka (N2, N3, N5); rdeči vadijo skupen presing na sprožilec (O1, O2).",
+        intervali: "4 × 4 min, 1 min odmora; vključno s 3 min prehoda in razlage.",
         poudarki: [
-          "»SKUPAJ!« – ob sprožilcu (podaja nazaj, slab sprejem, nasprotnik obrnjen proti svojemu golu) stopijo vsi.",
-          "Zadnja vrsta stopi naprej skupaj s pritiskom – razdalja med linijami ostane kratka.",
-          "Po osvojitvi: prvi pogled naprej (PN1), zaključek v končni coni v 6 s.",
-          "Brez sprožilca: kompaktno, zapremo sredino, čakamo.",
+          ...VAJA_ZN_2.poudarki,
+          "Rdeči: »SKUPAJ!« na sprožilec (podaja nazaj, slab sprejem) – pokrivalec sledi notranjemu ven samo, če je za njim kritje.",
         ],
-        principi: ["O1", "O2", "O3", "O4", "PN1"],
-        progresija: ["T7: 6v6 + 2 na večjem igrišču z malimi goli."],
-        regresija: ["4 serije × 3 min; osvojitev povsod šteje 1 točko."],
-        povezavaSTekmo: "Kazalnik prioritete 2: osvojene žoge na nasprotnikovi polovici na tekmi 13./14. 2.",
-        diagram: diagram5v5Cone,
+        principi: ["N2", "N3", "N5", "O1", "O2"],
+        progresija: [...(VAJA_ZN_2.progresija ?? []), "T7 (24. 2.): prenos v igro – igra s prvo tretjino, izhod prek notranjega šteje."],
+        povezavaSTekmo: "Ko nasprotnik pokriva naše vezne človek na človeka, izmenjava zunaj–notri ustvari prostega igralca; na tekmi 13./14. 2. štejemo izhode prek notranjega.",
       },
       {
         st: 5,
@@ -3514,12 +3508,12 @@ export const treningi: Trening[] = [
       "0'–15': FIFA 11+ z ekipo.",
       "15'–28': igra z nogo pod pritiskom: kratka podaja po povratni podaji, podaja v tek (3 × 8).",
       "28'–46': program moči z ekipo + ramena in bočni odrivi.",
-      "48'–70': vratarski blok – izhodi na podaje za linijo (zavarovanje visoke linije), nato končna cona v 5v5.",
+      "48'–70': vratar modrih v izmenjavi zunaj–notri: začetek vsake akcije, kot za vrnitev, menjava strani z eno podajo; vratar rdečih – zaustavljanje ciljne cone.",
     ],
     kontrolaKakovosti: [
       { kriterij: "Povezanost s ciljem", cilj: "Tretji igralec brez vzorca + visoka osvojitev žoge." },
       { kriterij: "Reprezentativnost igre", cilj: "Vaji 2 in 4 z aktivnim nasprotnikom in odločanjem." },
-      { kriterij: "Intenzivnost", cilj: "Visoka v 5v5 (RPE 7–8), moč tehnično zahtevna." },
+      { kriterij: "Intenzivnost", cilj: "Visoka v izmenjavi zunaj–notri (RPE 7–8), moč tehnično zahtevna." },
       { kriterij: "Aktivni čas igralcev", cilj: "≥ 55 od 75 min." },
       { kriterij: "Število ponovitev", cilj: "≥ 10 akcij 3v2 na igralca; ~100 pliometričnih dotikov." },
       { kriterij: "Kakovost odločanja", cilj: "Tretji igralec samo, ko je prava rešitev; presing samo na sprožilec." },
@@ -3981,6 +3975,18 @@ for (const t of treningi) {
 uporabiPoudarke(treningi);
 // Sistem ogrevanja A/B/C v uvodni vaji treningov priprav – lib/ogrevanje.ts.
 uporabiOgrevanje(treningi);
+
+// Center kakovosti: manjkajoči diagrami ter progresije/regresije (lib/diagrami-kakovost.ts) – doda se le, kar manjka.
+for (const t of treningi) {
+  for (const [st, d] of Object.entries(DOPOLNITVE_KAKOVOST[t.id] ?? {})) {
+    const v = t.vaje.find((x) => x.st === Number(st));
+    if (!v) continue;
+    if (d.diagram && !v.diagram) v.diagram = d.diagram;
+    if (d.progresija && !v.progresija?.length) v.progresija = d.progresija;
+    if (d.regresija && !v.regresija?.length) v.regresija = d.regresija;
+    if (d.principi && !v.principi?.length) v.principi = d.principi;
+  }
+}
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);

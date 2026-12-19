@@ -2,6 +2,9 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/video", naslov: "Video studio: poročilo za tisk / PDF – pregledno poročilo igralca z učnim ciljem, pregledom po principih, usmeritvami za trening, »ekipa – ne samo ti« in mini igriščem pri vsakem dogodku", kje: "Analiza tekem → Video studio" },
+  { href: "/kakovost", naslov: "Center kakovosti 100 %: vsi treningi imajo diagram postavitve, progresijo in regresijo ter povezavo z modelom igre (dodanih 36 diagramov)", kje: "Dokumenti in podatki → Center kakovosti" },
+  { href: "/treningi/2027-02-08", naslov: "Izhod zunaj–notri vstavljen: 8. 2. (T5) izmenjava notranji ven – bočni noter, 24. 2. (T7) igra s prvo tretjino – izhod prek notranjega šteje", kje: "Treningi → Priprave T5 in T7" },
   { href: "/video", naslov: "Video studio: kolektivna kontrola po fazi igre (5 vprašanj za ekipo, preden oceniš posameznika), odgovornost in alternativna razlaga; poročilo pokaže kolektivne vzorce", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: do 3 trenutki na taktičnem igrišču s predvajanjem premikov, predlagani položaj analiziranega igralca (odmik v metrih) in učni primer prehoda v obrambo (simulacija)", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: taktično igrišče za postavitev obeh ekip in žoge v trenutku kadra ter diagnoza po korakih – posledica, možni vzrok (hipoteza), potrditev trenerja in vadbena usmeritev v poročilu", kje: "Analiza tekem → Video studio" },
