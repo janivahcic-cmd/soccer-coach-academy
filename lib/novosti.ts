@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/video", naslov: "Video studio: do 3 trenutki na taktičnem igrišču s predvajanjem premikov, predlagani položaj analiziranega igralca (odmik v metrih) in učni primer prehoda v obrambo (simulacija)", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: taktično igrišče za postavitev obeh ekip in žoge v trenutku kadra ter diagnoza po korakih – posledica, možni vzrok (hipoteza), potrditev trenerja in vadbena usmeritev v poročilu", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: številka na oznaki – na istem kadru označiš več soigralcev in nasprotnikov s številkami; oznako premakneš z vlečenjem", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: »izreži video« pri shranjeni analizi – izsek se posname v video datoteko, na kadru dogodka se za 4 s ustavi z risbami in pravilno rešitvijo (za sestanek z ekipo ali igralcem)", kje: "Analiza tekem → Video studio" },

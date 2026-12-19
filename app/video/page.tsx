@@ -154,11 +154,17 @@ export default function VideoPage() {
             <div className="mt-3 grid gap-4 lg:grid-cols-[1fr_220px]">
               <svg id="vr-postavitev" viewBox="0 0 1000 562" className="w-full touch-none rounded-xl border border-slate-700"><Igrisce prazno /><g id="vr-poz" /></svg>
               <div className="grid content-start gap-2 text-sm">
-                <label>Kdo<select id="vr-poz-ekipa" className={vnos}><option value="m">NK Ljubljana (modri)</option><option value="o">Nasprotnik (rdeči)</option><option value="z">Žoga</option></select></label>
+                <label>Kdo<select id="vr-poz-ekipa" className={vnos}><option value="m">NK Ljubljana (modri)</option><option value="o">Nasprotnik (rdeči)</option><option value="z">Žoga</option><option value="c">Predlagani položaj (analizirani igralec)</option></select></label>
                 <label>Številka<input id="vr-poz-st" inputMode="numeric" maxLength={2} placeholder="npr. 6" className={vnos} /></label>
+                <div className="flex flex-wrap gap-1">
+                  {[1, 2, 3].map((n) => <button key={n} type="button" data-v={`tr-${n - 1}`} data-tr={n - 1} className="rounded-lg border border-slate-600 px-2 py-1 text-xs aria-pressed:border-sky-400 aria-pressed:bg-sky-950">Trenutek {n}</button>)}
+                </div>
+                <div className="flex flex-wrap gap-1"><button type="button" data-v="tr-kopiraj" className="rounded-lg border border-slate-600 px-2 py-1 text-xs">Kopiraj prejšnji trenutek</button><button type="button" data-v="tr-predvajaj" className="rounded-lg bg-emerald-700 px-2 py-1 text-xs font-bold text-white">▶ Predvajaj trenutke</button></div>
+                <p id="vr-poz-razlika" className="text-xs text-emerald-200" />
                 <div className="flex gap-2"><button type="button" data-v="poz-razveljavi" className={gumb}>↶</button><button type="button" data-v="poz-pocisti" className={gumb}>Počisti</button><button type="button" data-v="poz-izbrisi" className={gumb}>Izbriši izbrano</button></div>
                 <p id="vr-poz-stanje" className="text-xs text-slate-400">0 položajev</p>
-                <p className="text-xs text-slate-500">Analizirani igralec ima rumen obroč. Položaji so ročni – ni samodejnega sledenja.</p>
+                <p className="text-xs text-slate-500">Analizirani igralec ima rumen obroč; zelen črtkan krog je predlagani položaj. Do 3 trenutki (npr. izguba → napredovanje → pravilna reakcija). Položaji so ročni – ni samodejnega sledenja.</p>
+                <button type="button" data-v="ucni-primer" className="rounded-lg border border-amber-700 px-2 py-1 text-xs text-amber-200">Učni primer: prehod v obrambo (simulacija)</button>
               </div>
             </div>
           </section>
