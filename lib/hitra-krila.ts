@@ -31,9 +31,9 @@ export const KR_U15: string[] = [
 ];
 
 export const KR_NACRT: { kdaj: string; vaja: string; namen: string }[] = [
-  { kdaj: "Priprave T4–T5 (hitrostni dan)", vaja: "Vaja 1 (sprejmi – vrni – za hrbet)", namen: "Ogrevanje z žogo: odmik, povratna podaja in tek v pravem trenutku." },
+  { kdaj: "Pet 5. 2. (T4-3) – vaja 4, 45′–55′", vaja: "Vaja 3 (2 proti 1 na boku → 3 proti 2), 2 × 4 min", namen: "Vstavljeno: zaključek protinapada prek boka po osvojitvi žoge." },
   { kdaj: "Priprave T5–T7", vaja: "Vaja 2 (valovi 5 proti 3)", namen: "Širina v bočnem pasu in napad kazenskega prostora, preden se obramba postavi." },
-  { kdaj: "Priprave T7–T8", vaja: "Vaja 3 (2 proti 1 na boku → 3 proti 2)", namen: "Sodelovanje bočni–krilo in odločitev krila; prenos v model igre." },
+  { kdaj: "Čet 25. 2. (T7-3, MD-2) – vaja 2, 12′–22′", vaja: "Vaja 1 (sprejmi – vrni – za hrbet) po 2 letečih šprintih", namen: "Vstavljeno: tek za hrbet ob vrnitvi žoge – teki v prostor pred tekmo." },
   { kdaj: "Pomlad, MD-3 / MD-2", vaja: "Vaja 1 ali 3 (10–15 min)", namen: "Ko nasprotnik brani nizko in ozko – napad prek kril." },
 ];
 

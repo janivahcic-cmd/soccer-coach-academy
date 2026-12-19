@@ -303,22 +303,6 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 4: predložek proti branilcem s 3 conami (prej krilo 1v1 + predložek brez branilcev v kazenskem prostoru).",
     },
   ],
-  "2027-02-05": [
-    {
-      poudarek: "zakljucek",
-      st: 4,
-      izModula: 2,
-      prilagoditev: {
-        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 6 s.",
-        potek: [
-          "Serija 1: drugi branilec pasiven – 9 izbira med obratom in tretjim igralcem.",
-          "Serija 2: oba branilca aktivna, 3 proti 2 + vratar.",
-          "Serija 3: po osvojitvi branilca 4 s za podajo podajalcu (prehod).",
-        ],
-      },
-      opomba: "Vaja 4: zaključek po prehodu – 9 s hrbtom proti golu, obrat / tretji igralec / vtek (prej 2v1 in 3v2).",
-    },
-  ],
   "2027-02-11": [
     {
       poudarek: "zakljucek",
@@ -342,14 +326,14 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       izModula: 2,
       prilagoditev: {
         igralci: "36 v 3 postajah po 12: 2 vala po 3 napadalce, 2 para branilcev, 2 podajalca; 3 vratarji.",
-        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 5 s (progresija od 5. 2.).",
+        intervali: "3 serije × 3 min, 20 s odmora; akcija največ 5 s (T7: brez pasivne serije).",
         potek: [
           "Serija 1: oba branilca aktivna, branilec začne 2 m za 9.",
           "Serija 2: gol s prvim dotikom = 3.",
           "Serija 3: po osvojitvi branilca 4 s za podajo podajalcu (prehod).",
         ],
       },
-      opomba: "Vaja 4: zaključek po prehodu, progresija (5 s, pritisk že ob podaji).",
+      opomba: "Vaja 4: zaključek po prehodu – 9 s hrbtom proti golu, obrat / tretji igralec / vtek (5 s, pritisk že ob podaji; prej 2v1 in 3v2).",
     },
   ],
 };

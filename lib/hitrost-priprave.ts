@@ -85,7 +85,7 @@ export const hitrostTedni: HitrostTeden[] = [
   { teden: "T4", kdaj: "Trening 3 + RST na treningu 2", vsebina: "+ 5-10-5, 3 leteči 15 + 20 m, krivuljni šprint v obe smeri. RST 2 × 6 × 15 m na treningu vzdržljivosti (3. 2.).", volumen: "~200 m + RST" },
   { teden: "T5", kdaj: "MD-2 + RST na MD-3", vsebina: "Največja izpostavljenost hitrosti: leteči 2 × 3, krivuljni v obe smeri; prenos v protinapad po predlogi (vaja 5). RST 2 × 6 × 20 m na MD-3 (10. 2.).", volumen: "~220 m + RST" },
   { teden: "T6", kdaj: "En trening (razbremenitev)", vsebina: "Intenzivnost ostane, volumen −40 %: prvi koraki + 1 serija letečih. Brez RST in brez upora.", volumen: "~100 m" },
-  { teden: "T7", kdaj: "MD-4 (kontrast) + MD-2", vsebina: "Kontrast skok + šprint 10 m (22. 2.); na MD-2 2 leteča (standardni za igralce po hitri rasti) in šprinti v prostor na znak. Brez RST – vzdržljivost v hitrosti prek igre.", volumen: "~150 m" },
+  { teden: "T7", kdaj: "MD-4 (kontrast) + MD-2", vsebina: "Kontrast skok + šprint 10 m (22. 2.); na MD-2 2 leteča (standardni za igralce po hitri rasti) in teki za hrbet ob vrnitvi žoge (krila). Brez RST – vzdržljivost v hitrosti prek igre.", volumen: "~150 m" },
   { teden: "T8", kdaj: "Trening 3 + ponovni test", vsebina: "Ponovni test 30 m in CMJ, nato 1 serija letečih; brez RST (test).", volumen: "~120 m" },
   { teden: "T9", kdaj: "MD-2 pred prvenstvom", vsebina: "Svežina: prvi koraki 5 m, reakcijski šprinti 5–10 m, 2 leteča šprinta.", volumen: "~60–80 m" },
 ];
@@ -577,12 +577,7 @@ export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> =
   },
   "2027-02-25": {
     2: {
-      intervali: "2 leteča šprinta 15 + 20 m (standardni 20 + 25 m za igralce po hitri rasti) + 2 seriji × 3 ponovitve na znak; popoln odmor; vključno z 2 min prehoda.",
-      potek: [
-        "Uvod: 2 leteča šprinta (osnovni 15 + 20 m; igralci po obdobju hitre rasti standardni 20 + 25 m).",
-        "Trener poda žogo in pokliče barvo: rdeča = globina, modra = diagonala, rumena = podpora.",
-        "2 seriji × 3 ponovitve po 20–25 m.",
-      ],
+      intervali: "2 leteča šprinta 15 + 20 m (standardni 20 + 25 m za igralce po hitri rasti), popoln odmor; nato 5 min sprejmi – vrni – za hrbet z eno žogo; vključno z 2 min prehoda.",
     },
   },
 };

@@ -2,6 +2,7 @@
 // Priprave T7 (22. – 28. 2. 2027, zimska liga 27./28. 2.) in T8 (1. – 7. 3. 2027, generalka 6./7. 3.).
 // Napisani neposredno po MASTER PROMPT 8.2 (vsa polja). Brez imen igralcev.
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
+import { VAJA_KR_1 } from "./hitra-krila.ts";
 
 // --- Diagrami -------------------------------------------------------------------
 
@@ -645,33 +646,25 @@ export const treningiModelIgre: Trening[] = [
     vaje: [
       ogrevanje(1, "12'", "prva podaja naprej po osvojitvi", ["N3", "PN1"]),
       {
+        ...VAJA_KR_1,
         st: 2,
         del: "glavni",
-        naslov: "Šprinti v prostor na znak: 3 smeri (globina, diagonala, podpora)",
+        naslov: "Leteči šprinti + sprejmi – vrni – za hrbet: tek v prostor ob vrnitvi žoge",
         zacetek: "12'",
         konec: "22'",
-        cilj: "Največja hitrost v prvih 5 s po osvojitvi – teki v tri smeri.",
-        prostor: "6 prog 25 m s stožci za smer.",
-        igralci: "6 skupin po 6.",
-        oprema: ["Stožci 3 barv"],
-        potek: ["Trener poda žogo in pokliče barvo: rdeča = globina, modra = diagonala, rumena = podpora.", "2 seriji × 4 ponovitve po 20–25 m."],
-        pravila: ["Popoln odmor (≥ 60 s) med ponovitvami."],
-        poudarki: ["Prvi korak v smeri prostora, ne proti žogi.", "Pogled čez ramo med tekom."],
-        principi: ["PN1", "PN4"],
-        progresija: ["Znak vizualen (dvig stožca) namesto klica."],
-        regresija: ["Samo dve smeri."],
-        povezavaSTekmo: "Trije teki v prostor po osvojitvi.",
-        kognitivniCilj: "Hitra izbira smeri glede na znak.",
-        intervali: "2 seriji × 4 ponovitve, popoln odmor; vključno z 2 min prehoda.",
-        rotacije: "Po vsaki ponovitvi naslednji v vrsti.",
-        zacetniPolozaji: "Vrste po 6 na začetku prog.",
-        vloge: "Tekač, naslednji v vrsti opazuje prvi korak.",
-        napake: [
-          { napaka: "Prvi korak proti žogi.", popravek: "Prvi korak v prostor." },
-          { napaka: "Šprint brez pogleda.", popravek: "Pogled čez ramo po 10 m." },
+        cilj: "Največja hitrost na MD-2 (2 leteča šprinta), nato tek za hrbet v trenutku povratne podaje in podaja v tek – teki v prostor v prvih 5 s (PN1, N3, N6).",
+        prostor: "4 polja 32 × 24 m: romb iz 4 stožcev (~7 m), stranska stožca 8 m od roba; ob strani proga 35 m za leteče šprinte.",
+        intervali: "2 leteča šprinta 15 + 20 m (standardni 20 + 25 m za igralce po hitri rasti), popoln odmor; nato 5 min sprejmi – vrni – za hrbet z eno žogo; vključno z 2 min prehoda.",
+        potek: [
+          "Uvod: 2 leteča šprinta (osnovni 15 + 20 m; igralci po obdobju hitre rasti standardni 20 + 25 m), vmes hoja nazaj.",
+          "8 poda krilu 7, ki se približa k stožcu (odmik od »branilca«).",
+          "7 vrne z enim dotikom in v trenutku vrnitve steče za stranski stožec (»Za hrbet!«).",
+          "8 poda skozi romb v tek (»V tek!«) – krilo ne upočasni; 7 poda 10 na vrhu, ki začne na drugo stran z 11.",
         ],
-        abc: { A: "Vizualen znak, 25 m.", B: "Klic, 20 m.", C: "Dve smeri, 15 m." },
-        merila: ["≥ 90 % pravilnih smeri.", "Brez padca hitrosti med serijama."],
+        principi: ["PN1", "N3", "N6"],
+        progresija: ["Dve žogi hkrati (8 in 10 začneta istočasno)."],
+        merila: ["Teki ob vrnitvi (pravi trenutek) ≥ 3/4.", "Brez padca hitrosti med letečima šprintoma."],
+        povezavaSTekmo: "Po osvojitvi krilo in vezni tečeta v prostor v pravem trenutku – podaja v tek za branilca.",
       },
       {
         st: 3,

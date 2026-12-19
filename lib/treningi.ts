@@ -23,6 +23,7 @@ import { treningiPomlad } from "./treningi-pomlad.ts";
 import { P343_VAJE } from "./proti-343.ts";
 import { TV_VAJE } from "./vaje-tekmovalne.ts";
 import { VAJA_ZN_1 } from "./izhod-zunaj-notri.ts";
+import { VAJA_KR_3 } from "./hitra-krila.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -3204,21 +3205,26 @@ export const treningi: Trening[] = [
         povezavaSTekmo: "Gol po visokem presingu – najkrajša pot do zadetka.",
       },
       {
+        ...VAJA_KR_3,
         st: 4,
-        naslov: "Zaključek po protinapadu 2v1 in 3v2",
+        naslov: "2 proti 1 na boku → 3 proti 2: prekrivanje bočnega in odločitev krila",
         zacetek: "45'",
         konec: "55'",
-        cilj: "Kakovost zaključka v hitrosti (N8) po prehodu.",
-        prostor: "Pol VU1/2 z velikim golom.",
-        igralci: "3 skupine po 12 v vrstah (napadalci, branilci).",
-        oprema: ["Žoge", "Stožci"],
-        potek: ["2v1 (5 min), nato 3v2 (5 min); start na znak, vodenje iz 35 m."],
-        pravila: ["Zaključek v 8 s."],
-        poudarki: ["Napad branilca v zunanji polovici, podaja v pravem trenutku, napad druge vratnice."],
-        principi: ["PN2", "N8"],
-        progresija: [],
-        regresija: [],
-        povezavaSTekmo: "Izkoristek protinapada po osvojitvi žoge.",
+        cilj: "Po protinapadu ustvariti 2 proti 1 na boku: krilo napade branilca, bočni prekriva ali vteče noter, 9 pozno napade prostor pred branilcem; zaključek v 8 s (N6–N8, PN2).",
+        prostor: "3 polja 35 × 30 m na VU1/2 z bočnima kanaloma 10 m; polje A velik (prenosni) gol z vratarjem, polji B in C mali gol; 2 stožca 7 m pred golom za vtek.",
+        igralci: "3 skupine po 12: 3 trojke (bočni, krilo, 9) + 3 branilci (2 v kanalih, 1 centralni). Vratar na polju A, druga vratarja s trenerjem vratarjev, menjava po seriji.",
+        oprema: ["1 velik (prenosni) gol", "2 mala gola", "Stožci za kanale in prostor vteka", "Majice", "Žoge pri podajalcu"],
+        intervali: "2 serije × 4 min, 1 min odmora; vključno z 1 min prehoda. Akcija vsakih ~25 s izmenično z leve in desne.",
+        rotacije: "Trojke izmenično levo/desno; po 1. seriji branilci zamenjajo z eno trojko.",
+        potek: [
+          "Serija 1 – 2 proti 1 + 9 proti centralnemu: podajalec poda bočnemu, bočni krilu pred branilcem v kanalu.",
+          "Krilo napade branilca; bočni »Grem čez!« (prekrivanje) ali »Noter!« (notranji tek).",
+          "Branilec gre z bočnim → krilo noter (strel ali 9); branilec ostane → podaja bočnemu v globino, predložek ali rez nazaj.",
+          "9 vteče pozno med stožca; zaključek v 8 s.",
+          "Serija 2 – 3 proti 2: drugi branilec pomaga v kanalu – prosta postane podaja na 9.",
+        ],
+        merila: ["Pravilne odločitve krila (ven/noter) ≥ 4/5.", "Zaključek v 8 s pri ≥ 3/4 akcij."],
+        povezavaSTekmo: "Po osvojitvi in hitrem prehodu: ko branilec zapre krilo, bočni ustvari 2 proti 1 – izkoristek protinapada na boku.",
       },
       {
         st: 5,
