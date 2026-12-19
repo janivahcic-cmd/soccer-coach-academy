@@ -28,7 +28,8 @@ export default function Home() {
       >
         <h1
           style={{
-            fontSize: "64px",
+            fontSize: "clamp(28px, 8vw, 64px)",
+            lineHeight: 1.15,
             marginBottom: "20px",
           }}
         >
