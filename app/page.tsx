@@ -58,6 +58,22 @@ export default function Home() {
         >
           Začni brezplačno
         </button>
+
+        {/* Statična stran iz public/ – navaden <a>, ne next/link */}
+        <a
+          href="/fcis-51.html"
+          style={{
+            marginTop: "20px",
+            padding: "14px 32px",
+            fontSize: "18px",
+            color: "#60a5fa",
+            border: "1px solid #60a5fa",
+            borderRadius: "12px",
+            textDecoration: "none",
+          }}
+        >
+          FCIS 5.1 · Diagnostika
+        </a>
       </main>
     </>
   );

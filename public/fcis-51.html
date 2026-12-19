@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FCIS 5.1 – Diagnostika in razvoj igralcev</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#112238;--panel2:#0c1a2b;--line:#29415e;--txt:#edf5ff;--muted:#a9bdd3;--blue:#69b8ff;--green:#68d6a1;--amber:#ffd166;--red:#ff929b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#081321,#0d1d31);color:var(--txt);font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial}
+header{padding:20px max(16px,calc((100vw - 1200px)/2));background:#0b1b2d;border-bottom:1px solid var(--line)}
+header small{color:var(--muted)}main{max-width:1200px;margin:auto;padding:20px 16px 60px}
+h1{font-size:clamp(24px,4vw,36px);margin:5px 0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+p{margin:6px 0}.muted,small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--blue);font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.full{grid-column:1/-1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);padding:12px;border-radius:10px}.stat b{display:block;font-size:23px}
+label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px 11px;background:#091727;color:var(--txt);border:1px solid #36516f;border-radius:8px;font:inherit}
+textarea{min-height:75px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.button{border:1px solid #466889;border-radius:8px;padding:9px 13px;background:#203d5d;color:white;font-weight:700;cursor:pointer;text-decoration:none}
+button.primary{background:#79bdff;color:#071727;border-color:#79bdff}button.danger{border-color:#9c4c57;background:#512832}
+button:focus,input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.pill{display:inline-block;background:#183754;color:#c9e6ff;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}
+.record{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:9px}
+.record-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.record h3{margin:4px 0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:#10243a;border-radius:8px;padding:9px}.mini b{display:block;color:#cfe5ff;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.notice{border-left:3px solid var(--amber);background:#2b281c;padding:10px 12px;border-radius:0 8px 8px 0;color:#f5e7bc}
+.good{border-left:3px solid var(--green);background:#102b28;padding:10px 12px;border-radius:0 8px 8px 0}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #3b536d;border-radius:10px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.row,.columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media print{body{background:white;color:#111}header{background:white;border-bottom:2px solid #111;color:#111}header small{color:#222}.eyebrow{color:#333}.card,.record{background:white;color:#111;border:1px solid #aaa;break-inside:avoid}.mini,.stat,.pill,.notice,.good{background:#f1f1f1;color:#111;border-color:#888}.mini b{color:#222}.noprint,button,.button,.actions,.row,#backupMessage{display:none}small,.muted{color:#444}.grid{display:block}.record{page-break-inside:avoid}.printinfo{display:block!important}}.printinfo{display:none;margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">FOOTBALL COACH INTELLIGENCE SYSTEM</div><h1>FCIS 5.1 · Diagnostika in razvoj</h1><small>NK Ljubljana U-15 · Povezava med opažanjem, hipotezo, treningom in ponovno meritvijo</small></header>
+<main>
+<section class="card">
+<div class="eyebrow">DELOVNI TOK</div><h2>Od tekme do razvoja igralca</h2>
+<div class="stats">
+<div class="stat"><small>Odprte diagnoze</small><b id="openCount">0</b></div>
+<div class="stat"><small>V treningu</small><b id="trainingCount">0</b></div>
+<div class="stat"><small>Preverjene</small><b id="reviewedCount">0</b></div>
+</div>
+<p class="muted" style="margin-top:10px">Vsaka diagnoza mora ločiti neposredno opažanje od razlage vzroka. Sistem ne razglaša hipoteze za dejstvo.</p>
+</section>
+<div class="grid">
+<section class="card noprint">
+<h2>1. Nova taktična diagnoza</h2>
+<form id="diagnosisForm">
+<div class="row">
+<div><label for="matchDate">Datum tekme / treninga</label><input id="matchDate" type="date"></div>
+<div><label for="opponent">Nasprotnik / kontekst</label><input id="opponent" placeholder="npr. NK Jevnica"></div>
+</div>
+<div class="row">
+<div><label for="phase">Faza igre</label><select id="phase"><option>Obrambna tranzicija</option><option>Organizirana obramba</option><option>Napadalna tranzicija</option><option>Organiziran napad</option><option>Prekinitve</option></select></div>
+<div><label for="area">Prostor / linija</label><select id="area"><option>Osrednji prostor</option><option>Zadnja linija</option><option>Vezna linija</option><option>Napadalna linija</option><option>Levi / desni bok</option><option>Celotna ekipa</option></select></div>
+</div>
+<div class="row">
+<div><label for="player">Igralec / skupina</label><input id="player" placeholder="npr. #6 ali vezna linija"></div>
+<div><label for="priority">Prioriteta</label><select id="priority"><option>Visoka</option><option selected>Srednja</option><option>Nizka</option></select></div>
+</div>
+<label for="observation">Opažanje – kaj je dejansko vidno?</label><textarea id="observation" required placeholder="Zapiši konkretno vedenje, položaj, časovni žig in okoliščine."></textarea>
+<label for="hypothesis">Hipoteza o možnem vzroku – še ni potrjena</label><textarea id="hypothesis" placeholder="Možna razlaga. Navedi tudi alternativno razlago, če obstaja."></textarea>
+<label for="consequence">Taktična posledica / tveganje</label><textarea id="consequence" placeholder="Kaj se zaradi tega odpre ali oteži?"></textarea>
+<label for="evidence">Dokaz / časovni žig / vir</label><input id="evidence" placeholder="npr. video 00:42–00:49 ali trenerjevo opažanje">
+<label for="validation">Kako bomo preverili hipotezo?</label><textarea id="validation" placeholder="Kaj moramo še videti ali izmeriti, preden sprejmemo zaključek?"></textarea>
+<div class="actions"><button class="primary" type="submit">Shrani diagnozo</button><button type="reset">Počisti obrazec</button></div>
+</form>
+</section>
+<section class="card noprint">
+<h2>2. Trening intervencija</h2>
+<p class="muted">Izberi diagnozo in jo pretvori v vadbeni cilj. Trening mora neposredno odgovarjati na opaženi problem.</p>
+<label for="linkDiagnosis">Poveži z diagnozo</label><select id="linkDiagnosis"><option value="">Najprej shrani diagnozo</option></select>
+<label for="trainingGoal">Učni cilj</label><textarea id="trainingGoal" placeholder="Kaj naj igralci po nalogi znajo bolje izvesti?"></textarea>
+<div class="row">
+<div><label for="format">Organizacija / format</label><input id="format" placeholder="npr. 6v6 + 3 nevtralni"></div>
+<div><label for="dimensions">Prostor</label><input id="dimensions" placeholder="npr. 40 × 35 m"></div>
+</div>
+<div class="row">
+<div><label for="dose">Obseg</label><input id="dose" placeholder="npr. 4 × 3 min"></div>
+<div><label for="success">Merilo uspeha</label><input id="success" placeholder="npr. zapre osrednjo podajo"></div>
+</div>
+<label for="coaching">Trenerski poudarki</label><textarea id="coaching" placeholder="Konkretni namigi, ključne informacije in odločitve."></textarea>
+<div class="actions"><button class="primary" id="saveTraining" type="button">Shrani trening cilj</button></div>
+</section>
+<section class="card full">
+<h2>3. Evidenca diagnoz in razvojnih ciljev</h2>
+<div class="row">
+<div><label for="filterStatus">Filter statusa</label><select id="filterStatus"><option value="all">Vse</option><option value="open">Odprte</option><option value="training">V treningu</option><option value="reviewed">Preverjene</option></select></div>
+<div><label for="search">Iskanje</label><input id="search" placeholder="igralec, faza, opažanje ..."></div>
+</div>
+<p class="printinfo muted" id="printInfo"></p>
+<div id="records" aria-live="polite"></div>
+</section>
+<section class="card noprint">
+<h2>4. Varnost podatkov</h2>
+<p class="muted">Ta modul shranjuje podatke lokalno v brskalniku na napravi, kjer ga uporabljaš. Samodejna sinhronizacija z drugimi napravami ni vključena.</p>
+<div class="actions"><button id="exportJson" class="primary">Izvozi varnostno kopijo JSON</button><label class="button" for="importFile">Uvozi JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden><button id="print" type="button">Natisni poročilo</button></div>
+<div id="backupMessage" class="muted" role="status" style="margin-top:8px"></div>
+</section>
+<section class="card noprint">
+<h2>5. Pravila kakovostne analize</h2>
+<div class="notice"><b>Ne zamenjuj opažanja in razlage.</b> En sam zamrznjen kader ne dokazuje vzroka napake.</div>
+<div class="good" style="margin-top:9px"><b>Analiziraj tudi ekipo.</b> Pri individualni napaki preveri soigralce, razdalje med linijami, pritisk na žogo in skupno nalogo.</div>
+<ul class="muted">
+<li>Ne ocenjuj igralca brez konkretnega dokaza.</li>
+<li>Hipotezo preveri v širšem zaporedju dogodkov.</li>
+<li>Trening cilj naj bo opazljiv in merljiv.</li>
+<li>Na naslednji tekmi ponovno preveri isti kazalnik.</li>
+</ul>
+</section>
+</div>
+<p class="muted" style="font-size:11px">FCIS 5.1 je razširitev obstoječega projekta. Ne izvaja avtomatskega sledenja igralcem, prepoznavanja dresov ali AI videoanalize. Vnos in presoja ostajata v rokah trenerja.</p>
+</main>
+<script>
+(()=>{
+"use strict";
+const KEY="fcis51-diagnostika-v1";
+const $=id=>document.getElementById(id);
+let data=[];
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");data=Array.isArray(x)?x:[]}catch(e){data=[]}}
+function touch(x){x.updated=new Date().toISOString()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function id(){return "d-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function value(k){return $(k).value.trim()}
+function render(){
+$("openCount").textContent=data.filter(x=>x.status==="open").length;
+$("trainingCount").textContent=data.filter(x=>x.status==="training").length;
+$("reviewedCount").textContent=data.filter(x=>x.status==="reviewed").length;
+const chosen=$("linkDiagnosis").value;
+$("linkDiagnosis").innerHTML='<option value="">Izberi diagnozo</option>'+data.map(x=>`<option value="${esc(x.id)}">${esc(x.date||"Brez datuma")} · ${esc(x.player||"Ekipa")} · ${esc(x.phase)}</option>`).join("");
+if(data.some(x=>x.id===chosen))$("linkDiagnosis").value=chosen;
+const filter=$("filterStatus").value,term=$("search").value.toLowerCase();
+const list=data.filter(x=>(filter==="all"||x.status===filter)&&JSON.stringify(x).toLowerCase().includes(term)).slice().reverse();
+$("records").innerHTML=list.length?list.map(x=>`
+<article class="record">
+<div class="record-head"><div><span class="pill">${esc(x.status==="open"?"ODPRTO":x.status==="training"?"V TRENINGU":"PREVERJENO")}</span> <span class="pill">${esc(x.priority)}</span>
+<h3>${esc(x.player||"Ekipa")} · ${esc(x.phase)}</h3><small>${esc(x.date||"Brez datuma")} · ${esc(x.opponent||"Brez nasprotnika")} · ${esc(x.area)}</small></div>
+<button class="danger" data-delete="${esc(x.id)}" aria-label="Izbriši diagnozo">Izbriši</button></div>
+<div class="columns" style="margin-top:10px">
+<div class="mini"><b>Opažanje</b>${esc(x.observation||"—")}</div>
+<div class="mini"><b>Hipoteza</b>${esc(x.hypothesis||"Ni vnesena")}</div>
+<div class="mini"><b>Taktična posledica</b>${esc(x.consequence||"—")}</div>
+<div class="mini"><b>Dokaz</b>${esc(x.evidence||"Ni naveden")}</div></div>
+${x.training?`<hr><b>Trening cilj:</b> ${esc(x.training.goal)}<br><small>${esc([x.training.format,x.training.dimensions,x.training.dose].filter(Boolean).join(" · ")||"Organizacija ni vnesena")}</small>${x.training.success?`<p><b>Merilo uspeha:</b> ${esc(x.training.success)}</p>`:""}${x.training.coaching?`<p><b>Trenerski poudarki:</b> ${esc(x.training.coaching)}</p>`:""}`:""}${x.validation?`<p><b>Preverjanje hipoteze:</b> ${esc(x.validation)}</p>`:""}
+${x.review?`<hr><b>Ponovna presoja:</b> ${esc(x.review)}`:""}
+<div class="actions">
+${x.status==="open"&&x.training?`<button data-status="training" data-id="${esc(x.id)}">Označi: v treningu</button>`:""}
+<button data-review="${esc(x.id)}">${x.review?"Uredi ponovno presojo":"Vnesi ponovno presojo"}</button>
+${x.status!=="reviewed"&&x.review?`<button data-status="reviewed" data-id="${esc(x.id)}">Označi: preverjeno</button>`:""}
+</div></article>`).join(""):'<div class="empty">Ni zapisov za izbrani filter. Dodaj prvo diagnozo v obrazcu.</div>';
+}
+$("diagnosisForm").addEventListener("submit",e=>{
+e.preventDefault();
+const x={id:id(),date:value("matchDate"),opponent:value("opponent"),phase:value("phase"),area:value("area"),player:value("player"),priority:value("priority"),observation:value("observation"),hypothesis:value("hypothesis"),consequence:value("consequence"),evidence:value("evidence"),validation:value("validation"),status:"open",created:new Date().toISOString(),updated:new Date().toISOString()};
+data.push(x);save();e.target.reset();$("linkDiagnosis").value=x.id;
+});
+$("saveTraining").addEventListener("click",()=>{
+const x=data.find(z=>z.id===$("linkDiagnosis").value);
+if(!x){alert("Najprej izberi diagnozo.");return}
+if(!value("trainingGoal")){alert("Vnesi učni cilj.");return}
+x.training={goal:value("trainingGoal"),format:value("format"),dimensions:value("dimensions"),dose:value("dose"),success:value("success"),coaching:value("coaching")};
+x.status="training";touch(x);save();
+});
+$("records").addEventListener("click",e=>{
+const del=e.target.closest("[data-delete]");if(del){if(confirm("Res želiš izbrisati ta zapis?")){data=data.filter(x=>x.id!==del.dataset.delete);save()}return}
+const st=e.target.closest("[data-status]");if(st){const x=data.find(z=>z.id===st.dataset.id);if(x){x.status=st.dataset.status;touch(x);save()}return}
+const rev=e.target.closest("[data-review]");if(rev){const x=data.find(z=>z.id===rev.dataset.review);if(x){const note=prompt("Vnesi rezultat ponovne presoje in dokaz:",x.review||"");if(note!==null&&note.trim()){x.review=note.trim();x.status="reviewed";touch(x);save()}}}
+});
+$("filterStatus").addEventListener("change",render);$("search").addEventListener("input",render);
+$("exportJson").onclick=()=>{
+const blob=new Blob([JSON.stringify({app:"FCIS 5.1",version:1,exportedAt:new Date().toISOString(),records:data},null,2)],{type:"application/json"});
+const a=document.createElement("a");const u=URL.createObjectURL(blob);a.href=u;a.download="FCIS_5_1_varnostna_kopija.json";a.click();URL.revokeObjectURL(u);$("backupMessage").textContent="Varnostna kopija je pripravljena za prenos.";
+};
+$("importFile").addEventListener("change",async e=>{
+const f=e.target.files[0];if(!f)return;
+try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.records;if(!Array.isArray(arr))throw Error("Neveljavna struktura");if(!confirm("Uvoz bo združil zapise z obstoječimi. Če je zapis v datoteki novejši, nadomesti lokalnega. Nadaljujem?"))return;const stamp=x=>Date.parse(x.updated||x.created)||0;let added=0,updated=0,kept=0;arr.forEach(x=>{if(!x||!x.id)return;const i=data.findIndex(z=>z.id===x.id);if(i<0){data.push(x);added++}else if(stamp(x)>stamp(data[i])){data[i]=x;updated++}else kept++});save();$("backupMessage").textContent=`Uvoz končan: ${added} novih, ${updated} posodobljenih, ${kept} ohranjenih lokalnih.`; }catch(err){$("backupMessage").textContent="Uvoz ni uspel: datoteka ni veljavna FCIS varnostna kopija."}finally{e.target.value=""}
+});
+$("print").onclick=()=>{const f=$("filterStatus"),t=$("search").value.trim();$("printInfo").textContent="Poročilo "+new Date().toLocaleDateString("sl-SI")+" · filter: "+f.options[f.selectedIndex].text+(t?" · iskanje: "+t:"")+" · zapisov: "+$("records").querySelectorAll(".record").length;window.print()};
+load();render();
+})();
+</script>
+</body></html>
