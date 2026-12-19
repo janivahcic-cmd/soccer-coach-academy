@@ -133,6 +133,10 @@ export default function VideoPage() {
                     </button>
                   ))}
                 </div>
+                <label className="mt-2 block text-xs text-slate-400">Številka na oznaki (igralec / nasprotnik)
+                  <input id="vr-oznaka-st" inputMode="numeric" maxLength={3} placeholder="prazno = analiziran igralec" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-white" />
+                </label>
+                <p className="mt-1 text-[11px] text-slate-500">Obstoječo oznako igralca premakneš tako, da jo povlečeš.</p>
                 <div className="mt-2 flex gap-2">
                   <button type="button" data-v="razveljavi" className={gumb}>↶ Razveljavi</button>
                   <button type="button" data-v="pocisti" className={gumb}>Počisti</button>

@@ -78,12 +78,18 @@ export const skriptaVideo = String.raw`
     var ig = $("vr-igralec").value, vr = VRK[$("vr-vrsta").value];
     $("vr-oznake").textContent = "Oznake: " + [ig ? "igralec št. " + ig : "", vr ? vr.naslov : ""].concat(t).filter(Boolean).join(" · ");
   }
-  var zacetek = null, pot = [];
+  var zacetek = null, pot = [], vlecem = null;
+  function oznakaPri(q) {
+    for (var i = risbe.length - 1; i >= 0; i--) { var r = risbe[i]; if ((r.t === "igralec" || r.t === "nasprotnik") && Math.hypot(r.p[0][0] - q[0], r.p[0][1] - q[1]) < 26) return r; }
+    return null;
+  }
   svg.addEventListener("pointerdown", function (e) {
     if (imaVideo() && !video.paused) video.pause();
     zacetek = tocka(e); pot = [zacetek]; svg.setPointerCapture(e.pointerId);
+    vlecem = (orodje === "igralec" || orodje === "nasprotnik") ? oznakaPri(zacetek) : null;
   });
   svg.addEventListener("pointermove", function (e) {
+    if (zacetek && vlecem) { vlecem.p = [tocka(e)]; izrisiRisbe(); return; }
     if (!zacetek || !ORK[orodje].vlecenje) return;
     var q = tocka(e);
     if (orodje === "prosto") { var z0 = pot[pot.length - 1]; if (Math.hypot(q[0] - z0[0], q[1] - z0[1]) > 4) pot.push(q); osn.innerHTML = ""; narisi({ t: "prosto", p: pot }, osn); return; }
@@ -91,11 +97,12 @@ export const skriptaVideo = String.raw`
   });
   svg.addEventListener("pointerup", function (e) {
     if (!zacetek) return; var k = tocka(e), o = ORK[orodje]; osn.innerHTML = "";
+    if (vlecem) { vlecem.p = [k]; vlecem = null; zacetek = null; izrisiRisbe(); return; }
     var dolga = Math.hypot(k[0] - zacetek[0], k[1] - zacetek[1]) > 15;
     if (orodje === "prosto") { if (pot.length > 2) risbe.push({ t: "prosto", p: pot.slice() }); }
     else if (orodje === "besedilo") { var tx = prompt("Besedilo na kadru (brez imen):", ""); if (tx && tx.trim()) risbe.push({ t: "besedilo", p: [zacetek], n: tx.trim().slice(0, 40) }); }
     else if (o.vlecenje && dolga) risbe.push({ t: orodje, p: [zacetek, k] });
-    else if (!o.vlecenje) risbe.push({ t: orodje, p: [zacetek], n: orodje === "igralec" ? $("vr-igralec").value : "" });
+    else if (!o.vlecenje) risbe.push({ t: orodje, p: [zacetek], n: ($("vr-oznaka-st").value.trim() || (orodje === "igralec" ? $("vr-igralec").value : "")).replace(/[^0-9]/g, "").slice(0, 3) });
     zacetek = null; izrisiRisbe();
   });
 
