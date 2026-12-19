@@ -54,7 +54,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <div><label for="area">Prostor / linija</label><select id="area"><option>Osrednji prostor</option><option>Zadnja linija</option><option>Vezna linija</option><option>Napadalna linija</option><option>Levi / desni bok</option><option>Celotna ekipa</option></select></div>
 </div>
 <div class="row">
-<div><label for="player">Igralec / skupina</label><input id="player" placeholder="npr. #6 ali vezna linija"></div>
+<div><label for="playerId">Igralec iz registra NK Ljubljana U-15</label><select id="playerId"><option value="">Nalagam register igralcev …</option></select><small id="rosterStatus" class="muted">Povezava z obstoječo evidenco igralcev.</small><label for="playerGroup" style="margin-top:8px">Skupina / linija (če diagnoza ni individualna)</label><input id="playerGroup" placeholder="npr. vezna linija ali celotna ekipa"></div>
 <div><label for="priority">Prioriteta</label><select id="priority"><option>Visoka</option><option selected>Srednja</option><option>Nizka</option></select></div>
 </div>
 <label for="observation">Opažanje – kaj je dejansko vidno?</label><textarea id="observation" required placeholder="Zapiši konkretno vedenje, položaj, časovni žig in okoliščine."></textarea>
@@ -92,7 +92,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </section>
 <section class="card noprint">
 <h2>4. Varnost podatkov</h2>
-<p class="muted">Ta modul shranjuje podatke lokalno v brskalniku na napravi, kjer ga uporabljaš. Samodejna sinhronizacija z drugimi napravami ni vključena.</p>
+<p class="muted">Diagnoze ostanejo v modulu FCIS. Izbrani igralec se poveže z registrom ekipe, razvojni povzetek pa se zapiše tudi v obstoječo evidenco »Razvojni zapisi«. Sinhronizacija v oblak deluje, kadar je na voljo ista uporabniška povezava kot v glavni aplikaciji; sicer ostane zapis lokalno.</p>
+<div id="integrationStatus" class="muted" role="status">Vzpostavljam povezavo z registrom …</div>
 <div class="actions"><button id="exportJson" class="primary">Izvozi varnostno kopijo JSON</button><label class="button" for="importFile">Uvozi JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden><button id="print" type="button">Natisni poročilo</button></div>
 <div id="backupMessage" class="muted" role="status" style="margin-top:8px"></div>
 </section>
@@ -115,7 +116,28 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 "use strict";
 const KEY="fcis51-diagnostika-v1";
 const $=id=>document.getElementById(id);
-let data=[];
+let data=[],players=[],cloud=null,devStore={seznam:[]};
+function read(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+async function connect(){try{if(window.claude&&typeof window.claude.use==="function"){const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);if(db&&user){const uid=await user.id();if(uid)cloud={db,id:String(uid)}}}}catch(e){}}
+async function cloudGet(k){if(!cloud)return null;try{const d=await cloud.db.doc("data/users/"+cloud.id+"/"+k).get();return d.exists?(d.data()||{}).v:null}catch(e){return null}}
+async function cloudSet(k,v){if(!cloud)return false;try{await cloud.db.doc("data/users/"+cloud.id+"/"+k).set({v,posodobljeno:new Date().toISOString()});return true}catch(e){return false}}
+function playerName(pid){const p=players.find(x=>String(x.id)===String(pid));return p?p.ime:""}
+function who(x){return x.playerName||x.player||"Ekipa"}
+async function initIntegration(){
+await connect();let roster=await cloudGet("ekipe");if(!roster)roster=read("u15:ekipe")||read("u15-ekipe-v1");
+players=roster&&Array.isArray(roster.igralci)?roster.igralci:[];
+let rz=await cloudGet("razvoj-zapisi");if(!rz)rz=read("u15:razvoj-zapisi");devStore=rz&&Array.isArray(rz.seznam)?rz:{seznam:[]};
+$("playerId").innerHTML='<option value="">— Ekipa / skupina ali izberi igralca —</option>'+players.slice().sort((a,b)=>(a.ime||"").localeCompare(b.ime||"","sl")).map(x=>`<option value="${esc(x.id)}">${esc(x.ime)}${x.ekipa?" · "+esc(x.ekipa):""}</option>`).join("");
+$("rosterStatus").textContent=players.length?`${players.length} igralcev iz obstoječega registra.`:"Register ni dosegljiv v tem brskalniku; individualna povezava bo na voljo, ko bo register naložen.";
+$("integrationStatus").textContent=cloud?"Povezano z uporabniško shrambo FCIS; uporabljena sta skupni register in razvojna evidenca.":"Lokalni način: povezava deluje samo za podatke, ki so že shranjeni v tem brskalniku.";
+}
+async function persistDevelopment(x){if(!x.playerId)return;
+let z=devStore.seznam.find(a=>a.fcisDiagnosisId===x.id);
+const rec={id:z?z.id:"fcis-"+x.id,pid:x.playerId,podrocje:"TAKTIKA",datum:x.date||new Date().toISOString().slice(0,10),definicija:x.phase+" · "+x.area,metoda:x.evidence||"Trenerjevo opažanje / video dokaz",dokaz:x.observation,razlaga:x.hypothesis||"",cilj:x.training?.goal||"",korak:x.training?[x.training.format,x.training.dimensions,x.training.dose].filter(Boolean).join(" · "):"",ponovno:x.reviewDate||"",stanje:x.review?"v pregledu":"",rezultat:x.review||"",fcisDiagnosisId:x.id,fcisConsequence:x.consequence||"",fcisSuccessMetric:x.training?.success||""};
+if(z)Object.assign(z,rec);else devStore.seznam.push(rec);
+if(!await cloudSet("razvoj-zapisi",devStore))write("u15:razvoj-zapisi",devStore);
+}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");data=Array.isArray(x)?x:[]}catch(e){data=[]}}
 function touch(x){x.updated=new Date().toISOString()}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
@@ -127,14 +149,14 @@ $("openCount").textContent=data.filter(x=>x.status==="open").length;
 $("trainingCount").textContent=data.filter(x=>x.status==="training").length;
 $("reviewedCount").textContent=data.filter(x=>x.status==="reviewed").length;
 const chosen=$("linkDiagnosis").value;
-$("linkDiagnosis").innerHTML='<option value="">Izberi diagnozo</option>'+data.map(x=>`<option value="${esc(x.id)}">${esc(x.date||"Brez datuma")} · ${esc(x.player||"Ekipa")} · ${esc(x.phase)}</option>`).join("");
+$("linkDiagnosis").innerHTML='<option value="">Izberi diagnozo</option>'+data.map(x=>`<option value="${esc(x.id)}">${esc(x.date||"Brez datuma")} · ${esc(who(x))} · ${esc(x.phase)}</option>`).join("");
 if(data.some(x=>x.id===chosen))$("linkDiagnosis").value=chosen;
 const filter=$("filterStatus").value,term=$("search").value.toLowerCase();
 const list=data.filter(x=>(filter==="all"||x.status===filter)&&JSON.stringify(x).toLowerCase().includes(term)).slice().reverse();
 $("records").innerHTML=list.length?list.map(x=>`
 <article class="record">
 <div class="record-head"><div><span class="pill">${esc(x.status==="open"?"ODPRTO":x.status==="training"?"V TRENINGU":"PREVERJENO")}</span> <span class="pill">${esc(x.priority)}</span>
-<h3>${esc(x.player||"Ekipa")} · ${esc(x.phase)}</h3><small>${esc(x.date||"Brez datuma")} · ${esc(x.opponent||"Brez nasprotnika")} · ${esc(x.area)}</small></div>
+<h3>${esc(who(x))} · ${esc(x.phase)}</h3><small>${esc(x.date||"Brez datuma")} · ${esc(x.opponent||"Brez nasprotnika")} · ${esc(x.area)}</small></div>
 <button class="danger" data-delete="${esc(x.id)}" aria-label="Izbriši diagnozo">Izbriši</button></div>
 <div class="columns" style="margin-top:10px">
 <div class="mini"><b>Opažanje</b>${esc(x.observation||"—")}</div>
@@ -149,34 +171,35 @@ ${x.status==="open"&&x.training?`<button data-status="training" data-id="${esc(x
 ${x.status!=="reviewed"&&x.review?`<button data-status="reviewed" data-id="${esc(x.id)}">Označi: preverjeno</button>`:""}
 </div></article>`).join(""):'<div class="empty">Ni zapisov za izbrani filter. Dodaj prvo diagnozo v obrazcu.</div>';
 }
-$("diagnosisForm").addEventListener("submit",e=>{
+$("diagnosisForm").addEventListener("submit",async e=>{
 e.preventDefault();
-const x={id:id(),date:value("matchDate"),opponent:value("opponent"),phase:value("phase"),area:value("area"),player:value("player"),priority:value("priority"),observation:value("observation"),hypothesis:value("hypothesis"),consequence:value("consequence"),evidence:value("evidence"),validation:value("validation"),status:"open",created:new Date().toISOString(),updated:new Date().toISOString()};
-data.push(x);save();e.target.reset();$("linkDiagnosis").value=x.id;
+const pid=value("playerId"),pname=playerName(pid)||value("playerGroup")||"Ekipa";
+const x={id:id(),date:value("matchDate"),opponent:value("opponent"),phase:value("phase"),area:value("area"),playerId:pid,playerName:pname,priority:value("priority"),observation:value("observation"),hypothesis:value("hypothesis"),consequence:value("consequence"),evidence:value("evidence"),validation:value("validation"),status:"open",created:new Date().toISOString(),updated:new Date().toISOString()};
+data.push(x);save();await persistDevelopment(x);e.target.reset();$("linkDiagnosis").value=x.id;
 });
-$("saveTraining").addEventListener("click",()=>{
+$("saveTraining").addEventListener("click",async()=>{
 const x=data.find(z=>z.id===$("linkDiagnosis").value);
 if(!x){alert("Najprej izberi diagnozo.");return}
 if(!value("trainingGoal")){alert("Vnesi učni cilj.");return}
 x.training={goal:value("trainingGoal"),format:value("format"),dimensions:value("dimensions"),dose:value("dose"),success:value("success"),coaching:value("coaching")};
-x.status="training";touch(x);save();
+x.status="training";touch(x);save();await persistDevelopment(x);
 });
-$("records").addEventListener("click",e=>{
-const del=e.target.closest("[data-delete]");if(del){if(confirm("Res želiš izbrisati ta zapis?")){data=data.filter(x=>x.id!==del.dataset.delete);save()}return}
-const st=e.target.closest("[data-status]");if(st){const x=data.find(z=>z.id===st.dataset.id);if(x){x.status=st.dataset.status;touch(x);save()}return}
-const rev=e.target.closest("[data-review]");if(rev){const x=data.find(z=>z.id===rev.dataset.review);if(x){const note=prompt("Vnesi rezultat ponovne presoje in dokaz:",x.review||"");if(note!==null&&note.trim()){x.review=note.trim();x.status="reviewed";touch(x);save()}}}
+$("records").addEventListener("click",async e=>{
+const del=e.target.closest("[data-delete]");if(del){if(confirm("Izbrišem diagnozo? Povezani razvojni zapis ostane v razvojni evidenci.")){data=data.filter(x=>x.id!==del.dataset.delete);save()}return}
+const st=e.target.closest("[data-status]");if(st){const x=data.find(z=>z.id===st.dataset.id);if(x){x.status=st.dataset.status;touch(x);save();await persistDevelopment(x)}return}
+const rev=e.target.closest("[data-review]");if(rev){const x=data.find(z=>z.id===rev.dataset.review);if(x){const note=prompt("Vnesi rezultat ponovne presoje in dokaz:",x.review||"");if(note!==null&&note.trim()){x.review=note.trim();x.status="reviewed";touch(x);save();await persistDevelopment(x)}}}
 });
 $("filterStatus").addEventListener("change",render);$("search").addEventListener("input",render);
 $("exportJson").onclick=()=>{
-const blob=new Blob([JSON.stringify({app:"FCIS 5.1",version:1,exportedAt:new Date().toISOString(),records:data},null,2)],{type:"application/json"});
-const a=document.createElement("a");const u=URL.createObjectURL(blob);a.href=u;a.download="FCIS_5_1_varnostna_kopija.json";a.click();URL.revokeObjectURL(u);$("backupMessage").textContent="Varnostna kopija je pripravljena za prenos.";
+const blob=new Blob([JSON.stringify({app:"FCIS 5.2",version:2,exportedAt:new Date().toISOString(),records:data},null,2)],{type:"application/json"});
+const a=document.createElement("a");const u=URL.createObjectURL(blob);a.href=u;a.download="FCIS_5_2_varnostna_kopija.json";a.click();URL.revokeObjectURL(u);$("backupMessage").textContent="Varnostna kopija je pripravljena za prenos.";
 };
 $("importFile").addEventListener("change",async e=>{
 const f=e.target.files[0];if(!f)return;
 try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.records;if(!Array.isArray(arr))throw Error("Neveljavna struktura");if(!confirm("Uvoz bo združil zapise z obstoječimi. Če je zapis v datoteki novejši, nadomesti lokalnega. Nadaljujem?"))return;const stamp=x=>Date.parse(x.updated||x.created)||0;let added=0,updated=0,kept=0;arr.forEach(x=>{if(!x||!x.id)return;const i=data.findIndex(z=>z.id===x.id);if(i<0){data.push(x);added++}else if(stamp(x)>stamp(data[i])){data[i]=x;updated++}else kept++});save();$("backupMessage").textContent=`Uvoz končan: ${added} novih, ${updated} posodobljenih, ${kept} ohranjenih lokalnih.`; }catch(err){$("backupMessage").textContent="Uvoz ni uspel: datoteka ni veljavna FCIS varnostna kopija."}finally{e.target.value=""}
 });
 $("print").onclick=()=>{const f=$("filterStatus"),t=$("search").value.trim();$("printInfo").textContent="Poročilo "+new Date().toLocaleDateString("sl-SI")+" · filter: "+f.options[f.selectedIndex].text+(t?" · iskanje: "+t:"")+" · zapisov: "+$("records").querySelectorAll(".record").length;window.print()};
-load();render();
+load();render();initIntegration();
 })();
 </script>
 </body></html>
