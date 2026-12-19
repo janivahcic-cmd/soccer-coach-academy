@@ -17,7 +17,7 @@ import {
 } from "@/lib/obremenitev";
 import { skriptaObremenitve } from "./skripta";
 import Kalkulator, { skriptaKalkulator } from "./kalkulator";
-import { TEKMA_UVOD, DIMENZIJE_TEKME, PET_PODATKOV, PO_TEKMI, OPOZORILO_TEKMA_TRENING } from "@/lib/obremenitev-tekme";
+import { TEKMA_UVOD, DIMENZIJE_TEKME, PET_PODATKOV, PO_TEKMI, OPOZORILO_TEKMA_TRENING, GOSTOTA_UVOD, GOSTOTA_MERILO, MINUTE_GOSTOTA, GOSTOTA_OPOMBE } from "@/lib/obremenitev-tekme";
 
 export const metadata: Metadata = {
   title: `Prisotnost in obremenitev – ${IME_STRANI}`,
@@ -155,6 +155,23 @@ export default function ObremenitevPage() {
               </li>
             ))}
           </ul>
+
+          <div id="minute-gostota" className="mt-5 rounded-lg border border-violet-800/70 bg-slate-950 p-4 text-sm">
+            <h3 className="font-semibold text-violet-200">Minute × gostota – MD+1 po igralcu</h3>
+            <p className="mt-1 text-slate-300">{GOSTOTA_UVOD}</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {GOSTOTA_MERILO.map((g) => (
+                <div key={g.gostota} className="rounded border border-slate-700 p-2"><p className="font-semibold text-violet-200">{g.gostota}</p><p className="text-slate-300">{g.kako}</p></div>
+              ))}
+            </div>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Minute</th><th className="py-1 pr-3">Gostota</th><th className="py-1">MD+1</th></tr></thead>
+                <tbody>{MINUTE_GOSTOTA.map((r) => <tr key={r.minute + r.gostota} className="border-t border-slate-800 align-top"><td className="py-1.5 pr-3 font-medium">{r.minute}</td><td className="py-1.5 pr-3 text-slate-300">{r.gostota}</td><td className="py-1.5 text-slate-300">{r.md1}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-slate-400">{GOSTOTA_OPOMBE.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
 
           <div className="mt-5 rounded-lg border border-red-800 bg-red-950/30 p-4 text-sm">
             <p className="font-semibold text-red-300">⚠️ Opozorilo tekma–trening (samodejno v pregledu zgoraj)</p>

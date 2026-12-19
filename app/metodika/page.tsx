@@ -17,6 +17,7 @@ import * as PL from "@/lib/prosta-linija";
 import * as P52 from "@/lib/proti-352";
 import * as ZN from "@/lib/izhod-zunaj-notri";
 import * as KR from "@/lib/hitra-krila";
+import * as MS from "@/lib/menjava-strani";
 import * as TV from "@/lib/vaje-tekmovalne";
 
 export const metadata: Metadata = { title: `Igra in metodika – ${IME_STRANI}` };
@@ -330,6 +331,26 @@ export default function MetodikaPage() {
             <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{ZN.ZN_U15.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
           <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#proti-352" className="text-sky-300 underline">Proti 1-3-5-2 (izhod 3 proti 2)</a> · <a href="#prosti-pas" className="text-sky-300 underline">Prosti pas za zaslonom</a> · <a href="#rotacija-prostor" className="text-sky-300 underline">Ustvarjanje prostora</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Racionalno odločanje</a></p>
+        </details>
+        <details id="menjava-strani" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+            <span className="transition group-open:rotate-90">▸</span>
+            Menjava strani – potegni na eno stran, zaključi na drugi (igra 6 proti 5) <span className="h-px flex-1 bg-slate-800" />
+          </summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{MS.MS_IDEJA}</p>
+          <div className="mt-4 rounded-xl border border-amber-800/60 bg-amber-950/10 p-3 text-sm">
+            <h3 className="font-bold text-amber-300">Kdaj menjati</h3>
+            <table className="mt-2 w-full text-left">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Če</th><th className="py-1">Potem</th></tr></thead>
+              <tbody>{MS.MS_ODLOCITEV.map((x) => <tr key={x.ce} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-amber-100">{x.ce}</td><td className="py-1 text-slate-300">{x.potem}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <details id="ms-1" className="mt-3 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+            <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-cyan-300">Vaja</span>{MS.VAJA_MS.naslov}</summary>
+            <VajaKartica v={MS.VAJA_MS} predpona="ms1" />
+          </details>
+          <ul className="mt-3 space-y-1 text-sm text-slate-300">{MS.MS_NACRT.map((r) => <li key={r.kdaj}><strong className="text-cyan-200">{r.kdaj}:</strong> {r.namen}</li>)}</ul>
+          <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#tv-5" className="text-sky-300 underline">Menjava strani prek šestice</a> · <a href="#prosti-pas" className="text-sky-300 underline">Prosti pas za zaslonom</a> · <a href="#racionalno-odlocanje" className="text-sky-300 underline">Klici »Okrog!« in »Sredina!«</a></p>
         </details>
         <details id="proti-343" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">

@@ -23,7 +23,7 @@ export const PET_PODATKOV: { podatek: string; kdaj: string; zakaj: string }[] = 
 
 export const PO_TEKMI: { dan: string; kdo: string; kaj: string }[] = [
   { dan: "MD+1", kdo: "Igrali ≥ 45 min", kaj: "Regeneracija 30–40 min: lahek tek, mobilnost, rondo brez pritiska, pogovor o tekmi. RPE ≤ 3." },
-  { dan: "MD+1", kdo: "Igrali < 30 min ali niso igrali", kaj: "Nadomestni trening 45–60 min: igra v manjših prostorih (npr. 6 proti 6 v dveh prostorih), 2–3 visoki teki, RPE 6–7." },
+  { dan: "MD+1", kdo: "Igrali < 30 min ali niso igrali", kaj: "Nadomestni trening 45–60 min: igra v manjših prostorih (npr. 6 proti 6 v dveh prostorih), 2–3 visoki teki, RPE 6–7. Natančneje po gostoti: tabela Minute × gostota." },
   { dan: "MD+2", kdo: "Vsi", kaj: "Prost dan ali zelo lahko. Če počutje ≤ 2 v dveh postavkah: prost dan obvezno." },
   { dan: "MD-4 / MD-3", kdo: "Vsi", kaj: "Najbolj tekmovalni trening tedna – da tekma ni edini dan z visokim naporom." },
 ];
@@ -40,3 +40,28 @@ export const OPOZORILO_TEKMA_TRENING = {
     "Če se ponovi 2× zapored: zmanjšaj minute na naslednji tekmi in preveri rast.",
   ],
 };
+
+/** Minute same ne zadoščajo: kratek vstop je lahko zelo gost. Gostota brez GPS-a. */
+export const GOSTOTA_UVOD =
+  "Igralec, ki vstopi za zadnjih 12 minut, ima lahko na minuto dvakrat več šprintov kot tisti, ki igra 70 minut – tekma je bila zanj kratka, a gosta. Zato po tekmi poleg minut ocenimo še gostoto. Brez GPS-a jo dobimo na dva načina: RPE igralca (»kako naporno je bilo, ko si igral«) in štetje šprintov pomočnika za igralce, ki vstopijo (poln tek > 15 m = 1).";
+
+export const GOSTOTA_MERILO: { gostota: string; kako: string }[] = [
+  { gostota: "Visoka", kako: "RPE ≥ 7 ali ≥ 3 šprinti na 10 minut igre" },
+  { gostota: "Srednja", kako: "RPE 5–6 ali 1–2 šprinta na 10 minut" },
+  { gostota: "Nizka", kako: "RPE ≤ 4 ali brez šprintov" },
+];
+
+export const MINUTE_GOSTOTA: { minute: string; gostota: string; md1: string }[] = [
+  { minute: "≥ 60 min", gostota: "katera koli", md1: "Regeneracija 30–40 min (RPE ≤ 3)." },
+  { minute: "30–59 min", gostota: "visoka", md1: "Regeneracija kot ≥ 60 min." },
+  { minute: "30–59 min", gostota: "srednja / nizka", md1: "Regeneracija + 1 serija 3 × 20 m pospeškov in kratek rondo – ohrani hitrost." },
+  { minute: "< 30 min", gostota: "visoka", md1: "Skrajšan nadomestni trening 30–40 min: igra v manjšem prostoru 2 × 5 min, brez dodatnih visokih tekov." },
+  { minute: "< 30 min", gostota: "srednja / nizka", md1: "Nadomestni trening 45–60 min: igra 6 proti 6 v dveh prostorih, 2–3 visoki teki, RPE 6–7." },
+  { minute: "0 min", gostota: "—", md1: "Polni nadomestni trening 60 min + 1 serija hitrosti (4 × 20 m leteči) – manjka mu tekmovalni napor tedna." },
+];
+
+export const GOSTOTA_OPOMBE: string[] = [
+  "Ob rasti (> 0,5 cm/mesec) ali počutju ≤ 2 v dveh postavkah: vedno ena stopnja nižje.",
+  "Štetje šprintov: pomočnik šteje samo igralce, ki vstopijo (2–4 na tekmo) – zadostuje list in svinčnik.",
+  "Če ima isti igralec 2 tekmi zapored visoko gostoto v kratkem vstopu, mu naslednjič daj več minut – zmore več, kot igra.",
+];

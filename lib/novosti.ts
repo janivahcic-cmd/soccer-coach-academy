@@ -2,6 +2,8 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/obremenitev#minute-gostota", naslov: "Minute × gostota: kaj na MD+1 za igralca po odigranih minutah in gostoti igre (RPE, štetje šprintov brez GPS-a)", kje: "Igralci → Obremenitev" },
+  { href: "/metodika#menjava-strani", naslov: "Menjava strani: kdaj menjati in igra 6 proti 5 na dva poševna mala gola s protinapadom skozi vratca", kje: "Igra → Metodika" },
   { href: "/metodika#hitra-krila", naslov: "Hitra krila: odločitev krila in klici, 3 vaje (sprejmi – vrni – za hrbet, valovi 5 proti 3 z bočnima pasovoma, 2 proti 1 na boku → 3 proti 2)", kje: "Igra → Metodika" },
   { href: "/treningi/2027-01-25", naslov: "Priprave T3, pon 25. 1.: glavna vaja je zdaj gor – nazaj – skozi (8 proti 3 na 3 poljih) s protipritiskom 5 s", kje: "Treningi → Priprave T3" },
   { href: "/metodika#izhod-zunaj-notri", naslov: "Izhod zunaj–notri: gor – nazaj – skozi (8 proti 3 na dveh polovicah s pasom), notranja iz sence, izmenjava notranji–bočni in igra s prvo tretjino (3 vaje)", kje: "Igra → Metodika" },
