@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "19. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/video", naslov: "Video studio: »izreži video« pri shranjeni analizi – izsek se posname v video datoteko, na kadru dogodka se za 4 s ustavi z risbami in pravilno rešitvijo (za sestanek z ekipo ali igralcem)", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: pravilna rešitev korak za korakom (zaporedje + puščice po vrsti) in seznam izsekov v CSV za program za rezanje videa", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: ločena ocena odločitve, izvedbe in izida (s predlogom, kaj trenirati), polčas, hitrost 0,75×, prosto risanje in besedilo na kadru, števci napak odločanja/izvedbe in dogodkov za ponovno oceno", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio 1.0: posnetek tekme v brskalniku (0,5× / 0,25×, sličica za sličico, izsek v zanki), risanje na zamrznjen kader, princip modela igre, animirana pravilna rešitev in primerjava z dobrim primerom iz naše tekme", kje: "Analiza tekem → Video studio" },

@@ -240,13 +240,14 @@ export const skriptaVideo = String.raw`
         (a.zaporedje ? '<p class="mt-1 text-emerald-200">' + esc(a.zaporedje) + "</p>" : "") +
         '<p class="mt-1 text-xs text-slate-400">Izsek ' + esc(fmt(a.od) || "–") + "–" + esc(fmt(a.do) || "–") + " · " + String(a.hitrost || 1).replace(".", ",") + "× · oznak: " + (a.risbe || []).length + (a.datoteka ? " · " + esc(a.datoteka) : "") + "</p>" +
         (a.razlaga ? '<p class="mt-1 text-sm"><span class="text-slate-400">Razlaga:</span> ' + esc(a.razlaga) + "</p>" : "") +
-        '<div class="mt-2 flex gap-3 text-xs"><button type="button" data-odpri class="text-sky-300 hover:underline">odpri</button><button type="button" data-brisi class="text-red-300 hover:underline">izbriši</button></div></article>';
+        '<div class="mt-2 flex gap-3 text-xs"><button type="button" data-odpri class="text-sky-300 hover:underline">odpri</button><button type="button" data-izrezi class="text-emerald-300 hover:underline">izreži video</button><button type="button" data-brisi class="text-red-300 hover:underline">izbriši</button></div></article>';
     }).join("") : '<p class="text-slate-400">Še ni shranjenih analiz.</p>';
   }
   $("vr-seznam").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var a = D.analize.find(function (x) { return x.id === b.closest("[data-id]").dataset.id; }); if (!a) return;
     if (b.hasAttribute("data-odpri")) odpri(a);
+    if (b.hasAttribute("data-izrezi")) izrezi(a);
     if (b.hasAttribute("data-brisi") && confirm("Izbrišem to analizo?")) { D.analize = D.analize.filter(function (x) { return x !== a; }); if (urejam === a.id) urejam = null; S.nastavi("video", D); izrisiSeznam(); osveziPrimere(); }
   });
   $("vr-filter").addEventListener("change", izrisiSeznam);
@@ -284,6 +285,69 @@ export const skriptaVideo = String.raw`
       vr.push([i + 1, fmt(od), fmt(d), Math.round((d - od) * 10) / 10, a.polcas || "", a.tekma || "", a.datum || "", a.igralec || "", (VRK[a.vrsta] || {}).naslov || a.vrsta, a.princip, a.odlocitev || "", a.izvedba || "", a.izid || "", a.datoteka || ""]);
     });
     return "\ufeff" + vr.map(function (r) { return r.map(q).join(";"); }).join("\r\n");
+  }
+  // Izrez izseka v video datoteko: posnetek + zamrznjen kader z risbami (risbe »zapečene« v sliko).
+  var snemam = false;
+  function izberiMime() {
+    if (typeof MediaRecorder === "undefined") return null;
+    var m = ["video/mp4;codecs=avc1", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"];
+    for (var i = 0; i < m.length; i++) if (MediaRecorder.isTypeSupported(m[i])) return m[i];
+    return null;
+  }
+  function slikaRisb(a, cb) {
+    var kl = svg.cloneNode(true); kl.setAttribute("width", "1280"); kl.setAttribute("height", "720"); kl.removeAttribute("style"); kl.removeAttribute("class");
+    kl.querySelector("#vr-osnutek").innerHTML = ""; var pl = kl.querySelector("#vr-plast"); pl.innerHTML = "";
+    (a.risbe || []).forEach(function (r) { narisi(r, pl); });
+    var im = new Image(); im.onload = function () { cb(im); }; im.onerror = function () { cb(null); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(kl));
+  }
+  function izrezi(a) {
+    if (snemam) { sporocilo("Izrez že poteka – počakaj.", true); return; }
+    if (!imaVideo()) { sporocilo("Najprej odpri posnetek" + (a.datoteka ? " »" + a.datoteka + "«" : "") + ".", true); return; }
+    if (a.datoteka && a.datoteka !== datoteka) { sporocilo("Izsek je s posnetka »" + a.datoteka + "« – odpri tega.", true); return; }
+    var c = document.createElement("canvas"); c.width = 1280; c.height = 720;
+    var mime = izberiMime();
+    if (!mime || typeof c.captureStream !== "function") { sporocilo("Ta brskalnik ne zna snemati videa – uporabi Chrome ali Edge na računalniku (ali Seznam izsekov CSV).", true); return; }
+    var x = c.getContext("2d");
+    var od = a.od != null ? a.od : Math.max(0, (a.cas || 0) - 4), d = a.do != null ? a.do : od + 8;
+    d = Math.min(d, video.duration || d); if (d - od < 0.5) { sporocilo("Izsek je prekratek.", true); return; }
+    var kader = a.cas != null && a.cas > od && a.cas < d ? a.cas : null;
+    var napis = ((VRK[a.vrsta] || {}).naslov || "") + " · " + a.princip + (a.igralec ? " · št. " + a.igralec : "") + (a.polcas ? " · " + a.polcas : "");
+    slikaRisb(a, function (ris) {
+      snemam = true; zanka = false;
+      var bilaZvok = video.muted, bilaHitrost = video.playbackRate; video.muted = true; video.pause();
+      var deli = [], rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 4000000 });
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) deli.push(e.data); };
+      var faza = "pred", zacetekZamrz = 0, konec = false;
+      function okvir() {
+        x.drawImage(video, 0, 0, 1280, 720);
+        if (faza === "zamrz" && ris) x.drawImage(ris, 0, 0, 1280, 720);
+        x.fillStyle = "rgba(0,0,0,0.65)"; x.fillRect(0, 0, 1280, 38); x.fillStyle = "#fff"; x.font = "bold 20px sans-serif";
+        x.fillText(napis + " · " + fmt(video.currentTime), 14, 26);
+        if (faza === "zamrz") { x.fillStyle = "rgba(4,120,87,0.9)"; x.fillRect(0, 682, 1280, 38); x.fillStyle = "#fff"; x.fillText(("Pravilno: " + (a.resitev || a.zaporedje || "")).slice(0, 110), 14, 708); }
+      }
+      function korakSnemanja() {
+        if (konec) return;
+        if (faza === "pred" && kader != null && video.currentTime >= kader) { faza = "zamrz"; video.pause(); zacetekZamrz = performance.now(); }
+        if (faza === "zamrz" && performance.now() - zacetekZamrz > 4000) { faza = "po"; video.play(); }
+        okvir();
+        if (video.currentTime >= d || video.ended) { konec = true; video.pause(); setTimeout(function () { rec.stop(); }, 200); return; }
+        requestAnimationFrame(korakSnemanja);
+      }
+      rec.onstop = function () {
+        snemam = false; video.muted = bilaZvok; video.playbackRate = bilaHitrost;
+        var b = new Blob(deli, { type: mime.split(";")[0] }), kon = mime.indexOf("mp4") >= 0 ? ".mp4" : ".webm";
+        var ime = "izsek-" + a.princip + (a.igralec ? "-st-" + a.igralec : "") + "-" + fmt(od).replace(/[:.]/g, "-") + kon;
+        S.prenesi(ime, b).then(function (m) { sporocilo(m === "Preneseno." ? "Izsek shranjen (" + Math.round(b.size / 1024) + " KB)." : m, m !== "Preneseno."); });
+      };
+      var naIskanju = function () {
+        video.removeEventListener("seeked", naIskanju);
+        okvir(); rec.start(500); video.playbackRate = 1;
+        video.play().then(function () { requestAnimationFrame(korakSnemanja); }, function () { konec = true; rec.stop(); sporocilo("Predvajanje ni uspelo.", true); });
+      };
+      sporocilo("Snemam izsek " + fmt(od) + "–" + fmt(d) + " (traja približno " + Math.round(d - od + (kader != null ? 4 : 0)) + " s) …");
+      video.addEventListener("seeked", naIskanju); video.currentTime = od;
+    });
   }
   function slika() {
     var c = document.createElement("canvas"); c.width = 1280; c.height = 720; var x = c.getContext("2d");
