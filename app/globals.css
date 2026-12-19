@@ -319,7 +319,9 @@ main textarea:focus {
   }
 }
 .zgornja .obrv span[aria-hidden] { color: #4d6a8c; margin: 0 4px; }
-.zgornja .obrv [data-naslov-strani] { color: #c2d0e1; }
+.zgornja .obrv { display: flex; align-items: baseline; gap: 6px; }
+.zgornja .obrv .stran { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; text-transform: none; }
+.zgornja .cip.lokalni { font-weight: 700; letter-spacing: 0.08em; }
 .zgornja .cip.lokalni { color: #9ee6c4; border-color: #2e6b55; background: #0d2a22; }
 .zgornja .cip.lokalni .pika { color: #3ddc97; font-size: 9px; margin-right: 4px; vertical-align: 1px; }
 .zgornja .avatar {
@@ -398,11 +400,7 @@ main textarea:focus {
     box-shadow: 0 8px 22px -10px #2580d8;
   }
 }
-@media (min-width: 1024px) and (max-width: 1250px) {
-  .zgornja .cip {
-    display: none;
-  }
-}
+
 
 /* --- Gumbi, oznake, ploščice ------------------------------------------ */
 main .bg-blue-600 {

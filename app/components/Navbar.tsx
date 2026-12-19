@@ -100,14 +100,12 @@ export default function Navbar() {
       </div>
       <div className="zgornja">
         <div>
-          <p className="obrv">Delovno okolje <span aria-hidden="true">/</span> <span data-naslov-strani="">{naslovStrani}</span></p>
-          <p className="naslov-strani" data-naslov-strani="">{naslovStrani}</p>
+          <p className="obrv">Delovno okolje <span aria-hidden="true">/</span> <span className="stran" data-naslov-strani="">{naslovStrani}</span></p>
         </div>
         <div className="dejanja">
           <span className="cip lokalni" title="Vaši zapisi (RPE, preizkusi, opombe) so shranjeni samo v tem brskalniku – nič se ne pošilja drugam.">
-            <span className="pika" aria-hidden="true">●</span> Lokalni način
+            <span className="pika" aria-hidden="true">●</span> LOKALNI NAČIN
           </span>
-          <Link href="/nov-trening" className="gumb glavni">＋ Nov trening</Link>
           <span className="avatar" title="Trener">JV</span>
         </div>
       </div>
