@@ -33,6 +33,7 @@ export const RAZDELKI = [
     povezave: [
       { href: "/tekme", naslov: "Tekme in rezultati" },
       { href: "/analiza-tekme", naslov: "Analiza tekme" },
+      { href: "/video", naslov: "Video studio" },
     ],
   },
   { naslov: "Diagnostika problemov", kratko: "Diagnoza", ikona: "✚", povezave: [{ href: "/analiziraj", naslov: "Diagnostika problemov" }] },
