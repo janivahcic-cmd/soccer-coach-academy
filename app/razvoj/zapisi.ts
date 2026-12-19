@@ -62,8 +62,8 @@ export const skriptaRazvojZapisi = String.raw`
   }
   $("rz-z-txt").addEventListener("click", function () {
     if (!D || !D.seznam.length) { alert("Ni zapisov za izvoz."); return; }
-    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pregledTxt()], { type: "text/plain;charset=utf-8" }));
-    a.download = "razvojni-pregled-" + danes() + ".txt"; document.body.appendChild(a); a.click(); a.remove();
+    var b = $("rz-z-txt");
+    S.prenesi("razvojni-pregled-" + danes() + ".txt", pregledTxt()).then(function (m) { b.title = m; if (m !== "Preneseno.") alert(m); });
   });
   function pocisti() {
     urejam = null; f.reset(); f.datum.value = danes(); f.ponovno.value = cez(28);

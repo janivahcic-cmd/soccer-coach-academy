@@ -271,7 +271,7 @@ export const skriptaVzroki = String.raw`
     var b = e.target.closest("[data-osn]"); if (!b) return;
     var t = $("vz-g-besedilo").value, sp = $("vz-g-osnutek").querySelector("[data-osn-sporocilo]");
     if (b.dataset.osn === "kopiraj") (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { sp.textContent = "Kopirano."; }, function () { sp.textContent = "Kopiranje ni uspelo – označi besedilo ročno."; });
-    else { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = "prenos-v-trening-" + ($("vz-g-datum").value || "osnutek") + ".txt"; document.body.appendChild(a); a.click(); a.remove(); sp.textContent = "Preneseno."; }
+    else S.prenesi("prenos-v-trening-" + ($("vz-g-datum").value || "osnutek") + ".txt", t).then(function (m) { sp.textContent = m; });
   });
   $("vz-g-zapri").addEventListener("click", function () { $("vz-gen").classList.add("hidden"); gen.hid = null; });
 

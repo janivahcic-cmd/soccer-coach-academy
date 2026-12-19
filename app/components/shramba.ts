@@ -127,6 +127,23 @@ window.U15Shramba = window.U15Shramba || (function () {
     return obljube["ekipe+"];
   }
 
+  // Prenos datoteke: v artifaktu prek zmožnosti »downloads« (gledalec potrdi), drugje navadna povezava.
+  function prenesi(ime, besedilo) {
+    if (window.claude && typeof window.claude.use === "function") {
+      return window.claude.use("downloads").then(function (dl) {
+        if (!dl) return "Prenos tukaj ni na voljo – uporabi »Kopiraj«.";
+        return dl.save({ filename: ime, data: besedilo }).then(function () { return "Preneseno."; }, function (e) {
+          var c = e && e.code;
+          return c === "declined" ? "Prenos preklican." : c === "rate_limited" ? "Počakaj trenutek in poskusi znova." : c === "host_unavailable" ? "V tej aplikaciji prenos ni mogoč – odpri v brskalniku." : "Prenos ni uspel – uporabi »Kopiraj«.";
+        });
+      });
+    }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([besedilo], { type: "text/plain;charset=utf-8" }));
+    a.download = ime; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    return Promise.resolve("Preneseno.");
+  }
+
   // Varnostna kopija vseh podatkov.
   var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi", "vzroki"];
   function izvozi() {
@@ -136,6 +153,6 @@ window.U15Shramba = window.U15Shramba || (function () {
     if (o && Array.isArray(o.igralci)) o = { ekipe: o }; // kopija iz prve različice
     KLJUCI.forEach(function (k) { if (o[k] !== undefined) nastavi(k, o[k]); });
   }
-  return { nalozi: nalozi, dobi: dobi, nastavi: nastavi, shrani: shrani, naSpremembo: naSpremembo, ekipe: ekipe, izvozi: izvozi, uvozi: uvozi, nid: nid, osvezi: function () { obvesti(stanje); } };
+  return { nalozi: nalozi, dobi: dobi, nastavi: nastavi, shrani: shrani, naSpremembo: naSpremembo, ekipe: ekipe, izvozi: izvozi, uvozi: uvozi, prenesi: prenesi, nid: nid, osvezi: function () { obvesti(stanje); } };
 })();
 `;
