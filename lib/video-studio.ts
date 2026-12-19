@@ -16,6 +16,7 @@ export const VS_VRSTE: { id: string; naslov: string; dober?: boolean }[] = [
   { id: "linija", naslov: "Neusklajena linija (globina, razdalja)" },
   { id: "tek", naslov: "Tek v prostor prezgodaj / ga ni" },
   { id: "zakljucek", naslov: "Slab zaključek / izbira zaključka" },
+  { id: "nejasno", naslov: "? Nejasno – potrebna ponovna ocena" },
   { id: "dober", naslov: "★ Dober primer (pravilna izvedba)", dober: true },
 ];
 
@@ -28,6 +29,8 @@ export const VS_ORODJA: { id: string; naslov: string; barva: string; vlecenje: b
   { id: "napaka", naslov: "Krog okoli napake", barva: "#f43f5e", vlecenje: false },
   { id: "pravilno", naslov: "Pravilna smer", barva: "#22c55e", vlecenje: true },
   { id: "kljucni", naslov: "Ključni trenutek", barva: "#f97316", vlecenje: false },
+  { id: "prosto", naslov: "Prosto risanje", barva: "#c084fc", vlecenje: true },
+  { id: "besedilo", naslov: "Besedilo", barva: "#ffffff", vlecenje: false },
 ];
 
 /** Vseh 21 principov modela igre s fazo – za povezavo in pravilno rešitev. */
@@ -36,3 +39,7 @@ export const VS_PRINCIPI = fazeIgre.flatMap((f) =>
     p.principi.map((x) => ({ koda: x.koda, naslov: x.naslov, faza: f.naslov, opis: x.opis, vedenja: x.vedenja, kazalnik: x.kazalnik })),
   ),
 );
+
+/** Ločeno vrednotenje: odločitev ≠ izvedba ≠ izid (dober izid lahko skrije slabo odločitev in obratno). */
+export const VS_OCENE = ["ustrezna", "delno ustrezna", "neustrezna", "ni mogoče oceniti"];
+export const VS_IZIDI = ["uspešna", "neuspešna", "nevtralna"];

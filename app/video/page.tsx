@@ -4,7 +4,7 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaVideo } from "./skripta";
 import { IME_STRANI, EKIPA } from "@/lib/sistem";
-import { VS_ORODJA, VS_PRINCIPI, VS_VERZIJA, VS_VRSTE } from "@/lib/video-studio";
+import { VS_IZIDI, VS_OCENE, VS_ORODJA, VS_PRINCIPI, VS_VERZIJA, VS_VRSTE } from "@/lib/video-studio";
 
 export const metadata: Metadata = {
   title: `Video studio – ${IME_STRANI}`,
@@ -65,9 +65,12 @@ export default function VideoPage() {
           {/* 1. Tekma in posnetek */}
           <section className={blok}>
             <p className={naslovBloka}>1 · Tekma in posnetek</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-4">
+            <div className="mt-3 grid gap-3 sm:grid-cols-5">
               <label className="text-sm sm:col-span-2">Tekma<input id="vr-tekma" type="text" maxLength={80} placeholder="npr. 8. krog, doma" className={vnos} /></label>
               <label className="text-sm">Datum<input id="vr-datum" type="date" className={vnos} /></label>
+              <label className="text-sm">Polčas
+                <select id="vr-polcas" className={vnos}><option>1. polčas</option><option>2. polčas</option><option>podaljšek</option></select>
+              </label>
               <label className="text-sm">Posnetek (ostane v napravi)<input id="vr-datoteka" type="file" accept="video/*" className="mt-1 block w-full text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-sky-700 file:px-3 file:py-1.5 file:text-white" /></label>
             </div>
             <p id="vr-datoteka-ime" className="mt-2 text-xs text-slate-400">Brez posnetka deluje taktična tabla – nariši situacijo na igrišču.</p>
@@ -104,7 +107,7 @@ export default function VideoPage() {
                   <button type="button" data-v="slicica+" className={gumb} title="sličica naprej">sličica ▷</button>
                   <button type="button" data-v="naprej5" className={gumb} title="5 s naprej">5 s ⟳</button>
                   <span className="mx-1 text-xs text-slate-400">Hitrost</span>
-                  {["1", "0.5", "0.25"].map((h) => (
+                  {["1", "0.75", "0.5", "0.25"].map((h) => (
                     <button key={h} type="button" data-hitrost={h} className={`${gumb} ${h === "0.5" ? "border-sky-400 text-sky-200" : ""}`}>{h.replace(".", ",")}×</button>
                   ))}
                   <button type="button" data-v="izsek" className={gumb} title="predvajaj izsek v zanki">↻ Izsek v zanki</button>
@@ -135,7 +138,7 @@ export default function VideoPage() {
                   <button type="button" data-v="pocisti" className={gumb}>Počisti</button>
                 </div>
                 <p id="vr-oznake" className="mt-2 text-xs text-slate-400">Oznake: še nobene.</p>
-                <p className="mt-2 text-xs text-slate-500">Krog: klik. Puščica in prostor: povleci. Med predvajanjem so risbe skrite.</p>
+                <p className="mt-2 text-xs text-slate-500">Krog, besedilo: klik. Puščica, prostor, prosto risanje: povleci. Med predvajanjem so risbe skrite.</p>
               </div>
             </div>
           </section>
@@ -152,6 +155,16 @@ export default function VideoPage() {
                 <select id="vr-princip" className={vnos}>{VS_PRINCIPI.map((p) => <option key={p.koda} value={p.koda}>{p.koda} – {p.naslov}</option>)}</select>
               </label>
               <p id="vr-faza" className="text-xs text-slate-400 sm:col-span-4" />
+              <label className="text-sm">Taktična odločitev
+                <select id="vr-odlocitev" className={vnos}>{VS_OCENE.map((o) => <option key={o}>{o}</option>)}</select>
+              </label>
+              <label className="text-sm">Tehnična izvedba
+                <select id="vr-izvedba" className={vnos}>{VS_OCENE.map((o) => <option key={o}>{o}</option>)}</select>
+              </label>
+              <label className="text-sm">Izid akcije
+                <select id="vr-izid" className={vnos}>{VS_IZIDI.map((o) => <option key={o}>{o}</option>)}</select>
+              </label>
+              <p id="vr-diagnoza" className="self-end text-xs text-sky-200" />
               <label className="text-sm sm:col-span-4">Opis opaženega (dejstvo, brez razlage)<textarea id="vr-opis" rows={2} maxLength={400} placeholder="npr. Pred sprejemom ni pogledal čez ramo; sprejel z zaprtim telesom proti lastnemu golu." className={vnos} /></label>
             </div>
             <p className="mt-2 text-xs text-amber-300">Samo številka igralca – imena ne piši v zapise.</p>
@@ -190,6 +203,11 @@ export default function VideoPage() {
           </section>
 
           <section>
+            <div id="vr-stevci" className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {[["s-vsi", "dogodkov"], ["s-odl", "neustreznih odločitev"], ["s-izv", "napak v izvedbi (odločitev ustrezna)"], ["s-dob", "dobrih primerov"], ["s-nej", "za ponovno oceno"]].map(([id, t]) => (
+                <div key={id} className="rounded-xl border border-slate-700 bg-slate-900/60 px-3 py-2"><p id={id} className="text-2xl font-extrabold text-white">0</p><p className="text-xs text-slate-400">{t}</p></div>
+              ))}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-2xl font-bold">Shranjene analize <span id="vr-st" className="text-base font-normal text-slate-400" /></h2>
               <div className="flex flex-wrap gap-2">

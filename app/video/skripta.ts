@@ -56,6 +56,8 @@ export const skriptaVideo = String.raw`
     if (r.t === "igralec" || r.t === "nasprotnik") { g.appendChild(el("circle", { cx: a[0], cy: a[1], r: 22, fill: "none", stroke: b, "stroke-width": 4 })); if (r.n) { var tx = el("text", { x: a[0], y: a[1] - 28, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: b, stroke: "#000", "stroke-width": 3, "paint-order": "stroke" }); tx.textContent = r.n; g.appendChild(tx); } }
     else if (r.t === "napaka") { g.appendChild(el("circle", { cx: a[0], cy: a[1], r: 38, fill: "rgba(244,63,94,0.15)", stroke: b, "stroke-width": 4, "stroke-dasharray": "10 6" })); var x1 = el("text", { x: a[0] + 30, y: a[1] - 30, "font-size": 26, "font-weight": 900, fill: b, stroke: "#000", "stroke-width": 3, "paint-order": "stroke" }); x1.textContent = "✕"; g.appendChild(x1); }
     else if (r.t === "kljucni") { g.appendChild(el("circle", { cx: a[0], cy: a[1], r: 16, fill: b, stroke: "#fff", "stroke-width": 3 })); var t2 = el("text", { x: a[0], y: a[1] + 7, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#fff" }); t2.textContent = "!"; g.appendChild(t2); }
+    else if (r.t === "prosto") { g.appendChild(el("polyline", { points: r.p.map(function (q) { return q.join(","); }).join(" "), fill: "none", stroke: b, "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" })); }
+    else if (r.t === "besedilo") { var tb = el("text", { x: a[0], y: a[1], "font-size": 24, "font-weight": 800, fill: "#fff", stroke: "#000", "stroke-width": 4, "paint-order": "stroke" }); tb.textContent = r.n || ""; g.appendChild(tb); }
     else if (r.t === "prostor") { g.appendChild(el("ellipse", { cx: (a[0] + z[0]) / 2, cy: (a[1] + z[1]) / 2, rx: Math.max(12, Math.abs(z[0] - a[0]) / 2), ry: Math.max(12, Math.abs(z[1] - a[1]) / 2), fill: "rgba(250,204,21,0.22)", stroke: b, "stroke-width": 3, "stroke-dasharray": "8 6" })); }
     else {
       var at = { x1: a[0], y1: a[1], x2: z[0], y2: z[1], stroke: b, "stroke-width": r.t === "pravilno" ? 6 : 4, "marker-end": "url(#vr-k-" + r.t + ")", "stroke-linecap": "round" };
@@ -76,19 +78,23 @@ export const skriptaVideo = String.raw`
     var ig = $("vr-igralec").value, vr = VRK[$("vr-vrsta").value];
     $("vr-oznake").textContent = "Oznake: " + [ig ? "igralec št. " + ig : "", vr ? vr.naslov : ""].concat(t).filter(Boolean).join(" · ");
   }
-  var zacetek = null;
+  var zacetek = null, pot = [];
   svg.addEventListener("pointerdown", function (e) {
     if (imaVideo() && !video.paused) video.pause();
-    zacetek = tocka(e); svg.setPointerCapture(e.pointerId);
+    zacetek = tocka(e); pot = [zacetek]; svg.setPointerCapture(e.pointerId);
   });
   svg.addEventListener("pointermove", function (e) {
     if (!zacetek || !ORK[orodje].vlecenje) return;
-    osn.innerHTML = ""; narisi({ t: orodje, p: [zacetek, tocka(e)] }, osn);
+    var q = tocka(e);
+    if (orodje === "prosto") { var z0 = pot[pot.length - 1]; if (Math.hypot(q[0] - z0[0], q[1] - z0[1]) > 4) pot.push(q); osn.innerHTML = ""; narisi({ t: "prosto", p: pot }, osn); return; }
+    osn.innerHTML = ""; narisi({ t: orodje, p: [zacetek, q] }, osn);
   });
   svg.addEventListener("pointerup", function (e) {
     if (!zacetek) return; var k = tocka(e), o = ORK[orodje]; osn.innerHTML = "";
     var dolga = Math.hypot(k[0] - zacetek[0], k[1] - zacetek[1]) > 15;
-    if (o.vlecenje && dolga) risbe.push({ t: orodje, p: [zacetek, k] });
+    if (orodje === "prosto") { if (pot.length > 2) risbe.push({ t: "prosto", p: pot.slice() }); }
+    else if (orodje === "besedilo") { var tx = prompt("Besedilo na kadru (brez imen):", ""); if (tx && tx.trim()) risbe.push({ t: "besedilo", p: [zacetek], n: tx.trim().slice(0, 40) }); }
+    else if (o.vlecenje && dolga) risbe.push({ t: orodje, p: [zacetek, k] });
     else if (!o.vlecenje) risbe.push({ t: orodje, p: [zacetek], n: orodje === "igralec" ? $("vr-igralec").value : "" });
     zacetek = null; izrisiRisbe();
   });
@@ -103,6 +109,18 @@ export const skriptaVideo = String.raw`
   }
   $("vr-princip").addEventListener("change", function () { predlogaResitve(true); });
   $("vr-vrsta").addEventListener("change", izrisiRisbe);
+  // Odločitev ≠ izvedba ≠ izid: kaj iz tega treniramo.
+  function razlaga3(o, i, z) {
+    if (o === "ni mogoče oceniti" || i === "ni mogoče oceniti") return "Ni dovolj vidno – označi za ponovno oceno (drug kot, več ponovitev).";
+    if (o === "neustrezna" && z === "uspešna") return "Izid je skril slabo odločitev – vseeno jo pokaži (sreča se ne ponovi).";
+    if (o === "neustrezna") return "Problem je odločitev → vaja z izbiro (zaznava, več možnosti, vprašanja).";
+    if (o === "ustrezna" && i !== "ustrezna") return "Odločitev je bila prava → trenira se izvedba pod pritiskom (tehnika), ne taktika.";
+    if (o === "delno ustrezna") return "Delno: obstajala je boljša možnost – pokaži jo na tabli.";
+    if (z === "neuspešna") return "Prava odločitev in izvedba – izid ni napaka igralca. Pohvali!";
+    return "Pravilna odločitev in izvedba – kandidat za dober primer.";
+  }
+  function diagnoza() { $("vr-diagnoza").textContent = razlaga3($("vr-odlocitev").value, $("vr-izvedba").value, $("vr-izid").value); }
+  ["vr-odlocitev", "vr-izvedba", "vr-izid"].forEach(function (i) { $(i).addEventListener("change", diagnoza); });
   $("vr-igralec").addEventListener("input", izrisiRisbe);
   function animiraj() {
     if (imaVideo() && !video.paused) video.pause();
@@ -145,7 +163,7 @@ export const skriptaVideo = String.raw`
   function sporocilo(t, napaka) { var s = $("vr-sporocilo"); s.textContent = t; s.className = "text-sm " + (napaka ? "text-amber-300" : "text-emerald-300"); }
   function zberi() {
     return { tekma: $("vr-tekma").value.trim(), datum: $("vr-datum").value, datoteka: datoteka, cas: parse($("vr-cas").value), od: parse($("vr-od").value), do: parse($("vr-do").value),
-      hitrost: hitrost, igralec: $("vr-igralec").value.trim(), vrsta: $("vr-vrsta").value, princip: $("vr-princip").value, opis: $("vr-opis").value.trim(),
+      hitrost: hitrost, polcas: $("vr-polcas").value, odlocitev: $("vr-odlocitev").value, izvedba: $("vr-izvedba").value, izid: $("vr-izid").value, igralec: $("vr-igralec").value.trim(), vrsta: $("vr-vrsta").value, princip: $("vr-princip").value, opis: $("vr-opis").value.trim(),
       resitev: $("vr-resitev").value.trim(), zaporedje: $("vr-zaporedje").value.trim(), razlaga: $("vr-razlaga").value.trim(), risbe: risbe.slice() };
   }
   function shrani() {
@@ -159,13 +177,14 @@ export const skriptaVideo = String.raw`
   }
   function nova() {
     urejam = null; risbe = []; ["vr-cas", "vr-od", "vr-do", "vr-igralec", "vr-opis", "vr-razlaga"].forEach(function (i) { $(i).value = ""; });
-    $("vr-vrsta").selectedIndex = 0; predlogaResitve(true); izrisiRisbe(); sporocilo(""); $("vr-shrani").textContent = "Shrani videoanalizo";
+    $("vr-vrsta").selectedIndex = 0; $("vr-odlocitev").selectedIndex = 0; $("vr-izvedba").selectedIndex = 0; $("vr-izid").selectedIndex = 0; diagnoza(); predlogaResitve(true); izrisiRisbe(); sporocilo(""); $("vr-shrani").textContent = "Shrani videoanalizo";
     $("vr-primerjava").classList.add("hidden");
   }
   function odpri(a) {
     urejam = a.id; risbe = (a.risbe || []).slice();
     $("vr-tekma").value = a.tekma || ""; $("vr-datum").value = a.datum || ""; $("vr-cas").value = fmt(a.cas); $("vr-od").value = fmt(a.od); $("vr-do").value = fmt(a.do);
-    $("vr-igralec").value = a.igralec || ""; $("vr-vrsta").value = a.vrsta; $("vr-princip").value = a.princip; $("vr-opis").value = a.opis || "";
+    $("vr-igralec").value = a.igralec || ""; $("vr-vrsta").value = a.vrsta;
+    if (a.polcas) $("vr-polcas").value = a.polcas; $("vr-odlocitev").value = a.odlocitev || "ustrezna"; $("vr-izvedba").value = a.izvedba || "ustrezna"; $("vr-izid").value = a.izid || "uspešna"; diagnoza(); $("vr-princip").value = a.princip; $("vr-opis").value = a.opis || "";
     $("vr-resitev").value = a.resitev || ""; $("vr-zaporedje").value = a.zaporedje || ""; $("vr-razlaga").value = a.razlaga || "";
     nastaviHitrost(a.hitrost || 0.5); predlogaResitve(false); izrisiRisbe(); $("vr-shrani").textContent = "Shrani spremembe";
     if (imaVideo() && a.cas != null) { if (a.datoteka && a.datoteka !== datoteka) sporocilo("Analiza je s posnetka »" + a.datoteka + "« – odpri ga za pravi kader.", true); else { video.pause(); video.currentTime = a.cas; sporocilo("Odprto pri " + fmt(a.cas) + "."); } }
@@ -175,7 +194,8 @@ export const skriptaVideo = String.raw`
   function besedilo(a) {
     var p = PRK[a.princip] || { naslov: "" }, v = VRK[a.vrsta] || { naslov: a.vrsta };
     return [(a.igralec ? "Igralec št. " + a.igralec : "Ekipa") + " · " + (fmt(a.cas) || "–") + " · " + v.naslov,
-      [a.tekma, a.datum].filter(Boolean).join(" · ") + " · " + a.princip + " – " + p.naslov,
+      [a.tekma, a.datum, a.polcas].filter(Boolean).join(" · ") + " · " + a.princip + " – " + p.naslov,
+      a.odlocitev ? "Odločitev: " + a.odlocitev + " · izvedba: " + a.izvedba + " · izid: " + a.izid + " → " + razlaga3(a.odlocitev, a.izvedba, a.izid) : "",
       a.opis ? (v.dober ? "Dobro: " : "Napaka: ") + a.opis : "",
       a.resitev ? "Pravilno: " + a.resitev : "", a.zaporedje ? "Zaporedje: " + a.zaporedje : "",
       "Izsek " + (fmt(a.od) || "–") + "–" + (fmt(a.do) || "–") + " · " + String(a.hitrost || 1).replace(".", ",") + "× · oznak: " + (a.risbe || []).length,
@@ -187,11 +207,17 @@ export const skriptaVideo = String.raw`
     var f = $("vr-filter"), v = f.value;
     f.innerHTML = '<option value="">vsi igralci</option>' + Object.keys(ig).sort(function (a, b) { return a - b; }).map(function (k) { return '<option value="' + esc(k) + '">igralec št. ' + esc(k) + "</option>"; }).join(""); f.value = v;
     var s = izbrane(); $("vr-st").textContent = "(" + D.analize.length + ")";
+    $("s-vsi").textContent = s.length;
+    $("s-odl").textContent = s.filter(function (a) { return a.odlocitev === "neustrezna"; }).length;
+    $("s-izv").textContent = s.filter(function (a) { return a.odlocitev === "ustrezna" && a.izvedba && a.izvedba !== "ustrezna" && a.izvedba !== "ni mogoče oceniti"; }).length;
+    $("s-dob").textContent = s.filter(function (a) { return VRK[a.vrsta] && VRK[a.vrsta].dober; }).length;
+    $("s-nej").textContent = s.filter(function (a) { return a.vrsta === "nejasno" || a.odlocitev === "ni mogoče oceniti" || a.izvedba === "ni mogoče oceniti"; }).length;
     $("vr-seznam").innerHTML = s.length ? s.map(function (a) {
       var p = PRK[a.princip] || { naslov: "" }, vr = VRK[a.vrsta] || { naslov: a.vrsta }, dob = vr.dober;
       return '<article data-id="' + a.id + '" class="rounded-xl border ' + (dob ? "border-emerald-700" : "border-slate-700") + ' bg-slate-950/50 p-3 text-slate-200">' +
-        '<div class="flex flex-wrap items-baseline justify-between gap-2"><strong>' + (a.igralec ? "Igralec št. " + esc(a.igralec) : "Ekipa") + " · " + esc(fmt(a.cas) || "–") + '</strong><span class="text-xs text-slate-400">' + esc([a.tekma, a.datum].filter(Boolean).join(" · ")) + "</span></div>" +
+        '<div class="flex flex-wrap items-baseline justify-between gap-2"><strong>' + (a.igralec ? "Igralec št. " + esc(a.igralec) : "Ekipa") + " · " + esc(fmt(a.cas) || "–") + '</strong><span class="text-xs text-slate-400">' + esc([a.tekma, a.datum, a.polcas].filter(Boolean).join(" · ")) + "</span></div>" +
         '<p class="' + (dob ? "text-emerald-300" : "text-rose-300") + '">' + esc(vr.naslov) + '</p><p class="text-xs text-slate-400">' + esc(a.princip + " – " + p.naslov) + "</p>" +
+        (a.odlocitev ? '<p class="mt-1 text-xs"><span class="text-slate-400">Odločitev</span> ' + esc(a.odlocitev) + ' · <span class="text-slate-400">izvedba</span> ' + esc(a.izvedba) + ' · <span class="text-slate-400">izid</span> ' + esc(a.izid) + "</p>" : "") +
         (a.opis ? '<p class="mt-1"><span class="text-slate-400">' + (dob ? "Dobro" : "Napaka") + ":</span> " + esc(a.opis) + "</p>" : "") +
         (a.resitev && !dob ? '<p class="mt-1"><span class="text-slate-400">Pravilno:</span> ' + esc(a.resitev) + "</p>" : "") +
         (a.zaporedje ? '<p class="mt-1 text-emerald-200">' + esc(a.zaporedje) + "</p>" : "") +
@@ -216,6 +242,10 @@ export const skriptaVideo = String.raw`
     var po = {}; s.forEach(function (a) { var k = a.princip; po[k] = po[k] || { n: 0, d: 0 }; if (VRK[a.vrsta] && VRK[a.vrsta].dober) po[k].d++; else po[k].n++; });
     L.push("PREGLED PO PRINCIPIH (napake / dobri primeri)");
     Object.keys(po).forEach(function (k) { L.push("  " + k + " – " + (PRK[k] ? PRK[k].naslov : "") + ": " + po[k].n + " / " + po[k].d); });
+    var odl = s.filter(function (a) { return a.odlocitev === "neustrezna" || a.odlocitev === "delno ustrezna"; }).length;
+    var izv = s.filter(function (a) { return a.odlocitev === "ustrezna" && a.izvedba && a.izvedba !== "ustrezna" && a.izvedba !== "ni mogoče oceniti"; }).length;
+    L.push("", "ODLOČITEV ALI IZVEDBA", "  Odločitve neustrezne/delne: " + odl + " · prava odločitev, slabša izvedba: " + izv,
+      "  Poudarek: " + (odl > izv ? "odločanje (zaznava, možnosti, vprašanja na treningu)." : izv > odl ? "izvedba pod pritiskom (tehnika v igralnih oblikah)." : "uravnoteženo – zberi več dogodkov."));
     var cilj = Object.keys(po).sort(function (a, b) { return po[b].n - po[a].n; })[0];
     if (cilj && po[cilj].n) { L.push("", "UČNI CILJ (največ napak): " + cilj + " – " + PRK[cilj].naslov, "  Kazalnik: " + PRK[cilj].kazalnik, "  Spremljanje: isto merilo na naslednjih 3 tekmah; zapiši v Razvoj igralcev."); }
     L.push("", "DOGODKI"); s.forEach(function (a, i) { L.push((i + 1) + ". " + besedilo(a).split("\n").join("\n   "), ""); });
