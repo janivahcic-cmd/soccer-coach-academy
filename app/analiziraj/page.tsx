@@ -70,6 +70,24 @@ export default function AnalizirajPage() {
                   ))}
                 </select>
               </label>
+              <div className="grid gap-3 sm:grid-cols-3 md:col-span-2">
+                <label className="text-sm">
+                  <span className="font-bold text-slate-300">Vir opažanja</span>
+                  <select id="vz-vir" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2">
+                    <option>tekma</option>
+                    <option>trening</option>
+                    <option>video</option>
+                  </select>
+                </label>
+                <label className="text-sm">
+                  <span className="font-bold text-slate-300">Tekma ali dogodek</span>
+                  <input id="vz-dogodek" type="text" maxLength={80} placeholder="npr. 8. krog, gostovanje" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2" />
+                </label>
+                <label className="text-sm">
+                  <span className="font-bold text-slate-300">Kdaj se ponavlja</span>
+                  <input id="vz-obdobje" type="text" maxLength={80} placeholder="npr. zadnje 3 tekme, 2. polčas" className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-2" />
+                </label>
+              </div>
               <fieldset className="md:col-span-2" data-vhod="">
                 <legend className="text-sm font-bold text-slate-300">Kaj si videl? (označi vse, kar se je ponavljalo)</legend>
                 <div className="mt-2 grid gap-1 sm:grid-cols-2">
@@ -109,6 +127,17 @@ export default function AnalizirajPage() {
                 </label>
               </div>
               <div id="vz-g-izhod" className="mt-4" />
+              <div id="vz-g-osnutek" className="mt-4 hidden rounded-xl border border-emerald-800 bg-slate-950/60 p-3">
+                <p className="text-sm font-bold uppercase tracking-wide text-emerald-300">Prenos v naslednji trening – osnutek</p>
+                <p className="text-xs text-slate-400">Sestavljen iz tvojih izbir. Dopolni ga in potrdi sam; brez imen igralcev.</p>
+                <label className="mt-2 block text-sm">Datum treninga<input id="vz-g-datum" type="date" className="ml-2 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1" /></label>
+                <textarea id="vz-g-besedilo" rows={16} className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-2 font-mono text-xs" />
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button type="button" data-osn="kopiraj" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm">Kopiraj</button>
+                  <button type="button" data-osn="txt" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm">Prenesi TXT</button>
+                  <span data-osn-sporocilo className="self-center text-xs text-slate-400" />
+                </div>
+              </div>
             </div>
 
             <div id="vz-obrazec" className="mt-6 hidden rounded-2xl border border-emerald-800 bg-emerald-950/20 p-4">

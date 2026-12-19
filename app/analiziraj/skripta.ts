@@ -225,6 +225,7 @@ export const skriptaVzroki = String.raw`
       '<div class="mt-3 flex flex-wrap gap-2">' +
       '<button type="button" data-gen="razl" class="rounded-lg border border-slate-600 px-3 py-1.5 text-sm">Druga različica</button>' +
       '<button type="button" data-gen="kopiraj" class="rounded-lg border border-slate-600 px-3 py-1.5 text-sm">Kopiraj besedilo</button>' +
+      '<button type="button" data-gen="osnutek" class="rounded-lg border border-emerald-700 px-3 py-1.5 text-sm font-bold text-emerald-300">Prenos v trening (osnutek)</button>' +
       '<button type="button" data-gen="preizkus" class="rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-bold hover:bg-emerald-600">Zapiši preizkus s to vajo</button>' +
       '<span data-gen-sporocilo class="self-center text-xs text-slate-400"></span></div>';
   }
@@ -243,6 +244,34 @@ export const skriptaVzroki = String.raw`
       var t = besedilo(gen.vaja), sp = $("vz-gen").querySelector("[data-gen-sporocilo]");
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { sp.textContent = "Kopirano."; }, function () { sp.textContent = "Kopiranje ni uspelo – označi besedilo ročno."; });
     } else if (b.dataset.gen === "preizkus") { odpriObrazec(gen.hid, gen.vaja.naslov); }
+    else if (b.dataset.gen === "osnutek") { $("vz-g-osnutek").classList.remove("hidden"); if (!$("vz-g-datum").value) $("vz-g-datum").value = new Date(Date.now() + 864e5).toISOString().slice(0, 10); $("vz-g-besedilo").value = osnutek(); $("vz-g-osnutek").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  // Most tekma → trening: osnutek iz problema, opažanj, hipoteze in ustvarjene vaje.
+  function osnutek() {
+    var s = izbrano(), h = HP[gen.hid], v = gen.vaja, pr = PP[s.problem];
+    var ops = s.opazanja.map(function (o) { return "– " + (O[o] || o); });
+    var dat = $("vz-g-datum").value, dd = dat ? dat.split("-").reverse().join(". ") : "še določi";
+    return ["PRENOS V TRENING – osnutek (" + dd + ")", "",
+      "1. OPAŽANJE",
+      "Vir: " + $("vz-vir").value + (val("vz-dogodek") ? " · " + val("vz-dogodek") : "") + (val("vz-obdobje") ? " · " + val("vz-obdobje") : ""),
+      "Problem: " + (pr ? pr.faza + ": " + pr.naslov : "ni izbran"), "Nasprotnik: " + s.pritisk,
+      ops.length ? "Videno:\n" + ops.join("\n") : "Videno: dopolni (kaj se je ponavljalo, kolikokrat)", "",
+      "2. HIPOTEZA (ena izmed več – ne dokaz)", h.naslov, "Mehanizem: " + h.mehanizem,
+      "Druge razlage: " + (h.alternativne || []).join(" "), "Ne velja, če: " + h.neveljavna, "",
+      "3. VAJA ZA TRENING", besedilo(v), "",
+      "4. PREIZKUS", "Kaj spremenimo: dopolni (ena spremenljivka)", "Kaj ostane enako: prostor, število igralcev, pritisk",
+      "Merilo: " + h.merilo + " (" + (h.smer === "vec" ? "več je bolje" : "manj je bolje") + ") – zapiši pred in po.", "",
+      "5. PRENOS NA TEKMO", "Na naslednji tekmi štej isto merilo; sklep šele po 3 ponovitvah.", "",
+      "Osnutek je sestavljen po pravilih metodike. Trener ga preveri in prilagodi (igralci, prostor, obremenitev)."].join("\n");
+  }
+  function val(id) { return $(id).value.trim(); }
+  $("vz-g-datum").addEventListener("change", function (e) { e.stopPropagation(); $("vz-g-besedilo").value = osnutek(); });
+  $("vz-g-besedilo").addEventListener("change", function (e) { e.stopPropagation(); });
+  $("vz-g-osnutek").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-osn]"); if (!b) return;
+    var t = $("vz-g-besedilo").value, sp = $("vz-g-osnutek").querySelector("[data-osn-sporocilo]");
+    if (b.dataset.osn === "kopiraj") (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { sp.textContent = "Kopirano."; }, function () { sp.textContent = "Kopiranje ni uspelo – označi besedilo ročno."; });
+    else { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = "prenos-v-trening-" + ($("vz-g-datum").value || "osnutek") + ".txt"; document.body.appendChild(a); a.click(); a.remove(); sp.textContent = "Preneseno."; }
   });
   $("vz-g-zapri").addEventListener("click", function () { $("vz-gen").classList.add("hidden"); gen.hid = null; });
 
