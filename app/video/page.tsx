@@ -87,6 +87,7 @@ export default function VideoPage() {
               <div>
                 <div id="vr-oder" className="relative w-full overflow-hidden rounded-xl border border-slate-700 bg-black" style={{ aspectRatio: "16 / 9" }}>
                   <video id="vr-video" className="absolute inset-0 hidden h-full w-full" playsInline preload="metadata" />
+                  <canvas id="vr-sled-platno" width={1000} height={562} className="pointer-events-none absolute inset-0 h-full w-full" />
                   <svg id="vr-tabla" viewBox="0 0 1000 562" preserveAspectRatio="none" className="absolute inset-0 h-full w-full"><Igrisce /></svg>
                   <svg id="vr-risbe" viewBox="0 0 1000 562" preserveAspectRatio="none" className="absolute inset-0 h-full w-full touch-none" style={{ cursor: "crosshair" }}>
                     <defs>
@@ -113,6 +114,8 @@ export default function VideoPage() {
                   ))}
                   <button type="button" data-v="izsek" className={gumb} title="predvajaj izsek v zanki">↻ Izsek v zanki</button>
                 </div>
+                <div id="vr-casovnica" className="relative mt-3 h-9 cursor-pointer overflow-hidden rounded-lg border border-slate-700 bg-slate-800" title="Časovnica: klik na oznako odpre dogodek, klik drugam premakne posnetek" />
+                <p className="mt-1 text-[11px] text-slate-500"><span className="text-rose-300">▮</span> dogodek za izboljšati · <span className="text-emerald-300">▮</span> dober primer · spodnji pasovi = sledi igralcev</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-3">
                   {[["vr-cas", "Čas dogodka"], ["vr-od", "Izsek od"], ["vr-do", "Izsek do"]].map(([id, t]) => (
                     <label key={id} className="text-sm">
@@ -148,6 +151,45 @@ export default function VideoPage() {
             </div>
           </section>
 
+          {/* Sledenje igralcev: začasni ID, sled in smer na videu */}
+          <section id="vr-sledenje" className={blok}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className={naslovBloka}>Sledenje igralcev · začasni ID</p>
+              <p className="text-xs text-slate-400">Ustavi kader → vklopi način sledenja → klikni igralca → posnetek skoči naprej → klikni znova.</p>
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-5">
+              <label className="text-sm">Kdo
+                <select id="vr-sled-ekipa" className={vnos}><option value="m">naš igralec (moder)</option><option value="o">nasprotnik (rdeč)</option><option value="z">žoga – samo, ko je jasno vidna</option></select>
+              </label>
+              <label className="text-sm">Številka (samo, če je vidna)<input id="vr-sled-st" inputMode="numeric" maxLength={2} placeholder="prazno = samo ID" className={vnos} /></label>
+              <label className="text-sm">Po kliku skoči naprej
+                <select id="vr-sled-skok" defaultValue="0.5" className={vnos}><option value="0">ostani na kadru</option><option value="0.2">0,2 s</option><option value="0.5">0,5 s</option><option value="1">1 s</option></select>
+              </label>
+              <label className="text-sm">Dolžina sledi na videu
+                <select id="vr-sled-trajanje" defaultValue="2" className={vnos}><option value="1">1 s</option><option value="2">2 s</option><option value="4">4 s</option><option value="8">8 s</option></select>
+              </label>
+              <label className="text-sm">Samodejno največ
+                <select id="vr-sled-dolzina" defaultValue="4" className={vnos}><option value="2">2 s</option><option value="4">4 s</option><option value="8">8 s</option></select>
+              </label>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" data-v="sled-nacin" id="vr-sled-nacin" aria-pressed="false" className="rounded-lg border border-sky-600 px-3 py-1.5 text-sm font-bold text-sky-200 aria-pressed:bg-sky-600 aria-pressed:text-white">◎ Način sledenja: izklopljen</button>
+              <button type="button" data-v="sled-nova" className={gumb}>＋ Nova sled (P01, P02 …)</button>
+              <button type="button" data-v="sled-auto" id="vr-sled-auto" className={gumb}>⟿ Samodejno naprej (poskus)</button>
+              <button type="button" data-v="sled-tocka-brisi" className={gumb}>Izbriši točko pri tem času</button>
+              <button type="button" data-v="sled-oznake" id="vr-sled-oznake" aria-pressed="true" className={gumb}>Oznake na videu: vklop</button>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-slate-300">Popravek zamenjave ID:</span>
+              <select id="vr-sled-a" aria-label="Prva sled" className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm" />
+              <span>⇄</span>
+              <select id="vr-sled-b" aria-label="Druga sled" className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm" />
+              <button type="button" data-v="sled-zamenjaj" className={gumb}>Zamenjaj od tega trenutka naprej</button>
+            </div>
+            <div id="vr-sled-seznam" className="mt-3 grid gap-2 text-sm md:grid-cols-2" />
+            <p className="mt-2 text-xs text-slate-500">ID je začasen (P01 …) in ni ime; številko vpiši samo, ko jo na posnetku res vidiš. Samodejno sledenje je le pomoč: ob nizkem zaupanju ali možni zamenjavi se ustavi in točko označi z ⚠ – popraviš jo s klikom na pravega igralca. Negotovi deli so na videu oranžni in črtkani. Vsako sled potrdi trener; shranijo se samo koordinate in časi.</p>
+          </section>
+
           {/* Taktično igrišče: postavitev v istem trenutku kot kader */}
           <section className={blok}>
             <p className={naslovBloka}>Postavitev v trenutku · taktično igrišče</p>
@@ -164,7 +206,7 @@ export default function VideoPage() {
                 <p id="vr-poz-razlika" className="text-xs text-emerald-200" />
                 <div className="flex gap-2"><button type="button" data-v="poz-razveljavi" className={gumb}>↶</button><button type="button" data-v="poz-pocisti" className={gumb}>Počisti</button><button type="button" data-v="poz-izbrisi" className={gumb}>Izbriši izbrano</button></div>
                 <p id="vr-poz-stanje" className="text-xs text-slate-400">0 položajev</p>
-                <p className="text-xs text-slate-500">Analizirani igralec ima rumen obroč; zelen črtkan krog je predlagani položaj. Do 3 trenutki (npr. izguba → napredovanje → pravilna reakcija). Položaji so ročni – ni samodejnega sledenja.</p>
+                <p className="text-xs text-slate-500">Analizirani igralec ima rumen obroč; zelen črtkan krog je predlagani položaj. Do 3 trenutki (npr. izguba → napredovanje → pravilna reakcija). Položaji so ročni; za sled igralca na videu uporabi Sledenje igralcev.</p>
                 <button type="button" data-v="ucni-primer" className="rounded-lg border border-amber-700 px-2 py-1 text-xs text-amber-200">Učni primer: prehod v obrambo (simulacija)</button>
               </div>
             </div>
@@ -198,6 +240,10 @@ export default function VideoPage() {
               <label className="text-sm">Potrditev trenerja
                 <select id="vr-potrditev" className={vnos}>{VS_POTRDITEV.map((o) => <option key={o}>{o}</option>)}</select>
               </label>
+              <label id="vr-zanesljivost-blok" className="text-sm">Zanesljivost ocene
+                <select id="vr-zanesljivost" className={vnos}><option>zanesljivo</option><option>delno zanesljivo</option><option>ni mogoče zanesljivo oceniti</option></select>
+              </label>
+              <p className="self-end text-xs text-slate-400 sm:col-span-2">Opažanje = kar je na posnetku vidno; interpretacija = hipoteza o vzroku. Če ključni del ni v kadru ali je zakrit, izberi »ni mogoče zanesljivo oceniti« – ne ugibaj.</p>
               <details id="vr-kolektiv-blok" className="rounded-xl border border-amber-800/60 bg-amber-950/10 p-3 sm:col-span-4">
                 <summary className="cursor-pointer text-sm font-bold text-amber-200">Kolektivna kontrola – ne iščemo krivca samo pri enem igralcu <span id="vr-kolektiv-povzetek" className="font-normal text-amber-100/80" /></summary>
                 <p id="vr-kolektiv-faza" className="mt-2 text-xs text-slate-400" />
@@ -239,6 +285,10 @@ export default function VideoPage() {
             <p className={naslovBloka}>5 · Trenerjeva razlaga</p>
             <textarea id="vr-razlaga" rows={3} maxLength={600} placeholder="Kaj povem igralcu: vprašanje najprej, nato ena ključna stvar." className={vnos} />
             <label className="mt-3 block text-sm">Vadbena usmeritev (kaj na naslednjem treningu)<textarea id="vr-usmeritev" rows={2} maxLength={300} placeholder="npr. Rondo 4 proti 2 z obveznim pogledom čez ramo pred sprejemom; igra 6 proti 6 + 2 s točko za sprejem z odprtim telesom." className={vnos} /></label>
+            <div id="vr-korektivno" className="mt-3 grid gap-3 sm:grid-cols-2">
+              <label className="text-sm">Korektivna vaja<input id="vr-korektivna" type="text" maxLength={200} placeholder="npr. Smerni rondo 4 proti 2, sprejem z odprtim telesom" className={vnos} /></label>
+              <label className="text-sm">Merilo uspeha (kdaj je popravljeno)<input id="vr-merilo" type="text" maxLength={160} placeholder="npr. 4 od 5 sprejemov z odprtim telesom na naslednji tekmi" className={vnos} /></label>
+            </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" data-v="shrani" id="vr-shrani" className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500">Shrani videoanalizo</button>
               <button type="button" data-v="nova" className={gumb}>Nova analiza</button>

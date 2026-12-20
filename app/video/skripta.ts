@@ -102,6 +102,7 @@ export const skriptaVideo = String.raw`
     return null;
   }
   svg.addEventListener("pointerdown", function (e) {
+    if (sledimNacin && imaVideo()) { e.preventDefault(); if (!video.paused) video.pause(); if (!sledimAuto) dodajTocko(tocka(e)); return; }
     if (imaVideo() && !video.paused) video.pause();
     zacetek = tocka(e); pot = [zacetek]; svg.setPointerCapture(e.pointerId);
     vlecem = (orodje === "igralec" || orodje === "nasprotnik") ? oznakaPri(zacetek) : null;
@@ -227,7 +228,7 @@ export const skriptaVideo = String.raw`
     return "naši " + m + ", nasprotniki " + o + (z ? ", žoga" : "") + (c ? ", predlagani položaj" : "");
   }
   function izrisiPoz(lst) {
-    var ig = $("vr-igralec").value, L = lst || poz;
+    var ig = $("vr-igralec").value, L = Array.isArray(lst) ? lst : poz;
     var cilj = L.filter(function (q) { return q.e === "c"; })[0], jaz = ig ? L.filter(function (q) { return q.e === "m" && q.n === ig; })[0] : null;
     var puscica = cilj && jaz && metri(jaz, cilj) > 0.5 ? '<line x1="' + jaz.x + '" y1="' + jaz.y + '" x2="' + cilj.x + '" y2="' + cilj.y + '" stroke="#facc15" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#vr-poz-k)"/>' : "";
     pozG.innerHTML = '<defs><marker id="vr-poz-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker></defs>' + puscica + L.map(function (q, i) {
@@ -322,12 +323,12 @@ export const skriptaVideo = String.raw`
     return { tekma: $("vr-tekma").value.trim(), datum: $("vr-datum").value, datoteka: datoteka, cas: parse($("vr-cas").value), od: parse($("vr-od").value), do: parse($("vr-do").value),
       hitrost: hitrost, polcas: $("vr-polcas").value, odlocitev: $("vr-odlocitev").value, izvedba: $("vr-izvedba").value, izid: $("vr-izid").value, igralec: $("vr-igralec").value.trim(), vrsta: $("vr-vrsta").value, princip: $("vr-princip").value, opis: $("vr-opis").value.trim(),
       resitev: $("vr-resitev").value.trim(), zaporedje: $("vr-zaporedje").value.trim(), razlaga: $("vr-razlaga").value.trim(), risbe: risbe.slice(),
-      posledica: $("vr-posledica").value.trim(), vzrok: $("vr-vzrok").value.trim(), potrditev: $("vr-potrditev").value, usmeritev: $("vr-usmeritev").value.trim(), kolektiv: Object.assign({}, kolektiv), odgovornost: $("vr-odgovornost").value, alternativa: $("vr-alternativa").value.trim(), postavitev: kopija(vsiTrenutki()[0]), trenutki: vsiTrenutki() };
+      posledica: $("vr-posledica").value.trim(), vzrok: $("vr-vzrok").value.trim(), potrditev: $("vr-potrditev").value, usmeritev: $("vr-usmeritev").value.trim(), kolektiv: Object.assign({}, kolektiv), odgovornost: $("vr-odgovornost").value, alternativa: $("vr-alternativa").value.trim(), zanesljivost: $("vr-zanesljivost").value, korektivna: $("vr-korektivna").value.trim(), merilo: $("vr-merilo").value.trim(), sledi: JSON.parse(JSON.stringify(sledi)), postavitev: kopija(vsiTrenutki()[0]), trenutki: vsiTrenutki() };
   }
   function shrani() {
     var z = zberi();
     if (z.cas == null && imaVideo()) z.cas = video.currentTime;
-    if (!z.opis && !risbe.length && !z.trenutki.some(function (l) { return l.length; })) { sporocilo("Dodaj opis ali vsaj eno oznako.", true); return; }
+    if (!z.opis && !risbe.length && !z.sledi.length && !z.trenutki.some(function (l) { return l.length; })) { sporocilo("Dodaj opis ali vsaj eno oznako.", true); return; }
     if (z.od != null && z.do != null && z.do <= z.od) { sporocilo("Izsek do mora biti za izsekom od.", true); return; }
     if (urejam) { var a = D.analize.find(function (x) { return x.id === urejam; }); Object.assign(a, z); }
     else { z.id = S.nid(); z.ustvarjeno = new Date().toISOString().slice(0, 10); D.analize.push(z); urejam = z.id; }
@@ -335,7 +336,8 @@ export const skriptaVideo = String.raw`
   }
   function nova() { korak = -1; $("vr-korak").classList.add("hidden"); kolektiv = {}; $("vr-odgovornost").selectedIndex = 0; setTimeout(izrisiKolektiv, 0);
     urejam = null; risbe = []; naloziTrenutke(null); $("vr-potrditev").selectedIndex = 0;
-    ["vr-cas", "vr-od", "vr-do", "vr-igralec", "vr-opis", "vr-razlaga", "vr-posledica", "vr-vzrok", "vr-usmeritev", "vr-alternativa"].forEach(function (i) { $(i).value = ""; });
+    ["vr-cas", "vr-od", "vr-do", "vr-igralec", "vr-opis", "vr-razlaga", "vr-posledica", "vr-vzrok", "vr-usmeritev", "vr-alternativa", "vr-korektivna", "vr-merilo"].forEach(function (i) { $(i).value = ""; });
+    $("vr-zanesljivost").selectedIndex = 0; sledi = []; aktivna = null; izrisiSledi(); izrisiPlatno();
     $("vr-vrsta").selectedIndex = 0; $("vr-odlocitev").selectedIndex = 0; $("vr-izvedba").selectedIndex = 0; $("vr-izid").selectedIndex = 0; diagnoza(); predlogaResitve(true); izrisiRisbe(); sporocilo(""); $("vr-shrani").textContent = "Shrani videoanalizo";
     $("vr-primerjava").classList.add("hidden");
   }
@@ -347,6 +349,8 @@ export const skriptaVideo = String.raw`
     $("vr-resitev").value = a.resitev || ""; $("vr-zaporedje").value = a.zaporedje || ""; $("vr-razlaga").value = a.razlaga || "";
     $("vr-posledica").value = a.posledica || ""; $("vr-vzrok").value = a.vzrok || ""; $("vr-usmeritev").value = a.usmeritev || ""; $("vr-potrditev").value = a.potrditev || "čaka na potrditev";
     kolektiv = Object.assign({}, a.kolektiv || {}); $("vr-odgovornost").value = a.odgovornost || "še ni določeno"; $("vr-alternativa").value = a.alternativa || ""; izrisiKolektiv();
+    $("vr-zanesljivost").value = a.zanesljivost || "zanesljivo"; $("vr-korektivna").value = a.korektivna || ""; $("vr-merilo").value = a.merilo || "";
+    sledi = JSON.parse(JSON.stringify(a.sledi || [])); aktivna = sledi[0] || null; izrisiSledi();
     naloziTrenutke(a);
     nastaviHitrost(a.hitrost || 0.5); predlogaResitve(false); izrisiRisbe(); $("vr-shrani").textContent = "Shrani spremembe";
     if (imaVideo() && a.cas != null) { if (a.datoteka && a.datoteka !== datoteka) sporocilo("Analiza je s posnetka »" + a.datoteka + "« – odpri ga za pravi kader.", true); else { video.pause(); video.currentTime = a.cas; sporocilo("Odprto pri " + fmt(a.cas) + "."); } }
@@ -363,13 +367,16 @@ export const skriptaVideo = String.raw`
       a.alternativa ? "Alternativna razlaga: " + a.alternativa : "",
       kolektivTxt(a), a.odgovornost && a.odgovornost !== "še ni določeno" ? "Odgovornost: " + a.odgovornost : "",
       a.potrditev ? "Potrditev trenerja: " + a.potrditev : "",
+      a.zanesljivost && a.zanesljivost !== "zanesljivo" ? "Zanesljivost ocene: " + a.zanesljivost : "",
       a.resitev ? "Pravilno: " + a.resitev : "", a.zaporedje ? "Zaporedje: " + a.zaporedje : "",
       "Izsek " + (fmt(a.od) || "–") + "–" + (fmt(a.do) || "–") + " · " + String(a.hitrost || 1).replace(".", ",") + "× · oznak: " + (a.risbe || []).length,
       a.razlaga ? "Trenerjeva razlaga: " + a.razlaga : "", a.usmeritev ? "Vadbena usmeritev: " + a.usmeritev : "",
+      a.korektivna ? "Korektivna vaja: " + a.korektivna : "", a.merilo ? "Merilo uspeha: " + a.merilo : "", sledTxt(a),
       a.postavitev && a.postavitev.length ? "Postavitev na igrišču: " + opisPoz(a.postavitev) + (a.trenutki ? " · trenutkov: " + a.trenutki.filter(function (l) { return l.length; }).length : "") + razlikaTxt(a) : ""].filter(Boolean).join("\n");
   }
   function izbrane() { var f = $("vr-filter").value; return D.analize.filter(function (a) { return !f || a.igralec === f; }).sort(function (a, b) { return (b.datum || "").localeCompare(a.datum || "") || (a.cas || 0) - (b.cas || 0); }); }
   function izrisiSeznam() {
+    izrisiCasovnico();
     var ig = {}; D.analize.forEach(function (a) { if (a.igralec) ig[a.igralec] = 1; });
     var f = $("vr-filter"), v = f.value;
     f.innerHTML = '<option value="">vsi igralci</option>' + Object.keys(ig).sort(function (a, b) { return a - b; }).map(function (k) { return '<option value="' + esc(k) + '">igralec št. ' + esc(k) + "</option>"; }).join(""); f.value = v;
@@ -378,7 +385,7 @@ export const skriptaVideo = String.raw`
     $("s-odl").textContent = s.filter(function (a) { return a.odlocitev === "neustrezna"; }).length;
     $("s-izv").textContent = s.filter(function (a) { return a.odlocitev === "ustrezna" && a.izvedba && a.izvedba !== "ustrezna" && a.izvedba !== "ni mogoče oceniti"; }).length;
     $("s-dob").textContent = s.filter(function (a) { return VRK[a.vrsta] && VRK[a.vrsta].dober; }).length;
-    $("s-nej").textContent = s.filter(function (a) { return a.vrsta === "nejasno" || a.odlocitev === "ni mogoče oceniti" || a.izvedba === "ni mogoče oceniti"; }).length;
+    $("s-nej").textContent = s.filter(function (a) { return a.vrsta === "nejasno" || a.zanesljivost === "ni mogoče zanesljivo oceniti" || a.odlocitev === "ni mogoče oceniti" || a.izvedba === "ni mogoče oceniti"; }).length;
     $("vr-seznam").innerHTML = s.length ? s.map(function (a) {
       var p = PRK[a.princip] || { naslov: "" }, vr = VRK[a.vrsta] || { naslov: a.vrsta }, dob = vr.dober;
       return '<article data-id="' + a.id + '" class="rounded-xl border ' + (dob ? "border-emerald-700" : "border-slate-700") + ' bg-slate-950/50 p-3 text-slate-200">' +
@@ -481,7 +488,10 @@ export const skriptaVideo = String.raw`
         (a.odlocitev ? '<p class="k">Odločitev ' + esc(a.odlocitev) + " · izvedba " + esc(a.izvedba) + " · izid " + esc(a.izid) + "</p>" : "") +
         (a.resitev ? '<p><span class="ok">Pravilno:</span> ' + esc(a.resitev) + "</p>" : "") +
         (a.zaporedje ? '<p class="k">' + esc(a.zaporedje) + "</p>" : "") +
-        (a.razlaga ? "<p><b>Vprašanje zate:</b> " + esc(a.razlaga) + "</p>" : "") + "</div>" + ig + "</div>");
+        (a.razlaga ? "<p><b>Vprašanje zate:</b> " + esc(a.razlaga) + "</p>" : "") +
+        (a.korektivna ? "<p><b>Korektivna vaja:</b> " + esc(a.korektivna) + (a.merilo ? ' <span class="k">· merilo uspeha: ' + esc(a.merilo) + "</span>" : "") + "</p>" : "") +
+        (a.zanesljivost && a.zanesljivost !== "zanesljivo" ? '<p class="k">Zanesljivost ocene: ' + esc(a.zanesljivost) + "</p>" : "") +
+        (sledTxt(a) ? '<p class="k">' + esc(sledTxt(a)) + "</p>" : "") + "</div>" + ig + "</div>");
     });
     H.push("<footer>Poročilo temelji na ročno označenih dogodkih in oceni trenerja. Hipoteze o vzrokih so preverjene na treningu, ne v tem dokumentu. Natisni ali shrani kot PDF (Ctrl/Cmd + P).</footer></body></html>");
     return H.join("");
@@ -538,6 +548,7 @@ export const skriptaVideo = String.raw`
       var faza = "pred", zacetekZamrz = 0, konec = false;
       function okvir() {
         x.drawImage(video, 0, 0, 1280, 720);
+        if (oznakeVkl && a.sledi && a.sledi.length) narisiSledi(x, 1280, video.currentTime, a.sledi);
         if (faza === "zamrz" && ris) x.drawImage(ris, 0, 0, 1280, 720);
         x.fillStyle = "rgba(0,0,0,0.65)"; x.fillRect(0, 0, 1280, 38); x.fillStyle = "#fff"; x.font = "bold 20px sans-serif";
         x.fillText(napis + " · " + fmt(video.currentTime), 14, 26);
@@ -587,6 +598,201 @@ export const skriptaVideo = String.raw`
     narisiRisbe();
   }
 
+  // ─── sledenje igralcev: začasni ID, ključne točke, sled in smer ───
+  // Sled = { id: "P01", st: "7" | "", e: "m" | "o" | "z", k: [{ t, x, y, z (zaupanje 0–1), r (1 = ročno) }], op: [{ t, vrsta }] }.
+  var platno = $("vr-sled-platno"), px = platno.getContext("2d");
+  var sledi = [], aktivna = null, sledimNacin = false, oznakeVkl = true, sledimAuto = false;
+  var BARVA = { m: "#3b82f6", o: "#ef4444", z: "#ffffff" };
+  function sledTrajanje() { return +$("vr-sled-trajanje").value || 2; }
+  function novId() { var n = 1; while (sledi.some(function (s) { return s.id === "P" + String(n).padStart(2, "0"); })) n++; return "P" + String(n).padStart(2, "0"); }
+  function oznakaSledi(s) { return s.id + (s.st ? " · št. " + s.st : ""); }
+  function vrstaSledi(s) { return s.e === "m" ? "naš" : s.e === "o" ? "nasprotnik" : "žoga"; }
+  function uredi(k) { k.sort(function (a, b) { return a.t - b.t; }); }
+  function polozaj(s, t) {
+    var k = s.k; if (!k.length) return null;
+    if (t < k[0].t - 0.15 || t > k[k.length - 1].t + 0.15) return null;
+    if (t <= k[0].t) return { x: k[0].x, y: k[0].y, z: k[0].z, vrzel: false };
+    for (var i = 1; i < k.length; i++) if (k[i].t >= t) { var a = k[i - 1], b = k[i], f = (t - a.t) / ((b.t - a.t) || 1); return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: Math.min(a.z, b.z), vrzel: b.t - a.t > 2 }; }
+    var l = k[k.length - 1]; return { x: l.x, y: l.y, z: l.z, vrzel: false };
+  }
+  function napis(x, tx, cx, cy, s, ozadje, barva) {
+    x.font = "bold " + Math.round(15 * s) + "px sans-serif"; var w = x.measureText(tx).width + 10 * s;
+    x.fillStyle = ozadje; x.fillRect(cx - w / 2, cy - 15 * s, w, 20 * s); x.fillStyle = barva; x.textAlign = "center"; x.fillText(tx, cx, cy); x.textAlign = "left";
+  }
+  function narisiSledi(x, W, t, seznam) {
+    var s = W / 1000;
+    (seznam || sledi).forEach(function (sl) {
+      var p = polozaj(sl, t); if (!p) return;
+      var b = BARVA[sl.e] || "#facc15", negotovo = p.z < 0.7 || p.vrzel;
+      x.save(); x.lineWidth = 3 * s; x.strokeStyle = negotovo ? "#f59e0b" : b; x.globalAlpha = 0.8; x.setLineDash(negotovo ? [6 * s, 6 * s] : []);
+      x.beginPath(); var prva = true;
+      for (var u = Math.max(0, t - sledTrajanje()); u <= t + 0.001; u += 0.1) { var q = polozaj(sl, u); if (!q) continue; if (prva) { x.moveTo(q.x * s, q.y * s); prva = false; } else x.lineTo(q.x * s, q.y * s); }
+      x.lineTo(p.x * s, p.y * s); x.stroke(); x.restore();
+      if (sl.e === "z") { x.beginPath(); x.arc(p.x * s, p.y * s, 9 * s, 0, 7); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 2 * s; x.strokeStyle = "#111"; x.stroke(); return; }
+      var r = polozaj(sl, t - 0.4);
+      if (r) {
+        var dx = p.x - r.x, dy = p.y - r.y, d = Math.hypot(dx, dy);
+        if (d > 4) {
+          var ux = dx / d, uy = dy / d, L = Math.min(70, 25 + d * 1.5), x0 = p.x + ux * 27, y0 = p.y + uy * 27, x1 = x0 + ux * L, y1 = y0 + uy * L;
+          x.save(); x.strokeStyle = "#facc15"; x.fillStyle = "#facc15"; x.lineWidth = 4 * s;
+          x.beginPath(); x.moveTo(x0 * s, y0 * s); x.lineTo(x1 * s, y1 * s); x.stroke();
+          x.beginPath(); x.moveTo((x1 + ux * 4) * s, (y1 + uy * 4) * s); x.lineTo((x1 - ux * 12 - uy * 8) * s, (y1 - uy * 12 + ux * 8) * s); x.lineTo((x1 - ux * 12 + uy * 8) * s, (y1 - uy * 12 - ux * 8) * s); x.closePath(); x.fill(); x.restore();
+        }
+      }
+      x.save(); x.lineWidth = (sl === aktivna ? 5 : 3.5) * s; x.strokeStyle = negotovo ? "#f59e0b" : b; x.setLineDash(negotovo ? [8 * s, 6 * s] : []);
+      x.beginPath(); x.arc(p.x * s, p.y * s, 24 * s, 0, 7); x.stroke(); x.restore();
+      napis(x, oznakaSledi(sl) + (negotovo ? " ?" : ""), p.x * s, (p.y - 34) * s, s, "rgba(0,0,0,0.72)", negotovo ? "#fbbf24" : "#fff");
+      (sl.op || []).forEach(function (o) { if (Math.abs(o.t - t) < 0.6) napis(x, "⚠ " + o.vrsta, p.x * s, (p.y + 46) * s, s, "rgba(180,83,9,0.92)", "#fff"); });
+    });
+  }
+  function glava() { var g = $("vr-glava"); if (g && video.duration) g.style.left = (video.currentTime / video.duration * 100) + "%"; }
+  function izrisiPlatno() {
+    px.clearRect(0, 0, 1000, 562);
+    if (!imaVideo()) return;
+    if (oznakeVkl) narisiSledi(px, 1000, video.currentTime);
+    if (sledimNacin) {
+      px.fillStyle = "rgba(2,132,199,0.88)"; px.fillRect(0, 530, 1000, 32); px.fillStyle = "#fff"; px.font = "bold 15px sans-serif";
+      px.fillText(sledimAuto ? "Samodejno sledenje " + (aktivna ? oznakaSledi(aktivna) : "") + " … (gumb ga ustavi)" : "Sledenje " + (aktivna ? oznakaSledi(aktivna) : "nove sledi") + ": klikni igralca na kadru (klik ob obstoječi točki jo popravi)", 10, 551);
+    }
+  }
+  function tece() { izrisiPlatno(); glava(); if (!video.paused && !video.ended) requestAnimationFrame(tece); }
+  video.addEventListener("play", function () { requestAnimationFrame(tece); });
+  ["seeked", "pause", "loadeddata"].forEach(function (ev) { video.addEventListener(ev, function () { izrisiPlatno(); glava(); }); });
+  video.addEventListener("loadedmetadata", function () { izrisiCasovnico(); });
+  $("vr-sled-trajanje").addEventListener("change", izrisiPlatno);
+  $("vr-sled-st").addEventListener("input", function () { this.value = this.value.replace(/[^0-9]/g, "").slice(0, 2); });
+
+  function novaSled() {
+    var e = $("vr-sled-ekipa").value, st = $("vr-sled-st").value.replace(/[^0-9]/g, "").slice(0, 2);
+    if (e === "z") { var z = sledi.filter(function (s) { return s.e === "z"; })[0]; if (z) { aktivna = z; izrisiSledi(); return z; } }
+    var s = { id: e === "z" ? "Žoga" : novId(), st: e === "z" ? "" : st, e: e, k: [], op: [] };
+    sledi.push(s); aktivna = s; $("vr-sled-st").value = ""; izrisiSledi(); return s;
+  }
+  function dodajTocko(q) {
+    if (!aktivna) novaSled();
+    var t = Math.round(video.currentTime * 100) / 100, k = aktivna.k, tc = { t: t, x: q[0], y: q[1], z: 1, r: 1 };
+    var i = -1; k.forEach(function (p, j) { if (Math.abs(p.t - t) < 0.06) i = j; });
+    if (i >= 0) { if (!k[i].r) aktivna.op = (aktivna.op || []).filter(function (o) { return Math.abs(o.t - t) > 0.06; }); k[i] = tc; } else { k.push(tc); uredi(k); }
+    izrisiSledi(); izrisiPlatno();
+    var sk = +$("vr-sled-skok").value; if (sk > 0) video.currentTime = Math.min((video.duration || 1e9) - 0.05, t + sk);
+  }
+  function brisiTocko() {
+    if (!aktivna || !imaVideo()) { sporocilo("Izberi sled in odpri posnetek.", true); return; }
+    var t = video.currentTime, k = aktivna.k, i = -1, m = 0.3;
+    k.forEach(function (p, j) { var d = Math.abs(p.t - t); if (d < m) { m = d; i = j; } });
+    if (i < 0) { sporocilo("Ob tem času sled nima točke (±0,3 s).", true); return; }
+    k.splice(i, 1); izrisiSledi(); izrisiPlatno(); sporocilo("Točka izbrisana.");
+  }
+  function kontrolaSledi(s) {
+    var k = s.k || [], n = k.length, roc = 0, niz = 0, vrz = 0, vz = 0;
+    k.forEach(function (p, i) { if (p.r) roc++; if (p.z < 0.7) niz++; vz += p.z; if (i && p.t - k[i - 1].t > 2) vrz++; });
+    var op = (s.op || []).length;
+    var ocena = !n ? "brez točk" : n < 3 ? "premalo točk" : (niz || vrz || op) ? "preveri" : "stabilno";
+    return { n: n, roc: roc, niz: niz, vrz: vrz, op: op, zaupanje: n ? Math.round(vz / n * 100) : 0, ocena: ocena, od: n ? k[0].t : null, do: n ? k[n - 1].t : null };
+  }
+  function izrisiSledi() {
+    var opt = sledi.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(oznakaSledi(s)) + "</option>"; }).join("") || '<option value="">ni sledi</option>';
+    var a = $("vr-sled-a"), b = $("vr-sled-b"), va = a.value, vb = b.value;
+    a.innerHTML = opt; b.innerHTML = opt; if (va) a.value = va; if (vb) b.value = vb;
+    if (a.selectedIndex < 0) a.selectedIndex = 0; if (b.selectedIndex < 0) b.selectedIndex = 0;
+    if (sledi.length > 1 && a.value === b.value) b.selectedIndex = a.selectedIndex === 0 ? 1 : 0;
+    $("vr-sled-seznam").innerHTML = sledi.length ? sledi.map(function (s) {
+      var c = kontrolaSledi(s), barva = c.ocena === "stabilno" ? "text-emerald-300" : c.ocena === "preveri" ? "text-amber-300" : "text-slate-400";
+      return '<div data-sled="' + esc(s.id) + '" class="rounded-xl border px-3 py-2 ' + (s === aktivna ? "border-sky-400 bg-sky-950/40" : "border-slate-700 bg-slate-950/40") + '">' +
+        '<div class="flex items-center justify-between gap-2"><button type="button" data-sled-izberi="1" class="text-left font-bold text-white"><span style="color:' + (BARVA[s.e] || "#fff") + '">●</span> ' + esc(oznakaSledi(s)) + ' <span class="font-normal text-slate-400">' + vrstaSledi(s) + (s === aktivna ? " · aktivna" : "") + "</span></button>" +
+        '<span class="text-xs font-bold ' + barva + '">' + c.ocena + "</span></div>" +
+        '<p class="mt-1 text-xs text-slate-400">' + c.n + " točk (ročno " + c.roc + ")" + (c.n ? " · " + fmt(c.od) + "–" + fmt(c.do) + " · zaupanje " + c.zaupanje + " %" : "") + (c.vrz ? " · vrzeli nad 2 s: " + c.vrz : "") + "</p>" +
+        ((s.op || []).length ? '<p class="mt-1 text-xs text-amber-300">' + s.op.map(function (o) { return "⚠ " + esc(o.vrsta) + " " + fmt(o.t); }).join(" · ") + "</p>" : "") +
+        '<div class="mt-2 flex flex-wrap gap-1"><button type="button" data-sled-st="1" class="rounded border border-slate-600 px-2 py-0.5 text-xs">številka</button>' +
+        ((s.op || []).length ? '<button type="button" data-sled-potrdi="1" class="rounded border border-emerald-700 px-2 py-0.5 text-xs text-emerald-200">pregledano – počisti ⚠</button>' : "") +
+        '<button type="button" data-sled-brisi="1" class="rounded border border-rose-800 px-2 py-0.5 text-xs text-rose-200">izbriši sled</button></div></div>';
+    }).join("") : '<p class="text-xs text-slate-500">Še ni sledi. Odpri posnetek, ustavi kader, vklopi način sledenja in klikni igralca.</p>';
+    izrisiCasovnico();
+  }
+  $("vr-sled-seznam").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var s = sledi.filter(function (x) { return x.id === b.closest("[data-sled]").dataset.sled; })[0]; if (!s) return;
+    if (b.hasAttribute("data-sled-izberi")) { aktivna = s; if (imaVideo() && s.k.length) { video.pause(); video.currentTime = s.k[s.k.length - 1].t; } }
+    else if (b.hasAttribute("data-sled-st")) { if (s.e === "z") return; var n = prompt("Številka igralca (samo, če je na posnetku vidna):", s.st || ""); if (n != null) s.st = n.replace(/[^0-9]/g, "").slice(0, 2); }
+    else if (b.hasAttribute("data-sled-potrdi")) s.op = [];
+    else if (b.hasAttribute("data-sled-brisi")) { if (!confirm("Izbrišem sled " + s.id + "?")) return; sledi = sledi.filter(function (x) { return x !== s; }); if (aktivna === s) aktivna = sledi[0] || null; }
+    izrisiSledi(); izrisiPlatno();
+  });
+  function zamenjajSledi() {
+    var a = sledi.filter(function (x) { return x.id === $("vr-sled-a").value; })[0], b = sledi.filter(function (x) { return x.id === $("vr-sled-b").value; })[0];
+    if (!a || !b || a === b || !imaVideo()) { sporocilo("Izberi dve različni sledi in čas, od katerega sta zamenjani.", true); return; }
+    var t = video.currentTime - 0.005, ka = a.k.filter(function (p) { return p.t >= t; }), kb = b.k.filter(function (p) { return p.t >= t; });
+    a.k = a.k.filter(function (p) { return p.t < t; }).concat(kb); b.k = b.k.filter(function (p) { return p.t < t; }).concat(ka);
+    [a, b].forEach(function (s) { s.op = (s.op || []).filter(function (o) { return o.vrsta !== "možna zamenjava ID"; }); s.op.push({ t: Math.round(video.currentTime * 100) / 100, vrsta: "ID popravljen ročno" }); });
+    izrisiSledi(); izrisiPlatno(); sporocilo("Sledi " + a.id + " in " + b.id + " zamenjani od " + fmt(video.currentTime) + " naprej.");
+  }
+  // Samodejno sledenje: primerjava barvne predloge (povprečna razlika RGB) na pomanjšani sliki 320 × 180.
+  var mc = document.createElement("canvas"); mc.width = 320; mc.height = 180; var mx = mc.getContext("2d", { willReadFrequently: true });
+  var MS = 0.32, RP = 9;
+  function cakajIskanje(t) { return new Promise(function (res) { var h = function () { video.removeEventListener("seeked", h); res(); }; video.addEventListener("seeked", h); video.currentTime = t; }); }
+  function slikaMala() { mx.drawImage(video, 0, 0, 320, 180); return mx.getImageData(0, 0, 320, 180).data; }
+  function predloga(g, cx, cy) { var p = []; for (var y = -RP; y <= RP; y++) for (var x = -RP; x <= RP; x++) { var xx = Math.min(319, Math.max(0, cx + x)), yy = Math.min(179, Math.max(0, cy + y)), o = (yy * 320 + xx) * 4; p.push(g[o], g[o + 1], g[o + 2]); } return p; }
+  function razlika(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
+  function zaupanjeIz(r) { return Math.max(0, Math.min(1, 1 - r / 50)); }
+  function isci(g, tpl, cx, cy, W) {
+    var vse = [], dx, dy;
+    for (dy = -W; dy <= W; dy++) for (dx = -W; dx <= W; dx++) vse.push({ r: razlika(tpl, predloga(g, cx + dx, cy + dy)), x: cx + dx, y: cy + dy });
+    vse.sort(function (a, b) { return a.r - b.r; });
+    var best = vse[0], drugi = vse.filter(function (q) { return Math.hypot(q.x - best.x, q.y - best.y) > 8; })[0] || { r: 1e9 };
+    return { best: best, drugi: drugi };
+  }
+  async function samodejno() {
+    if (sledimAuto) { sledimAuto = false; return; }
+    if (!imaVideo()) { sporocilo("Najprej odpri posnetek.", true); return; }
+    if (!aktivna || !aktivna.k.length) { sporocilo("Najprej ročno označi igralca (vsaj ena točka v načinu sledenja).", true); return; }
+    var s = aktivna, k = s.k, zad = k[k.length - 1], t = zad.t, korak = 0.2, kon = Math.min((video.duration || 0) - 0.05, t + (+$("vr-sled-dolzina").value || 4)), ustavljeno = "";
+    sledimAuto = true; video.pause(); $("vr-sled-auto").textContent = "■ Ustavi samodejno";
+    try {
+      await cakajIskanje(t);
+      var g = slikaMala(), cx = Math.round(zad.x * MS), cy = Math.round(zad.y * MS), tpl = predloga(g, cx, cy);
+      while (sledimAuto && t + korak <= kon + 1e-6) {
+        t = Math.round((t + korak) * 100) / 100; await cakajIskanje(t); g = slikaMala();
+        var rocna = k.filter(function (p) { return p.r && Math.abs(p.t - t) < 0.06; })[0];
+        if (rocna) { cx = Math.round(rocna.x * MS); cy = Math.round(rocna.y * MS); tpl = predloga(g, cx, cy); continue; }
+        var r = isci(g, tpl, cx, cy, 10), z = zaupanjeIz(r.best.r);
+        cx = r.best.x; cy = r.best.y;
+        s.k = k = k.filter(function (p) { return Math.abs(p.t - t) >= 0.06; });
+        k.push({ t: t, x: Math.round(cx / MS), y: Math.round(cy / MS), z: Math.round(z * 100) / 100, r: 0 }); uredi(k);
+        izrisiPlatno();
+        if (z < 0.45) { ustavljeno = "izguba sledenja"; break; }
+        if (r.drugi.r - r.best.r < 1.2 && zaupanjeIz(r.drugi.r) > 0.6) { ustavljeno = "možna zamenjava ID"; break; }
+        var nov = predloga(g, cx, cy); for (var i = 0; i < tpl.length; i++) tpl[i] = tpl[i] * 0.75 + nov[i] * 0.25;
+      }
+      if (ustavljeno) { s.op = s.op || []; s.op.push({ t: t, vrsta: ustavljeno }); }
+      sporocilo(ustavljeno ? "Ustavljeno pri " + fmt(t) + ": " + ustavljeno + " – klikni pravega igralca (popravek) in nadaljuj." : "Samodejno do " + fmt(t) + " – preglej sled pri predvajanju.", !!ustavljeno);
+    } catch (err) { sporocilo("Samodejno sledenje v tem brskalniku ni uspelo – sledi ročno s kliki.", true); }
+    sledimAuto = false; $("vr-sled-auto").textContent = "⟿ Samodejno naprej (poskus)"; izrisiSledi(); izrisiPlatno();
+  }
+  function sledTxt(a) {
+    var l = (a.sledi || []).filter(function (s) { return s.k && s.k.length; });
+    if (!l.length) return "";
+    return "Sledenje: " + l.map(function (s) { var c = kontrolaSledi(s); return oznakaSledi(s) + " (" + vrstaSledi(s) + ", " + c.n + " točk " + fmt(c.od) + "–" + fmt(c.do) + ", " + c.ocena + ((s.op || []).length ? ": " + s.op.map(function (o) { return o.vrsta + " " + fmt(o.t); }).join(", ") : "") + ")"; }).join("; ");
+  }
+  // Časovnica dogodkov in sledi
+  function izrisiCasovnico() {
+    var c = $("vr-casovnica"), dur = video.duration;
+    if (!imaVideo() || !dur) { c.innerHTML = '<span class="absolute inset-0 flex items-center justify-center text-[11px] text-slate-500">Časovnica dogodkov – odpri posnetek</span>'; return; }
+    var dog = D.analize.filter(function (a) { return a.cas != null && (!a.datoteka || a.datoteka === datoteka); });
+    var h = sledi.map(function (s, i) { var cc = kontrolaSledi(s); if (!cc.n) return ""; return '<span class="pointer-events-none absolute" style="bottom:' + (2 + (i % 3) * 3) + "px;height:2px;left:" + (cc.od / dur * 100) + "%;width:" + Math.max(0.4, (cc.do - cc.od) / dur * 100) + "%;background:" + (BARVA[s.e] || "#fff") + '"></span>'; }).join("");
+    h += dog.map(function (a) { var dob = VRK[a.vrsta] && VRK[a.vrsta].dober; return '<button type="button" data-cas-id="' + esc(a.id) + '" title="' + esc(fmt(a.cas) + " · " + ((VRK[a.vrsta] || {}).naslov || "") + " · " + a.princip + (a.igralec ? " · št. " + a.igralec : "")) + '" aria-label="Odpri dogodek ' + esc(fmt(a.cas)) + '" class="absolute rounded-sm" style="top:3px;height:20px;width:10px;margin-left:-5px;left:' + (a.cas / dur * 100) + "%;background:" + (dob ? "#34d399" : "#fb7185") + (a.id === urejam ? ";outline:2px solid #fff" : "") + '"></button>'; }).join("");
+    c.innerHTML = h + '<span id="vr-glava" class="pointer-events-none absolute" style="top:0;bottom:0;width:2px;background:#fff;left:' + (video.currentTime / dur * 100) + '%"></span>';
+  }
+  $("vr-casovnica").addEventListener("click", function (e) {
+    if (!imaVideo() || !video.duration) return;
+    var b = e.target.closest("[data-cas-id]");
+    if (b) { var a = D.analize.filter(function (x) { return x.id === b.dataset.casId; })[0]; if (a) odpri(a); return; }
+    var r = this.getBoundingClientRect(); video.pause(); video.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * video.duration;
+  });
+  function nastaviNacin(on) {
+    sledimNacin = on; var b = $("vr-sled-nacin"); b.setAttribute("aria-pressed", String(on)); b.textContent = "◎ Način sledenja: " + (on ? "vklopljen" : "izklopljen");
+    svg.style.cursor = on ? "cell" : "crosshair"; if (on && imaVideo()) video.pause(); izrisiPlatno();
+  }
+
   // ─── gumbi ───
   koren.addEventListener("click", function (e) {
     var h = e.target.closest("[data-hitrost]"); if (h) { nastaviHitrost(+h.dataset.hitrost); return; }
@@ -612,6 +818,12 @@ export const skriptaVideo = String.raw`
     else if (v === "poz-izbrisi") { if (izbranaPoz) { poz = poz.filter(function (x) { return x !== izbranaPoz; }); izbranaPoz = null; izrisiPoz(); } }
     else if (v === "izseki-csv") { if (!D.analize.length) { sporocilo("Ni analiz.", true); return; } S.prenesi("izseki.csv", izsekiCsv()).then(function (m) { sporocilo(m, m !== "Preneseno."); }); }
     else if (v === "primerjaj") primerjaj();
+    else if (v === "sled-nacin") { if (!imaVideo()) { sporocilo("Sledenje deluje na odprtem posnetku.", true); return; } nastaviNacin(!sledimNacin); }
+    else if (v === "sled-nova") { novaSled(); if (imaVideo()) nastaviNacin(true); sporocilo("Nova sled " + oznakaSledi(aktivna) + " – klikni igralca na kadru."); }
+    else if (v === "sled-auto") samodejno();
+    else if (v === "sled-tocka-brisi") brisiTocko();
+    else if (v === "sled-zamenjaj") zamenjajSledi();
+    else if (v === "sled-oznake") { oznakeVkl = !oznakeVkl; b.setAttribute("aria-pressed", String(oznakeVkl)); b.textContent = "Oznake na videu: " + (oznakeVkl ? "vklop" : "izklop"); izrisiPlatno(); }
     else if (v === "shrani") shrani();
     else if (v === "nova") nova();
     else if (v === "slika") slika();
@@ -628,7 +840,7 @@ export const skriptaVideo = String.raw`
   });
 
   $("vr-datum").value = new Date().toISOString().slice(0, 10);
-  predlogaResitve(true); nastaviHitrost(0.5); izrisiRisbe(); osveziCas();
+  predlogaResitve(true); nastaviHitrost(0.5); izrisiRisbe(); osveziCas(); izrisiSledi();
   izrisiKolektiv();
   S.nalozi("video").then(function (d) { if (d && Array.isArray(d.analize)) D = d; izrisiSeznam(); osveziPrimere(); });
   S.naSpremembo("video", function () { var d = S.dobi("video"); if (d && d !== D && Array.isArray(d.analize)) { D = d; izrisiSeznam(); osveziPrimere(); } });

@@ -2,7 +2,7 @@
 // Posnetek ostane v napravi (brskalnik ga predvaja lokalno); shranijo se le zapisi in risbe.
 import { fazeIgre } from "./game-model.ts";
 
-export const VS_VERZIJA = "1.0";
+export const VS_VERZIJA = "1.1";
 
 export const VS_VRSTE: { id: string; naslov: string; dober?: boolean }[] = [
   { id: "orientacija", naslov: "Napačna orientacija telesa" },
