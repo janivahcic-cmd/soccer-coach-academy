@@ -2,7 +2,7 @@
 // Zagon: npm run build:artifact  →  artifact/index.html, nacrt.html, metodika.html, december.html, zima.html, pomlad.html
 // Vsaka podstran postane <section>, navigacija poteka prek #oznak (npr. #priprave);
 // strani so razdeljene po segmentih in obdobjih periodizacije, povezave med datotekami imajo obliko »pomlad.html#oznaka«.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const OUT = new URL("../out/", import.meta.url).pathname;
@@ -34,6 +34,7 @@ function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
     if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || pot === "/metodika" || pot === "/gradivo" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
+    if (pot.startsWith("/pdf/")) return `href="${pot.slice(1)}"`; // PDF v artifaktu (pdf/…)
     return `href="#${oznaka(pot)}"`;
   });
 }
@@ -161,5 +162,14 @@ for (const dat of DATOTEKE) {
   const html = `${glava}\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}\n</body></html>`;
   writeFileSync(join(DEST, `${dat}.html`), html);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
+}
+// PDF razvojnih modulov (brez osebnih podatkov) → artifact/pdf/moduli/.
+const PDF_MODULI = new URL("../dokumenti/moduli/", import.meta.url).pathname;
+if (existsSync(PDF_MODULI)) {
+  mkdirSync(join(DEST, "pdf/moduli"), { recursive: true });
+  for (const f of readdirSync(PDF_MODULI).filter((f) => f.endsWith(".pdf"))) {
+    copyFileSync(join(PDF_MODULI, f), join(DEST, "pdf/moduli", f));
+    console.log(`Kopirano: artifact/pdf/moduli/${f}`);
+  }
 }
 console.log(`Skupaj ${sekcije.length} strani.`);

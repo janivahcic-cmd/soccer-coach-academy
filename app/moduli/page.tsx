@@ -9,6 +9,8 @@ import { treningi } from "@/lib/treningi";
 import { principiPoKodi } from "@/lib/game-model";
 import { PODROCJA } from "@/lib/razvoj";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import { skriptaShramba } from "../components/shramba";
+import { PDF_MODULI } from "@/lib/dokumenti";
 
 const skriptaKontrola = `document.querySelectorAll("[data-kontrola]").forEach(function (s) {
   var polja = s.querySelectorAll("input[type=checkbox]");
@@ -17,6 +19,19 @@ const skriptaKontrola = `document.querySelectorAll("[data-kontrola]").forEach(fu
   polja.forEach(function (p) { p.addEventListener("change", osvezi); });
   s.querySelector("[data-kontrola-ponastavi]").addEventListener("click", function () { polja.forEach(function (p) { p.checked = false; }); osvezi(); });
   osvezi();
+});`;
+
+// Prenos PDF modula: v artifaktu prek zmožnosti prenosa (downloads), drugje navaden prenos; če ne gre, odpre datoteko.
+const skriptaPdf = `document.querySelectorAll("[data-pdf-prenos]").forEach(function (a) {
+  var st = a.parentNode.querySelector("[data-pdf-stanje]");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (st) st.textContent = "Pripravljam …";
+    fetch(a.href).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (b) { return window.U15Shramba.prenesi(a.dataset.pdfPrenos, new Blob([b], { type: "application/pdf" })); })
+      .then(function (s) { if (st) st.textContent = s; })
+      .catch(function () { if (st) st.textContent = ""; window.open(a.href, "_blank", "noopener"); });
+  });
 });`;
 
 export const metadata: Metadata = { title: `Razvojni moduli – ${IME_STRANI}` };
@@ -103,6 +118,20 @@ export default function ModuliPage() {
               <p className="mt-1 text-sm text-slate-400">{m.izvirnik}</p>
               <p className="mt-4 text-lg text-slate-100">🎯 {m.cilj}</p>
               <p className="mt-3 max-w-3xl text-slate-300">{m.bistvo}</p>
+              {PDF_MODULI[m.id] && (
+                <p className="mt-4 flex flex-wrap items-center gap-3 print:hidden">
+                  <a
+                    href={PDF_MODULI[m.id]}
+                    data-pdf-prenos={`Modul-${moduli.indexOf(m) + 1}-${m.id}.pdf`}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500"
+                  >
+                    📄 PDF modula za tisk <span className="text-xs font-normal text-blue-100">(A4, vaje z diagrami, opazovalni list)</span>
+                  </a>
+                  <span data-pdf-stanje="" className="text-sm text-slate-400" />
+                </p>
+              )}
               <div className={`mt-6 grid gap-3 md:grid-cols-3 ${m.faze.length === 4 ? "lg:grid-cols-4" : ""}`}>
                 {m.faze.map((f, i) => (
                   <div key={f.kdaj} className="ploscica rounded-xl border border-slate-700 bg-slate-950/60 p-4">
@@ -262,7 +291,7 @@ export default function ModuliPage() {
             </section>
           </article>
         ))}
-        <ZaganjalnikSkripte koda={skriptaKontrola} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKontrola + skriptaPdf} />
       </main>
     </>
   );

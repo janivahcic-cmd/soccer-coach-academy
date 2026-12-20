@@ -83,3 +83,9 @@ export const PDF_TRENINGI: Record<string, string> = {
   "program-co-6": drive("1x64LQO78QGw3MVs73hBcn-FNBrSaHOuX"),
   "program-co-7": drive("1XbkR-B1WjnyUEn40k6kDPP9-g_f67dod"),
 };
+
+/** PDF razvojnih modulov (npm run gen:moduli-pdf) – datoteke so v artifaktu (pdf/moduli/), ne na Drivu, ker ne vsebujejo osebnih podatkov. */
+export const PDF_MODULI: Record<string, string> = {
+  "visok-pritisk": "/pdf/moduli/visok-pritisk.pdf",
+  "gradnja-napada": "/pdf/moduli/gradnja-napada.pdf",
+};
