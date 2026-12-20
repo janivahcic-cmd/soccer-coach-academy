@@ -770,7 +770,8 @@ export const skriptaVideo = String.raw`
       var pred = s.k.length > 1 ? s.k[s.k.length - 2] : null, vx = 0, vy = 0, imaHitrost = false;
       if (pred && zad.t - pred.t > 0.05 && zad.t - pred.t < 1.5) { vx = (zad.x - pred.x) * MS / (zad.t - pred.t); vy = (zad.y - pred.y) * MS / (zad.t - pred.t); imaHitrost = true; }
       while (sledimAuto && t + korak <= kon + 1e-6) {
-        var nt = Math.round((t + korak) * 100) / 100; await cakajIskanje(nt); g = slikaMala();
+        var nt = Math.round((t + korak) * 100) / 100; await cakajIskanje(nt);
+        var gPrej = g; g = slikaMala();
         var rocna = s.k.filter(function (p) { return p.r && Math.abs(p.t - nt) < 0.06; })[0];
         if (rocna) { var nx = Math.round(rocna.x * MS), ny = Math.round(rocna.y * MS); vx = (nx - cx) / (nt - t); vy = (ny - cy) / (nt - t); cx = nx; cy = ny; tpl = predloga(g, cx, cy); luc = svetlost(g); t = nt; imaHitrost = true; continue; }
         var sv = svetlost(g); if (Math.abs(sv - luc) > 30) { ustavljeno = "možna menjava kadra ali osvetlitve"; t = nt; break; }
@@ -778,13 +779,19 @@ export const skriptaVideo = String.raw`
         var r = isci(g, tpl, px0, py0, W), z = zaupanjeIz(r.best.r);
         if (z < MIN_Z) { ustavljeno = "izguba sledenja"; t = nt; break; }
         if (r.rob < 1.5 && zaupanjeIz(r.drugi.r) > 0.55) { ustavljeno = "možna zamenjava ID"; t = nt; break; }
+        // Preverjanje naprej–nazaj: najdeni položaj mora v prejšnjem kadru kazati nazaj na istega igralca.
+        if (z >= 0.62) {
+          var nazaj = isci(gPrej, predloga(g, r.best.x, r.best.y), cx, cy, Math.min(12, W));
+          if (zaupanjeIz(nazaj.best.r) < 0.48 || Math.hypot(nazaj.best.x - cx, nazaj.best.y - cy) > 7) { ustavljeno = "neujemanje naprej–nazaj – preveri identiteto"; t = nt; break; }
+        }
         // Prekrivanje: ob negotovem ujemanju daleč od napovedi raje nadaljuj po napovedi in točko označi.
         if (z < 0.7) { if (imaHitrost && Math.hypot(r.best.x - px0, r.best.y - py0) > 4) r.best = { r: r.best.r, x: px0, y: py0 }; if (!negotovo) { s.op = s.op || []; s.op.push({ t: nt, vrsta: "prekrivanje – preveri" }); } negotovo = true; } else negotovo = false;
         var nvx = (r.best.x - cx) / korak, nvy = (r.best.y - cy) / korak; vx = vx * 0.4 + nvx * 0.6; vy = vy * 0.4 + nvy * 0.6;
         cx = r.best.x; cy = r.best.y; t = nt; luc = sv; imaHitrost = true;
         s.k = s.k.filter(function (p) { return Math.abs(p.t - t) >= 0.06; });
         s.k.push({ t: t, x: Math.round(cx / MS), y: Math.round(cy / MS), z: Math.round(Math.min(z, 0.5 + r.rob / 10) * 100) / 100, r: 0 }); uredi(s.k); dodanih++;
-        var nov = predloga(g, cx, cy); for (var i = 0; i < tpl.length; i++) tpl[i] = tpl[i] * 0.85 + nov[i] * 0.15;
+        // Vzorec igralca posodobimo samo ob zanesljivem ujemanju; ob negotovosti ostane zamrznjen.
+        if (z >= 0.72 && r.rob >= 1.5) { var nov = predloga(g, cx, cy); for (var i = 0; i < tpl.length; i++) tpl[i] = tpl[i] * 0.88 + nov[i] * 0.12; }
         izrisiPlatno();
       }
       if (ustavljeno) { s.op = s.op || []; s.op.push({ t: t, vrsta: ustavljeno }); }
