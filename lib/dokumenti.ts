@@ -85,7 +85,6 @@ export const PDF_TRENINGI: Record<string, string> = {
 };
 
 /** PDF razvojnih modulov (npm run gen:moduli-pdf) – datoteke so v artifaktu (pdf/moduli/), ne na Drivu, ker ne vsebujejo osebnih podatkov. */
-export const PDF_MODULI: Record<string, string> = {
-  "visok-pritisk": "/pdf/moduli/visok-pritisk.pdf",
-  "gradnja-napada": "/pdf/moduli/gradnja-napada.pdf",
-};
+export const PDF_MODULI: Record<string, string> = Object.fromEntries(
+  ["med-linijami", "pozicijska-igra-vertikalno", "Protipritisk-obramba", "smerni-rondo", "lazna-9", "zadnja-linija", "vezna-trojka", "zakljucek", "visok-pritisk", "gradnja-napada"].map((id) => [id, `/pdf/moduli/${id}.pdf`]),
+);

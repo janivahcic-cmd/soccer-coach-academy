@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "20. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#pdf-med-linijami", naslov: "PDF za tisk za vseh 10 razvojnih modulov – gumb »PDF modula za tisk« v vsakem modulu (vaje z diagrami, opazovalni list, kontrolni seznam)", kje: "Soccer Coach Academy → Razvojni moduli" },
   { href: "/moduli#visok-pritisk", naslov: "PDF modulov 9 in 10 za tisk (A4, vaje z diagrami, opazovalni list, kontrolni seznam) – gumb »PDF modula za tisk« v vsakem od obeh modulov", kje: "Soccer Coach Academy → Razvojni moduli" },
   { href: "/moduli#visok-pritisk", naslov: "Nova razvojna modula: Gradnja proti visokemu pritisku (lestvica premoči do igre z izzivom gradnje, 3 proti 2 proti dvema spredaj) in Gradnja napada glede na obrambo nasprotnika (sprožilec → odziv, pritisk treh, nizki blok, bok, 5 koridorjev)", kje: "Soccer Coach Academy → Razvojni moduli" },
   { href: "/analiziraj#vz-preizkusi", naslov: "Preizkus hipoteze shrani tudi opažanja, ki si jih izbral, ter naslov problema in hipoteze; evidenca preizkusov je v karticah, preglednih na telefonu", kje: "Diagnostika problemov" },

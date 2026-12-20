@@ -49,11 +49,13 @@ const CSS = `${OSNOVNI_CSS}
 `;
 
 function modulHtml(m, st) {
-  const trajanje = m.vaje.reduce((a, v) => a + (minut(v.zacetek, v.konec) || 0), 0);
+  const trajanje = parseInt(String(m.vaje.at(-1)?.konec ?? "0"), 10) || m.vaje.reduce((a, v) => a + (minut(v.zacetek, v.konec) || 0), 0);
+  const ig = m.organizacija.join(" ").match(/(\d+)\s*\+\s*(\d+)\s*vratar/);
+  const igralci = ig ? `${ig[1]} + ${ig[2]} vratarji` : "po organizaciji";
   const meta = [
     ["Za koga", m.za],
     ["Trajanje", `${trajanje} min`],
-    ["Igralci", "36 + 3 vratarji"],
+    ["Igralci", igralci],
     ["Principi modela igre", m.principiGM.join(" · ")],
   ];
   const casovnica = m.vaje
@@ -73,7 +75,7 @@ function modulHtml(m, st) {
 <div class="faze">${m.faze.map((f) => `<div><span>${esc(f.kdaj)}</span>${esc(f.kaj)}</div>`).join("")}</div>
 <div class="blok"><h2>${esc(m.principiNaslov)}</h2><div class="kart">${m.principi.map((p) => `<div><span class="k">${esc(p.kljuc)}</span><b>${esc(p.naslov)}</b>${seznamHtml(p.tocke)}</div>`).join("")}</div></div>
 <div class="dvo">
-<div><h2>Časovnica (72-minutni trening)</h2><table class="cas-t">${casovnica}</table>
+<div><h2>Časovnica (${trajanje}-minutni trening)</h2><table class="cas-t">${casovnica}</table>
 <h2 style="margin-top:3mm">Organizacija</h2>${seznamHtml(m.organizacija)}</div>
 <div><h2>Naloge po položajih</h2><table class="tab">${m.pozicije.map((p) => `<tr><td>${esc(p.poz)}</td><td>${esc(p.naloga)}</td></tr>`).join("")}</table></div>
 </div>

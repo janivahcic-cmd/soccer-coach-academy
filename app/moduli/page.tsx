@@ -121,6 +121,7 @@ export default function ModuliPage() {
               {PDF_MODULI[m.id] && (
                 <p className="mt-4 flex flex-wrap items-center gap-3 print:hidden">
                   <a
+                    id={`pdf-${m.id}`}
                     href={PDF_MODULI[m.id]}
                     data-pdf-prenos={`Modul-${moduli.indexOf(m) + 1}-${m.id}.pdf`}
                     target="_blank"

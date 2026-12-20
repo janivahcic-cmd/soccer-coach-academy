@@ -5,6 +5,14 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "pdf-med-linijami", datum: "2026-12-20", opis: "PDF modula Sprejem med linijami" },
+  { id: "pdf-pozicijska-igra-vertikalno", datum: "2026-12-20", opis: "PDF modula Pozicijska igra in vertikalno" },
+  { id: "pdf-Protipritisk-obramba", datum: "2026-12-20", opis: "PDF modula Protipritisk in obramba" },
+  { id: "pdf-smerni-rondo", datum: "2026-12-20", opis: "PDF modula Smerni rondo – menjava strani" },
+  { id: "pdf-lazna-9", datum: "2026-12-20", opis: "PDF modula Lažna 9" },
+  { id: "pdf-zadnja-linija", datum: "2026-12-20", opis: "PDF modula Zadnja linija" },
+  { id: "pdf-vezna-trojka", datum: "2026-12-20", opis: "PDF modula Vezna trojka" },
+  { id: "pdf-zakljucek", datum: "2026-12-20", opis: "PDF modula Zaključek" },
   { id: "visok-pritisk", datum: "2026-12-20", opis: "Modul 9: Gradnja proti visokemu pritisku (s PDF)" },
   { id: "gradnja-napada", datum: "2026-12-20", opis: "Modul 10: Gradnja napada glede na obrambo nasprotnika (s PDF)" },
   { id: "vz-preizkusi", datum: "2026-12-20", opis: "Evidenca preizkusov v karticah z opažanji" },
