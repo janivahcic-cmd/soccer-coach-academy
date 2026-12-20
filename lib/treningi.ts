@@ -176,25 +176,28 @@ const diagramRondo: Diagram = {
 };
 
 const diagramIFT: Diagram = {
-  naslov: "30-15 IFT – postavitev (2 vzporedni progi po 40 m na VU)",
+  naslov: "30-15 IFT – postavitev (3 vzporedne proge po 40 m na VU)",
   sirina: 46,
-  visina: 34,
+  visina: 49,
   cone: [
-    { x: 3, y: 2, s: 3, v: 30, poudarjena: true },
-    { x: 21.5, y: 2, s: 3, v: 30, poudarjena: true },
-    { x: 40, y: 2, s: 3, v: 30, poudarjena: true },
+    { x: 3, y: 2, s: 3, v: 45, poudarjena: true },
+    { x: 21.5, y: 2, s: 3, v: 45, poudarjena: true },
+    { x: 40, y: 2, s: 3, v: 45, poudarjena: true },
     { x: 0, y: 17, s: 46, v: 0.01 },
+    { x: 0, y: 32, s: 46, v: 0.01 },
   ],
   stozci: [
-    { x: 3, y: 2 }, { x: 3, y: 32 }, { x: 6, y: 2 }, { x: 6, y: 32 },
-    { x: 21.5, y: 2 }, { x: 21.5, y: 32 }, { x: 24.5, y: 2 }, { x: 24.5, y: 32 },
-    { x: 40, y: 2 }, { x: 40, y: 32 }, { x: 43, y: 2 }, { x: 43, y: 32 },
+    { x: 3, y: 2 }, { x: 3, y: 47 }, { x: 6, y: 2 }, { x: 6, y: 47 },
+    { x: 21.5, y: 2 }, { x: 21.5, y: 47 }, { x: 24.5, y: 2 }, { x: 24.5, y: 47 },
+    { x: 40, y: 2 }, { x: 40, y: 47 }, { x: 43, y: 2 }, { x: 43, y: 47 },
   ],
   igralci: [
-    { x: 4.5, y: 5, ekipa: "A" }, { x: 4.5, y: 9, ekipa: "A" }, { x: 4.5, y: 13, ekipa: "A" },
-    { x: 4.5, y: 21, ekipa: "B" }, { x: 4.5, y: 25, ekipa: "B" }, { x: 4.5, y: 29, ekipa: "B" },
+    { x: 4.5, y: 5, ekipa: "A" }, { x: 4.5, y: 9, ekipa: "A" }, { x: 4.5, y: 13, ekipa: "GK" },
+    { x: 4.5, y: 20, ekipa: "B" }, { x: 4.5, y: 24, ekipa: "B" }, { x: 4.5, y: 28, ekipa: "GK" },
+    { x: 4.5, y: 35, ekipa: "A" }, { x: 4.5, y: 39, ekipa: "B" }, { x: 4.5, y: 43, ekipa: "GK" },
     { x: 1, y: 9, ekipa: "N", oznaka: "T" },
-    { x: 1, y: 25, ekipa: "N", oznaka: "T" },
+    { x: 1, y: 24, ekipa: "N", oznaka: "T" },
+    { x: 1, y: 39, ekipa: "N", oznaka: "T" },
   ],
   puscice: [
     { od: { x: 6, y: 5 }, do: { x: 40, y: 5 }, vrsta: "tek", oznaka: "40 m" },
@@ -203,7 +206,7 @@ const diagramIFT: Diagram = {
   legenda: [
     "Rumene cone = 3-metrske tolerančne cone na začetku, sredini (20 m) in koncu (40 m)",
     "30 s teka (po zvočnih signalih) / 15 s pasivnega odmora; začetek 8 km/h, +0,5 km/h na stopnjo",
-    "Proga A in proga B, vsaka do 14 igralcev (≈2 m prostora na igralca); T = trener, ki beleži stopnjo",
+    "Proge A, B in C, vsaka 15 m široka: 12 igralcev + 1 vratar; T = merilec, ki beleži stopnjo",
     "Igralec izpade po 3. zamudi v tolerančno cono; zapiše se zadnja v celoti opravljena stopnja (VIFT)",
   ],
 };
@@ -1157,7 +1160,7 @@ export const treningi: Trening[] = [
     posebnosti: [
       "Igralci prinesejo dnevnik odmora – trener ga pobere ob prihodu (podatek o pripravljenosti).",
       "Ogrevanje pred testom je standardizirano – v T8 ga ponovimo identično, sicer rezultati niso primerljivi.",
-      "Vratarji testa ne tečejo: specifično ogrevanje in tehnika s trenerjem vratarjev, nato rondo.",
+      "Vratarji tečejo test kot igralci (vzdržljivost je pomembna tudi za vratarja), po en vratar na progo; po rondu še osnovno vratarsko ogrevanje brez skokov.",
       "Po testu le nizka intenzivnost; igralci se takoj oblečejo (mraz + izčrpanost).",
     ],
     vaje: [
@@ -1168,7 +1171,7 @@ export const treningi: Trening[] = [
         konec: "20'",
         cilj: "Izmeriti telesno višino, sedno višino in maso (ocena biološke zrelosti) brez stanja na mrazu.",
         prostor: "Ob igrišču (meritve) in tretjina VU (aktivacija).",
-        igralci: "3 skupine po 12; vratarji s trenerjem vratarjev.",
+        igralci: "3 skupine po 12 + 1 vratar v vsaki skupini.",
         oprema: ["Tehtnica", "Merilni trak / višinomer", "Klop znane višine", "Seznam igralcev", "10 žog"],
         potek: [
           "Postaja 1 (trener 1): telesna in sedna višina.",
@@ -1210,8 +1213,8 @@ export const treningi: Trening[] = [
         zacetek: "35'",
         konec: "60'",
         cilj: "Izmeriti VIFT – osnova za individualne razdalje pri intervalnem teku (T1-2, T2).",
-        prostor: "2 vzporedni progi po 40 m na VU (glej diagram).",
-        igralci: "Proge A, B in C, vsaka 12 igralcev; na vsaki progi en trener beleži (potrebni 3 merilci).",
+        prostor: "3 vzporedne proge po 40 m na VU, vsaka 15 m široka (glej diagram).",
+        igralci: "Proge A, B in C, na vsaki 12 igralcev + 1 vratar; na vsaki progi en trener beleži (potrebni 3 merilci).",
         oprema: ["Telefon + zvočnik", "~30 stožcev", "Merilni trak", "Seznam igralcev in pisalo"],
         potek: [
           "Igralci tečejo po zvočnih signalih: 30 s teka v ritmu signalov, 15 s pasivnega odmora (hoja do najbližje črte).",

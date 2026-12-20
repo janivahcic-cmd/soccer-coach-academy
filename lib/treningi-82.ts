@@ -235,7 +235,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         del: "uvodni",
         kognitivniCilj: "Igralec razume, zakaj merimo rast (prilagoditev obremenitve, ne selekcija).",
         intervali: "3 postaje × 6 min 40 s.",
-        zacetniPolozaji: "3 skupine po 12 ob svojih postajah.",
+        zacetniPolozaji: "3 skupine po 12 + vratar ob svojih postajah.",
         vloge: "Trener 1 – višini, trener 2 – masa in dnevniki, igralci na 3. postaji samostojno s podajami.",
         rotacije: "Skupine po 6 min 40 s na naslednjo postajo.",
         napake: [
@@ -249,7 +249,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         del: "uvodni",
         kognitivniCilj: "Igralec si zapomni zaporedje standardiziranega ogrevanja (ponovimo ga pred vsakim testom).",
         intervali: "8 + 4 + 3 min neprekinjeno.",
-        zacetniPolozaji: "6 vrst po 6 na polovici VU.",
+        zacetniPolozaji: "6 vrst po 6–7 (z vratarji) na polovici VU.",
         vloge: "Vsi izvajajo; trener vodi tempo.",
         rotacije: "Brez rotacij – vse vrste hkrati.",
         napake: [
@@ -263,7 +263,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
         del: "glavni",
         kognitivniCilj: "Igralec vztraja do konca maksimalnega testa in pozna svojo stopnjo.",
         intervali: "Test ~19 min + 3 min hoje po testu (prehod).",
-        zacetniPolozaji: "12 igralcev na vsaki progi na startni črti, razmik 1,5 m.",
+        zacetniPolozaji: "Na vsaki progi 12 igralcev + vratar na startni črti, razmik ~1,1 m.",
         vloge: "Tekači; 3 merilci (en na progo) beležijo izstope; trener vodi zvočni signal.",
         rotacije: "Brez rotacij – vsak teče do izstopa.",
         napake: [
