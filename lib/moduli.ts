@@ -11,6 +11,8 @@ import { modulLazna9 } from "./modul-lazna-9.ts";
 import { modulZadnjaLinija } from "./modul-zadnja-linija.ts";
 import { modulVeznaTrojka } from "./modul-vezna-trojka.ts";
 import { modulZakljucek } from "./modul-zakljucek.ts";
+import { modulVisokPritisk } from "./modul-visok-pritisk.ts";
+import { modulGradnja } from "./modul-gradnja.ts";
 
 export type Modul = {
   id: string;
@@ -464,6 +466,8 @@ export const moduli: Modul[] = [
   modulZadnjaLinija,
   modulVeznaTrojka,
   modulZakljucek,
+  modulVisokPritisk,
+  modulGradnja,
 ];
 
 export function najdiModul(id: string) {
