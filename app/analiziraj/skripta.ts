@@ -42,7 +42,8 @@ export const skriptaVzroki = String.raw`
   function izrisiHipoteze() {
     var s = izbrano(), r = razvrsti(s), el = $("vz-hipoteze");
     if (!s.problem && !s.opazanja.length) { el.innerHTML = '<p class="text-sm text-slate-400">Izberi problem ali vsaj eno opažanje.</p>'; return; }
-    var opoz = s.opazanja.length < 2 ? '<p class="mb-3 rounded-lg border border-amber-800 bg-amber-950/30 px-3 py-2 text-sm text-amber-200">Podatkov je malo (' + s.opazanja.length + ' opažanje). Razvrstitev je zgolj usmeritev – najprej zberi podatke, ki jih navaja hipoteza.</p>' : "";
+    var stO = s.opazanja.length, oblika = stO === 1 ? "opažanje" : stO === 2 ? "opažanji" : stO < 5 && stO > 2 ? "opažanja" : "opažanj";
+    var opoz = stO < 2 ? '<p class="mb-3 rounded-lg border border-amber-800 bg-amber-950/30 px-3 py-2 text-sm text-amber-200">Podatkov je malo (' + stO + ' ' + oblika + '). Razvrstitev je zgolj usmeritev – najprej zberi podatke, ki jih navaja hipoteza.</p>' : "";
     el.innerHTML = opoz + r.slice(0, 5).map(function (x, i) {
       var h = x.h, nm = namig(x.ujeme.length), pon = ponovitve(h.id).length;
       return '<details class="mt-2 rounded-xl border border-slate-700 bg-slate-900/60 p-3"' + (i === 0 ? " open" : "") + '>' +
@@ -77,7 +78,10 @@ export const skriptaVzroki = String.raw`
     if (!izbrana || isNaN(pred) || isNaN(po)) { $("vz-o-napaka").textContent = "Vpiši merilo pred in po preizkusu."; return; }
     $("vz-o-napaka").textContent = "";
     var s = izbrano();
-    D.preizkusi.push({ id: S.nid(), datum: $("vz-o-datum").value, problem: s.problem, hipoteza: izbrana, pritisk: s.pritisk,
+    D.preizkusi.push({ id: S.nid(), datum: $("vz-o-datum").value, ustvarjeno: new Date().toISOString(),
+      problem: s.problem, problemNaslov: PP[s.problem] ? PP[s.problem].naslov : s.problem,
+      hipoteza: izbrana, hipotezaNaslov: HP[izbrana] ? HP[izbrana].naslov : izbrana, merilo: HP[izbrana] ? HP[izbrana].merilo || "" : "", pritisk: s.pritisk,
+      opazanja: s.opazanja.slice(), opazanjaBesedilo: s.opazanja.map(function (o) { return O[o] || o; }),
       kontekst: $("vz-o-kontekst").value.trim(), pred: pred, po: po, n: parseInt($("vz-o-n").value, 10) || 0,
       sklep: $("vz-o-sklep").value, vaja: izbranaVaja, opomba: $("vz-o-opomba").value.trim(),
       spremenljivka: $("vz-o-spremenljivka").value.trim(), enako: $("vz-o-enako").value.trim(), odlocitev: $("vz-o-odl").value });
@@ -102,18 +106,24 @@ export const skriptaVzroki = String.raw`
     if (!D.preizkusi.length) { el.innerHTML = '<p class="text-sm text-slate-400">Še ni zapisanih preizkusov.</p>'; return; }
     var skupine = {}; D.preizkusi.forEach(function (x) { (skupine[x.hipoteza] = skupine[x.hipoteza] || []).push(x); });
     el.innerHTML = Object.keys(skupine).map(function (hid) {
-      var v = skupine[hid].slice().sort(function (a, b) { return a.datum < b.datum ? -1 : 1; }), h = HP[hid] || { naslov: hid, merilo: "" }, sk = sklepSkupine(v);
-      return '<div class="mt-3 rounded-xl border border-slate-700 bg-slate-900/60 p-3"><p class="font-bold">' + esc(h.naslov) + '</p>' +
-        '<p class="text-xs text-slate-400">' + esc(h.merilo) + '</p>' +
-        '<div class="mt-2 overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-slate-400"><th class="pr-3">Datum</th><th class="pr-3">Pritisk</th><th class="pr-3">Pred → po</th><th class="pr-3">Vzorec</th><th class="pr-3">Sklep trenerja</th><th class="pr-3">Pogoji</th><th></th></tr></thead><tbody>' +
+      var v = skupine[hid].slice().sort(function (a, b) { return a.datum < b.datum ? -1 : 1; }), h = HP[hid] || { naslov: (v[0] && v[0].hipotezaNaslov) || hid, merilo: (v[0] && v[0].merilo) || "" }, sk = sklepSkupine(v);
+      return '<section class="mt-3 rounded-xl border border-slate-700 bg-slate-900/60 p-3 sm:p-4"><p class="font-bold">' + esc(h.naslov) + '</p>' +
+        '<p class="mt-1 text-xs text-slate-400">' + esc(h.merilo || "") + '</p>' +
         v.map(function (x) {
-          var d = izboljsanje(x);
-          return '<tr class="border-t border-slate-800"><td class="pr-3">' + esc(x.datum.split("-").reverse().join(". ")) + '</td><td class="pr-3">' + esc(x.pritisk) + '</td>' +
-            '<td class="pr-3">' + x.pred + ' → ' + x.po + ' <span class="' + (d > 0 ? "text-green-300" : d < 0 ? "text-red-300" : "text-slate-400") + '">(' + (d > 0 ? "bolje" : d < 0 ? "slabše" : "enako") + ')</span></td>' +
-            '<td class="pr-3">' + (x.n || "–") + '</td><td class="pr-3">' + esc(x.sklep) + '</td><td class="pr-3 text-xs">' + esc([x.vaja, x.spremenljivka && "spremenjeno: " + x.spremenljivka, x.enako && "enako: " + x.enako, x.odlocitev && "odločitev: " + x.odlocitev, x.kontekst, x.opomba].filter(Boolean).join(" · ")) + '</td>' +
-            '<td><button type="button" data-brisi="' + x.id + '" class="text-xs text-red-300 hover:underline">briši</button></td></tr>';
-        }).join("") + '</tbody></table></div>' +
-        '<p class="mt-2 text-sm ' + sk[1] + '">' + esc(sk[0]) + '</p></div>';
+          var d = izboljsanje(x), op = x.opazanjaBesedilo || (x.opazanja || []).map(function (o) { return O[o] || o; });
+          return '<article class="mt-3 rounded-lg border border-slate-700/80 bg-slate-950/60 p-3 text-sm">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2"><b>' + esc(x.datum.split("-").reverse().join(". ")) + '</b><span class="text-xs text-slate-400">' + esc(x.pritisk || "pritisk ni naveden") + '</span></div>' +
+            '<div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">' +
+              '<div><span class="block text-xs text-slate-400">Pred → po</span><b>' + x.pred + ' → ' + x.po + '</b> <span class="' + (d > 0 ? "text-green-300" : d < 0 ? "text-red-300" : "text-slate-400") + '">(' + (d > 0 ? "bolje" : d < 0 ? "slabše" : "enako") + ')</span></div>' +
+              '<div><span class="block text-xs text-slate-400">Velikost vzorca</span><b>' + (x.n || "–") + '</b></div>' +
+              '<div class="col-span-2 sm:col-span-1"><span class="block text-xs text-slate-400">Sklep trenerja</span><b>' + esc(x.sklep || "še ni določen") + '</b></div></div>' +
+            (op.length ? '<div class="mt-2"><span class="block text-xs text-slate-400">Opažanja ob preizkusu</span><ul class="mt-1 list-disc pl-5">' + op.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join("") + '</ul></div>'
+              : '<p class="mt-2 text-xs text-amber-300">Pri starejšem zapisu opažanja niso bila shranjena ločeno.</p>') +
+            '<p class="mt-2 text-xs text-slate-400">' + esc([x.vaja, x.spremenljivka && "spremenjeno: " + x.spremenljivka, x.enako && "enako: " + x.enako, x.odlocitev && "odločitev: " + x.odlocitev, x.kontekst, x.opomba].filter(Boolean).join(" · ") || "Dodatni pogoji niso vneseni") + '</p>' +
+            '<div class="mt-2 flex justify-end"><button type="button" data-brisi="' + x.id + '" class="min-h-9 px-2 text-xs text-red-300 hover:underline">Izbriši zapis</button></div>' +
+          '</article>';
+        }).join("") +
+        '<p class="mt-3 text-sm ' + sk[1] + '">' + esc(sk[0]) + '</p></section>';
     }).join("");
   }
   // Lastne hipoteze trenerja: shranjene v "vzroki" (D.lastne), v HP z oznako l-…

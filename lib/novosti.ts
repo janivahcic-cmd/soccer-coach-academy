@@ -1,7 +1,8 @@
 // Zadnje dodano v aplikacijo – okvir »Novo« na začetni strani.
-export const POSODOBLJENO = "19. 12. 2026";
+export const POSODOBLJENO = "20. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/analiziraj", naslov: "Preizkus hipoteze shrani tudi opažanja, ki si jih izbral, ter naslov problema in hipoteze; evidenca preizkusov je v karticah, preglednih na telefonu", kje: "Diagnostika problemov" },
   { href: "/video", naslov: "Video studio: poročilo za tisk / PDF – pregledno poročilo igralca z učnim ciljem, pregledom po principih, usmeritvami za trening, »ekipa – ne samo ti« in mini igriščem pri vsakem dogodku", kje: "Analiza tekem → Video studio" },
   { href: "/kakovost", naslov: "Center kakovosti 100 %: vsi treningi imajo diagram postavitve, progresijo in regresijo ter povezavo z modelom igre (dodanih 36 diagramov)", kje: "Dokumenti in podatki → Center kakovosti" },
   { href: "/treningi/2027-02-08", naslov: "Izhod zunaj–notri vstavljen: 8. 2. (T5) izmenjava notranji ven – bočni noter, 24. 2. (T7) igra s prvo tretjino – izhod prek notranjega šteje", kje: "Treningi → Priprave T5 in T7" },
