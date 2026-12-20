@@ -8,6 +8,7 @@ import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
 import { treningi } from "@/lib/treningi";
 import { principiPoKodi } from "@/lib/game-model";
 import { PODROCJA } from "@/lib/razvoj";
+import { skriptaPdfPrenos } from "../components/pdf-prenos";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { PDF_MODULI } from "@/lib/dokumenti";
@@ -22,18 +23,6 @@ const skriptaKontrola = `document.querySelectorAll("[data-kontrola]").forEach(fu
 });`;
 
 // Prenos PDF modula: v artifaktu prek zmožnosti prenosa (downloads), drugje navaden prenos; če ne gre, odpre datoteko.
-const skriptaPdf = `document.querySelectorAll("[data-pdf-prenos]").forEach(function (a) {
-  var st = a.parentNode.querySelector("[data-pdf-stanje]");
-  a.addEventListener("click", function (e) {
-    e.preventDefault();
-    if (st) st.textContent = "Pripravljam …";
-    fetch(a.href).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
-      .then(function (b) { return window.U15Shramba.prenesi(a.dataset.pdfPrenos, new Blob([b], { type: "application/pdf" })); })
-      .then(function (s) { if (st) st.textContent = s; })
-      .catch(function () { if (st) st.textContent = ""; window.open(a.href, "_blank", "noopener"); });
-  });
-});`;
-
 export const metadata: Metadata = { title: `Razvojni moduli – ${IME_STRANI}` };
 
 const naslovPodrocja = (k: string) => PODROCJA.find((p) => p.koda === k)?.naslov ?? k;
@@ -292,7 +281,7 @@ export default function ModuliPage() {
             </section>
           </article>
         ))}
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKontrola + skriptaPdf} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKontrola + skriptaPdfPrenos} />
       </main>
     </>
   );

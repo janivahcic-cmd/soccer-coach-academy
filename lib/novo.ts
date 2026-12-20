@@ -13,6 +13,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pdf-zadnja-linija", datum: "2026-12-20", opis: "PDF modula Zadnja linija" },
   { id: "pdf-vezna-trojka", datum: "2026-12-20", opis: "PDF modula Vezna trojka" },
   { id: "pdf-zakljucek", datum: "2026-12-20", opis: "PDF modula Zaključek" },
+  { id: "pdf-trening-2027-01-11", datum: "2026-12-20", opis: "PDF treninga 11. 1. (vratarji v testu, 3 proge)" },
   { id: "vr-sled-auto", datum: "2026-12-20", opis: "Video studio: samodejno sledenje 2.0" },
   { id: "vr-sledenje", datum: "2026-12-20", opis: "Video studio: sledenje igralcev z začasnim ID, sled in smer na videu" },
   { id: "vr-casovnica", datum: "2026-12-20", opis: "Video studio: časovnica dogodkov" },

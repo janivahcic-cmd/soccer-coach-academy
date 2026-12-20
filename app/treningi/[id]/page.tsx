@@ -11,6 +11,7 @@ import { tedenCiklaZaTrening } from "@/lib/razvojni-cikel";
 import { moduli } from "@/lib/moduli";
 import PdfGumb from "../../components/PdfGumb";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
+import { skriptaPdfPrenos } from "../../components/pdf-prenos";
 
 const skriptaOcena = `document.querySelectorAll("[data-ocena-pr]").forEach(function (s) {
   var stevec = s.querySelector("[data-ocena-stevec]");
@@ -72,7 +73,8 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </a>
         )}
         <div className="flex flex-wrap gap-2">
-          <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" />
+          <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" ime={`trening-${t.id}.pdf`} id={`pdf-trening-${t.id}`} />
+          <ZaganjalnikSkripte koda={skriptaPdfPrenos} />
           <PdfGumb href={karticaZa(t.id)?.href} oznaka="Kartica za igrišče (1 list)" />
         </div>
         <nav aria-label="Vaje" className="mt-4 flex flex-wrap gap-2 print:hidden">

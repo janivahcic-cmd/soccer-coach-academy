@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { NOVO, DNI_NOVO } from "../lib/novo.ts";
+import { skriptaShramba } from "../app/components/shramba.ts";
 
 const OUT = new URL("../out/", import.meta.url).pathname;
 const DEST = new URL("../artifact/", import.meta.url).pathname;
@@ -193,9 +194,17 @@ for (const dat of DATOTEKE) {
     .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${povezaveMedDatotekami(s.main, dat, lokalne)}</section>`)
     .join("\n");
   const html = `${glava}\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
-${skriptaNovo}\n</body></html>`;
+${skriptaNovo}\n<script>${skriptaShramba}</script>\n</body></html>`;
   writeFileSync(join(DEST, `${dat}.html`), html);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
+}
+// PDF treningov (brez imen igralcev) → artifact/pdf/treningi/ (samo datumski, ki jih aplikacija povezuje).
+const PDF_TR = new URL("../dokumenti/treningi/", import.meta.url).pathname;
+if (existsSync(PDF_TR)) {
+  mkdirSync(join(DEST, "pdf/treningi"), { recursive: true });
+  const n = readdirSync(PDF_TR).filter((f) => /^\d{4}-\d{2}-\d{2}\.pdf$/.test(f));
+  for (const f of n) copyFileSync(join(PDF_TR, f), join(DEST, "pdf/treningi", f));
+  console.log(`Kopirano: artifact/pdf/treningi/ (${n.length} PDF)`);
 }
 // PDF razvojnih modulov (brez osebnih podatkov) → artifact/pdf/moduli/.
 const PDF_MODULI = new URL("../dokumenti/moduli/", import.meta.url).pathname;
