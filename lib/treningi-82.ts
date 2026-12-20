@@ -56,15 +56,15 @@ const fifa11 = (stopnja: string): Dopolnitev => ({
   zacetniPolozaji: "6 vrst po 6 ob stožcih na razdalji 20 m, vratarji s trenerjem vratarjev.",
   vloge: "Prvi v vrsti začne, ostali sledijo v razmaku 3–4 m; igralec na koncu vrste opazuje in pove eno napako.",
   rotacije: "Po vsaki vaji nov igralec vodi vrsto.",
-  intervali: "Neprekinjeno po programu FIFA 11+, prehodi s hojo.",
+  intervali: "Neprekinjeno po programu preventivnega ogrevanja, prehodi s hojo.",
   napake: [
     { napaka: "Koleno pade navznoter pri doskoku ali počepu.", popravek: "Ustavi, pokaži »koleno nad drugi prst«, 2 ponovitvi počasi." },
     { napaka: "Hitenje – vaje opravljene površno.", popravek: "Štetje ponovitev na glas, kakovost pred hitrostjo." },
   ],
   abc: {
-    A: `FIFA 11+ ${stopnja}, polna amplituda in hitrost.`,
-    B: `FIFA 11+ ${stopnja}; pri skokih stopnja nižje, če doskok ni stabilen.`,
-    C: "FIFA 11+ stopnja nižje; poudarek na tehniki doskoka, manj ponovitev.",
+    A: `Preventivno ogrevanje ${stopnja}, polna amplituda in hitrost.`,
+    B: `Preventivno ogrevanje ${stopnja}; pri skokih stopnja nižje, če doskok ni stabilen.`,
+    C: "Preventivno ogrevanje, stopnja nižje; poudarek na tehniki doskoka, manj ponovitev.",
   },
   merila: ["≥ 90 % doskokov s kolenom nad prsti (opazovanje trenerja).", "Ogrevanje konča v predvidenem času brez čakanja."],
 });
@@ -306,7 +306,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       1: {
         del: "uvodni",
         kognitivniCilj: "Tretji igralec začne gibanje, ko je povratna podaja na poti.",
-        intervali: "6 min FIFA 11+ + 9 min vzorec.",
+        intervali: "6 min preventivnega ogrevanja + 9 min vzorec.",
         zacetniPolozaji: "6 trikotnikov 12 m, po 2 igralca na vsakem vogalu.",
         vloge: "A (začne), B (stena, povratna podaja), C (tretji igralec, vodi naprej).",
         rotacije: "Vsak sledi svoji podaji na naslednje mesto.",
@@ -423,7 +423,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       prenos: "Na tekmi 16. 1.: število nepokritih nasprotnikov pri standardnih situacijah (cilj 0) in izhodiščna meritev prioritete 1.",
     },
     vaje: {
-      1: { ...rondoAktivacija("hitrost odločitve"), ...reakcijskiSprinti, intervali: "5 min FIFA 11+, 4 × 2 min rondo, 4 reakcijski šprinti 5 m." },
+      1: { ...rondoAktivacija("hitrost odločitve"), ...reakcijskiSprinti, intervali: "5 min preventivnega ogrevanja, 4 × 2 min rondo, 4 reakcijski šprinti 5 m." },
       2: {
         del: "glavni",
         kognitivniCilj: "Igralec pozna svoje mesto v strukturi gradnje za tekmo.",
@@ -498,7 +498,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       1: {
         del: "uvodni",
         kognitivniCilj: "Tretji igralec se odpre ob povratni podaji, ne prej.",
-        intervali: "6 min FIFA 11+ + 9 min romb.",
+        intervali: "6 min preventivnega ogrevanja + 9 min romb.",
         zacetniPolozaji: "6 rombov (stranica 12 m), po 1–2 igralca na vogalu.",
         vloge: "A, B (povratna podaja), C (tretji igralec), D (menjava strani).",
         rotacije: "Vsak sledi svoji podaji.",
@@ -665,7 +665,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       prenos: "Na tekmi 30./31. 1. druga meritev prioritete 1 in protipritiskov.",
     },
     vaje: {
-      1: { ...rondoAktivacija("razcepna podaja"), intervali: "6 min FIFA 11+ + 4 × 2 min rondo." },
+      1: { ...rondoAktivacija("razcepna podaja"), intervali: "6 min preventivnega ogrevanja + 4 × 2 min rondo." },
       2: {
         del: "glavni",
         kognitivniCilj: "Igralec ve, komu bo podal, preden prejme žogo.",
@@ -773,7 +773,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       prenos: "Na tekmi 30./31. 1. druga meritev prioritete 1 in nepokriti nasprotniki pri standardnih situacijah.",
     },
     vaje: {
-      1: { ...rondoAktivacija("hitrost odločitve"), ...reakcijskiSprinti, intervali: "5 min FIFA 11+, 4 × 2 min rondo, 4 reakcijski šprinti." },
+      1: { ...rondoAktivacija("hitrost odločitve"), ...reakcijskiSprinti, intervali: "5 min preventivnega ogrevanja, 4 × 2 min rondo, 4 reakcijski šprinti." },
       2: {
         del: "glavni",
         kognitivniCilj: "Igralec v postavi za tekmo prepozna, kdaj je 6 pokrit.",
@@ -841,7 +841,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
       prenos: "Na interni igri 6. 2. prva meritev prioritete 2 (osvojene žoge na nasprotnikovi polovici).",
     },
     vaje: {
-      1: { ...rondoAktivacija("pritisk v paru"), intervali: "6 min FIFA 11+ + 4 × 2 min rondo." },
+      1: { ...rondoAktivacija("pritisk v paru"), intervali: "6 min preventivnega ogrevanja + 4 × 2 min rondo." },
       2: {
         del: "glavni",
         kognitivniCilj: "Šprint v loku z zapiranjem sence.",

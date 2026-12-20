@@ -1,6 +1,6 @@
 // Sistem ogrevanja za U-15 (priprave in sezona): 4 deli – SEGREVANJE, MOBILNOST, AKTIVACIJA, PRIPRAVA (prime).
 // Izhodišče: trenerjevo gradivo »sistematično načrtovanje ogrevanja« (tri zaporedja A/B/C, vsako od vrha navzdol) –
-// povzeto s svojimi besedami, skrajšano na ~15 min in prilagojeno U-15 (metri, brez elastik, FIFA 11+ ostane).
+// povzeto s svojimi besedami, skrajšano na ~15 min in prilagojeno U-15 (metri, brez elastik, preventivni del ostane).
 // Brez imen igralcev.
 
 export type DelOgrevanja = {
@@ -109,7 +109,7 @@ export const ogrevanjePriprava: PripravaDneva[] = [
 
 /** Razpored v tednu: zaporedje A/B/C + priprava po tipu dneva. */
 export const ogrevanjeTeden: { dan: string; zaporedje: string; priprava: string; opomba: string }[] = [
-  { dan: "Trening 1 · moč in napetost (MD-4)", zaporedje: "A", priprava: "Sprememba smeri", opomba: "Aktivacija vsebuje FIFA 11+ 2. del (nordijski upogib, kopenhagenska opora) – del programa moči." },
+  { dan: "Trening 1 · moč in napetost (MD-4)", zaporedje: "A", priprava: "Sprememba smeri", opomba: "Aktivacija vsebuje 2. del preventivnega ogrevanja (nordijski upogib, kopenhagenska opora) – del programa moči." },
   { dan: "Trening 2 · vzdržljivost (MD-3)", zaporedje: "B", priprava: "Vzdržljivost", opomba: "Mobilnost daljša (5–6 vrstic), aktivacija krajša (3 vrstice)." },
   { dan: "Trening 3 · hitrost (MD-2)", zaporedje: "C", priprava: "Pospešek ali največja hitrost", opomba: "Vedno polna aktivacija in vsa 4 stopnjevanja – pogoj za šprinte." },
   { dan: "Aktivacija pred tekmo (MD-1)", zaporedje: "B (skrajšano, 8–10 min)", priprava: "Pred igro", opomba: "Segrevanje lahko z žogo (rondo); aktivacija 2–3 vrstice." },
@@ -121,7 +121,7 @@ export const ogrevanjePravila = [
   "Zaporedja A, B in C se menjajo po dnevih – igralci po 2–3 tednih ogrevanje izvajajo sami, trener le popravlja.",
   "Blok I (T1–T4): poudarek na tehniki doskoka in drže, nižji poskoki. Blok II (T5–T9): višji poskoki, enonožne in zaporedne variante.",
   "Doskoki iz aktivacije štejejo v tedenski volumen pliometrije (Telesna priprava → Moč in pliometrija).",
-  "FIFA 11+ ostaja: na MD-4 sta nordijski upogib in kopenhagenska opora del aktivacije; preventivni učinek pri mladih je dokazan.",
+  "Preventivni del ostaja: na MD-4 sta nordijski upogib in kopenhagenska opora del aktivacije; preventivni učinek pri mladih je dokazan.",
   "Igralci v obdobju hitre rasti: hitri poskoki in skoki s polovičnim številom dotikov, brez prevalov čez ramo ob bolečini v ramenu ali hrbtu.",
   "V mrazu (pod 0 °C) segrevanje +2 min, mobilnost v gibanju, nihče ne stoji.",
 ];
@@ -204,7 +204,7 @@ export function sestaviOgrevanje(z: Zaporedje, tip: TipPriprave, skrajsano: bool
   return [
     segrevanje,
     `Mobilnost ${z} (3–5 na stran): ${mob.join("; ")}.`,
-    `Aktivacija ${z}: ${akt.join("; ")}${z === "A" ? "; FIFA 11+: nordijski upogib 1 × 3–5 in kopenhagenska opora 2 × 15–20 s" : ""}.`,
+    `Aktivacija ${z}: ${akt.join("; ")}${z === "A" ? "; preventiva: nordijski upogib 1 × 3–5 in kopenhagenska opora 2 × 15–20 s" : ""}.`,
     `Priprava – ${tip.toLowerCase()}: ${pr.vsebina.join(" ")}`,
   ];
 }

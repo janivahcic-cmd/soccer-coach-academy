@@ -94,10 +94,10 @@ export const trendi: Trend[] = [
   },
   {
     id: "preventiva",
-    naslov: "Preventiva poškodb kot rutina (FIFA 11+, nordijski upogib, Kopenhagenska opora)",
-    zakaj: "Redno izvajanje FIFA 11+ in ekscentrične vadbe zadnjih stegenskih mišic in primikalk zmanjša število poškodb pri mladih nogometaših.",
+    naslov: "Preventiva poškodb kot rutina (preventivno ogrevanje, nordijski upogib, kopenhagenska opora)",
+    zakaj: "Redno preventivno ogrevanje in ekscentrična vadba zadnjih stegenskih mišic in primikalk zmanjšata število poškodb pri mladih nogometaših.",
     pri_nas: [
-      "FIFA 11+ kot ogrevanje vsaj 2-krat tedensko, stopnja se stopnjuje po tednih priprav.",
+      "Preventivno ogrevanje vsaj 2-krat tedensko, stopnja se stopnjuje po tednih priprav.",
       "Nordijski upogib in Kopenhagenska opora v programu moči (T1–T5).",
       "Pozornost na Osgood-Schlatter in Sever (rast) – bolečina = prilagoditev, ne »stisni zobe«.",
     ],

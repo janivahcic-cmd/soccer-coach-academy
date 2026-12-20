@@ -47,7 +47,7 @@ export const stebri: Steber[] = [
   {
     ikona: "🛡️",
     naslov: "Zdravje na prvem mestu",
-    opis: "Preventiva (FIFA 11+, Nordic, Copenhagen), postopno stopnjevanje obremenitve, spremljanje počutja. Zdrav igralec je pogoj za napredek.",
+    opis: "Preventiva (preventivno ogrevanje, nordijski upogib, kopenhagenska opora), postopno stopnjevanje obremenitve, spremljanje počutja. Zdrav igralec je pogoj za napredek.",
     povezava: { href: "/priprave", naslov: "Priprave" },
   },
 ];

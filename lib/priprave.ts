@@ -266,7 +266,7 @@ export const mikrocikel: DanMikrocikla[] = [
       "Individualno: tehnika pod pritiskom v ogrevanju (sprejem, prvi dotik – N3).",
       "Skupinsko: igre 3v3–5v5 z jokerji, 1v1/2v1.",
     ],
-    primer: "Ogrevanje FIFA 11+ (15') · tehnika (10') · moč (20') · SSG 4v4 + 2 jokerja, 4 × 3' / 2' (20') · ohlajanje (10')",
+    primer: "Preventivno ogrevanje (15') · tehnika (10') · moč (20') · SSG 4v4 + 2 jokerja, 4 × 3' / 2' (20') · ohlajanje (10')",
   },
   {
     dan: "MD-3 · vzdržljivost in trajanje",
@@ -320,7 +320,7 @@ export const mikrocikelBrezTekme: TreningTedna[] = [
     prostor: "MU ali VU1/2",
     telesno: "Kot MD-4: majhni prostori, dueli, pospeševanja + 20 min moč in pliometrija. Igralci z malo minutami na zadnji tekmi dodatno 2 × 4 min SSG.",
     nogomet: ["Tehnika pod pritiskom (N3).", "SSG 3v3–5v5, 1v1/2v1."],
-    primer: "FIFA 11+ (15') · tehnika (10') · moč (20') · SSG 4v4 + 2, 5 × 3' / 2' (25') · ohlajanje (5')",
+    primer: "Preventivno ogrevanje (15') · tehnika (10') · moč (20') · SSG 4v4 + 2, 5 × 3' / 2' (25') · ohlajanje (5')",
   },
   {
     trening: "Trening 2 · vzdržljivost (največji volumen tedna)",
@@ -355,7 +355,7 @@ export const pravilaRazporeda = [
   "Hitrost vedno na spočite noge: ne dan po tekmi, vzdržljivosti ali moči brez vmesnega prostega dne.",
   "Med dvema napornima dnevoma (tekma, moč, vzdržljivost, interna igra) vsaj 48 ur ali vmes lažji trening.",
   "Dan pred tekmo vedno aktivacija (60 min, nizek volumen).",
-  "Če je trening krajši od načrtovanega, skrajšaj igralni del – ogrevanja s preventivo (FIFA 11+) ne izpusti.",
+  "Če je trening krajši od načrtovanega, skrajšaj igralni del – ogrevanja s preventivo ne izpusti.",
 ];
 
 // --- Telesna priprava: progresije --------------------------------------------
@@ -445,7 +445,7 @@ export const rezervniPlan: RezervnaMoznost[] = [
     namesto: [
       "Intervalni tek → intervali 15/15 v dvorani na krajši progi (razdaljo pomnoži z 0,9 zaradi obratov) ali krog moči v intervalih.",
       "Pozicijske igre → rondo 4v2 / 5v2 in igre 4v4 na manjšem prostoru (futsal žoga).",
-      "Moč in preventiva (FIFA 11+, Nordic, Copenhagen) → brez sprememb; dvorana je za to idealna.",
+      "Moč in preventiva (preventivno ogrevanje, nordijski upogib, kopenhagenska opora) → brez sprememb; dvorana je za to idealna.",
       "Taktični del → kratka video analiza (10–15 min) + hodna taktika (walk-through) v dvorani.",
     ],
   },

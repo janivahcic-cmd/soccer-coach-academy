@@ -91,7 +91,7 @@ export const hitrostTedni: HitrostTeden[] = [
 ];
 
 export const hitrostVarnost = [
-  "Hitrost vedno na začetku treninga, po popolnem ogrevanju (FIFA 11+ + šprinterska abeceda) in na spočite noge – nikoli dan po tekmi, moči ali vzdržljivosti.",
+  "Hitrost vedno na začetku treninga, po popolnem ogrevanju (preventivni del + šprinterska abeceda) in na spočite noge – nikoli dan po tekmi, moči ali vzdržljivosti.",
   "Vsaka ponovitev je maksimalna. Ko čas ali tehnika opazno padeta (počasni posnetek, opazovanje), serijo prekini – razen pri RST, kjer padec sprejmemo.",
   "Igralci v obdobju hitre rasti (merjenje višine T1 in mesečno): polovica letečih šprintov in obratov nad 90°, brez RST in brez upora; ob bolečini v kolenu ali peti brez skokov in šprintov.",
   "Pogoj za RST in leteče šprinte je nordijski upogib v programu moči (od T1) – brez ekscentrične osnove ni ponavljajočih šprintov.",

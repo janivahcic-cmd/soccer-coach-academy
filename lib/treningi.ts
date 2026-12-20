@@ -1193,7 +1193,7 @@ export const treningi: Trening[] = [
         igralci: "Vsi igralci.",
         oprema: ["Stožci"],
         potek: [
-          "FIFA 11+ 1. del (tekalne vaje, 8 min).",
+          "Preventivno ogrevanje – 1. del (tekalne vaje, 8 min).",
           "Dinamično raztezanje in šprinterska abeceda (4 min).",
           "3 progresivni teki 40 m (60 %, 75 %, 85 %), med njimi hoja nazaj.",
         ],
@@ -1202,7 +1202,7 @@ export const treningi: Trening[] = [
         principi: [],
         progresija: [],
         regresija: [],
-        povezavaSTekmo: "FIFA 11+ je preventivni program in osnova ogrevanja v celotnih pripravah.",
+        povezavaSTekmo: "Preventivno ogrevanje je osnova ogrevanja v celotnih pripravah.",
       },
       {
         st: 3,
@@ -1319,7 +1319,7 @@ export const treningi: Trening[] = [
         igralci: "6 skupin po 6 (2 postaji več, enake mere).",
         oprema: ["12 stožcev", "8 žog"],
         potek: [
-          "FIFA 11+ 1. del (6 min).",
+          "Preventivno ogrevanje – 1. del (6 min).",
           "Vzorec: A poda B, B vrne A (povratna podaja), A poda C (tretji igralec), C vodi naprej; menjava pozicij za podajo (9 min).",
         ],
         pravila: ["2 dotika, sprejem z nogo, ki je dlje od podajalca."],
@@ -1471,16 +1471,16 @@ export const treningi: Trening[] = [
     vaje: [
       {
         st: 1,
-        naslov: "Ogrevanje: FIFA 11+ in šprinterska abeceda",
+        naslov: "Ogrevanje: preventivni del in šprinterska abeceda",
         zacetek: "0'",
         konec: "15'",
         cilj: "Popolna priprava na maksimalne šprinte in skoke.",
         prostor: "Polovica VU1/2.",
         igralci: "Vsi.",
         oprema: ["Stožci"],
-        potek: ["FIFA 11+ 1. in 2. del (10 min).", "Šprinterska abeceda + 3 pospeški 20 m (5 min)."],
+        potek: ["Preventivno ogrevanje – 1. in 2. del (10 min).", "Šprinterska abeceda + 3 pospeški 20 m (5 min)."],
         pravila: ["Enako ogrevanje bo pred testom v T8."],
-        poudarki: ["Kakovost doskoka pri vajah 2. dela FIFA 11+ (kolena nad prsti)."],
+        poudarki: ["Kakovost doskoka pri vajah 2. dela preventivnega ogrevanja (kolena nad prsti)."],
         principi: [],
         progresija: [],
         regresija: [],
@@ -1580,7 +1580,7 @@ export const treningi: Trening[] = [
       },
     ],
     vratarji: [
-      "0'–15': FIFA 11+ z ekipo.",
+      "0'–15': preventivno ogrevanje z ekipo.",
       "15'–41': testi CMJ in šprint 30 m z ekipo (vratarji se testirajo enako; test z vodenjem le po želji).",
       "41'–55': program moči z ekipo + dodatno: stabilizacija ramen (opora, plazenje).",
       "55' dalje: vratarski blok – odrivi v stran (nizki in srednji), 3 serije × 6 na stran.",
@@ -1628,7 +1628,7 @@ export const treningi: Trening[] = [
         igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež; 5v2 ostane, ker daje dovolj rešitev za podajo.",
         oprema: ["16 stožcev", "8 žog"],
         potek: [
-          "FIFA 11+ 1. del skrajšano (5 min).",
+          "Preventivno ogrevanje – 1. del skrajšano (5 min).",
           "Rondo 5v2, 4 serije × 2 min (8 min).",
           "Reakcijski šprinti 5 m na vizualni signal trenerja, 4 ponovitve (5 min).",
         ],
@@ -1747,7 +1747,7 @@ export const treningi: Trening[] = [
     vaje: [
       {
         st: 1,
-        naslov: "Ogrevanje FIFA 11+ (1. in 2. del)",
+        naslov: "Preventivno ogrevanje (1. in 2. del)",
         zacetek: "0'",
         konec: "15'",
         cilj: "Preventivno ogrevanje in priprava na moč.",
@@ -1858,7 +1858,7 @@ export const treningi: Trening[] = [
       },
     ],
     vratarji: [
-      "0'–15': FIFA 11+ z ekipo.",
+      "0'–15': preventivno ogrevanje z ekipo.",
       "15'–27': igra z nogo pod pritiskom (sprejem in podaja s pritiskom trenerja za hrbtom).",
       "27'–45': program moči z ekipo + ramena.",
       "47'–67': dva vratarja v golih pri vaji »prosti centralni branilec« (povezava pri menjavi strani); tretji vratar s trenerjem vratarjev – strel s 16 m, odbitki; menjava po 2 serijah.",
@@ -1907,7 +1907,7 @@ export const treningi: Trening[] = [
         igralci: "6 skupin po 6 (2 postaji več, enake mere).",
         oprema: ["16 stožcev", "8 žog"],
         potek: [
-          "FIFA 11+ 1. del (6 min).",
+          "Preventivno ogrevanje – 1. del (6 min).",
           "Romb: A → B (povratna podaja) → A → C (tretji igralec, obrnjen) → D (menjava strani); vsak sledi svoji podaji (9 min).",
         ],
         pravila: ["2 dotika; podaja v sprednjo nogo."],
@@ -2053,14 +2053,14 @@ export const treningi: Trening[] = [
     vaje: [
       {
         st: 1,
-        naslov: "Ogrevanje: FIFA 11+ in šprinterska abeceda",
+        naslov: "Ogrevanje: preventivni del in šprinterska abeceda",
         zacetek: "0'",
         konec: "13'",
         cilj: "Priprava na maksimalne šprinte.",
         prostor: "Polovica VU1/2.",
         igralci: "Vsi.",
         oprema: ["Stožci"],
-        potek: ["FIFA 11+ 1. del (7 min).", "Abeceda: skiping, zanoženje, poskoki, 3 pospeški 20 m (6 min)."],
+        potek: ["Preventivno ogrevanje – 1. del (7 min).", "Abeceda: skiping, zanoženje, poskoki, 3 pospeški 20 m (6 min)."],
         pravila: [],
         poudarki: ["Aktivna roka, nagib telesa pri pospešku."],
         principi: [],
@@ -2137,7 +2137,7 @@ export const treningi: Trening[] = [
       },
     ],
     vratarji: [
-      "0'–13': FIFA 11+ z ekipo.",
+      "0'–13': preventivno ogrevanje z ekipo.",
       "13'–25': reakcijski odrivi in kratki pospeški (2–5 m) iz vratarskega položaja.",
       "27' dalje: vratarja v valovih 3v2 – postavitev in 1v1 izhodi.",
     ],
@@ -2186,7 +2186,7 @@ export const treningi: Trening[] = [
         igralci: "Vse 3 ekipe.",
         oprema: ["Stožci", "Žoge"],
         potek: [
-          "FIFA 11+ 1. del (6 min).",
+          "Preventivno ogrevanje – 1. del (6 min).",
           "Rondo 5v2 po ekipah (5 min).",
           "Pozicijska igra 5 min + 3 pospeški 20 m.",
         ],
@@ -2292,7 +2292,7 @@ export const treningi: Trening[] = [
     vaje: [
       {
         st: 1,
-        naslov: "Ogrevanje FIFA 11+ (1. in 2. del, stopnja 2)",
+        naslov: "Preventivno ogrevanje (1. in 2. del, stopnja 2)",
         zacetek: "0'",
         konec: "15'",
         cilj: "Preventivno ogrevanje in priprava na moč.",
@@ -2400,7 +2400,7 @@ export const treningi: Trening[] = [
       },
     ],
     vratarji: [
-      "0'–15': FIFA 11+ z ekipo.",
+      "0'–15': preventivno ogrevanje z ekipo.",
       "15'–28': igra z nogo kot stena: povratna podaja z 1 dotikom pod pritiskom trenerja (3 × 8).",
       "28'–45': program moči z ekipo + ramena.",
       "47'–69': vratar je zunanji igralec na koncu polja v 8 proti 3 (igra z nogo, »Okrog!«); v odmorih strel s 16 m in odbitki (3 × 6).",
@@ -2447,7 +2447,7 @@ export const treningi: Trening[] = [
         prostor: "5 mrež 12 × 12 m.",
         igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež.",
         oprema: ["20 stožcev", "10 žog"],
-        potek: ["FIFA 11+ 1. del (6 min).", "Rondo 5v2: 4 serije × 2 min (9 min)."],
+        potek: ["Preventivno ogrevanje – 1. del (6 min).", "Rondo 5v2: 4 serije × 2 min (9 min)."],
         pravila: ["2 dotika; razcepna podaja med branilcema = točka."],
         poudarki: ["Telo odprto, podaja na pravo nogo."],
         principi: ["N3"],
@@ -2594,7 +2594,7 @@ export const treningi: Trening[] = [
         prostor: "6 prog po 20 m.",
         igralci: "6 skupin po 6.",
         oprema: ["Stožci"],
-        potek: ["FIFA 11+ 1. del (6 min).", "Abeceda: skipi, striženje, odrivi (5 min).", "2 × stopnjevanje 30 m."],
+        potek: ["Preventivno ogrevanje – 1. del (6 min).", "Abeceda: skipi, striženje, odrivi (5 min).", "2 × stopnjevanje 30 m."],
         pravila: [],
         poudarki: ["Nagib naprej pri pospešku, aktivne roke."],
         principi: [],
@@ -2727,7 +2727,7 @@ export const treningi: Trening[] = [
         prostor: "5 mrež 12 × 12 m.",
         igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež.",
         oprema: ["20 stožcev", "10 žog"],
-        potek: ["FIFA 11+ 1. del skrajšano (5 min).", "Rondo 5v2, 4 serije × 2 min (8 min).", "Reakcijski šprinti 5 m na signal, 4 ponovitve (4 min)."],
+        potek: ["Preventivno ogrevanje – 1. del skrajšano (5 min).", "Rondo 5v2, 4 serije × 2 min (8 min).", "Reakcijski šprinti 5 m na signal, 4 ponovitve (4 min)."],
         pravila: ["Rondo: 2 dotika."],
         poudarki: ["Hitrost odločitve, ne hitrost teka."],
         principi: ["N3"],
@@ -2843,7 +2843,7 @@ export const treningi: Trening[] = [
     vaje: [
       {
         st: 1,
-        naslov: "Ogrevanje FIFA 11+ (1. in 2. del, stopnja 2–3)",
+        naslov: "Preventivno ogrevanje (1. in 2. del, stopnja 2–3)",
         zacetek: "0'",
         konec: "15'",
         cilj: "Preventivno ogrevanje in priprava na moč.",
@@ -2952,7 +2952,7 @@ export const treningi: Trening[] = [
       },
     ],
     vratarji: [
-      "0'–15': FIFA 11+ z ekipo.",
+      "0'–15': preventivno ogrevanje z ekipo.",
       "15'–28': izhodi iz gola na globinske podaje (vratar za visoko linijo): 3 × 6 izhodov, odločitev »ven / ostanem«.",
       "28'–46': program moči z ekipo + ramena.",
       "48'–68': vratarji kot globinski jokerji v končnih conah 5v5 (en na igrišče) – igra z nogo pod pritiskom.",
@@ -3000,7 +3000,7 @@ export const treningi: Trening[] = [
         prostor: "5 mrež 12 × 12 m.",
         igralci: "4 skupine po 7 (5v2) in 1 skupina po 8 (6v2) – 5 mrež.",
         oprema: ["20 stožcev", "10 žog", "Majice"],
-        potek: ["FIFA 11+ 1. del (6 min).", "Rondo 5v2: 4 serije × 2 min (9 min)."],
+        potek: ["Preventivno ogrevanje – 1. del (6 min).", "Rondo 5v2: 4 serije × 2 min (9 min)."],
         pravila: ["Branilca menjata, ko osvojita žogo ali po 6 s brez osvojitve (oba ven).", "Posest: 2 dotika."],
         poudarki: ["Branilca se premikata skupaj: eden pritiska, drugi zapira podajo skozi sredino."],
         principi: ["O1", "O4"],
@@ -3150,7 +3150,7 @@ export const treningi: Trening[] = [
         prostor: "6 prog po 20 m.",
         igralci: "6 skupin po 6.",
         oprema: ["Stožci"],
-        potek: ["FIFA 11+ 1. del (6 min).", "Abeceda: skipi, striženje, odrivi (5 min).", "2 × stopnjevanje 30 m na 70 % in 85 %."],
+        potek: ["Preventivno ogrevanje – 1. del (6 min).", "Abeceda: skipi, striženje, odrivi (5 min).", "2 × stopnjevanje 30 m na 70 % in 85 %."],
         pravila: [],
         poudarki: ["Telo nagnjeno naprej pri pospešku, aktivne roke."],
         principi: [],
@@ -3295,7 +3295,7 @@ export const treningi: Trening[] = [
         prostor: "Polovica VU.",
         igralci: "Vse 3 ekipe.",
         oprema: ["Stožci", "Žoge"],
-        potek: ["FIFA 11+ 1. del (6 min).", "Rondo 5v2 po ekipah s pritiskom v paru (4 min).", "Pozicijska igra 4 min + 3 pospeški 20 m v loku (presing)."],
+        potek: ["Preventivno ogrevanje – 1. del (6 min).", "Rondo 5v2 po ekipah s pritiskom v paru (4 min).", "Pozicijska igra 4 min + 3 pospeški 20 m v loku (presing)."],
         pravila: [],
         poudarki: ["Ista rutina kot pred tekmami zimske lige."],
         principi: [],
@@ -3400,7 +3400,7 @@ export const treningi: Trening[] = [
     vaje: [
       {
         st: 1,
-        naslov: "Ogrevanje FIFA 11+ (1. in 2. del, stopnja 3)",
+        naslov: "Preventivno ogrevanje (1. in 2. del, stopnja 3)",
         zacetek: "0'",
         konec: "15'",
         cilj: "Preventivno ogrevanje in priprava na največji volumen moči v pripravah.",
@@ -3505,7 +3505,7 @@ export const treningi: Trening[] = [
       },
     ],
     vratarji: [
-      "0'–15': FIFA 11+ z ekipo.",
+      "0'–15': preventivno ogrevanje z ekipo.",
       "15'–28': igra z nogo pod pritiskom: kratka podaja po povratni podaji, podaja v tek (3 × 8).",
       "28'–46': program moči z ekipo + ramena in bočni odrivi.",
       "48'–70': vratar modrih v izmenjavi zunaj–notri: začetek vsake akcije, kot za vrnitev, menjava strani z eno podajo; vratar rdečih – zaustavljanje ciljne cone.",
