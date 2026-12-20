@@ -258,7 +258,7 @@ export default function VideoPage() {
               <h2 className="text-2xl font-bold">Shranjene analize <span id="vr-st" className="text-base font-normal text-slate-400" /></h2>
               <div className="flex flex-wrap gap-2">
                 <select id="vr-filter" aria-label="Filter po igralcu" className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm" />
-                <button type="button" data-v="porocilo-tisk" className={gumb}>Poročilo za tisk / PDF</button>
+                <button type="button" id="vr-porocilo-tisk" data-v="porocilo-tisk" className={gumb}>Poročilo za tisk / PDF</button>
                 <button type="button" data-v="porocilo" className={gumb}>Poročilo igralca (TXT)</button>
                 <button type="button" data-v="izseki" className={gumb}>Seznam izsekov (TXT)</button>
                 <button type="button" data-v="izseki-csv" className={gumb}>Izseki (CSV)</button>

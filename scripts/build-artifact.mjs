@@ -4,6 +4,7 @@
 // strani so razdeljene po segmentih in obdobjih periodizacije, povezave med datotekami imajo obliko »pomlad.html#oznaka«.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
+import { NOVO, DNI_NOVO } from "../lib/novo.ts";
 
 const OUT = new URL("../out/", import.meta.url).pathname;
 const DEST = new URL("../artifact/", import.meta.url).pathname;
@@ -32,7 +33,7 @@ function potIzDatoteke(f) {
 
 function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
-    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || pot === "/metodika" || pot === "/gradivo" || sidro === "#kopija")) return `href="${sidro}"`;
+    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || pot === "/metodika" || pot === "/gradivo" || pot === "/video" || pot === "/analiziraj" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
     if (pot.startsWith("/pdf/")) return `href="${pot.slice(1)}"`; // PDF v artifaktu (pdf/…)
     return `href="#${oznaka(pot)}"`;
@@ -132,6 +133,33 @@ const skripta = (privzeta) => `<script>
 }
 </script>`;
 
+// Novosti (lib/novo.ts): stran, na kateri je element, za rdečo piko v meniju.
+const stranNovosti = (id) => sekcije.find((s) => s.id === id || s.main.includes(` id="${id}"`))?.id;
+const novo = NOVO.map((n) => ({ id: n.id, datum: n.datum, stran: stranNovosti(n.id) })).filter((n) => n.stran);
+for (const n of NOVO) if (!stranNovosti(n.id)) console.warn(`OPOZORILO: novost »${n.id}« ni na nobeni strani`);
+const skriptaNovo = `<script>
+{
+  const NOVO = ${JSON.stringify(novo)}, DNI = ${DNI_NOVO};
+  const sveze = NOVO.filter((n) => (Date.now() - new Date(n.datum + "T00:00:00").getTime()) / 864e5 < DNI);
+  const fmt = (d) => d.split("-").slice(1).reverse().map(Number).join(". ") + ".";
+  const cilj = (a) => (a.getAttribute("href") || "").replace(/^[a-z]+\\.html/, "");
+  for (const n of sveze) {
+    const el = document.getElementById(n.id);
+    if (el) {
+      el.classList.add("novo-rdece");
+      if (!el.querySelector(":scope > .novo-znacka")) el.insertAdjacentHTML("afterbegin", '<span class="novo-znacka" title="Novo – dodano ' + fmt(n.datum) + '">NOVO · ' + fmt(n.datum) + '</span>');
+    }
+    for (const a of document.querySelectorAll(".stranska a, nav a")) {
+      const h = cilj(a);
+      if (h === "#" + n.stran || (n.stran.startsWith("trening-2") && h === "#treningi")) a.classList.add("novo-meni");
+    }
+    for (const a of document.querySelectorAll(".pg a")) if (cilj(a) === "#" + n.id) a.classList.add("novo-povezava");
+    for (const a of document.querySelectorAll("#novo a")) if (cilj(a) === "#" + n.id || cilj(a) === "#" + n.stran && n.stran.startsWith("trening-")) a.classList.add("novo-povezava");
+  }
+  for (const g of document.querySelectorAll(".stranska .skupina")) if (g.querySelector(".novo-meni")) g.querySelector("a.glavna")?.classList.add("novo-meni");
+}
+</script>`;
+
 const glava = `<!DOCTYPE html>
 <html lang="sl"><head>
 <meta charset="utf-8">
@@ -148,6 +176,11 @@ ${css}
 html{scroll-padding-top:170px}@media(min-width:1024px){html{scroll-padding-top:96px}}
 body{overflow-x:clip}
 .pg[hidden]{display:none}
+.novo-rdece{outline:2px solid #ef4444;outline-offset:4px;border-radius:12px}
+.novo-znacka{display:inline-block;background:#dc2626;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin:0 8px 6px 0;vertical-align:middle}
+.novo-meni::after{content:"";display:inline-block;width:8px;height:8px;background:#ef4444;border-radius:50%;margin-left:6px;vertical-align:middle}
+.novo-povezava{outline:2px solid #ef4444;outline-offset:2px;border-radius:10px}
+@media print{.novo-znacka{display:none}.novo-rdece{outline:0}}
 </style>
 </head><body>`;
 
@@ -159,7 +192,8 @@ for (const dat of DATOTEKE) {
   const strani = moje
     .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${povezaveMedDatotekami(s.main, dat, lokalne)}</section>`)
     .join("\n");
-  const html = `${glava}\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}\n</body></html>`;
+  const html = `${glava}\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
+${skriptaNovo}\n</body></html>`;
   writeFileSync(join(DEST, `${dat}.html`), html);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
 }
