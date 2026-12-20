@@ -16,6 +16,7 @@
     "gen:thumb": "node scripts/gen-thumb.mjs",
     "trening-dneva": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/trening-dneva.mjs",
     "build:igralci": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-igralci.mjs",
+    "gen:moduli-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-moduli-pdf.mjs",
     "gen:kartice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kartice-pdf.mjs"
   },
   "dependencies": {
