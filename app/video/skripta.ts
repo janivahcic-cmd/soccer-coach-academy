@@ -726,47 +726,71 @@ export const skriptaVideo = String.raw`
     [a, b].forEach(function (s) { s.op = (s.op || []).filter(function (o) { return o.vrsta !== "možna zamenjava ID"; }); s.op.push({ t: Math.round(video.currentTime * 100) / 100, vrsta: "ID popravljen ročno" }); });
     izrisiSledi(); izrisiPlatno(); sporocilo("Sledi " + a.id + " in " + b.id + " zamenjani od " + fmt(video.currentTime) + " naprej.");
   }
-  // Samodejno sledenje: primerjava barvne predloge (povprečna razlika RGB) na pomanjšani sliki 320 × 180.
+  // Samodejno sledenje 2.0: napoved gibanja, prilagodljivo iskalno območje, grobo + natančno iskanje,
+  // predloga, manj občutljiva na svetlobo, preverjanje dvoumnosti in varno ustavljanje. Ni detektor igralcev – trener potrdi.
   var mc = document.createElement("canvas"); mc.width = 320; mc.height = 180; var mx = mc.getContext("2d", { willReadFrequently: true });
-  var MS = 0.32, RP = 9;
-  function cakajIskanje(t) { return new Promise(function (res) { var h = function () { video.removeEventListener("seeked", h); res(); }; video.addEventListener("seeked", h); video.currentTime = t; }); }
-  function slikaMala() { mx.drawImage(video, 0, 0, 320, 180); return mx.getImageData(0, 0, 320, 180).data; }
-  function predloga(g, cx, cy) { var p = []; for (var y = -RP; y <= RP; y++) for (var x = -RP; x <= RP; x++) { var xx = Math.min(319, Math.max(0, cx + x)), yy = Math.min(179, Math.max(0, cy + y)), o = (yy * 320 + xx) * 4; p.push(g[o], g[o + 1], g[o + 2]); } return p; }
+  var MS = 0.32, RP = 8, MIN_Z = 0.5;
+  function cakajIskanje(t) {
+    return new Promise(function (res, rej) {
+      var konec = false, h = function () { if (konec) return; konec = true; clearTimeout(ura); video.removeEventListener("seeked", h); res(); };
+      var ura = setTimeout(function () { if (konec) return; konec = true; video.removeEventListener("seeked", h); rej(new Error("seek")); }, 3000);
+      video.addEventListener("seeked", h); video.currentTime = Math.max(0, Math.min(t, (video.duration || t) - 0.02));
+    });
+  }
+  function slikaMala() { if (video.readyState < 2) throw new Error("kader"); mx.drawImage(video, 0, 0, 320, 180); return mx.getImageData(0, 0, 320, 180).data; }
+  // Značilke: svetlost brez povprečja zaplate (odporno na osvetlitev) + dve barvni razliki.
+  function predloga(g, cx, cy) {
+    var p = [], L = [], x, y, i, m = 0;
+    for (y = -RP; y <= RP; y++) for (x = -RP; x <= RP; x++) { var xx = Math.min(319, Math.max(0, cx + x)), yy = Math.min(179, Math.max(0, cy + y)), o = (yy * 320 + xx) * 4, sv = (g[o] + g[o + 1] + g[o + 2]) / 3; L.push(sv); m += sv; p.push(0, g[o] - g[o + 1], g[o + 1] - g[o + 2]); }
+    m /= L.length; for (i = 0; i < L.length; i++) p[i * 3] = L[i] - m;
+    return p;
+  }
   function razlika(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
-  function zaupanjeIz(r) { return Math.max(0, Math.min(1, 1 - r / 50)); }
+  function zaupanjeIz(r) { return Math.max(0, Math.min(1, 1 - r / 45)); }
+  function svetlost(g) { var a = 0, n = 0; for (var y = 8; y < 180; y += 16) for (var x = 8; x < 320; x += 16) { var o = (y * 320 + x) * 4; a += (g[o] + g[o + 1] + g[o + 2]) / 3; n++; } return a / n; }
   function isci(g, tpl, cx, cy, W) {
-    var vse = [], dx, dy;
-    for (dy = -W; dy <= W; dy++) for (dx = -W; dx <= W; dx++) vse.push({ r: razlika(tpl, predloga(g, cx + dx, cy + dy)), x: cx + dx, y: cy + dy });
+    var vse = [], dx, dy, x, y;
+    for (dy = -W; dy <= W; dy += 2) for (dx = -W; dx <= W; dx += 2) { x = Math.max(0, Math.min(319, cx + dx)); y = Math.max(0, Math.min(179, cy + dy)); vse.push({ r: razlika(tpl, predloga(g, x, y)), x: x, y: y }); }
     vse.sort(function (a, b) { return a.r - b.r; });
-    var best = vse[0], drugi = vse.filter(function (q) { return Math.hypot(q.x - best.x, q.y - best.y) > 8; })[0] || { r: 1e9 };
-    return { best: best, drugi: drugi };
+    var best = vse[0];
+    for (dy = -2; dy <= 2; dy++) for (dx = -2; dx <= 2; dx++) { x = Math.max(0, Math.min(319, vse[0].x + dx)); y = Math.max(0, Math.min(179, vse[0].y + dy)); var r = razlika(tpl, predloga(g, x, y)); if (r < best.r) best = { r: r, x: x, y: y }; }
+    var drugi = vse.filter(function (q) { return Math.hypot(q.x - best.x, q.y - best.y) > RP * 1.5; })[0] || { r: 1e9 };
+    return { best: best, drugi: drugi, rob: drugi.r - best.r };
   }
   async function samodejno() {
     if (sledimAuto) { sledimAuto = false; return; }
     if (!imaVideo()) { sporocilo("Najprej odpri posnetek.", true); return; }
     if (!aktivna || !aktivna.k.length) { sporocilo("Najprej ročno označi igralca (vsaj ena točka v načinu sledenja).", true); return; }
-    var s = aktivna, k = s.k, zad = k[k.length - 1], t = zad.t, korak = 0.2, kon = Math.min((video.duration || 0) - 0.05, t + (+$("vr-sled-dolzina").value || 4)), ustavljeno = "";
+    var s = aktivna, zad = s.k[s.k.length - 1], t = zad.t, korak = 0.2, kon = Math.min((video.duration || 0) - 0.05, t + (+$("vr-sled-dolzina").value || 4)), ustavljeno = "", dodanih = 0, negotovo = false;
     sledimAuto = true; video.pause(); $("vr-sled-auto").textContent = "■ Ustavi samodejno";
     try {
       await cakajIskanje(t);
-      var g = slikaMala(), cx = Math.round(zad.x * MS), cy = Math.round(zad.y * MS), tpl = predloga(g, cx, cy);
+      var g = slikaMala(), cx = Math.round(zad.x * MS), cy = Math.round(zad.y * MS), tpl = predloga(g, cx, cy), luc = svetlost(g);
+      // začetna hitrost iz zadnjih dveh točk (pik / s v merilu 320 × 180)
+      var pred = s.k.length > 1 ? s.k[s.k.length - 2] : null, vx = 0, vy = 0, imaHitrost = false;
+      if (pred && zad.t - pred.t > 0.05 && zad.t - pred.t < 1.5) { vx = (zad.x - pred.x) * MS / (zad.t - pred.t); vy = (zad.y - pred.y) * MS / (zad.t - pred.t); imaHitrost = true; }
       while (sledimAuto && t + korak <= kon + 1e-6) {
-        t = Math.round((t + korak) * 100) / 100; await cakajIskanje(t); g = slikaMala();
-        var rocna = k.filter(function (p) { return p.r && Math.abs(p.t - t) < 0.06; })[0];
-        if (rocna) { cx = Math.round(rocna.x * MS); cy = Math.round(rocna.y * MS); tpl = predloga(g, cx, cy); continue; }
-        var r = isci(g, tpl, cx, cy, 10), z = zaupanjeIz(r.best.r);
-        cx = r.best.x; cy = r.best.y;
-        s.k = k = k.filter(function (p) { return Math.abs(p.t - t) >= 0.06; });
-        k.push({ t: t, x: Math.round(cx / MS), y: Math.round(cy / MS), z: Math.round(z * 100) / 100, r: 0 }); uredi(k);
+        var nt = Math.round((t + korak) * 100) / 100; await cakajIskanje(nt); g = slikaMala();
+        var rocna = s.k.filter(function (p) { return p.r && Math.abs(p.t - nt) < 0.06; })[0];
+        if (rocna) { var nx = Math.round(rocna.x * MS), ny = Math.round(rocna.y * MS); vx = (nx - cx) / (nt - t); vy = (ny - cy) / (nt - t); cx = nx; cy = ny; tpl = predloga(g, cx, cy); luc = svetlost(g); t = nt; imaHitrost = true; continue; }
+        var sv = svetlost(g); if (Math.abs(sv - luc) > 30) { ustavljeno = "možna menjava kadra ali osvetlitve"; t = nt; break; }
+        var px0 = Math.round(cx + vx * korak), py0 = Math.round(cy + vy * korak), W = imaHitrost ? Math.max(10, Math.min(30, Math.round(10 + Math.hypot(vx, vy) * korak * 1.5))) : 20;
+        var r = isci(g, tpl, px0, py0, W), z = zaupanjeIz(r.best.r);
+        if (z < MIN_Z) { ustavljeno = "izguba sledenja"; t = nt; break; }
+        if (r.rob < 1.5 && zaupanjeIz(r.drugi.r) > 0.55) { ustavljeno = "možna zamenjava ID"; t = nt; break; }
+        // Prekrivanje: ob negotovem ujemanju daleč od napovedi raje nadaljuj po napovedi in točko označi.
+        if (z < 0.7) { if (imaHitrost && Math.hypot(r.best.x - px0, r.best.y - py0) > 4) r.best = { r: r.best.r, x: px0, y: py0 }; if (!negotovo) { s.op = s.op || []; s.op.push({ t: nt, vrsta: "prekrivanje – preveri" }); } negotovo = true; } else negotovo = false;
+        var nvx = (r.best.x - cx) / korak, nvy = (r.best.y - cy) / korak; vx = vx * 0.4 + nvx * 0.6; vy = vy * 0.4 + nvy * 0.6;
+        cx = r.best.x; cy = r.best.y; t = nt; luc = sv; imaHitrost = true;
+        s.k = s.k.filter(function (p) { return Math.abs(p.t - t) >= 0.06; });
+        s.k.push({ t: t, x: Math.round(cx / MS), y: Math.round(cy / MS), z: Math.round(Math.min(z, 0.5 + r.rob / 10) * 100) / 100, r: 0 }); uredi(s.k); dodanih++;
+        var nov = predloga(g, cx, cy); for (var i = 0; i < tpl.length; i++) tpl[i] = tpl[i] * 0.85 + nov[i] * 0.15;
         izrisiPlatno();
-        if (z < 0.45) { ustavljeno = "izguba sledenja"; break; }
-        if (r.drugi.r - r.best.r < 1.2 && zaupanjeIz(r.drugi.r) > 0.6) { ustavljeno = "možna zamenjava ID"; break; }
-        var nov = predloga(g, cx, cy); for (var i = 0; i < tpl.length; i++) tpl[i] = tpl[i] * 0.75 + nov[i] * 0.25;
       }
       if (ustavljeno) { s.op = s.op || []; s.op.push({ t: t, vrsta: ustavljeno }); }
-      sporocilo(ustavljeno ? "Ustavljeno pri " + fmt(t) + ": " + ustavljeno + " – klikni pravega igralca (popravek) in nadaljuj." : "Samodejno do " + fmt(t) + " – preglej sled pri predvajanju.", !!ustavljeno);
-    } catch (err) { sporocilo("Samodejno sledenje v tem brskalniku ni uspelo – sledi ročno s kliki.", true); }
-    sledimAuto = false; $("vr-sled-auto").textContent = "⟿ Samodejno naprej (poskus)"; izrisiSledi(); izrisiPlatno();
+      sporocilo(ustavljeno ? "Varno ustavljeno pri " + fmt(t) + ": " + ustavljeno + " – preveri kader, klikni pravega igralca in nadaljuj." : "Samodejno do " + fmt(t) + " (dodanih točk: " + dodanih + ") – preglej celotno sled pri predvajanju.", !!ustavljeno);
+    } catch (err) { sporocilo("Sledenje ustavljeno: kader ni bil pravočasno na voljo – nadaljuj ročno.", true); }
+    sledimAuto = false; $("vr-sled-auto").textContent = "⟿ Samodejno naprej (preverjeno)"; izrisiSledi(); izrisiPlatno();
   }
   function sledTxt(a) {
     var l = (a.sledi || []).filter(function (s) { return s.k && s.k.length; });

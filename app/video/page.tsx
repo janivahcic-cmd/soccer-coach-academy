@@ -175,7 +175,7 @@ export default function VideoPage() {
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" data-v="sled-nacin" id="vr-sled-nacin" aria-pressed="false" className="rounded-lg border border-sky-600 px-3 py-1.5 text-sm font-bold text-sky-200 aria-pressed:bg-sky-600 aria-pressed:text-white">◎ Način sledenja: izklopljen</button>
               <button type="button" data-v="sled-nova" className={gumb}>＋ Nova sled (P01, P02 …)</button>
-              <button type="button" data-v="sled-auto" id="vr-sled-auto" className={gumb}>⟿ Samodejno naprej (poskus)</button>
+              <button type="button" data-v="sled-auto" id="vr-sled-auto" className={gumb}>⟿ Samodejno naprej (preverjeno)</button>
               <button type="button" data-v="sled-tocka-brisi" className={gumb}>Izbriši točko pri tem času</button>
               <button type="button" data-v="sled-oznake" id="vr-sled-oznake" aria-pressed="true" className={gumb}>Oznake na videu: vklop</button>
             </div>
@@ -187,7 +187,7 @@ export default function VideoPage() {
               <button type="button" data-v="sled-zamenjaj" className={gumb}>Zamenjaj od tega trenutka naprej</button>
             </div>
             <div id="vr-sled-seznam" className="mt-3 grid gap-2 text-sm md:grid-cols-2" />
-            <p className="mt-2 text-xs text-slate-500">ID je začasen (P01 …) in ni ime; številko vpiši samo, ko jo na posnetku res vidiš. Samodejno sledenje je le pomoč: ob nizkem zaupanju ali možni zamenjavi se ustavi in točko označi z ⚠ – popraviš jo s klikom na pravega igralca. Negotovi deli so na videu oranžni in črtkani. Vsako sled potrdi trener; shranijo se samo koordinate in časi.</p>
+            <p className="mt-2 text-xs text-slate-500">ID je začasen (P01 …) in ni ime; številko vpiši samo, ko jo na posnetku res vidiš. Samodejno sledenje je le pomoč (ni detektor igralcev): napove gibanje iz prejšnjih točk, ob nizkem zaupanju, možni zamenjavi ali menjavi kadra pa se varno ustavi in točko označi z ⚠ – popraviš jo s klikom na pravega igralca. Negotovi deli so na videu oranžni in črtkani. Vsako sled potrdi trener; shranijo se samo koordinate in časi.</p>
           </section>
 
           {/* Taktično igrišče: postavitev v istem trenutku kot kader */}

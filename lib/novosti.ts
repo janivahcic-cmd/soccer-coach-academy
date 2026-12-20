@@ -3,6 +3,7 @@ export const POSODOBLJENO = "20. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
   { href: "/moduli#pdf-med-linijami", naslov: "PDF za tisk za vseh 10 razvojnih modulov – gumb »PDF modula za tisk« v vsakem modulu (vaje z diagrami, opazovalni list, kontrolni seznam)", kje: "Soccer Coach Academy → Razvojni moduli" },
+  { href: "/video#vr-sled-auto", naslov: "Samodejno sledenje 2.0: napoved gibanja iz prejšnjih točk, iskalno območje glede na hitrost, grobo + natančno iskanje, manj občutljivo na svetlobo; ob prekrivanju nadaljuje po napovedi z oznako ⚠, ob izgubi, možni zamenjavi ali menjavi kadra se varno ustavi", kje: "Analiza tekem → Video studio" },
   { href: "/video#vr-sledenje", naslov: "Video studio 1.1: sledenje igralcev z začasnim ID (P01, P02 …) – krog, ID, smer in sled se izrišejo med predvajanjem (vklop/izklop), samodejno sledenje kot pomoč z zaupanjem in opozorilom ⚠ ob izgubi ali možni zamenjavi, ročni popravek in zamenjava ID; sledi so tudi v izrezu videa in poročilu", kje: "Analiza tekem → Video studio" },
   { href: "/video#vr-casovnica", naslov: "Video studio: časovnica dogodkov pod posnetkom (klik odpre dogodek), zanesljivost ocene z možnostjo »ni mogoče zanesljivo oceniti« ter korektivna vaja in merilo uspeha pri vsakem dogodku", kje: "Analiza tekem → Video studio" },
   { href: "/moduli#visok-pritisk", naslov: "PDF modulov 9 in 10 za tisk (A4, vaje z diagrami, opazovalni list, kontrolni seznam) – gumb »PDF modula za tisk« v vsakem od obeh modulov", kje: "Soccer Coach Academy → Razvojni moduli" },
