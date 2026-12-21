@@ -486,3 +486,9 @@ main table tbody tr:hover {
     background: #fff;
   }
 }
+
+/* Ball Mastery – gumbi faz v predvajalniku (ustvari jih skripta) */
+.bm-faza { border: 1px solid #475569; border-radius: 0.5rem; padding: 0.3rem 0.6rem; font-size: 0.75rem; color: #e2e8f0; background: #0f172a; }
+.bm-faza:hover { border-color: #38bdf8; }
+.bm-faza[aria-pressed="true"] { border-color: #34d399; background: #064e3b; color: #fff; font-weight: 700; }
+.bm-faza[data-tece="true"] { box-shadow: 0 0 0 2px #facc15; }

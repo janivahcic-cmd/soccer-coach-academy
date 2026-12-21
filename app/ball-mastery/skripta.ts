@@ -16,7 +16,7 @@ export const skriptaBallMastery = String.raw`
 
   // ─── graditelj ključnih sličic ───
   function zgradi(v) {
-    var F = [], scena = { stozci: (v.stozci || []).slice(), vratca: (v.vratca || []).slice() };
+    var F = [], FAZE = [], scena = { stozci: (v.stozci || []).slice(), vratca: (v.vratca || []).slice() };
     var st = { A: { x: 0, y: 0, r: 0, lf: [-8, 2], rf: [8, 2] }, B: null, b: [0, -14, 0], b2: null, d: "", kdo: "A", napis: "", zrc: null, akt: "A" };
     function a() { return st[st.akt]; }
     function bl() { return vLok(a(), st.b); }
@@ -29,7 +29,7 @@ export const skriptaBallMastery = String.raw`
       if (ch.B) st.B = ch.B;
       if (ch.napis != null) st.napis = ch.napis;
       st.d = d || ""; st.kdo = st.akt;
-      var f = { t: dur, A: kl(st.A), B: st.B ? kl(st.B) : null, b: st.b.slice(), d: st.d, kdo: st.kdo, napis: st.napis, zrc: st.zrc };
+      var f = { t: dur, A: kl(st.A), B: st.B ? kl(st.B) : null, b: st.b.slice(), d: st.d, kdo: st.kdo, napis: st.napis, zrc: st.zrc, faza: Math.max(0, FAZE.length - 1) };
       F.push(f);
     }
     function noga(s) { return s === "L" ? "lf" : "rf"; }
@@ -167,10 +167,11 @@ export const skriptaBallMastery = String.raw`
     k(0, {});
     String(v.gib).split(/\s+/).filter(Boolean).forEach(function (tok) {
       var p = tok.split(":"), ime = p[0];
+      if (P[ime] && !PRIPRAVA[ime]) { var zad = FAZE[FAZE.length - 1]; if (zad && zad.ime === ime && zad.akt === st.akt && enakaFaza(zad, ime, p.slice(1))) { if (zad.arg[0] !== p[1]) { zad.arg = zad.arg.slice(); zad.arg[0] = "X"; } zad.n++; } else FAZE.push({ ime: ime, arg: p.slice(1), akt: st.akt, n: 1 }); }
       if (P[ime]) P[ime].apply(null, p.slice(1)); else if (window.console) console.warn("Ball mastery: neznan gib", ime, v.id);
     });
     k(700, {});
-    return { F: F, scena: scena };
+    return { F: F, scena: scena, faze: FAZE };
   }
 
   // ─── izris ───
@@ -209,9 +210,64 @@ export const skriptaBallMastery = String.raw`
   function lp(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
   function lPoza(a, b, t) { if (!a || !b) return b || a; return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), r: lerp(a.r, b.r, t), lf: lp(a.lf, b.lf, t), rf: lp(a.rf, b.rf, t) }; }
 
-  function Kartica(fig) {
-    var v = VAJE[fig.dataset.bm]; if (!v) return null;
-    var G = zgradi(v), F = G.F, svg = fig.querySelector("svg"), vb = meje(F, G.scena);
+  // ─── faze: imena in razlage (temno zelena vrstica v predvajalniku) ───
+  var PRIPRAVA = { b: 1, st: 1, st2: 1, stozec: 1, gate: 1, B: 1, zrcali: 1, vzporedno: 1, "@A": 1, "@B": 1, napis: 1, pavza: 1 };
+  var RITEM = { tap: 1, tapstran: 1, povlek: 1, povlekV: 1, povlekNazaj: 1, roll: 1, rollGib: 1, rollObrat: 1, nihalo: 1, nihaloNaprej: 1, notrZun: 1, croq: 1, croqNaprej: 1, vodi: 1, pospesek: 1, sprejem: 1, scit: 1, dvig: 1 };
+  function enakaFaza(z, ime, a) {
+    if (ime === "zong") return z.arg[1] === a[1] && (z.arg[2] || "") === (a[2] || "");
+    if (ime === "pojdi") return z.arg[2] === a[2] && z.arg[3] === a[3];
+    return RITEM[ime] ? true : z.arg.join(":") === a.join(":");
+  }
+  function nogaIme(s) { return s === "X" ? "leva in desna" : s === "L" ? "leva" : "desna"; }
+  function nogeIme(s) { return s === "X" ? "leve in desne" : s === "L" ? "leve" : "desne"; }
+  var DELI = { nart: "nartom", notranji: "notranjim delom", zunanji: "zunanjim delom", stegno: "stegnom", glava: "glavo", podplat: "podplatom" };
+  var OPIS = {
+    tap: ["Tapkanje", function () { return "Prsti podplata se izmenično dotikajo vrha žoge, žoga miruje. Na blazinicah, kolena rahlo pokrčena."; }],
+    tapstran: ["Tapkanje s pomikom", function (a) { return "Po dotiku majhen bočni korak v " + (+a[1] < 0 ? "levo" : "desno") + " – žoga gre z igralcem in ostane pred telesom."; }],
+    povlek: ["Povlek in potisk", function () { return "Podplat povleče žogo k sebi, nart iste noge jo nizko potisne nazaj naprej."; }],
+    povlekV: ["Povlek in odriv", function () { return "Povlek s podplatom in takoj odriv z notranjim delom iste noge poševno na drugo stran – dva dotika, brez vmesnega koraka."; }],
+    povlekNazaj: ["Povlek v hoji nazaj", function () { return "Igralec hodi nazaj in vleče žogo s podplatom; pogled čez žogo naprej."; }],
+    roll: ["Kotaljenje vstran", function () { return "Podplat zakotali žogo prečno pred telesom, druga noga jo ustavi s podplatom. Ramena ostanejo naravnost."; }],
+    rollGib: ["Kotaljenje v gibanju", function (a) { return "Kotaljenje s podplatom (" + nogaIme(a[0]) + " noga) in sočasen bočni korak – noge se ne križajo."; }],
+    rollObrat: ["Kotaljenje z obratom", function () { return "Kotaljenje s podplatom, telo se obrne za 90° na blazinicah stojne noge; žoga ostane pod podplatom."; }],
+    nihalo: ["Nihalo", function () { return "Žoga niha med notranjima deloma obeh stopal, igralec poskakuje na blazinicah."; }],
+    nihaloNaprej: ["Nihalo naprej", function () { return "Nihalo med notranjima deloma s pomikom naprej – žoga ne odskoči dlje od stopala."; }],
+    notrZun: ["Notranji – zunanji", function (a) { return "Z " + nogeIme(a[0]) + " noge: notranji del pelje žogo noter, zunanji jo vrne ven."; }],
+    croq: ["Prenos z noge na nogo", function () { return "Hiter prenos z notranjim delom ene noge na notranji del druge – žoga ostane pod telesom."; }],
+    croqNaprej: ["Prenos in prodor", function () { return "Notranji del prenese žogo na drugo nogo, ta jo potisne diagonalno naprej mimo branilca."; }],
+    vodi: ["Vodenje", function () { return "Kratki dotiki z nartom, žoga vedno na dosegu, pogled dvignjen."; }],
+    pospesek: ["Pospešek", function () { return "Daljši dotiki, žoga pred telesom, sprint skozi prostor."; }],
+    pojdi: ["Vodenje po poti", function (a) { return "Vodenje z " + (DELI[a[3]] || a[3]) + " (" + nogaIme(a[2]) + " noga) do naslednje točke; na zavoju kratki dotiki."; }],
+    zong: ["Žongliranje", function (a) { return a[1] === "glava" ? "Lahki dotiki z glavo, žoga nizko (U-15: največ 10 lahkih dotikov)." : "Žongliranje z " + (DELI[a[1]] || a[1]) + " (" + nogaIme(a[0]) + " noga) – žoga nizko in mirno, ne višje od pasu."; }],
+    dvig: ["Dvig", function () { return "Podplat povleče žogo nazaj, nart gre pod žogo in jo dvigne v zrak."; }],
+    dvigZun: ["Dvig z zunanjim", function () { return "Podplat zakotali žogo vstran, zunanji del gre pod žogo in jo dvigne."; }],
+    sprejem: ["Sprejem iz zraka", function () { return "Padajočo žogo umiri podplat – žoga po dotiku obmiruje."; }],
+    dragback: ["Obrat s podplatom", function () { return "Podplat povleče žogo nazaj, telo se obrne za 180°, odvod z nartom v novo smer."; }],
+    dragback90: ["Povlek in obrat za 90°", function () { return "Povlek s podplatom, obrat telesa za četrt kroga in odvod z zunanjim delom."; }],
+    kaveljN: ["Kavelj z notranjim", function () { return "Notranji del zaustavi žogo in jo obrne nazaj – obrat za 180°."; }],
+    kaveljZ: ["Kavelj z zunanjim", function () { return "Zunanji del zaustavi žogo in jo obrne nazaj – obrat za 180°."; }],
+    cruyff: ["Obrat za stojno nogo", function () { return "Finta udarca, nato notranji del potisne žogo za stojno nogo, igralec se obrne in odide z nartom."; }],
+    zaStojno: ["Za stojno nogo", function () { return "Notranji del pelje žogo za stojno nogo, telo se obrne za 90°."; }],
+    zamah: ["Finta strela", function () { return "Zamah kot pri strelu, brez udarca – branilec reagira."; }],
+    fintaStrela: ["Finta strela in rez", function () { return "Zamah brez udarca, nato rez z notranjim delom v drugo smer."; }],
+    prestop: ["Prestop", function (a) { return nogaIme(a[0]).charAt(0).toUpperCase() + nogaIme(a[0]).slice(1) + " noga gre okoli žoge od znotraj navzven brez dotika, telo se nagne – branilec verjame smeri."; }],
+    prestopN: ["Obrnjeni prestop", function () { return "Noga gre okoli žoge od zunaj navznoter brez dotika, telo nakaže drugo smer."; }],
+    izpad: ["Izpad s telesom", function (a) { return "Korak v " + (a[0] === "D" ? "desno" : "levo") + " brez dotika žoge – nakazana smer."; }],
+    odvod: ["Odvod", function (a) { var del = +a[1] === (a[0] === "L" ? -1 : 1) ? "zunanjim" : "notranjim"; return "Odvod z " + del + " delom " + nogeIme(a[0]) + " noge v " + (+a[1] < 0 ? "levo" : "desno") + ", takoj pospešek mimo stožca."; }],
+    cut: ["Rez", function () { return "Ostra menjava smeri z notranjim delom – telo gre za žogo."; }],
+    podajK: ["Podaja", function () { return "Podaja partnerju z notranjim delom, nizka in natančna."; }],
+    sprejmi: ["Sprejem podaje", function (a) { return "Sprejem z " + (DELI[a[1]] || a[1]) + " – prvi dotik pripravi naslednji gib."; }],
+    sprejmiStran: ["Prvi dotik vstran", function () { return "Prvi dotik pelje žogo stran od pritiska, igralec gre za njo."; }],
+    scit: ["Ščitenje", function () { return "Telo med žogo in partnerjem, široka stoja; igralec se obrača okoli žoge stran od pritiska."; }],
+    Bpojdi: ["Pritisk partnerja", function () { return "Partner se približa in pritisne – igralec ga zazna in reagira."; }],
+  };
+  function imeFaze(f) { var o = OPIS[f.ime]; return o ? o[0] : f.ime; }
+  function razlagaFaze(f) { var o = OPIS[f.ime]; return (f.akt === "B" ? "Partner: " : "") + (o ? o[1](f.arg) : "") + (f.n > 1 ? " (" + f.n + "×)" : ""); }
+
+  // ─── animacija v SVG ───
+  function Animacija(svg, v, naFazo) {
+    var G = zgradi(v), F = G.F, vb = meje(F, G.scena);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute("viewBox", vb.join(" "));
     el("rect", { x: vb[0], y: vb[1], width: vb[2], height: vb[3], fill: "#166534" }, svg);
     for (var i = Math.floor(vb[1] / 40) * 40; i < vb[1] + vb[3]; i += 40) el("rect", { x: vb[0], y: i, width: vb[2], height: 20, fill: "#15803d", opacity: 0.35 }, svg);
@@ -221,14 +277,13 @@ export const skriptaBallMastery = String.raw`
     var fs = vb[2] / 26;
     var tNapis = el("text", { x: vb[0] + vb[2] / 2, y: vb[1] + fs * 1.6, "text-anchor": "middle", "font-size": fs * 1.1, "font-weight": 800, fill: "#fde047", stroke: "#000", "stroke-width": fs * 0.12, "paint-order": "stroke" }, svg);
     var tDotik = el("text", { x: vb[0] + fs * 0.6, y: vb[1] + vb[3] - fs * 0.7, "font-size": fs * 0.9, "font-weight": 700, fill: "#fff", stroke: "#000", "stroke-width": fs * 0.1, "paint-order": "stroke" }, svg);
-    var stanje = { i: 0, tt: 0, igra: false, zadnji: "", vidna: false };
-    var gumb = fig.querySelector("[data-bm-igraj]");
+    var stanje = { i: 0, tt: 0, igra: false, zadnji: "", vidna: false, od: 0, do: F.length - 1, faza: -1, pocitek: 0 };
     function izrisi() {
-      var i = stanje.i, a = F[i], b = F[Math.min(i + 1, F.length - 1)], t = b.t ? Math.min(1, stanje.tt / b.t) : 1; t = t * t * (3 - 2 * t);
+      var i = stanje.i, a = F[i], b = i < stanje.do ? F[i + 1] : F[i], t = b.t && b !== a ? Math.min(1, stanje.tt / b.t) : 1; t = t * t * (3 - 2 * t);
       var A = lPoza(a.A, b.A, t), B = lPoza(a.B, b.B, t), bal = [lerp(a.b[0], b.b[0], t), lerp(a.b[1], b.b[1], t), lerp(a.b[2] || 0, b.b[2] || 0, t)];
       if (b.d) stanje.zadnji = b.d;
       var pou = b.d && (b.d.charAt(0) === "D" || b.d.charAt(0) === "L") ? b.d.charAt(0) : "";
-      postaviIgralca(IA, b.kdo === "A" ? A : A, null, null, null, b.kdo === "A" ? pou : "");
+      postaviIgralca(IA, A, null, null, null, b.kdo === "A" ? pou : "");
       var zr = b.zrc;
       if (zr && zr.y != null) {
         var Bz = { x: A.x, y: 2 * zr.y - A.y, r: 180 - A.r, lf: [0, 0], rf: [0, 0] }, lw = vSvet(A, A.rf), rw = vSvet(A, A.lf);
@@ -241,20 +296,82 @@ export const skriptaBallMastery = String.raw`
       postaviZogo(Z, bal, true);
       tNapis.textContent = b.napis || "";
       tDotik.textContent = stanje.zadnji ? (b.kdo === "B" && b.d ? "Partner: " : "") + stanje.zadnji : "";
+      if (naFazo && b.faza !== stanje.faza) { stanje.faza = b.faza; naFazo(b.faza); }
     }
-    function korakAnim(dt) {
+    function naZacetek() { stanje.i = stanje.od; stanje.tt = 0; stanje.pocitek = 0; stanje.zadnji = ""; stanje.faza = -1; }
+    function korak(dt) {
+      if (stanje.i >= stanje.do) { stanje.pocitek += dt * hitrost; if (stanje.pocitek > 700) naZacetek(); izrisi(); return; }
       stanje.tt += dt * hitrost;
-      while (stanje.i < F.length - 1 && stanje.tt >= (F[stanje.i + 1].t || 0)) { stanje.tt -= F[stanje.i + 1].t || 0; stanje.i++; }
-      if (stanje.i >= F.length - 1) { stanje.i = 0; stanje.tt = 0; stanje.zadnji = ""; }
+      while (stanje.i < stanje.do && stanje.tt >= (F[stanje.i + 1].t || 0)) { stanje.tt -= F[stanje.i + 1].t || 0; stanje.i++; }
+      if (stanje.i >= stanje.do) stanje.tt = 0;
       izrisi();
     }
-    function nastavi(igra) { stanje.igra = igra; if (gumb) { gumb.textContent = igra ? "❚❚" : "▶"; gumb.setAttribute("aria-label", igra ? "Ustavi animacijo" : "Predvajaj animacijo"); } }
+    /** Obseg predvajanja: p = -1 vse faze, sicer samo faza p. */
+    function obseg(p) {
+      if (p < 0) { stanje.od = 0; stanje.do = F.length - 1; }
+      else {
+        var s = -1, e = -1; F.forEach(function (f, j) { if (f.faza === p) { if (s < 0) s = j; e = j; } });
+        if (s < 0) { stanje.od = 0; stanje.do = F.length - 1; } else { stanje.od = Math.max(0, s - 1); stanje.do = Math.max(e, stanje.od + 1); }
+      }
+      naZacetek(); izrisi();
+    }
     izrisi();
-    return { fig: fig, stanje: stanje, korak: korakAnim, nastavi: nastavi, znova: function () { stanje.i = 0; stanje.tt = 0; stanje.zadnji = ""; izrisi(); } };
+    return { F: F, faze: G.faze, stanje: stanje, korak: korak, obseg: obseg, znova: function () { naZacetek(); izrisi(); } };
+  }
+
+  function Kartica(fig) {
+    var v = VAJE[fig.dataset.bm]; if (!v) return null;
+    var an = Animacija(fig.querySelector("svg"), v), gumb = fig.querySelector("[data-bm-igraj]");
+    an.fig = fig;
+    an.nastavi = function (igra) { an.stanje.igra = igra; if (gumb) { gumb.textContent = igra ? "❚❚" : "▶"; gumb.setAttribute("aria-label", igra ? "Ustavi animacijo" : "Predvajaj animacijo"); } };
+    return an;
   }
 
   var kartice = [];
   koren.querySelectorAll("[data-bm]").forEach(function (fig) { var k = Kartica(fig); if (k) kartice.push(k); });
+
+  // ─── predvajalnik: izbira vaje in faze ───
+  var panel = document.getElementById("bm-predvajalnik"), pAn = null, pFaza = -1;
+  var izbira = document.getElementById("bm-izbira"), pSvg = document.getElementById("bm-p-svg"), fazeEl = document.getElementById("bm-faze");
+  var vrstica = document.getElementById("bm-p-vrstica"), pIgraj = document.getElementById("bm-p-igraj");
+  function pNastavi(igra) { if (!pAn) return; pAn.stanje.igra = igra; pIgraj.textContent = igra ? "❚❚ Ustavi" : "▶ Predvajaj"; }
+  function pVrstica(fi) {
+    if (!pAn) return; var f = pAn.faze[fi]; if (!f) { vrstica.textContent = "Začetni položaj – pritisni Predvajaj."; return; }
+    vrstica.textContent = "";
+    var b = document.createElement("b"); b.textContent = "Faza " + (fi + 1) + "/" + pAn.faze.length + " · " + imeFaze(f) + ": "; vrstica.appendChild(b);
+    vrstica.appendChild(document.createTextNode(razlagaFaze(f)));
+    fazeEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("data-tece", String(+x.dataset.faza === fi && pAn.stanje.igra)); });
+  }
+  function pIzberiFazo(p) {
+    pFaza = p; pAn.obseg(p);
+    fazeEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.faza === p)); });
+    if (p >= 0) pVrstica(p); else vrstica.textContent = "Vse faze (" + pAn.faze.length + ") – pritisni Predvajaj; vrstica sproti razlaga, kaj se dogaja.";
+    pAn.stanje.faza = -1;
+  }
+  function pNalozi(id) {
+    var v = VAJE[id]; if (!v || !panel) return;
+    pAn = Animacija(pSvg, v, pVrstica);
+    document.getElementById("bm-p-naslov").textContent = id + " · " + (v.naslov || "");
+    document.getElementById("bm-p-opis").textContent = v.opis || "";
+    document.getElementById("bm-p-poudarek").textContent = v.poudarek || "";
+    while (fazeEl.firstChild) fazeEl.removeChild(fazeEl.firstChild);
+    var gumbi = [[-1, "Vse faze"]].concat(pAn.faze.map(function (f, j) { return [j, (j + 1) + " · " + (f.akt === "B" ? "Partner: " : "") + imeFaze(f) + (!RITEM[f.ime] && (f.arg[0] === "D" || f.arg[0] === "L") ? " (" + f.arg[0] + ")" : "") + (f.n > 1 ? " ×" + f.n : "")]; }));
+    gumbi.forEach(function (g) { var x = document.createElement("button"); x.type = "button"; x.dataset.faza = g[0]; x.textContent = g[1]; x.className = "bm-faza"; fazeEl.appendChild(x); });
+    pIzberiFazo(-1); pNastavi(false);
+  }
+  if (panel && izbira) {
+    izbira.addEventListener("change", function () { pNalozi(izbira.value); });
+    panel.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || !pAn) return;
+      if (b.dataset.faza != null) { pIzberiFazo(+b.dataset.faza); pNastavi(true); }
+      else if (b.id === "bm-p-igraj") pNastavi(!pAn.stanje.igra);
+      else if (b.id === "bm-p-znova") { pAn.znova(); pNastavi(true); }
+    });
+    var zac = (location.hash.match(/^#bm-([A-H][1-9])$/) || [])[1];
+    if (zac && VAJE[zac]) izbira.value = zac;
+    pNalozi(izbira.value);
+  }
+
   var rocno = {};
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (vnosi) { vnosi.forEach(function (e) { var k = kartice.filter(function (x) { return x.fig === e.target; })[0]; if (!k) return; k.stanje.vidna = e.isIntersecting; if (rocno[k.fig.dataset.bm] == null) k.nastavi(e.isIntersecting); }); }, { threshold: 0.35 });
@@ -265,11 +382,17 @@ export const skriptaBallMastery = String.raw`
     if (b.hasAttribute("data-bm-hitrost")) { hitrost = +b.dataset.bmHitrost; koren.querySelectorAll("[data-bm-hitrost]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); return; }
     if (b.hasAttribute("data-bm-vse")) { var on = b.dataset.bmVse === "1"; kartice.forEach(function (k) { rocno[k.fig.dataset.bm] = on; k.nastavi(on && k.stanje.vidna); }); return; }
     var fig = b.closest("[data-bm]"); if (!fig) return; var k = kartice.filter(function (x) { return x.fig === fig; })[0]; if (!k) return;
-    if (b.hasAttribute("data-bm-igraj")) { rocno[fig.dataset.bm] = !k.stanje.igra; k.nastavi(!k.stanje.igra); }
+    if (b.hasAttribute("data-bm-odpri") && panel) { izbira.value = fig.dataset.bm; pNalozi(fig.dataset.bm); panel.scrollIntoView({ behavior: "smooth", block: "start" }); pNastavi(true); }
+    else if (b.hasAttribute("data-bm-igraj")) { rocno[fig.dataset.bm] = !k.stanje.igra; k.nastavi(!k.stanje.igra); }
     else if (b.hasAttribute("data-bm-znova")) { k.znova(); rocno[fig.dataset.bm] = true; k.nastavi(true); }
   });
   var prej = 0;
-  function zanka(t) { var dt = prej ? Math.min(60, t - prej) : 16; prej = t; kartice.forEach(function (k) { if (k.stanje.igra) k.korak(dt); }); requestAnimationFrame(zanka); }
+  function zanka(t) {
+    var dt = prej ? Math.min(60, t - prej) : 16; prej = t;
+    kartice.forEach(function (k) { if (k.stanje.igra) k.korak(dt); });
+    if (pAn && pAn.stanje.igra) pAn.korak(dt);
+    requestAnimationFrame(zanka);
+  }
   requestAnimationFrame(zanka);
 })();
 `;

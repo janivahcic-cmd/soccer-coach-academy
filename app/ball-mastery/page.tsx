@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const gumb = "rounded-lg border border-slate-600 px-2.5 py-1 text-xs hover:border-sky-400 aria-pressed:border-sky-400 aria-pressed:text-sky-300";
 
 export default function BallMasteryPage() {
-  const podatki = Object.fromEntries(BM_VSE.map((v) => [v.id, { id: v.id, gib: v.gib, stozci: v.stozci, vratca: v.vratca }]));
+  const podatki = Object.fromEntries(BM_VSE.map((v) => [v.id, { id: v.id, naslov: v.naslov, opis: v.opis, poudarek: v.poudarek, gib: v.gib, stozci: v.stozci, vratca: v.vratca }]));
   return (
     <>
       <Navbar />
@@ -31,6 +31,36 @@ export default function BallMasteryPage() {
               <p className="mt-1 text-xs text-slate-300">{s.opis}</p>
             </div>
           ))}
+        </section>
+
+        <section id="bm-predvajalnik" className="mt-6 scroll-mt-16 rounded-2xl border border-emerald-700 bg-slate-900/60 p-4">
+          <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-emerald-300">Predvajalnik – izberi vajo in fazo</h2>
+          <div className="mt-3 grid gap-4 md:grid-cols-[1fr_1.4fr]">
+            <div>
+              <label className="block text-xs text-slate-400">Vaja
+                <select id="bm-izbira" defaultValue="A1" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-2 text-sm">
+                  {BM_SKLOPI.map((s) => (
+                    <optgroup key={s.crka} label={`${s.crka} · ${s.naslov}`}>
+                      {s.vaje.map((v) => <option key={v.id} value={v.id}>{v.id} · {v.naslov}</option>)}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+              <h3 id="bm-p-naslov" className="mt-3 font-bold text-sky-300" />
+              <p id="bm-p-opis" className="mt-1 text-sm text-slate-300" />
+              <p className="mt-1 text-xs text-amber-200"><b>Poudarek:</b> <span id="bm-p-poudarek" /></p>
+              <p className="mt-3 text-xs text-slate-400">Faza (klik predvaja samo to fazo v zanki):</p>
+              <div id="bm-faze" className="mt-1 flex flex-wrap gap-1.5" />
+            </div>
+            <div>
+              <svg id="bm-p-svg" className="block aspect-[4/3] w-full rounded-lg" role="img" aria-label="Animacija izbrane vaje" />
+              <div className="mt-2 flex gap-2">
+                <button type="button" id="bm-p-igraj" className="flex-1 rounded-lg bg-emerald-600 px-3 py-2 font-bold text-white hover:bg-emerald-500">▶ Predvajaj</button>
+                <button type="button" id="bm-p-znova" className="rounded-lg border border-slate-600 px-3 py-2 hover:border-sky-400" aria-label="Znova od začetka">↺</button>
+              </div>
+              <p id="bm-p-vrstica" aria-live="polite" className="mt-2 min-h-[3.5rem] rounded-lg bg-emerald-950 px-3 py-2 text-sm text-emerald-50">Izberi vajo in fazo, nato pritisni Predvajaj.</p>
+            </div>
+          </div>
         </section>
 
         <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900/40 p-3 text-xs text-slate-300">
@@ -67,6 +97,7 @@ export default function BallMasteryPage() {
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-bold"><span className="text-sky-300">{v.id}</span> {v.naslov}</h3>
                     <div className="flex shrink-0 gap-1">
+                      <button type="button" className={gumb} data-bm-odpri aria-label="Odpri v predvajalniku" title="Odpri v predvajalniku (po fazah)">⤢</button>
                       <button type="button" className={gumb} data-bm-igraj aria-label="Predvajaj animacijo">▶</button>
                       <button type="button" className={gumb} data-bm-znova aria-label="Znova od začetka">↺</button>
                     </div>
