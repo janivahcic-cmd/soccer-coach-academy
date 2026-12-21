@@ -200,15 +200,22 @@ export type RbVaja = {
   id: string; naslov: string; organizacija: string; doza: string;
   potek: string[]; poudarki: string[]; cilj: string; merilo: string;
   progresija: string; regresija: string; principi: string[]; diagram: Diagram;
+  /** Vloga v vezni vrsti (6, 8, 10) ali drug poudarek vloge. */
+  vloga?: string;
+  /** Najpogostejše napake: [napaka, popravek]. */
+  napake?: [string, string][];
 };
-export type RbPozicija = { id: string; kratica: string; pozicija: string; fokus: string; cilji: string[]; vaje: RbVaja[] };
+export type RbPozicija = {
+  id: string; kratica: string; pozicija: string; fokus: string; cilji: string[]; vaje: RbVaja[];
+  modul?: string; razvojniCilj?: string; kompetence?: string[]; kazalniki?: [string, string][]; vloge?: [string, string][];
+};
 
 const G1: [number, number, boolean, number][] = [[0, 7, true, 5]];
 const G2: [number, number, boolean, number][] = [[29, 7, true, 5]];
 
 export const RB_POZICIJE: RbPozicija[] = [
   {
-    id: "GK", kratica: "GK", pozicija: "Vratar",
+    id: "GK", kratica: "GK", modul: "01", razvojniCilj: "Vratar kot igralec izgradnje: ne samo branilec vrat, ampak aktiven igralec v začetku napada.", kompetence: ["Podaja z nogo, sprejem, dolga podaja", "Postavljanje glede na žogo", "Pregled prostora pred sprejemom", "Postavljanje in reakcija pri strelu", "Odločitev: kratka ali dolga izgradnja", "Vodenje obrambne linije s klici"], kazalniki: [["Kratka podaja", "Natančnost pod pritiskom"], ["Dolga podaja", "Do soigralca, ne v prostor"], ["Začetni položaj", "Pravilno postavljen glede na žogo"], ["Odločanje pod pritiskom", "Kratko ali čez prvo linijo"], ["Komunikacija", "Klic pred dogodkom"], ["1v1", "Zmanjšan kot, pravi trenutek izhoda"]], pozicija: "Vratar",
     fokus: "Igra z nogo, postavljanje, začetek napada, odločanje.",
     cilji: ["Z nogo začne napad brez izgube žoge.", "Pravočasno se odloči: ven ali ostani.", "S klici vodi obrambo."],
     vaje: [
@@ -236,10 +243,15 @@ export const RB_POZICIJE: RbPozicija[] = [
         potek: ["Napadalca napadata gol, branilca branita.", "Točka obrambi samo, če je bil pred akcijo klic vratarja.", "Klici: »ven«, »moj«, »pritisk«, »kritje«."], poudarki: ["Kratek, glasen, pravočasen klic.", "Klic pred dogodkom, ne po njem."],
         cilj: "Klic v vsaki akciji.", merilo: "Akcije s klicem / vse.", progresija: "3v3 z vratarjem.", regresija: "Trener pomaga s prvim klicem.", principi: ["O3", "O4"],
         diagram: dg({ n: "GK-6 – 2v2 + vratar", s: 29, v: 14, go: G1, G: [[1.5, 7]], A: [[18, 5], [20, 10]], B: [[9, 5], [9, 10]], p: [[18, 5, 11, 4, "v"]] }) },
+      { id: "GK-7", naslov: "1v1 – zmanjšaj kot", organizacija: "Vratar, napadalec, podajalec, 18 × 15 m, gol", doza: "3 × 4 min (po 6 ponovitev)",
+        potek: ["Podajalec poda napadalcu v tek.", "Napadalec izbira strel ali obhod vratarja.", "Vratar zmanjša kot in izbere trenutek izhoda."], poudarki: ["Izhod, ko je žoga stran od napadalčeve noge.", "Nizek položaj, roke ob telesu, ne pade prezgodaj."],
+        cilj: "Ubranjenih vsaj 3 od 6.", merilo: "Učinkovitost v 1v1.", progresija: "Napadalec z druge strani (kot).", regresija: "Napadalec mora streljati iz 10 m.", principi: ["O3"],
+        napake: [["Pade na tla prezgodaj.", "Ostani na nogah do strela ali do dotika."], ["Izhod v ravni liniji namesto proti žogi.", "Izhod po simetrali kota."]],
+        diagram: dg({ n: "GK-7 – 1v1", s: 18, v: 15, go: [[0, 7.5, true, 5]], G: [[2, 7.5]], A: [[12, 9, "9"]], N: [[17, 3, "P"]], p: [[17, 3, 11, 8, "p"], [12, 9, 6, 8, "v"], [2, 7.5, 4.5, 8, "t"]] }) },
     ],
   },
   {
-    id: "CB", kratica: "CB", pozicija: "Centralna branilca",
+    id: "CB", kratica: "CB", modul: "02", razvojniCilj: "Branilec kot organizator napada: brani globino, organizira linijo in kakovostno začne napad.", kompetence: ["Sprejem z odprto telesno držo", "Podaja skozi prvo linijo pritiska", "Prepoznavanje prostega vezista", "Branjenje prostora za hrbtom", "Prava razdalja med branilcema", "Komunikacija z vratarjem in bočnima", "Odločitev: kratka ali dolga podaja"], kazalniki: [["Skeniranje", "Pred sprejemom"], ["Prvi dotik", "Usmerjen v naslednjo akcijo"], ["Podaja", "Kakovost in pravočasnost"], ["Branjenje", "Izstopi ali varuj"], ["Komunikacija", "Organizacija obrambne linije"]], pozicija: "Centralna branilca",
     fokus: "Izgradnja napada, podaje skozi linije, branjenje globine.",
     cilji: ["Podaja skozi prvo linijo pritiska.", "Vodenje v prostor, ko napadalec ne pritisne.", "Pravočasen umik in kritje globine."],
     vaje: [
@@ -270,7 +282,7 @@ export const RB_POZICIJE: RbPozicija[] = [
     ],
   },
   {
-    id: "FB", kratica: "FB", pozicija: "Bočna branilca",
+    id: "FB", kratica: "FB", modul: "03", razvojniCilj: "Bočni branilec kot ustvarjalec premoči: širina, kombinacije, napredovanje in obramba bočnega koridorja.", kompetence: ["Prekrivanje krila", "Notranja pozicija (spodrezovanje)", "Sprejem v gibanju", "Kombinacije 2v1", "Predložek", "Obramba 1v1", "Pokrivanje prostora po izgubi"], kazalniki: [["Prekrivanje / notri", "Prava izbira poti glede na branilca"], ["Zadnja podaja", "Do soigralca"], ["1v1 v obrambi", "Usmeri ven, brez prodora notri"], ["Povratek", "Pravočasno po izgubi"]], pozicija: "Bočna branilca",
     fokus: "Prekrivanje, podpora, notranje pozicioniranje.",
     cilji: ["Pravočasno prekrivanje ali spodrezovanje.", "Notranja pozicija, ko je krilo široko.", "Obramba 1v1 – usmeri navzven."],
     vaje: [
@@ -301,38 +313,58 @@ export const RB_POZICIJE: RbPozicija[] = [
     ],
   },
   {
-    id: "CM", kratica: "CM", pozicija: "Centralni vezisti",
+    id: "CM", kratica: "CM", modul: "04", razvojniCilj: "Vezist kot kontrolor igre: upravlja prostor, tempo, smer in kakovost napada.", kompetence: ["Skeniranje pred vsakim sprejemom", "Sprejem na polobratu", "Podaja skozi linije", "Odkrivanje med linijami", "Tempo: kdaj pospešiti, kdaj umiriti", "Protipritisk po izgubi"], kazalniki: [["Skeniranje", "Informacije pred sprejemom"], ["Polobrat", "Sprejem z odprto držo"], ["Podaja", "Napredovanje skozi linije"], ["Tempo", "Kdaj pospešiti in kdaj umiriti"], ["Prostor", "Pravočasno odkrivanje"], ["Prehod", "Reakcija po spremembi posesti"]], vloge: [["6", "Organizacija, zaščita sredine, povezovanje"], ["8", "Napredovanje, povezovanje, pritisk"], ["10", "Igra med linijami, ustvarjanje priložnosti"]], pozicija: "Centralni vezisti",
     fokus: "Skeniranje, sprejem, igra med linijami, prehod.",
     cilji: ["Pogled pred vsakim sprejemom.", "Sprejem z odprtim telesom in igra naprej.", "Takojšen protipritisk po izgubi."],
     vaje: [
-      { id: "CM-1", naslov: "Barva za hrbtom", organizacija: "Vezist v sredini, 2 podajalca, 3 barvna vratca za hrbtom, 14 × 14 m", doza: "4 × 90 s na vezista",
+      { id: "CM-1", vloga: "6/8/10", napake: [["Pogleda šele, ko žoga že pride.", "Pogled ob podajalčevem zamahu."], ["Sprejme s sprednjo nogo in zapre telo.", "Sprejem z nogo, ki je dlje od podajalca."]], naslov: "Barva za hrbtom", organizacija: "Vezist v sredini, 2 podajalca, 3 barvna vratca za hrbtom, 14 × 14 m", doza: "4 × 90 s na vezista",
         potek: ["Trener pokaže barvo za hrbtom vezista.", "Vezist pogleda, sprejme in prevodi skozi vratca te barve.", "Takoj podaja drugemu podajalcu."], poudarki: ["Pogled tik preden žoga pride.", "Sprejem z nogo, ki je dlje od podajalca."],
         cilj: "Pravilna barva pri 9 od 10.", merilo: "Pravilne odločitve / sprejemi.", progresija: "Branilec za hrbtom (pasiven, nato aktiven).", regresija: "Barva pokazana pred podajo.", principi: ["N3"],
         diagram: dg({ n: "CM-1 – barva za hrbtom", s: 14, v: 14, A: [[7, 7, "6"]], N: [[7, 0.5, "P"], [7, 13.5, "T"]], st: [[2, 12], [4, 12], [6, 13], [8, 13], [10, 12], [12, 12]], p: [[7, 0.5, 7, 6, "p"], [7, 7, 11, 12, "v"]] }) },
-      { id: "CM-2", naslov: "Sprejem z odprtim telesom v 3 conah", organizacija: "3 cone po 9 × 14 m; 2 + 1 vezist + 2, branilec v srednji coni", doza: "5 × 2 min",
+      { id: "CM-2", vloga: "6/8", napake: [["Prvi dotik nazaj, čeprav je pot naprej odprta.", "Pred sprejemom preveri cono 3."], ["Stoji v liniji s podajalcem in branilcem.", "Premik 2 m vstran – podajna linija mora biti prosta."]], naslov: "Sprejem z odprtim telesom v 3 conah", organizacija: "3 cone po 9 × 14 m; 2 + 1 vezist + 2, branilec v srednji coni", doza: "5 × 2 min",
         potek: ["Žoga iz cone 1 do vezista v coni 2.", "Vezist sprejme z odprtim telesom in poda v cono 3.", "Branilec pritiska vezista."], poudarki: ["Telo pod kotom, vidi obe coni.", "Prvi dotik naprej, ne nazaj."],
         cilj: "Podaja naprej v 2 dotikih pri 7 od 10.", merilo: "Sprejemi z igro naprej / vsi.", progresija: "1 dotik.", regresija: "Branilec pasiven.", principi: ["N3", "N4"],
         diagram: dg({ n: "CM-2 – 3 cone", s: 29, v: 14, c: [[0, 0, 9, 14, "1"], [9, 0, 11, 14, "2", true], [20, 0, 9, 14, "3"]], A: [[4, 4], [4, 10], [14, 7, "6"], [25, 4], [25, 10]], B: [[12, 9]], p: [[4, 4, 14, 7, "p"], [14, 7, 25, 10, "p"]] }) },
-      { id: "CM-3", naslov: "Najdi žep med linijami", organizacija: "4v4 + 2 vezista med linijami (nevtralna), 29 × 14 m", doza: "4 × 3 min",
+      { id: "CM-3", vloga: "8/10", napake: [["Skrit za nasprotnikom.", "Stoj med dvema branilcema, ne za enim."], ["Po sprejemu zadržuje žogo.", "Odločitev v 2 dotikih: obrat ali naprej na tretjega."]], naslov: "Najdi žep med linijami", organizacija: "4v4 + 2 vezista med linijami (nevtralna), 29 × 14 m", doza: "4 × 3 min",
         potek: ["Točka za podajo vezistu med linijama, ki obrne.", "Vezist igra na drugo stran.", "Po izgubi 5 s protipritiska."], poudarki: ["Vezist stoji med dvema branilcema, ne za njim.", "Premik za 2 m, ko je linija zaprta."],
         cilj: "Vezist prost za sprejem vsaj 6-krat v 3 min.", merilo: "Sprejemi med linijami z obratom.", progresija: "Samo 2 dotika za vezista.", regresija: "3 nevtralni.", principi: ["N4", "N6"],
         diagram: dg({ n: "CM-3 – žep med linijami", s: 29, v: 14, A: [[3, 4], [3, 10], [24, 4], [24, 10]], B: [[10, 4], [10, 10], [18, 4], [18, 10]], N: [[14, 7, "8"], [14, 2, "6"]], p: [[3, 4, 14, 7, "p"], [14, 7, 24, 10, "p"]] }) },
-      { id: "CM-4", naslov: "Zid in globinska podaja", organizacija: "3 napadalci (vezist, napadalec, krilo) proti 2, 29 × 14 m, gol", doza: "8 akcij",
+      { id: "CM-4", vloga: "8", napake: [["Po podaji obstane.", "Podaj in takoj spremeni položaj."], ["Globinska podaja prepozno.", "Podaj, ko krilo začne teči, ne ko je že mimo."]], naslov: "Zid in globinska podaja", organizacija: "3 napadalci (vezist, napadalec, krilo) proti 2, 29 × 14 m, gol", doza: "8 akcij",
         potek: ["Vezist poda napadalcu v noge.", "Napadalec odbije, vezist poda globinsko krilu.", "Krilo zaključi."], poudarki: ["Vezist podaja in takoj spremeni položaj.", "Krilo teče, ko napadalec sprejema."],
         cilj: "Akcija v 4 podajah ali manj.", merilo: "Zaključene akcije / vse.", progresija: "3 branilci.", regresija: "1 branilec.", principi: ["N6"],
         diagram: dg({ n: "CM-4 – tretji igralec", s: 29, v: 14, go: G2, G: [[27.5, 7]], A: [[6, 7, "8"], [15, 7, "9"], [10, 12, "7"]], B: [[17, 6], [14, 10]], p: [[6, 7, 15, 7, "p"], [15, 7, 9, 8, "p"], [9, 8, 22, 11, "p"], [10, 12, 22, 11, "t"]] }) },
-      { id: "CM-5", naslov: "5 sekund po izgubi", organizacija: "4v4 + 2 nevtralna, 20 × 18 m", doza: "4 × 3 min / 1 min",
+      { id: "CM-5", vloga: "6/8", napake: [["Vsi trije gredo na žogo.", "Vloge: pritisk – zapri – globina."], ["Prvi korak nazaj namesto k žogi.", "V 1 s proti žogi ali v podajno linijo."]], naslov: "5 sekund po izgubi", organizacija: "4v4 + 2 nevtralna, 20 × 18 m", doza: "4 × 3 min / 1 min",
         potek: ["Po izgubi: najbližji pritisne, drugi zapira podajo, tretji varuje globino.", "Osvojitev v 5 s = 2 točki.", "Če ne – ekipa se umakne v obrambo."], poudarki: ["Prvi korak proti žogi v 1 s.", "Vloge: pritisk – zapri – globina."],
         cilj: "Prvi odziv v 2 s pri vsaki izgubi.", merilo: "Osvojene žoge v 5 s / izgube.", progresija: "Brez nevtralnih.", regresija: "3 nevtralni.", principi: ["PO2", "O4"],
         diagram: dg({ n: "CM-5 – protipritisk", s: 20, v: 18, A: [[6, 6], [8, 12], [12, 9], [4, 14]], B: [[14, 6], [10, 7], [15, 13], [17, 9]], N: [[1, 9, "N"], [19, 2, "N"]], p: [[12, 9, 13, 7, "t", "pritisk"], [8, 12, 13, 11, "t", "zapri"]] }) },
-      { id: "CM-6", naslov: "Menjava strani v 2 dotikih", organizacija: "6v4 v 29 × 30 m (dve površini), 2 vratca na vsaki strani", doza: "4 × 3 min",
+      { id: "CM-6", vloga: "6", napake: [["Menjava strani prepozno, ko se je nasprotnik že premaknil.", "Pogled na šibko stran pred sprejemom."], ["Podaja v noge namesto v tek.", "Podaja pred soigralca, v prostor."]], naslov: "Menjava strani v 2 dotikih", organizacija: "6v4 v 29 × 30 m (dve površini), 2 vratca na vsaki strani", doza: "4 × 3 min",
         potek: ["Ekipa privabi pritisk na eno stran.", "Vezist v 2 dotikih zamenja stran.", "Točka za vodenje skozi vratca na drugi strani."], poudarki: ["Pogled na šibko stran pred sprejemom.", "Podaja v tek, ne v noge."],
         cilj: "Menjava strani v 2 dotikih pri 6 od 10.", merilo: "Uspešne menjave strani.", progresija: "6v5.", regresija: "Vezist ima 3 dotike.", principi: ["N5", "N6"],
         diagram: dg({ n: "CM-6 – menjava strani", s: 29, v: 30, A: [[5, 4], [8, 12], [14, 15, "6"], [8, 25], [20, 4], [22, 26]], B: [[10, 6], [12, 10], [19, 17], [10, 22]], st: [[28, 2], [28, 6], [28, 24], [28, 28]], p: [[8, 12, 14, 15, "p"], [14, 15, 22, 26, "p", "2 dotika"]] }) },
+      { id: "CM-7", vloga: "6/8/10", naslov: "Sprejem na polobratu", organizacija: "Skupine po 4 (2 skupini na postaji 8), 12 × 12 m, 2 vratca na straneh", doza: "4 × 3 min / 1 min",
+        potek: ["Vezist dobi podajo s hrbtom proti cilju.", "Pred sprejemom preveri obe strani.", "Prvi dotik usmeri v prosta vratca in poda naprej.", "Stopnje: brez nasprotnika → pasiven → aktiven → 3v3 + 2 jokerja."], poudarki: ["Telo pod kotom 45°, ne s hrbtom.", "Prvi dotik pripravi drugega."],
+        cilj: "Sprejem na polobratu pri 8 od 10.", merilo: "Sprejemi z odprtim telesom / vsi.", progresija: "Aktiven nasprotnik, nato igra 3v3 + 2.", regresija: "Brez nasprotnika, večji kvadrat.", principi: ["N3"],
+        napake: [["Obrne se celo telo po sprejemu (prepozno).", "Polobrat pred sprejemom."], ["Pogleda samo na eno stran.", "Pogled levo in desno."]],
+        diagram: dg({ n: "CM-7 – polobrat", s: 12, v: 12, A: [[6, 6, "6"], [6, 11, "P"], [6, 1]], B: [[7.5, 4.5]], st: [[0.5, 4], [0.5, 8], [11.5, 4], [11.5, 8]], p: [[6, 11, 6, 7, "p"], [6, 6, 11, 6, "v", "polobrat"]] }) },
+      { id: "CM-8", vloga: "8/10", naslov: "Igra med linijami 3v3 + 2", organizacija: "3v3 + 2 nevtralna vezista med linijami, 29 × 14 m (na celem igrišču 5v5 + 2, 30 × 22 m)", doza: "4 × 4 min / 1 min",
+        potek: ["Ekipa z žogo išče nevtralnega vezista med linijama.", "Točka: sprejem med linijami in nadaljevanje igre naprej.", "Po izgubi 5 s protipritiska."], poudarki: ["Vezist se odkrije v trenutku, ko podajalec dvigne glavo.", "Igralec z žogo prepozna podajno linijo."],
+        cilj: "Vsaj 5 točk na igro.", merilo: "Sprejemi med linijami z igro naprej.", progresija: "Nevtralna samo 2 dotika.", regresija: "3 nevtralni.", principi: ["N4", "N6"],
+        napake: [["Vezist skrit za nasprotnikom.", "Premik v vrzel med dvema."], ["Po sprejemu zadrževanje žoge.", "Odločitev takoj – obrat ali tretji igralec."]],
+        diagram: dg({ n: "CM-8 – med linijami", s: 29, v: 14, A: [[3, 4], [3, 10], [25, 7]], B: [[10, 5], [10, 10], [19, 7]], N: [[14, 7, "8"], [15, 3, "10"]], p: [[3, 10, 14, 7, "p"], [14, 7, 25, 7, "p"]] }) },
+      { id: "CM-9", vloga: "6/8", naslov: "Prehod 3v2 in nazaj", organizacija: "3 napadalci proti 2, na drugi strani 3 čakajo; 29 × 14 m, mala vrata na obeh koncih", doza: "4 × 3 min / 1 min",
+        potek: ["3 napadejo proti 2 na mala vrata.", "Po zaključku ali odvzemu branilca + en napadalec napadejo v drugo smer proti 2 nova.", "Vloge se menjajo brez ustavljanja."], poudarki: ["Prva misel: vertikalna podaja.", "Po izgubi takoj reakcija."],
+        cilj: "Zaključek v 6 s pri 3v2.", merilo: "Hitrost odločanja (s), vertikalne podaje, reakcija po izgubi.", progresija: "Branilec se vrača z druge strani.", regresija: "8 s za zaključek.", principi: ["PN1", "PO2"],
+        napake: [["Preveč podaj v širino.", "Napad na branilca, da ga vežeš."], ["Po izgubi obstane.", "Prvi korak proti žogi."]],
+        diagram: dg({ n: "CM-9 – prehod 3v2", s: 29, v: 14, go: [[0, 7, true, 2], [29, 7, true, 2]], A: [[8, 3], [10, 7], [8, 11]], B: [[18, 5], [19, 10]], N: [[26, 4, "č"], [26, 7, "č"], [26, 10, "č"]], p: [[10, 7, 16, 7, "v"], [8, 11, 22, 11, "t"]] }) },
+      { id: "CM-10", vloga: "6", naslov: "Šestica: prvi za podajo in zaščita sredine", organizacija: "2 CB + vratar + 6 proti 2 napadalcema in 10 nasprotnika, 29 × 20 m", doza: "4 × 3 min / 1 min",
+        potek: ["6 se ponudi CB-ju za senco napadalca.", "Sprejme in igra na drugo stran ali naprej.", "Ob izgubi 6 takoj zapre sredino pred CB-jema."], poudarki: ["Nikoli v isti liniji s CB-jem.", "Ob izgubi najprej sredina, nato žoga."],
+        cilj: "6 dobi žogo vsaj 6-krat v 3 min.", merilo: "Sprejemi šestice + zaprta sredina po izgubi (da/ne).", progresija: "Tretji napadalec zapira šestico.", regresija: "10 nasprotnika pasiven.", principi: ["N1", "PO1"],
+        napake: [["Stoji v senci napadalca.", "Premik 2–3 m, da odpreš podajno linijo."], ["Ob izgubi gre na žogo in pusti sredino.", "Najprej zapri sredino pred CB-jema."]],
+        diagram: dg({ n: "CM-10 – šestica", s: 29, v: 20, go: [[0, 10, true, 5]], G: [[1.5, 10]], A: [[7, 4, "CB"], [7, 16, "CB"], [13, 12, "6"]], B: [[12, 8], [12, 15], [19, 10, "10"]], p: [[7, 4, 13, 12, "p"], [13, 12, 26, 15, "p"]] }) },
     ],
   },
   {
-    id: "W", kratica: "W", pozicija: "Krilni igralci",
+    id: "W", kratica: "W", modul: "05", razvojniCilj: "Krilo kot napadalec prostora: premaga nasprotnika, napada prostor, kombinira in ustvarja priložnosti.", kompetence: ["1v1 v širini in proti notranjosti", "Pospešek po preigravanju", "Diagonalno odkrivanje", "Kombinacije z napadalcem", "Predložek in zaključek", "Pritisk na nasprotnikovega bočnega"], kazalniki: [["1v1", "Uspešnost odločitev"], ["Napredovanje", "Prodor v zadnjo tretjino"], ["Zadnja podaja", "Kakovost"], ["Diagonalni tek", "Pravi trenutek"], ["Pritisk", "Sodelovanje v obrambi"]], pozicija: "Krilni igralci",
     fokus: "1v1, kombinacije, napad na prostor, zaključevanje.",
     cilji: ["V 1v1 ustvari prednost ali zaključi.", "Pravilna izbira: 1v1 ali podaja.", "Tek za branilca ob pravem trenutku."],
     vaje: [
@@ -363,7 +395,7 @@ export const RB_POZICIJE: RbPozicija[] = [
     ],
   },
   {
-    id: "ST", kratica: "ST", pozicija: "Napadalec",
+    id: "ST", kratica: "ST", modul: "06", razvojniCilj: "Napadalec kot povezovalec in zaključevalec: poveže igro, odpre prostor krilom, ustvari globino in vodi prvi pritisk.", kompetence: ["Odkrivanje med branilci in v globino", "Igra s hrbtom proti golu in zaščita žoge", "Kombinacije z vezisti", "Zaključek z obema nogama", "Zaključek po predložku", "Usmerjanje nasprotnikove gradnje"], kazalniki: [["Odkrivanje", "Čas in smer"], ["Prvi dotik", "Kakovost"], ["Povezovanje", "Ohranjena žoga, igra naprej"], ["Zaključek", "Izbira in izvedba"], ["Pritisk", "Pravilna smer"]], pozicija: "Napadalec",
     fokus: "Odkrivanje, povezovalna igra, zaključevanje, pritisk.",
     cilji: ["Odkrivanje med branilcema v pravem trenutku.", "Povezovalna igra s hrbtom proti golu.", "Prvi branilec – usmeri gradnjo nasprotnika."],
     vaje: [
@@ -395,3 +427,41 @@ export const RB_POZICIJE: RbPozicija[] = [
   },
 ];
 export const RB_VSE_VAJE = RB_POZICIJE.flatMap((p) => p.vaje);
+
+// ─── 90-min trening »Pozicijski razvoj« (4 postaje, rotacija skupin) ───
+export const RB_POSTAJE: { postaja: string; kdo: string; tema: string; vaje: string[] }[] = [
+  { postaja: "A", kdo: "GK + CB", tema: "Izgradnja napada", vaje: ["GK-1", "CB-1", "CB-5"] },
+  { postaja: "B", kdo: "FB + W", tema: "Igra na boku", vaje: ["FB-1", "FB-6", "W-2"] },
+  { postaja: "C", kdo: "CM", tema: "Igra med linijami", vaje: ["CM-7", "CM-8", "CM-3"] },
+  { postaja: "D", kdo: "ST + obrambni igralci", tema: "Zaključevanje", vaje: ["ST-1", "ST-3", "GK-7"] },
+];
+export const RB_POSTAJE_CAS: [string, string, string][] = [
+  ["0–12", "Aktivacija z žogo", "vseh 31"],
+  ["12–50", "4 postaje × 8 min + 3 menjave po 2 min – vsaka skupina (8, 8, 8, 7) gre skozi vse 4 postaje", "4 skupine hkrati"],
+  ["50–75", "Kolektivna igra 11v11 ali prilagojena igra (npr. 10v10 + vratarji na 65 × 30 m)", "vsi"],
+  ["75–85", "Situacije po igralnih položajih (2v1 na boku, 3v2 v sredini, 1v1 + vratar)", "več skupin"],
+  ["85–90", "Povratna informacija: 1 naloga, 1 dober primer", "vseh 31"],
+];
+export const RB_POSTAJE_OPOMBE = [
+  "Časovna kontrola: 12 + 32 + 6 + 25 + 10 + 5 = 90 min.",
+  "Skupine so organizacijske, ne trajne pozicije: vsak igralec gre skozi vse 4 postaje in dobi izkušnjo drugih položajev.",
+  "Postaja približno 32 × 14 m z varnostnim prostorom; za 4 postaje je priporočljiv pomočnik (varnost in izvedba).",
+  "Število aktivnih igralcev na postaji prilagodi vratarjem, golom in trenerjem.",
+];
+
+// ─── Razvojni karton igralca (lestvica 1–5) ───
+export const RB_LESTVICA: [number, string][] = [[1, "potrebuje veliko podpore"], [3, "ustrezno za trenutno razvojno stopnjo"], [5, "zelo dobro v opazovanih situacijah"]];
+export const RB_PRAVILO_OCENE = "Ne ocenjujemo samo izida akcije, ampak kakovost odločitve v kontekstu: dobra odločitev se lahko konča z neuspešno podajo, slaba včasih po naključju uspe.";
+
+// ─── Ciljna struktura baze ───
+export const RB_CILJ_BAZE: { modul: string; cilj: number }[] = [
+  { modul: "GK", cilj: 10 }, { modul: "CB", cilj: 12 }, { modul: "FB", cilj: 10 }, { modul: "CM", cilj: 15 }, { modul: "W", cilj: 12 }, { modul: "ST", cilj: 10 }, { modul: "Kolektivna igra", cilj: 10 },
+];
+export const RB_STANDARD_VAJE = ["grafična postavitev", "število igralcev", "dimenzije prostora", "organizacija", "trajanje in ponovitve", "potek", "trenerski poudarki", "najpogostejše napake", "regresija in progresija", "merila uspešnosti", "povezava z modelom 1-4-3-3"];
+
+// ─── Strokovna presoja ───
+export const RB_PRESOJA: [string, string][] = [
+  ["Ne specializiraj prehitro", "Igralec U-15 mora razumeti tudi druge pozicije. Primarna in sekundarna pozicija pomagata, ne smeta pa omejiti razvoja."],
+  ["Kakovost učenja pred količino vaj", "Vaja je dobra, če poveže tehniko, odločitev in igro – 10 preverjenih vaj je več vredno kot 80 nepreverjenih."],
+  ["Upoštevaj biološko zrelost", "Fizično zgodnejši igralci niso samodejno bolj perspektivni; oceno in izziv prilagodi razvojni stopnji igralca."],
+];

@@ -5,6 +5,14 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "rb-postaje", datum: "2026-12-21", opis: "Trening Pozicijski razvoj – 4 postaje (90 min)" },
+  { id: "rb-karton", datum: "2026-12-21", opis: "Razvojni karton igralca (1–5, po poziciji)" },
+  { id: "rb-cilj", datum: "2026-12-21", opis: "Stanje baze – cilj 79 vaj, strokovna presoja" },
+  { id: "rb-CM-7", datum: "2026-12-21", opis: "CM-7 Sprejem na polobratu" },
+  { id: "rb-CM-8", datum: "2026-12-21", opis: "CM-8 Igra med linijami 3v3 + 2" },
+  { id: "rb-CM-9", datum: "2026-12-21", opis: "CM-9 Prehod 3v2 in nazaj" },
+  { id: "rb-CM-10", datum: "2026-12-21", opis: "CM-10 Šestica" },
+  { id: "rb-GK-7", datum: "2026-12-21", opis: "GK-7 1v1 – zmanjšaj kot" },
   { id: "rb-vrh", datum: "2026-12-21", opis: "Razvojni model U-15 – baza vaj po pozicijah" },
   { id: "rb-skeniranje", datum: "2026-12-21", opis: "Trening Skeniranje in odločanje (31 igralcev, 4 postaje)" },
   { id: "rb-blok", datum: "2026-12-21", opis: "4-tedenski razvojni blok" },

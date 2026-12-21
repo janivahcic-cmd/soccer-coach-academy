@@ -3,10 +3,14 @@ import Link from "next/link";
 import Navbar from "../components/Navbar";
 import VajaKartica from "../components/VajaKartica";
 import TakticniDiagram from "../components/TakticniDiagram";
+import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import { skriptaShramba } from "../components/shramba";
+import { skriptaKarton } from "./skripta";
 import { IME_STRANI } from "@/lib/sistem";
 import { principiPoKodi } from "@/lib/game-model";
 import {
   RB_BLOK, RB_KAZALNIKI, RB_NACELA, RB_OCENJEVANJE, RB_POGOJI, RB_POZICIJE, RB_TRENING, RB_TRENING_VAJE, RB_VPRASANJE, RB_VSE_VAJE,
+  RB_POSTAJE, RB_POSTAJE_CAS, RB_POSTAJE_OPOMBE, RB_LESTVICA, RB_PRAVILO_OCENE, RB_CILJ_BAZE, RB_STANDARD_VAJE, RB_PRESOJA,
 } from "@/lib/razvojna-baza";
 
 export const metadata: Metadata = {
@@ -33,10 +37,12 @@ export default function RazvojnaBazaPage() {
           <a href="#rb-model" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Model</a>
           <a href="#rb-blok" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">4-tedenski blok</a>
           <a href="#rb-skeniranje" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Trening Skeniranje</a>
+          <a href="#rb-postaje" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Trening 4 postaje</a>
           {RB_POZICIJE.map((p) => (
             <a key={p.id} href={`#rb-${p.id}`} className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400"><b className="text-sky-300">{p.kratica}</b> {p.pozicija}</a>
           ))}
-          <a href="#rb-profil" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Profil igralca</a>
+          <a href="#rb-karton" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Razvojni karton</a>
+          <a href="#rb-cilj" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Stanje baze</a>
         </nav>
 
         <section id="rb-model" className={`mt-6 scroll-mt-16 ${blok}`}>
@@ -105,15 +111,38 @@ export default function RazvojnaBazaPage() {
           ))}
         </section>
 
+        <section id="rb-postaje" className="mt-12 scroll-mt-16">
+          <h2 className="text-2xl font-black">Trening: Pozicijski razvoj – 4 postaje (90 min)</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {RB_POSTAJE.map((x) => (
+              <div key={x.postaja} className={blok}>
+                <p className="text-lg font-black text-sky-300">Postaja {x.postaja}</p>
+                <p className="font-semibold">{x.kdo}</p>
+                <p className="text-sm text-slate-300">{x.tema}</p>
+                <p className="mt-2 text-xs">Vaje: {x.vaje.map((v, i) => <span key={v}>{i ? " · " : ""}<a href={`#rb-${v}`} className="text-blue-300 hover:underline">{v}</a></span>)}</p>
+              </div>
+            ))}
+          </div>
+          <table className="mt-4 w-full text-sm">
+            <thead><tr className="border-b border-slate-600 text-left text-xs uppercase text-slate-400"><th className="py-1 pr-3">Min</th><th className="pr-3">Vsebina</th><th>Organizacija</th></tr></thead>
+            <tbody>{RB_POSTAJE_CAS.map(([c, v, o]) => <tr key={c} className="border-b border-slate-800 align-top"><td className="py-1.5 pr-3 font-bold text-sky-300">{c}</td><td className="pr-3">{v}</td><td className="text-slate-400">{o}</td></tr>)}</tbody>
+          </table>
+          <ul className="mt-3 list-disc pl-5 text-xs text-slate-400">{RB_POSTAJE_OPOMBE.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+
         {RB_POZICIJE.map((p) => (
           <section key={p.id} id={`rb-${p.id}`} className="mt-12 scroll-mt-16">
             <h2 className="text-2xl font-black"><span className="text-sky-300">{p.kratica}</span> · {p.pozicija}</h2>
+            {p.razvojniCilj && <p className="mt-1 text-sm text-amber-200"><b>Modul {p.modul} – razvojni cilj:</b> {p.razvojniCilj}</p>}
             <p className="mt-1 text-sm text-slate-300"><b>Fokus:</b> {p.fokus}</p>
+            {p.kompetence && <p className="mt-1 text-sm text-slate-300"><b>Ključne kompetence:</b> {p.kompetence.join(" · ")}</p>}
+            {p.vloge && <div className="mt-2 flex flex-wrap gap-2 text-xs">{p.vloge.map(([st, o]) => <span key={st} className="rounded-lg border border-slate-600 px-2 py-1"><b className="text-sky-300">Št. {st}</b> – {o}</span>)}</div>}
+            {p.kazalniki && <p className="mt-1 text-xs text-slate-400"><b>Kazalniki za karton:</b> {p.kazalniki.map(([k, o]) => `${k} (${o})`).join(" · ")}</p>}
             <p className="mt-1 text-sm text-slate-300"><b>Individualni cilji (izberi enega za 4–6 tednov):</b> {p.cilji.join(" · ")}</p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {p.vaje.map((v) => (
                 <article key={v.id} id={`rb-${v.id}`} className="scroll-mt-16 rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
-                  <h3 className="text-lg font-bold"><span className="text-sky-300">{v.id}</span> {v.naslov}</h3>
+                  <h3 className="text-lg font-bold"><span className="text-sky-300">{v.id}</span> {v.naslov}{v.vloga && <span className="ml-2 rounded bg-slate-800 px-1.5 py-0.5 align-middle text-xs font-semibold text-amber-300">vloga {v.vloga}</span>}</h3>
                   <p className="mt-1 text-xs text-slate-400">{v.organizacija} · {v.doza}</p>
                   <div className="mt-3"><TakticniDiagram d={v.diagram} id={`rbd-${v.id}`} /></div>
                   <ol className="mt-3 list-decimal space-y-0.5 pl-5 text-sm">{v.potek.map((x) => <li key={x}>{x}</li>)}</ol>
@@ -124,6 +153,12 @@ export default function RazvojnaBazaPage() {
                     <p><b className="text-slate-100">Progresija ↑</b> {v.progresija}</p>
                     <p><b className="text-slate-100">Regresija ↓</b> {v.regresija}</p>
                   </div>
+                  {v.napake && (
+                    <div className="mt-2 text-xs">
+                      <b className="text-red-300">Najpogostejše napake → popravek</b>
+                      <ul className="mt-0.5 space-y-0.5">{v.napake.map(([n, pp]) => <li key={n}><span className="text-slate-300">{n}</span> <span className="text-emerald-300">→ {pp}</span></li>)}</ul>
+                    </div>
+                  )}
                   <p className="mt-2 text-xs text-slate-400">Principi: {v.principi.map((k) => `${k} ${principiPoKodi[k]?.naslov ?? ""}`.trim()).join(" · ")}</p>
                 </article>
               ))}
@@ -145,6 +180,55 @@ export default function RazvojnaBazaPage() {
             <Link href="/video" className="text-blue-300 hover:underline">Video studio</Link>
           </p>
         </section>
+        <section id="rb-karton" className={`mt-6 scroll-mt-16 ${blok}`} data-pozicije={JSON.stringify(Object.fromEntries(RB_POZICIJE.map((p) => [p.kratica, { pozicija: p.pozicija, kazalniki: p.kazalniki ?? [] }])))}>
+          <h2 className={nb}>Razvojni karton igralca</h2>
+          <p className="mt-1 text-xs text-slate-400">Lestvica: {RB_LESTVICA.map(([n, o]) => `${n} = ${o}`).join(" · ")}. {RB_PRAVILO_OCENE}</p>
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            <label className="text-xs text-slate-400">Številka igralca (samo številka)
+              <input id="rbk-st" inputMode="numeric" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm" placeholder="npr. 8" />
+            </label>
+            <label className="text-xs text-slate-400">Primarna pozicija
+              <select id="rbk-prim" defaultValue="CM" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm">{RB_POZICIJE.map((p) => <option key={p.kratica} value={p.kratica}>{p.kratica} – {p.pozicija}</option>)}</select>
+            </label>
+            <label className="text-xs text-slate-400">Sekundarna pozicija
+              <select id="rbk-sek" defaultValue="" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm"><option value="">–</option>{RB_POZICIJE.map((p) => <option key={p.kratica} value={p.kratica}>{p.kratica} – {p.pozicija}</option>)}</select>
+            </label>
+          </div>
+          <div id="rbk-ocene" className="mt-3 grid gap-2 md:grid-cols-2" />
+          <p className="mt-2 text-sm">Povprečna ocena: <b id="rbk-povp" className="text-amber-300">–</b></p>
+          <label className="mt-2 block text-xs text-slate-400">Kontekst (v katerih situacijah si opazoval; odločitev, ne samo izid)
+            <textarea id="rbk-kontekst" rows={2} className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm" />
+          </label>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" id="rbk-shrani" className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500">Shrani karton</button>
+            <button type="button" id="rbk-kopiraj" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-sky-400">Kopiraj ocenjevanje</button>
+            <button type="button" id="rbk-prenesi" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-sky-400">Prenesi (.txt)</button>
+            <span id="rbk-stanje" aria-live="polite" className="self-center whitespace-pre-line text-xs text-slate-400" />
+          </div>
+          <p className="mt-3 text-xs font-semibold text-slate-400">Shranjeni kartoni (zadnja ocena po številki; klik odpre):</p>
+          <div id="rbk-seznam" className="mt-1 flex flex-wrap gap-2" />
+          <p className="mt-2 text-xs text-slate-500">Kartoni so v tvoji zasebni shrambi, igralec samo s številko.</p>
+        </section>
+
+        <section id="rb-cilj" className={`mt-6 scroll-mt-16 ${blok}`}>
+          <h2 className={nb}>Stanje baze – cilj 79 vaj</h2>
+          <div className="mt-3 grid gap-2 sm:grid-cols-4 lg:grid-cols-7">
+            {RB_CILJ_BAZE.map((c) => {
+              const ima = RB_POZICIJE.find((p) => p.kratica === c.modul)?.vaje.length ?? 0;
+              return (
+                <div key={c.modul} className="rounded-lg border border-slate-700 p-2 text-sm">
+                  <b>{c.modul}</b><span className="block text-lg font-black text-sky-300">{ima}/{c.cilj}</span>
+                  <span className="mt-1 block h-1.5 rounded bg-slate-800"><span className="block h-1.5 rounded bg-emerald-500" style={{ width: `${Math.min(100, (100 * ima) / c.cilj)}%` }} /></span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-xs text-slate-400">Vsaka vaja vsebuje: {RB_STANDARD_VAJE.join(", ")}. Postopek: najprej vezisti (10 popolnih vaj), nato druge pozicije – vsako vajo preverimo na treningu, preden gre naprej.</p>
+          <div className="mt-3 grid gap-2 md:grid-cols-3">
+            {RB_PRESOJA.map(([n, o]) => <div key={n} className="rounded-lg border border-amber-700/50 bg-amber-950/20 p-2 text-sm"><b className="text-amber-300">{n}</b><span className="block text-xs text-slate-300">{o}</span></div>)}
+          </div>
+        </section>
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton} />
       </main>
     </>
   );

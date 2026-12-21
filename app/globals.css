@@ -492,3 +492,11 @@ main table tbody tr:hover {
 .bm-faza:hover { border-color: #38bdf8; }
 .bm-faza[aria-pressed="true"] { border-color: #34d399; background: #064e3b; color: #fff; font-weight: 700; }
 .bm-faza[data-tece="true"] { box-shadow: 0 0 0 2px #facc15; }
+
+/* Razvojni karton igralca (vrstice ustvari skripta) */
+.rbk-vrsta { display: grid; grid-template-columns: 1fr 7rem 2.5rem; gap: 0.5rem; align-items: center; border: 1px solid #334155; border-radius: 0.5rem; padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+.rbk-vrsta small { display: block; font-size: 0.7rem; color: #94a3b8; }
+.rbk-vrsta output { font-weight: 700; color: #fcd34d; text-align: right; }
+.rbk-kartica { border: 1px solid #475569; border-radius: 0.5rem; padding: 0.3rem 0.6rem; font-size: 0.8rem; text-align: left; }
+.rbk-kartica:hover { border-color: #38bdf8; }
+.rbk-kartica small { display: block; font-size: 0.68rem; color: #94a3b8; }
