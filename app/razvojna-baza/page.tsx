@@ -21,6 +21,8 @@ export const metadata: Metadata = {
 const blok = "rounded-2xl border border-slate-700 bg-slate-900/40 p-4";
 const nb = "text-xs font-bold uppercase tracking-[0.16em] text-sky-300";
 
+const IGRALNE = RB_POZICIJE.filter((p) => p.id !== "KI");
+
 export default function RazvojnaBazaPage() {
   return (
     <>
@@ -29,7 +31,7 @@ export default function RazvojnaBazaPage() {
         <header id="rb-vrh">
           <h1 className="text-3xl font-black tracking-tight">Razvojni model U-15 – baza vaj po pozicijah</h1>
           <p className="mt-2 text-slate-300">
-            {RB_POGOJI.igralci} igralcev · igrišče {RB_POGOJI.igrisce} · {RB_POGOJI.trajanje} · {RB_VSE_VAJE.length} vaj za 6 pozicij · trening »Skeniranje in odločanje« · 4-tedenski blok
+            {RB_POGOJI.igralci} igralcev · igrišče {RB_POGOJI.igrisce} · {RB_POGOJI.trajanje} · {RB_VSE_VAJE.length} vaj za 6 pozicij in kolektivno igro · trening »Skeniranje in odločanje« · 4-tedenski blok
           </p>
         </header>
 
@@ -180,7 +182,7 @@ export default function RazvojnaBazaPage() {
             <Link href="/video" className="text-blue-300 hover:underline">Video studio</Link>
           </p>
         </section>
-        <section id="rb-karton" className={`mt-6 scroll-mt-16 ${blok}`} data-pozicije={JSON.stringify(Object.fromEntries(RB_POZICIJE.map((p) => [p.kratica, { pozicija: p.pozicija, kazalniki: p.kazalniki ?? [] }])))}>
+        <section id="rb-karton" className={`mt-6 scroll-mt-16 ${blok}`} data-pozicije={JSON.stringify(Object.fromEntries(IGRALNE.map((p) => [p.kratica, { pozicija: p.pozicija, kazalniki: p.kazalniki ?? [] }])))}>
           <h2 className={nb}>Razvojni karton igralca</h2>
           <p className="mt-1 text-xs text-slate-400">Lestvica: {RB_LESTVICA.map(([n, o]) => `${n} = ${o}`).join(" · ")}. {RB_PRAVILO_OCENE}</p>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -188,10 +190,10 @@ export default function RazvojnaBazaPage() {
               <input id="rbk-st" inputMode="numeric" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm" placeholder="npr. 8" />
             </label>
             <label className="text-xs text-slate-400">Primarna pozicija
-              <select id="rbk-prim" defaultValue="CM" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm">{RB_POZICIJE.map((p) => <option key={p.kratica} value={p.kratica}>{p.kratica} – {p.pozicija}</option>)}</select>
+              <select id="rbk-prim" defaultValue="CM" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm">{IGRALNE.map((p) => <option key={p.kratica} value={p.kratica}>{p.kratica} – {p.pozicija}</option>)}</select>
             </label>
             <label className="text-xs text-slate-400">Sekundarna pozicija
-              <select id="rbk-sek" defaultValue="" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm"><option value="">–</option>{RB_POZICIJE.map((p) => <option key={p.kratica} value={p.kratica}>{p.kratica} – {p.pozicija}</option>)}</select>
+              <select id="rbk-sek" defaultValue="" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-sm"><option value="">–</option>{IGRALNE.map((p) => <option key={p.kratica} value={p.kratica}>{p.kratica} – {p.pozicija}</option>)}</select>
             </label>
           </div>
           <div id="rbk-ocene" className="mt-3 grid gap-2 md:grid-cols-2" />
