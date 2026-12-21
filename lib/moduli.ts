@@ -49,6 +49,8 @@ export type Modul = {
   cikel?: { st: number; naslov: string; problem: string; vsebina: string[]; casovnica: [string, string, string][]; manjsa: string; prenos: string[]; cilj: string; preverba: string; vaje: number[]; datum?: string }[];
   /** Utežena ocena igralca (1–5 na kazalnik). */
   ocena?: { kazalnik: string; utez: number; ena: string; pet: string }[];
+  /** Štetje na tekmi (raven ekipe): kazalnik, ciljna vrednost, trening cikla, ki ga razvija. */
+  tekma?: { kazalnik: string; cilj: string; trening: number }[];
   vaje: Vaja[];
 };
 

@@ -67,6 +67,44 @@ const skriptaOcena = `document.querySelectorAll("[data-ocena]").forEach(function
   izracun();
 });`;
 
+// Štetje na tekmi (raven ekipe). Shramba: ključ »tekma-<id modula>«.
+const skriptaTekma = `document.querySelectorAll("[data-tekma]").forEach(function (s) {
+  var KLJUC = "tekma-" + s.getAttribute("data-tekma"), sh = window.U15Shramba, tekme = [];
+  var vr = s.querySelectorAll("[data-tekma-vrstica]"), dat = s.querySelector("[data-tekma-datum]"), sez = s.querySelector("[data-tekma-seznam]");
+  function vrednosti() { return Array.prototype.map.call(vr, function (r) { return +r.querySelector("[data-stevilo]").textContent; }); }
+  function nastavi(v) { vr.forEach(function (r, i) { r.querySelector("[data-stevilo]").textContent = v[i] || 0; }); }
+  vr.forEach(function (r) {
+    var n = r.querySelector("[data-stevilo]");
+    r.querySelector("[data-plus]").addEventListener("click", function () { n.textContent = +n.textContent + 1; });
+    r.querySelector("[data-minus]").addEventListener("click", function () { n.textContent = Math.max(0, +n.textContent - 1); });
+  });
+  function imena() { return Array.prototype.map.call(vr, function (r) { return r.querySelector("td").textContent; }); }
+  function prikazi() {
+    if (!tekme.length) { sez.textContent = "Še ni tekem."; return; }
+    var h = "<table class='w-full text-left text-xs'><thead><tr><th class='py-1'>Tekma</th>" + imena().map(function (k, i) { return "<th class='py-1' title='" + k.replace(/'/g, "") + "'>" + (i + 1) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    tekme.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).forEach(function (t) {
+      h += "<tr class='border-t border-slate-800'><td class='py-1 font-bold text-blue-300'><button type='button' data-odpri='" + t.d + "' class='hover:underline'>" + t.d.split("-").reverse().map(Number).join(". ") + "</button></td>" + t.v.map(function (x) { return "<td class='py-1'>" + x + "</td>"; }).join("") + "</tr>";
+    });
+    sez.innerHTML = h + "</tbody></table><p class='mt-1 text-xs text-slate-500'>Stolpci 1–" + vr.length + " so kazalniki v vrstnem redu zgoraj; klik na datum naloži tekmo.</p>";
+    sez.querySelectorAll("[data-odpri]").forEach(function (b) { b.addEventListener("click", function () { var t = tekme.filter(function (x) { return x.d === b.getAttribute("data-odpri"); })[0]; if (t) { dat.value = t.d; nastavi(t.v); } }); });
+  }
+  function shrani() { if (sh) sh.nastavi(KLJUC, tekme); else try { localStorage.setItem(KLJUC, JSON.stringify(tekme)); } catch (e) {} }
+  s.querySelector("[data-tekma-shrani]").addEventListener("click", function () {
+    if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dat.value)) { dat.focus(); return; }
+    tekme = tekme.filter(function (t) { return t.d !== dat.value; }); tekme.push({ d: dat.value, v: vrednosti() }); shrani(); prikazi();
+  });
+  s.querySelector("[data-tekma-ponastavi]").addEventListener("click", function () { nastavi([]); });
+  s.querySelector("[data-tekma-csv]").addEventListener("click", function () {
+    var vrstice = [["Datum"].concat(imena())].concat(tekme.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).map(function (t) { return [t.d].concat(t.v); }));
+    var besedilo = "\\ufeff" + vrstice.map(function (v) { return v.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(";"); }).join("\\r\\n");
+    var blob = new Blob([besedilo], { type: "text/csv;charset=utf-8" }), ime = KLJUC + ".csv";
+    if (sh && sh.prenesi) Promise.resolve(sh.prenesi(ime, blob)).catch(function () { prenesi(); }); else prenesi();
+    function prenesi() { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ime; document.body.appendChild(a); a.click(); a.remove(); }
+  });
+  if (sh) sh.nalozi(KLJUC).then(function (v) { tekme = (v || []).filter(function (t) { return t && /^[0-9-]{10}$/.test(t.d) && Array.isArray(t.v); }); prikazi(); });
+  else { try { tekme = JSON.parse(localStorage.getItem(KLJUC) || "[]"); } catch (e) {} prikazi(); }
+});`;
+
 // Prenos PDF modula: v artifaktu prek zmožnosti prenosa (downloads), drugje navaden prenos; če ne gre, odpre datoteko.
 export const metadata: Metadata = { title: `Razvojni moduli – ${IME_STRANI}` };
 
@@ -387,6 +425,40 @@ export default function ModuliPage() {
               </section>
             )}
 
+            {m.tekma && (
+              <section id={`tekma-${m.id}`} data-tekma={m.id} className="mt-12 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-900 p-6">
+                <h3 className="text-2xl font-bold">Štetje na tekmi – ali igralci to uporabijo?</h3>
+                <p className="mt-1 text-sm text-slate-400">Zadnji korak verige: med tekmo (ali s posnetka) štej akcije ekipe. Brez imen in številk – samo ekipa. Shrani se v tvojo shrambo po datumu tekme.</p>
+                <div className="mt-4 flex flex-wrap items-center gap-3 print:hidden">
+                  <label className="text-sm">Datum tekme <input type="date" data-tekma-datum="" className="ml-2 rounded border border-slate-600 bg-slate-950 px-2 py-1" /></label>
+                  <button type="button" data-tekma-shrani="" className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500">Shrani tekmo</button>
+                  <button type="button" data-tekma-csv="" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-blue-400">Izvozi CSV (Excel)</button>
+                  <button type="button" data-tekma-ponastavi="" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-blue-400">Ponastavi</button>
+                </div>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead><tr><th className="py-2">Kazalnik</th><th className="py-2">Cilj</th><th className="py-2">Trening</th><th className="py-2">Število</th></tr></thead>
+                    <tbody>
+                      {m.tekma.map((k) => (
+                        <tr key={k.kazalnik} data-tekma-vrstica="" className="border-t border-slate-800 align-middle">
+                          <td className="py-2 pr-3 font-semibold">{k.kazalnik}</td>
+                          <td className="py-2 pr-3 text-emerald-300">{k.cilj}</td>
+                          <td className="py-2 pr-3 text-slate-400">T{k.trening}</td>
+                          <td className="py-2 whitespace-nowrap">
+                            <button type="button" data-minus="" className="rounded border border-slate-600 px-2 print:hidden">−</button>
+                            <span data-stevilo="" className="mx-3 inline-block w-6 text-center text-lg font-bold">0</span>
+                            <button type="button" data-plus="" className="rounded bg-cyan-700 px-2 text-white print:hidden">+</button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <h4 className="mt-5 text-sm font-semibold uppercase tracking-wide text-slate-400">Shranjene tekme</h4>
+                <div data-tekma-seznam="" className="mt-2 text-sm text-slate-300">Še ni tekem.</div>
+              </section>
+            )}
+
             <section className="mt-12 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-900 p-6">
               <h3 className="text-2xl font-bold">Opazovalni list trenerja</h3>
               <p className="mt-1 text-sm text-slate-400">
@@ -421,7 +493,7 @@ export default function ModuliPage() {
             </section>
           </article>
         ))}
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKontrola + skriptaOcena + skriptaPdfPrenos} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKontrola + skriptaOcena + skriptaTekma + skriptaPdfPrenos} />
       </main>
     </>
   );

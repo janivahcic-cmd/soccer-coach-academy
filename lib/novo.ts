@@ -149,4 +149,10 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pdf-proti-golu", datum: "2026-12-21", opis: "PDF modula 12" },
   { id: "veriga-2027-01-11", datum: "2026-12-21", opis: "Veriga treninga v 5 korakih + 6 vprašanj proti golu (na vseh treningih od 11. 1.)" },
   { id: "proti-golu-2027-01-11", datum: "2026-12-21", opis: "6 vprašanj usmerjene igre proti golu" },
+  { id: "cikel-proti-golu", datum: "2026-12-21", opis: "Modul 12: cikel 6 treningov usmerjene igre (75 min)" },
+  { id: "tekma-proti-golu", datum: "2026-12-21", opis: "Štetje na tekmi: kazalniki usmerjene igre s cilji, shramba in CSV" },
+  { id: "m-proti-golu-vaja-5", datum: "2026-12-21", opis: "Sredina v treh conah" },
+  { id: "m-proti-golu-vaja-6", datum: "2026-12-21", opis: "Bočna prosta" },
+  { id: "m-proti-golu-vaja-7", datum: "2026-12-21", opis: "Globinska prosta" },
+  { id: "m-proti-golu-vaja-8", datum: "2026-12-21", opis: "Vodena igra 8 + V proti 8 + V" },
 ];

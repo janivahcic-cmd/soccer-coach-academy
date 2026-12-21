@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#cikel-proti-golu", naslov: "Modul 12 dopolnjen: cikel 6 treningov usmerjene igre (situacije 3 proti 2, tretji, sredina, prosti igralci, tri barve in prehod, vodena igra), 4 nove vaje s skicami in list »Štetje na tekmi« s cilji, shrambo in CSV", kje: "Znanje → Moduli → Modul 12" },
   { href: "/treningi/2027-01-11#veriga-2027-01-11", naslov: "Nov standard za vsak trening od 11. 1.: veriga v 5 korakih (kaj želimo v igri → kaj igralec prepozna → odločitev → izvedba → ali to uporabi na tekmi) in 6 vprašanj usmerjene igre proti golu za odkljukati", kje: "Treningi → vsak trening" },
   { href: "/moduli#proti-golu", naslov: "Modul 12: usmerjena igra proti golu – 3 proti 2 proti golu, podaja na tretjega, igra treh barv, prehod v napad (skice, merila, PDF); neposredna igra ne pomeni vedno dolge podaje", kje: "Znanje → Moduli" },
   { href: "/treningi/periodizacija#per-teden", naslov: "Tekmovalni teden po našem urniku: torek MD-4 (70 min), sreda MD-3 (75 min), četrtek regeneracija doma, petek MD-1 (60 min) – postaje, merila, prilagoditve za nedeljsko in sredino tekmo", kje: "Treningi → Periodizacija" },
