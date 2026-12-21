@@ -360,7 +360,8 @@ export default function PripravePage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-slate-400">{T2B_EVIDENCA_OPOMBA} Vnosi se shranijo v tvojo zasebno shrambo. Brez imen – samo številke.</p>
+            <p className="mt-2 text-xs text-slate-400">{T2B_EVIDENCA_OPOMBA} Brez imen – samo številke.</p>
+            <p className="mt-1">Stanje shrambe: <span data-shramba-stanje="" className="text-sm text-slate-400">⏳ Nalagam podatke …</span></p>
           </div>
           <PdfGumb href="/pdf/prirocnik-t2b.pdf" oznaka="Tedenski priročnik T2-B (naslovnica, kontrolni in evidenčni list + 4 treningi)" ime="prirocnik-t2b.pdf" id="pdf-prirocnik-t2b" />
           <ZaganjalnikSkripte koda={skriptaEvidenca + skriptaPdfPrenos} />

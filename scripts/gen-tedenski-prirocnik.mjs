@@ -3,7 +3,7 @@
 // Zagon: npm run gen:prirocnik-t2b (najprej npm run gen:treningi-pdf -- <id-ji>)
 // Izhod: dokumenti/prirocnik-t2b.pdf. Brez imen igralcev.
 import { createRequire } from "node:module";
-import { mkdtempSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, rmSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
