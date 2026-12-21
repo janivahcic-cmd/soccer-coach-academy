@@ -10,6 +10,7 @@ import { ogrevanjeDeli, ogrevanjePravila, ogrevanjePriprava, ogrevanjeTeden } fr
 import * as HZ from "@/lib/hitrost-z-zogo";
 import * as TV from "@/lib/vaje-tekmovalne";
 import * as F from "@/lib/forma-13-3";
+import { T1_POGOJI, T1_TEDEN, T1_OPOMBE, T1_KONTROLA, treningiT1 } from "@/lib/teden-t1";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
@@ -182,6 +183,40 @@ export default function PripravePage() {
               </tbody>
             </table>
             <p className="mt-2 text-xs text-slate-400">Obremenitev = % ciljne tekmovalne tedenske obremenitve (sRPE).</p>
+          </div>
+        </section>
+
+        <section id="t1-mikrocikel" className="mt-12 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">Prvi mikrocikel priprav – 11.–17. 1. 2027</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Kakovostna vrnitev v trenažni proces, začetna ocena pripravljenosti ter nogometna in kondicijska osnova. {T1_POGOJI.igralci} · igrišče {T1_POGOJI.igrisce} · 4 treningi po 90 min · {T1_POGOJI.trenerji}. Dnevi so predlog.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Poudarek</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
+              <tbody>
+                {T1_TEDEN.map(([dan, tr, p, rpe, au]) => {
+                  const t = treningiT1.find((x) => x.datum.includes(dan.split(" ").slice(1).join(" ")));
+                  return (
+                    <tr key={dan} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
+                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tr}</Link> : tr}</td>
+                      <td className="pr-3 text-slate-300">{p}</td>
+                      <td className="pr-3">{rpe || "—"}</td>
+                      <td>{au || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Kontrola tedna</h3>
+              <table className="mt-1 w-full text-sm"><tbody>{T1_KONTROLA.map(([k, o]) => <tr key={k} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-sky-300">{k}</td><td className="text-slate-300">{o}</td></tr>)}</tbody></table>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
           </div>
         </section>
 

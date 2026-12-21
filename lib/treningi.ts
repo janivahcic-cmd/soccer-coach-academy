@@ -25,6 +25,7 @@ import { P343_VAJE } from "./proti-343.ts";
 import { TV_VAJE } from "./vaje-tekmovalne.ts";
 import { VAJA_ZN_1, VAJA_ZN_2 } from "./izhod-zunaj-notri.ts";
 import { VAJA_KR_3 } from "./hitra-krila.ts";
+import { treningiT1 } from "./teden-t1.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -3989,6 +3990,13 @@ for (const t of treningi) {
     if (d.regresija && !v.regresija?.length) v.regresija = d.regresija;
     if (d.principi && !v.principi?.length) v.principi = d.principi;
   }
+}
+
+// Prvi mikrocikel priprav (11.–17. 1.): 31 igralcev, 65 × 30 m, 4 × 90 min – zamenja starejšo različico v celoti (lib/teden-t1.ts).
+for (const nov of treningiT1) {
+  const i = treningi.findIndex((t) => t.id === nov.id);
+  if (i >= 0) treningi[i] = nov;
+  else treningi.push(nov);
 }
 
 export function najdiTrening(id: string) {

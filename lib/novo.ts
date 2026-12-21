@@ -5,6 +5,10 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "t1-mikrocikel", datum: "2026-12-21", opis: "Prvi mikrocikel priprav za 31 igralcev in 65 × 30 m" },
+  { id: "2027-01-14-vaja-5", datum: "2026-12-21", opis: "Igra 6v6 + 2 na 4 mala vrata" },
+  { id: "2027-01-15-vaja-4", datum: "2026-12-21", opis: "Kratki šprinti z reakcijo" },
+  { id: "2027-01-15-vaja-5", datum: "2026-12-21", opis: "Zaključek po zidu" },
   { id: "rb-W-2", datum: "2026-12-21", opis: "Različica 1 proti 2" },
   { id: "rb-W-11", datum: "2026-12-21", opis: "Različica po izgubi: pritisk ali povratek" },
   { id: "rb-KI-8", datum: "2026-12-21", opis: "Različica s skupnim znakom za pritisk" },

@@ -186,9 +186,11 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-blue-800 bg-slate-900 p-5">
-          <Seznam naslov="Skupni trening A + B + C (36 + 3)" items={organizacijaSkupaj} />
-        </div>
+        {!t.igralci.startsWith("31") && (
+          <div className="mt-4 rounded-xl border border-blue-800 bg-slate-900 p-5">
+            <Seznam naslov="Skupni trening A + B + C (36 + 3)" items={organizacijaSkupaj} />
+          </div>
+        )}
 
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">Časovnica</h2>

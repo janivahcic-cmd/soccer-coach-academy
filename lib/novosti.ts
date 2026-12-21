@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/priprave#t1-mikrocikel", naslov: "Prvi mikrocikel priprav 11.–17. 1. na novo: 31 igralcev (28 + 3 vratarji), igrišče 65 × 30 m, 4 treningi po 90 min (Pon test, Sre aerobna osnova + izhod, Čet testi hitrosti in moč + 1v1, Pet organizacija pred igro); vsaka vaja ima razdelitev igralcev na 31, površino znotraj 65 × 30 m in merilo; tedenski sRPE in kontrola tedna", kje: "Priprave → Prvi mikrocikel" },
   { href: "/razvojna-baza#rb-W-11", naslov: "Tri nove težje različice: W-2 krilo 1 proti 2 (zaščiti žogo, počakaj podporo), W-11 krilo po izgubi (pritisk ali povratek v 2 s), KI-8 pritisk cele ekipe na skupni znak »ZDAJ«", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#pdf-razvojna-baza", naslov: "Priročnik PDF »Baza vaj po pozicijah«: vseh 79 vaj z diagrami, potekom, poudarki, napakami, progresijo in merilom; pogoji (31 igralcev, 65 × 30 m), pet stebrov, trening s 4 postajami, ocenjevanje 1–5", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-GK-teden", naslov: "Tedenska uporaba vaj za vsak modul (GK, CB, FB, CM, W, ST, kolektivna igra): katere vaje na 1., 2. in 3. trening v tednu", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
