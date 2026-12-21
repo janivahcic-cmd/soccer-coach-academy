@@ -14,7 +14,7 @@ type Sp = {
   l?: string[];
 };
 const VRSTA = { p: "podaja", t: "tek", v: "vodenje" } as const;
-function dg(o: Sp): Diagram {
+export function dg(o: Sp): Diagram {
   const ig = (e: "A" | "B" | "N" | "GK", a?: P[]) => (a ?? []).map(([x, y, oznaka]) => ({ x, y, ekipa: e, ...(oznaka ? { oznaka } : {}) }));
   return {
     naslov: o.n, sirina: o.s, visina: o.v,

@@ -5,6 +5,9 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "rb-kondicija", datum: "2026-12-21", opis: "Modul 1 – Kondicijska priprava U-15 (6 področij)" },
+  { id: "pdf-kondicija", datum: "2026-12-21", opis: "PDF kondicijskega modula" },
+  { id: "rb-kondicija-teden", datum: "2026-12-21", opis: "Kondicija v tednu po dnevih do tekme" },
   { id: "priprave-31", datum: "2026-12-21", opis: "Tedni T2–T9 za 31 igralcev in 65 × 30 m" },
   { id: "t1-mikrocikel", datum: "2026-12-21", opis: "Prvi mikrocikel priprav za 31 igralcev in 65 × 30 m" },
   { id: "2027-01-14-vaja-5", datum: "2026-12-21", opis: "Igra 6v6 + 2 na 4 mala vrata" },
