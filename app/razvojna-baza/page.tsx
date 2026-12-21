@@ -6,6 +6,7 @@ import TakticniDiagram from "../components/TakticniDiagram";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaKarton } from "./skripta";
+import { skriptaAnimacijaDiagrama } from "../components/animacija-diagrama";
 import { IME_STRANI } from "@/lib/sistem";
 import { principiPoKodi } from "@/lib/game-model";
 import {
@@ -108,7 +109,7 @@ export default function RazvojnaBazaPage() {
           </ol>
           {RB_TRENING_VAJE.map((v) => (
             <div key={v.st} id={`rb-skeniranje-vaja-${v.st}`} className="scroll-mt-16">
-              <VajaKartica v={v} predpona={`rbs${v.st}`} />
+              <VajaKartica v={v} predpona={`rbs${v.st}`} animacija />
             </div>
           ))}
         </section>
@@ -146,7 +147,7 @@ export default function RazvojnaBazaPage() {
                 <article key={v.id} id={`rb-${v.id}`} className="scroll-mt-16 rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
                   <h3 className="text-lg font-bold"><span className="text-sky-300">{v.id}</span> {v.naslov}{v.vloga && <span className="ml-2 rounded bg-slate-800 px-1.5 py-0.5 align-middle text-xs font-semibold text-amber-300">vloga {v.vloga}</span>}</h3>
                   <p className="mt-1 text-xs text-slate-400">{v.organizacija} · {v.doza}</p>
-                  <div className="mt-3"><TakticniDiagram d={v.diagram} id={`rbd-${v.id}`} /></div>
+                  <div className="mt-3"><TakticniDiagram d={v.diagram} id={`rbd-${v.id}`} animacija /></div>
                   <ol className="mt-3 list-decimal space-y-0.5 pl-5 text-sm">{v.potek.map((x) => <li key={x}>{x}</li>)}</ol>
                   <p className="mt-2 text-sm text-amber-200"><b>Poudarki:</b> {v.poudarki.join(" · ")}</p>
                   <div className="mt-2 grid gap-1 text-xs text-slate-300 sm:grid-cols-2">
@@ -230,7 +231,7 @@ export default function RazvojnaBazaPage() {
             {RB_PRESOJA.map(([n, o]) => <div key={n} className="rounded-lg border border-amber-700/50 bg-amber-950/20 p-2 text-sm"><b className="text-amber-300">{n}</b><span className="block text-xs text-slate-300">{o}</span></div>)}
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton + skriptaAnimacijaDiagrama} />
       </main>
     </>
   );

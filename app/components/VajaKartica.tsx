@@ -17,7 +17,7 @@ export function Seznam({ naslov, items }: { naslov: string; items: string[] }) {
   );
 }
 
-export default function VajaKartica({ v, predpona = "d" }: { v: Vaja; predpona?: string }) {
+export default function VajaKartica({ v, predpona = "d", animacija = false }: { v: Vaja; predpona?: string; animacija?: boolean }) {
   return (
     <section className="mt-10 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-950/60 p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -83,7 +83,7 @@ export default function VajaKartica({ v, predpona = "d" }: { v: Vaja; predpona?:
           <Seznam naslov="Lažja različica" items={v.regresija} />
           <p className="text-sm"><strong>Povezava s tekmo:</strong> {v.povezavaSTekmo}</p>
         </div>
-        {v.diagram && <TakticniDiagram d={v.diagram} id={`${predpona}${v.st}`} />}
+        {v.diagram && <TakticniDiagram d={v.diagram} id={`${predpona}${v.st}`} animacija={animacija} />}
       </div>
 
       {v.abc && (

@@ -132,7 +132,7 @@ export const RB_TRENING_VAJE: Vaja[] = [
     principi: ["N3", "N6", "PO2"], progresija: ["Zadetek velja samo po podaji iz prvega dotika."], regresija: ["Večje igrišče (združi dve površini)."],
     povezavaSTekmo: "Iste odločitve kot v rondu in pozicijski igri, a z goli in rezultatom.",
     intervali: "4 × 4 min / 1 min", merila: ["Zadetki po tretjem igralcu.", "Opažanja trenerja po nalogah."],
-    diagram: dg({ n: "Turnir – 65 × 30 m, 4 igrišča", s: 65, v: 30, c: [[0, 0, 31, 14, "1"], [34, 0, 31, 14, "2"], [0, 16, 31, 14, "3"], [34, 16, 31, 14, "4"]], go: [[0.5, 7, true, 2], [30.5, 7, true, 2], [34.5, 7, true, 2], [64.5, 7, true, 2], [0.5, 23, true, 2], [30.5, 23, true, 2], [34.5, 23, true, 2], [64.5, 23, true, 2]], A: [[10, 5], [20, 9], [44, 4], [54, 10], [10, 21], [20, 26], [45, 20], [54, 25]], B: [[13, 9], [22, 4], [47, 9], [57, 5], [13, 26], [24, 21], [48, 25], [58, 20]], l: ["Zmagovalci gredo eno igrišče gor."] }),
+    diagram: dg({ n: "Turnir – 65 × 30 m, 4 igrišča", s: 65, v: 30, c: [[0, 0, 31, 14, "1"], [34, 0, 31, 14, "2"], [0, 16, 31, 14, "3"], [34, 16, 31, 14, "4"]], go: [[0.5, 7, true, 2], [30.5, 7, true, 2], [34.5, 7, true, 2], [64.5, 7, true, 2], [0.5, 23, true, 2], [30.5, 23, true, 2], [34.5, 23, true, 2], [64.5, 23, true, 2]], A: [[10, 5], [20, 9], [44, 4], [54, 10], [10, 21], [20, 26], [45, 20], [54, 25]], B: [[13, 9], [22, 4], [47, 9], [57, 5], [13, 26], [24, 21], [48, 25], [58, 20]], p: [[20, 9, 27, 7, "v"], [54, 10, 62, 7, "v"], [20, 26, 28, 23, "v"], [54, 25, 62, 23, "v"]], l: ["Zmagovalci gredo eno igrišče gor."] }),
   },
   {
     st: 6, naslov: "Refleksija", zacetek: "85", konec: "90", del: "zakljucni",
@@ -450,7 +450,7 @@ export const RB_POZICIJE: RbPozicija[] = [
         potek: ["Vsaka ekipa igra s 6, 8 in 10.", "Točka za: sprejem 6 po podaji CB, prodor 8, sprejem 10 med linijami.", "Zadetek = 2 točki."], poudarki: ["Vsak vezist v svoji vlogi, menjava vlog po igri.", "Trojka nikoli v isti liniji."],
         cilj: "Vsaka vloga vsaj 3 točke na igro.", merilo: "Točke po vlogah.", progresija: "Omejitev dotikov za vezno vrsto.", regresija: "Nevtralni igralec.", principi: ["N4", "N5", "PO2"],
         napake: [["Vezisti v isti liniji.", "Trikotnik: 6 nižje, 8 in 10 višje."], ["10 pride nizko po žogo.", "Ostani med linijami."]],
-        diagram: dg({ n: "CM-15 – 8v8 z vlogami", s: 32, v: 30, go: [[0, 15, true, 5], [32, 15, true, 5]], G: [[1.5, 15], [30.5, 15]], A: [[6, 8], [6, 15], [6, 22], [11, 15, "6"], [15, 9, "8"], [19, 20, "10"], [24, 15]], B: [[26, 8], [26, 15], [26, 22], [21, 15], [17, 21], [13, 10], [8, 15]] }) },
+        diagram: dg({ n: "CM-15 – 8v8 z vlogami", s: 32, v: 30, go: [[0, 15, true, 5], [32, 15, true, 5]], G: [[1.5, 15], [30.5, 15]], A: [[6, 8], [6, 15], [6, 22], [11, 15, "6"], [15, 9, "8"], [19, 20, "10"], [24, 15]], B: [[26, 8], [26, 15], [26, 22], [21, 15], [17, 21], [13, 10], [8, 15]], p: [[6, 15, 11, 15, "p"], [11, 15, 15, 9, "p"], [15, 9, 19, 20, "p", "10 med linijami"], [19, 20, 30, 15, "p", "strel"]] }) },
     ],
   },
   {
@@ -611,7 +611,7 @@ export const RB_POZICIJE: RbPozicija[] = [
         potek: ["Napadalci gradijo, branilci v kompaktnem bloku.", "Osvojitev v srednjem koridorju = 2 točki.", "Po osvojitvi protinapad."], poudarki: ["Razdalja med linijami največ 10 m.", "Usmeri napad na stran, nato zapri."],
         cilj: "Blok ne prepusti podaje med linije.", merilo: "Podaje nasprotnika med linije / napadi.", progresija: "Nasprotnik ima jokerja.", regresija: "8v9.", principi: ["O3", "O2", "O1"],
         napake: [["Linije preveč narazen.", "Vezisti 8–10 m pred branilci."], ["Pritisk brez skupnega sprožilca.", "Na znak (podaja nazaj, slab sprejem) vsi skupaj."]],
-        diagram: dg({ n: "KI-8 – kompaktni blok", s: 65, v: 30, go: [[0, 15, true, 5], [65, 15, true, 5]], G: [[1.5, 15], [63.5, 15]], B: [[14, 6], [12, 12], [12, 18], [14, 24], [22, 8], [22, 15], [22, 22], [28, 15], [26, 4]], A: [[44, 6], [46, 15], [44, 24], [36, 10], [36, 20], [32, 15], [30, 3], [30, 27], [52, 15]], c: [[10, 3, 20, 24, "blok", true]] }) },
+        diagram: dg({ n: "KI-8 – kompaktni blok", s: 65, v: 30, go: [[0, 15, true, 5], [65, 15, true, 5]], G: [[1.5, 15], [63.5, 15]], B: [[14, 6], [12, 12], [12, 18], [14, 24], [22, 8], [22, 15], [22, 22], [28, 15], [26, 4]], A: [[44, 6], [46, 15], [44, 24], [36, 10], [36, 20], [32, 15], [30, 3], [30, 27], [52, 15]], c: [[10, 3, 20, 24, "blok", true]], p: [[46, 15, 36, 10, "p"], [36, 10, 30, 3, "p"], [26, 4, 29, 4, "t", "pritisk"], [22, 8, 27, 7, "t", "zapri"]] }) },
       { id: "KI-9", naslov: "Prekinitve med igro", organizacija: "10v10 na 65 × 30 m; po vsakem zadetku ali autu trener določi prekinitev", doza: "3 × 5 min",
         potek: ["Po zadetku: kot za ekipo, ki je prejela.", "Po autu na zadnji tretjini: met iz auta z dogovorjeno postavitvijo.", "Ekipe morajo postavitev organizirati v 10 s."], poudarki: ["Vsak ve svojo nalogo pri prekinitvi.", "Obramba: kdo je na igralcu, kdo v prostoru."],
         cilj: "Postavitev pri prekinitvi v 10 s.", merilo: "Organizirane prekinitve / vse.", progresija: "Dve različni postavitvi na prekinitev.", regresija: "20 s za postavitev.", principi: ["O6", "N8"],
@@ -621,7 +621,7 @@ export const RB_POZICIJE: RbPozicija[] = [
         potek: ["Pred igro vsak igralec pove svojo nalogo (npr. »pogled pred sprejemom«).", "Trener opazuje 4–5 igralcev in zapiše opažanje.", "Po igri: kdo je nalogo izpolnil in kdaj."], poudarki: ["Prekinitve samo za nalogo, ne za vse napake.", "Opazuj odločitev, ne samo izid."],
         cilj: "Vsak igralec ve svojo nalogo in jo pokaže vsaj 3-krat.", merilo: "Opažanja v kartonu (Razvoj → zapisi).", progresija: "Dve nalogi za izkušene.", regresija: "Naloge samo za 1 linijo.", principi: ["N3", "N6", "PO2"],
         napake: [["Trener popravlja vse.", "Samo izbrane naloge."], ["Naloga preveč splošna.", "Ena opazljiva naloga (da/ne)."]],
-        diagram: dg({ n: "KI-10 – tekma z nalogami", s: 65, v: 30, go: [[0, 15, true, 5], [65, 15, true, 5]], G: [[1.5, 15], [63.5, 15]], A: [[10, 9], [10, 21], [18, 3], [18, 27], [22, 15, "6"], [30, 9, "8"], [30, 21, "10"], [40, 4], [40, 26], [44, 15]], B: [[55, 9], [55, 21], [47, 3], [47, 27], [42, 15], [35, 9], [35, 21], [25, 4], [25, 26], [20, 15]], N: [[32, 0.5, "T"]] }) },
+        diagram: dg({ n: "KI-10 – tekma z nalogami", s: 65, v: 30, go: [[0, 15, true, 5], [65, 15, true, 5]], G: [[1.5, 15], [63.5, 15]], A: [[10, 9], [10, 21], [18, 3], [18, 27], [22, 15, "6"], [30, 9, "8"], [30, 21, "10"], [40, 4], [40, 26], [44, 15]], B: [[55, 9], [55, 21], [47, 3], [47, 27], [42, 15], [35, 9], [35, 21], [25, 4], [25, 26], [20, 15]], N: [[32, 0.5, "T"]], p: [[22, 15, 30, 9, "p"], [30, 9, 40, 4, "p"], [44, 15, 47, 11, "t"], [40, 4, 47, 11, "p"], [47, 11, 60, 14, "v"]] }) },
     ],
   },
 ];

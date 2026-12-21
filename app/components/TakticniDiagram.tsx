@@ -8,7 +8,8 @@ const BARVE = {
 } as const;
 
 /** Izriše taktični diagram iz podatkov (enote = metri). */
-export default function TakticniDiagram({ d, id }: { d: Diagram; id: string }) {
+/** animacija: igralci in žoga se premikajo po puščicah (skripta app/components/animacija-diagrama.ts). */
+export default function TakticniDiagram({ d, id, animacija = false }: { d: Diagram; id: string; animacija?: boolean }) {
   // Velikost simbolov je sorazmerna z velikostjo prostora.
   const k = Math.max(d.sirina, d.visina) / 30;
   const r = 0.85 * k;
@@ -16,8 +17,19 @@ export default function TakticniDiagram({ d, id }: { d: Diagram; id: string }) {
   const crta = 0.12 * k;
 
   return (
-    <figure className="rounded-xl border border-slate-700 bg-slate-900 p-4">
-      <figcaption className="mb-3 text-sm font-semibold">{d.naslov}</figcaption>
+    <figure
+      className="rounded-xl border border-slate-700 bg-slate-900 p-4"
+      data-anim={animacija && d.puscice?.length ? JSON.stringify({ k, i: d.igralci.map((g) => [g.x, g.y]), p: d.puscice.map((q) => [q.od.x, q.od.y, q.do.x, q.do.y, q.vrsta[0], q.oznaka ?? ""]), z: d.zoge?.[0] ? [d.zoge[0].x, d.zoge[0].y] : null }) : undefined}
+    >
+      <figcaption className="mb-3 flex items-center justify-between gap-2 text-sm font-semibold">
+        <span>{d.naslov}</span>
+        {animacija && !!d.puscice?.length && (
+          <span className="flex shrink-0 gap-1">
+            <button type="button" data-anim-igraj className="rounded-lg border border-slate-600 px-2 py-0.5 text-xs font-normal hover:border-sky-400" aria-label="Predvajaj animacijo">▶ Animacija</button>
+            <button type="button" data-anim-znova className="rounded-lg border border-slate-600 px-2 py-0.5 text-xs font-normal hover:border-sky-400" aria-label="Znova od začetka">↺</button>
+          </span>
+        )}
+      </figcaption>
       <svg
         viewBox={`${-rob} ${-rob} ${d.sirina + 2 * rob} ${d.visina + 2 * rob}`}
         className="h-auto w-full"
@@ -77,6 +89,7 @@ export default function TakticniDiagram({ d, id }: { d: Diagram; id: string }) {
         ))}
 
         {/* Puščice */}
+        <g data-anim-puscice="">
         {d.puscice?.map((p, i) => {
           const tek = p.vrsta !== "podaja";
           const mx = (p.od.x + p.do.x) / 2;
@@ -110,10 +123,11 @@ export default function TakticniDiagram({ d, id }: { d: Diagram; id: string }) {
             </g>
           );
         })}
+        </g>
 
         {/* Igralci */}
         {d.igralci.map((ig, i) => (
-          <g key={`i${i}`}>
+          <g key={`i${i}`} data-ig={i}>
             <circle cx={ig.x} cy={ig.y} r={r} fill={BARVE[ig.ekipa]} stroke="white" strokeWidth={crta} />
             {ig.oznaka && (
               <text
@@ -135,12 +149,15 @@ export default function TakticniDiagram({ d, id }: { d: Diagram; id: string }) {
           <circle key={`z${i}`} cx={z.x} cy={z.y} r={0.4 * k} fill="white" stroke="#111827" strokeWidth={crta} />
         ))}
 
+        {animacija && !!d.puscice?.length && <circle data-anim-zoga="" r={0.5 * k} fill="white" stroke="#111827" strokeWidth={crta * 1.2} style={{ display: "none" }} />}
+
         {/* Mera */}
         <text x={d.sirina} y={d.visina + 1.5 * k} fontSize={0.8 * k} fill="rgba(255,255,255,0.7)" textAnchor="end">
           {d.sirina} × {d.visina} m
         </text>
       </svg>
 
+      {animacija && !!d.puscice?.length && <p data-anim-korak="" aria-live="polite" className="mt-2 min-h-[1.5rem] rounded-md bg-emerald-950 px-2 py-1 text-xs text-emerald-50">Pritisni ▶ Animacija.</p>}
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
         <span><span className="text-white">━▶</span> podaja</span>
         <span><span className="text-amber-200">╍▶</span> tek brez žoge</span>
