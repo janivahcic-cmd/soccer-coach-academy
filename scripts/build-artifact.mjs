@@ -64,6 +64,8 @@ for (const f of datoteke) {
   main = main
     // Vanilla skripte (v Next.js jih zažene ZaganjalnikSkripte) tu postanejo navadne.
     .replace(/<script type="text\/plain" data-artifact-skripta="">/g, "<script>")
+    // Skupni modul shrambe je v vsaki datoteki samo enkrat (na začetku telesa) – iz skript strani ga odstranimo.
+    .split(skriptaShramba).join("")
     .replace(/id="(d\d+-[pt])"/g, `id="${id}-$1"`)
     .replace(/url\(#(d\d+-[pt])\)/g, `url(#${id}-$1)`);
   const naslov = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? id;
@@ -194,8 +196,8 @@ for (const dat of DATOTEKE) {
   const strani = moje
     .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${povezaveMedDatotekami(s.main, dat, lokalne)}</section>`)
     .join("\n");
-  const html = `${glava}\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
-${skriptaNovo}\n<script>${skriptaShramba}</script>\n<script>${skriptaAnimacijaDiagrama}</script>\n</body></html>`;
+  const html = `${glava}\n<script>${skriptaShramba}</script>\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
+${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>\n</body></html>`;
   writeFileSync(join(DEST, `${dat}.html`), html);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
 }
