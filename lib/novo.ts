@@ -5,6 +5,12 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "rb-KO-7", datum: "2026-12-21", opis: "KO-7 Aerobna vzdržljivost z žogo" },
+  { id: "rb-KO-8", datum: "2026-12-21", opis: "KO-8 Prehodna igra z letečimi menjavami" },
+  { id: "rb-kondicija-enota", datum: "2026-12-21", opis: "Vzorčna kondicijska enota 90 min" },
+  { id: "rb-kondicija-priprave", datum: "2026-12-21", opis: "Kondicija po tednih T1–T9" },
+  { id: "rb-kondicija-obremenitev", datum: "2026-12-21", opis: "Spremljanje obremenitve (RPE, sRPE)" },
+  { id: "rb-kondicija-kontrola", datum: "2026-12-21", opis: "Kontrolni seznam pred, med in po vadbi" },
   { id: "rb-tehnika", datum: "2026-12-21", opis: "Modul 2 – Tehnična priprava U-15 (5 vaj)" },
   { id: "pdf-tehnika", datum: "2026-12-21", opis: "PDF tehničnega modula" },
   { id: "rb-tehnika-polozaji", datum: "2026-12-21", opis: "Tehnika po položajih 1-4-3-3" },

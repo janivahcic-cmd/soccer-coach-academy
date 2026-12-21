@@ -1,5 +1,5 @@
-// Modul 1 – Kondicijska priprava U-15: šest področij (pospešek, največja hitrost, zaviranje in sprememba smeri,
-// agilnost in reakcija, moč in stabilizacija, eksplozivnost in skoki), vsako z organizacijo za 31 igralcev
+// Modul 1 – Kondicijska priprava U-15: osem področij (pospešek, največja hitrost, zaviranje in sprememba smeri,
+// agilnost in reakcija, moč in stabilizacija, eksplozivnost in skoki, aerobna vzdržljivost z žogo, ponavljajoče intenzivne akcije), vsako z organizacijo za 31 igralcev
 // na igrišču 65 × 30 m, animiranim diagramom, potekom, poudarki, napakami, varnostjo in prenosom v igro.
 // Lastna vsebina in lastni diagrami. Brez imen igralcev.
 import { dg, type RbVaja } from "./razvojna-baza.ts";
@@ -106,7 +106,7 @@ export const KO_VAJE: KoVaja[] = [
     napake: [["Koleno pri rezu uhaja navznoter.", "Počasneje, koleno nad drugim prstom; potem šele hitreje."], ["Zaviranje z enim dolgim korakom.", "3–4 kratki koraki v coni."], ["Trup se nagne stran od nove smeri.", "Prsni koš gleda v novo smer."]],
     progresija: "Smer na znak trenerja ob vstopu v cono; nato reakcija na branilca (zrcalo); nato z žogo (vodenje in rez).",
     regresija: "Brez zaviralne cone kot 45° iz teka; počasnejši pristop.",
-    merilo: "Trener ✓ pri vsakem igralcu: koleno nad prsti + zaviranje pred stožcem v 3 od 4 ponovitev na vsako stran.",
+    merilo: "Trener ✓ pri vsakem igralcu: koleno nad prsti + zaviranje pred stožcem v 3 od 4 ponovitev na vsako stran; kakovost zaviranja oceni 1–3 posebej za levo in desno in zapiši razliko.",
     principi: ["O1", "PO1"],
     kdaj: "MD-3 po ogrevanju, pred taktičnim delom; 90° in ostrejši kot samo s spočitimi igralci.",
     varnost: ["Enako ponovitev na levo in desno.", "Ostri obrati (nad 120°) v U-15 le z majhnim številom ponovitev in dobro tehniko."],
@@ -215,17 +215,126 @@ export const KO_VAJE: KoVaja[] = [
       l: ["Val po 4 igralce (en na progo)", "Največ 20 doskokov na igralca"],
     }),
   },
+  {
+    id: "KO-7", podrocje: "Aerobna vzdržljivost z žogo", naslov: "Posest na 3 igriščih – 4v4 + jokerji",
+    organizacija: "3 igrišča 20 × 28 m po dolžini (2,5 m razmika): 4v4 + 2, 4v4 + 2 in 4v4 + 3 = 31; vratarji so jokerji (igra z nogo), po en na igrišče",
+    doza: "3–4 serije × 3 min, 90 s odmora (aktivno, voda) · začni s 3 serijami · ≈ 16 min",
+    cilj: "Ponavljati gibanje skozi igro in pri tem ohraniti kakovost podaje in odločitve.",
+    potek: [
+      "Ekipa v posesti igra z jokerji (premoč 6 proti 4 ali 7 proti 4).",
+      "Točka za 8 zaporednih podaj ali za prenos igre s polovice na polovico igrišča prek jokerja.",
+      "Ob izgubi takoj pritisk 5 s, nato organizirano.",
+      "Po vsaki seriji zamenjamo jokerje iz igralcev v polju (vratarji ostanejo jokerji).",
+    ],
+    poudarki: ["Odkritje takoj po podaji.", "Podpora pod kotom, ne v isti črti.", "Pogled pred sprejemom.", "Takojšnja reakcija ob izgubi."],
+    napake: [["Igralci stojijo, ko žogo ima soigralec.", "Pravilo: po podaji 3 koraki v novo smer."], ["Preveč dolgih podaj čez igrišče.", "Točka samo za prenos prek jokerja."], ["Nejasna vloga jokerjev.", "Jokerji v drugi barvi, igrajo samo z ekipo v posesti, 2 dotika."]],
+    progresija: "Smerna vrata ali prehod v drugo cono za točko; omejitev dotikov po učnem cilju (2 dotika).",
+    regresija: "Večje igrišče ali en joker več; serija 2 min.",
+    merilo: "Aktivna vključenost (vsak igralec vsaj 1 dotik na 20 s – trener opazuje 2 igralca) in RPE po seriji 5–7.",
+    principi: ["N2", "N3", "PO1"],
+    kdaj: "MD-4 (prvi trening v tednu), sredina treninga; v pripravah predvsem T2 in T5.",
+    varnost: ["Upoštevaj temperaturo in hidracijo; voda med serijami.", "Če intenzivnost pade zaradi utrujenosti, serijo skrajšaj – ne podaljšaj."],
+    prenos: "Kroženje žoge v 1-4-3-3 in protipritisk 5 s po izgubi.",
+    vTreningih: [["2027-01-13", "Aerobna osnova (T1)"], ["2027-01-20", "Aerobna osnova (T2)"]],
+    diagram: dg({
+      n: "KO-7 – 3 igrišča 20 × 28 m: 4v4 + 2, 4v4 + 2, 4v4 + 3 (65 × 30 m)", s: 65, v: 30,
+      c: [[0.5, 1, 20, 28, "4v4 + 2"], [22.5, 1, 20, 28, "4v4 + 2"], [44.5, 1, 20, 28, "4v4 + 3"]],
+      A: [[4, 6], [16, 8], [6, 22], [15, 24], [27, 7], [38, 9], [26, 21], [37, 23], [49, 6], [60, 8], [50, 22], [59, 24]],
+      B: [[9, 11], [12, 18], [6, 15], [15, 14], [31, 12], [34, 18], [28, 15], [37, 14], [53, 12], [56, 18], [50, 15], [59, 15]],
+      N: [[10.5, 2.5], [32.5, 2.5], [54.5, 2.5], [54.5, 27.5]],
+      G: [[10.5, 27.5], [32.5, 27.5], [46, 15]],
+      z: [[4.6, 6.5]],
+      p: [[4, 6, 16, 8, "p", "1"], [16, 8, 10.5, 27.5, "p", "2 prek jokerja"], [10.5, 27.5, 6, 22, "p", "3"], [9, 11, 13, 9, "t", "pritisk"]],
+      l: ["Jokerji: nevtralni igralci in vratarji", "Točka: 8 podaj ali prenos prek jokerja"],
+    }),
+  },
+  {
+    id: "KO-8", podrocje: "Ponavljajoče intenzivne akcije", naslov: "Prehodna igra 5v5 + vratar z letečimi menjavami",
+    organizacija: "2 igrišči 30 × 28 m (x 1–31 in 34–64), na vsakem 2 mala vrata na vsaki strani; 4 ekipe po 7 (5 v igri, 2 menjava ob sredinski črti), na vsakem igrišču vratar kot podporni igralec; tretji vratar menja po vsaki seriji",
+    doza: "4 serije × 2 min, 2 min odmora · leteča menjava 2 igralcev vsakih 40 s (vrstni red vnaprej) · ≈ 18 min",
+    cilj: "Ponavljajoči pospeški, zaviranja in prehodi v nogometni situaciji.",
+    potek: [
+      "Ekipa po osvojitvi žoge napade mala vrata; zadetek v 6 s po osvojitvi šteje dvojno.",
+      "Ob izgubi 5 s takojšnjega pritiska, nato organizirana obramba.",
+      "Vratar igra kot podporni igralec ekipe v posesti (2 dotika).",
+      "Vsakih 40 s na znak trenerja 2 igralca zamenjata 2 iz menjave – vsak igra približno enako.",
+    ],
+    poudarki: ["Prva reakcija po izgubi – najbližji takoj na žogo.", "Pospešek v prostor po osvojitvi.", "Podpora in komunikacija.", "Kakovost zadnje akcije tudi v zadnji minuti."],
+    napake: [["Nekateri igralci počivajo predolgo.", "Vrstni red menjav napisan vnaprej, menjava na znak."], ["Preveč igralcev na majhnem prostoru.", "Strogo 5v5; ostali so ob igrišču."], ["Po izgubi hoja nazaj.", "Pravilo 5 s – šele nato organizacija."]],
+    progresija: "Cilj iz 1-4-3-3: po izgubi zapri sredino, po osvojitvi prva podaja naprej (točka).",
+    regresija: "Serija 90 s ali dodaj nevtralnega igralca, da je manj kaosa.",
+    merilo: "Minute vsakega igralca zapisane (enako ± 1 min), RPE po vaji in kakovost odločitve v zadnji minuti serije (trener ✓ 2 igralca).",
+    principi: ["PO1", "PO2", "PN1"],
+    kdaj: "MD-3 v tednih brez tekme ali v T4–T5; nikoli kot kazen in ne kot dodatek k že polnemu treningu.",
+    varnost: ["Brez drsnega starta.", "Upoštevaj skupno tedensko obremenitev in minute na tekmi."],
+    prenos: "Protipritisk in hiter napad po osvojitvi – ključna trenutka modela igre.",
+    vTreningih: [["2027-02-03", "Ponavljajoči šprinti v obliki pritiska (T4)"], ["2027-02-10", "Ponavljajoči šprinti (T5)"]],
+    diagram: dg({
+      n: "KO-8 – 2 igrišči 30 × 28 m, 5v5 + vratar, menjave ob sredini (65 × 30 m)", s: 65, v: 30,
+      c: [[1, 1, 30, 28, "igrišče 1: A–B"], [34, 1, 30, 28, "igrišče 2: C–D"]],
+      go: [[1, 8, true, 2], [1, 22, true, 2], [31, 8, true, 2], [31, 22, true, 2], [34, 8, true, 2], [34, 22, true, 2], [64, 8, true, 2], [64, 22, true, 2]],
+      A: [[6, 10], [7, 20], [12, 15], [17, 6], [18, 24], [39, 10], [40, 20], [45, 15], [50, 6], [51, 24], [32.1, 3], [32.1, 5.5], [32.9, 24.5], [32.9, 27]],
+      B: [[14, 9], [14, 21], [20, 15], [25, 9], [25, 21], [47, 9], [47, 21], [53, 15], [58, 9], [58, 21], [32.1, 11], [32.1, 13.5], [32.9, 16.5], [32.9, 19]],
+      G: [[16, 2.5], [49, 2.5], [32.5, 29.3]],
+      z: [[20.6, 15.4]],
+      p: [[14, 9, 19.4, 14.4, "t", "osvojitev"], [20, 15, 26, 11, "v"], [26, 11, 30.6, 8.5, "p", "zadetek v 6 s"], [12, 15, 18.6, 14.6, "t", "5 s pritisk"]],
+      l: ["Med igriščema: 2 + 2 menjavi za vsako igrišče", "Vratar = podporni igralec, tretji vratar menja"],
+    }),
+  },
 ];
 
 /** Vključitev v tedenski mikrocikel (po dnevih do tekme, ne po imenih dni). */
 export const KO_TEDEN: [string, string, string][] = [
-  ["MD-4 (1. trening)", "Moč in stabilizacija (KO-5) na koncu; aerobna vzdržljivost z žogo skozi igre", "Največ volumna v tednu, hitrost ne"],
-  ["MD-3 (2. trening)", "Največja hitrost (KO-2) ali zaviranje in sprememba smeri (KO-3) + skoki (KO-6) po ogrevanju", "Spočiti igralci, kakovost pred količino"],
+  ["MD-4 (1. trening)", "Aerobna vzdržljivost z žogo (KO-7) v sredini, moč in stabilizacija (KO-5) na koncu", "Največ volumna v tednu, hitrost ne"],
+  ["MD-3 (2. trening)", "Največja hitrost (KO-2) ali zaviranje in sprememba smeri (KO-3) + skoki (KO-6) po ogrevanju; v tednih brez tekme prehodna igra (KO-8)", "Spočiti igralci, kakovost pred količino"],
   ["MD-2 (3. trening)", "Agilnost in reakcija (KO-4), kratko in živahno", "Volumen dol, tempo gor"],
   ["MD-1", "Pospeševanje (KO-1) 4 × 10 m po ogrevanju", "Samo priprava živčnega sistema"],
   ["Tekma", "Nogometno specifična vzdržljivost skozi igro", "–"],
 ];
 export const KO_TEDEN_OPOMBA = "Pri 3 treningih v tednu združi MD-3 in MD-2 (hitrost + agilnost, skrajšano). Kondicijski del nadomesti 10–15 min drugih vsebin – ne podaljšaj 90-minutnega treninga.";
+
+/** Kondicija po tednih priprav T1–T9: kaj od modula je v konkretnih treningih. [teden, datumi, poudarek, vaje, [id treninga, opis][]] */
+export const KO_PRIPRAVE: [string, string, string, string[], [string, string][]][] = [
+  ["T1", "11.–17. 1.", "Vrnitev, začetna ocena, osnovna moč", ["KO-5", "KO-1", "KO-7"], [["2027-01-11", "meritve"], ["2027-01-13", "aerobna osnova"], ["2027-01-14", "testi + moč"], ["2027-01-15", "kratki šprinti"]]],
+  ["T2", "18.–24. 1.", "Aerobna osnova z žogo, moč stopnja 2", ["KO-7", "KO-5", "KO-3", "KO-4"], [["2027-01-18", "moč st. 2"], ["2027-01-20", "aerobna"], ["2027-01-22", "pospešek in reakcija"]]],
+  ["T3", "25.–31. 1.", "Enonožna moč, zaviranje in sprememba smeri", ["KO-5", "KO-3", "KO-1"], [["2027-01-25", "enonožna moč"], ["2027-01-28", "sprememba smeri 90°"], ["2027-01-29", "kratki šprinti"]]],
+  ["T4", "1.–7. 2.", "Pospeševanje, ponavljajoče akcije", ["KO-5", "KO-8", "KO-3"], [["2027-02-01", "moč st. 3"], ["2027-02-03", "ponavljajoči šprinti"], ["2027-02-05", "sprememba smeri"]]],
+  ["T5", "8.–14. 2.", "Nogometno specifična vzdržljivost, največja hitrost", ["KO-5", "KO-8", "KO-2", "KO-1"], [["2027-02-08", "največji volumen moči"], ["2027-02-10", "ponavljajoči šprinti"], ["2027-02-11", "leteči šprinti"], ["2027-02-12", "kratki šprinti"]]],
+  ["T6", "15.–21. 2.", "Razbremenitev (−40 % volumna)", ["KO-5", "KO-2"], [["2027-02-15", "moč razbremenitev"], ["2027-02-19", "ena serija letečih"]]],
+  ["T7", "22.–28. 2.", "Moč-hitrost, prehodi", ["KO-6", "KO-2", "KO-1"], [["2027-02-22", "kontrastne vaje"], ["2027-02-25", "leteči + tek za hrbet"], ["2027-02-26", "kratki šprinti"]]],
+  ["T8", "1.–7. 3.", "Ponovni testi, utrjevanje modela igre", ["KO-6", "KO-1"], [["2027-03-01", "ponovni 30-15 IFT"], ["2027-03-04", "ponovni šprint in CMJ"], ["2027-03-05", "kratki šprinti"]]],
+  ["T9", "8.–13. 3.", "Zmanjšanje obsega, svežina", ["KO-6", "KO-4", "KO-1"], [["2027-03-08", "kontrast (pol volumna)"], ["2027-03-11", "reakcijski šprinti"], ["2027-03-12", "kratki šprinti"]]],
+];
+export const KO_PRIPRAVE_OPOMBA = "Tekma ali turnir nadomesti enega od tedenskih treningov, ni dodatna intenzivna obremenitev. Termine tekem in priprav vnesemo, ko so potrjeni.";
+
+/** Vzorčna enota 90 min: pospeševanje, zaviranje in prehodna igra. [od–do, vsebina, organizacija] */
+export const KO_ENOTA: [string, string, string][] = [
+  ["0–15", "Ogrevanje z žogo: sprejem v kvadratu (TE-1) + stopnjevani pospeški", "4 kvadrati 12 × 12 m, postopno dvigovanje intenzivnosti"],
+  ["15–27", "Pospeševanje 10–15 m (KO-1)", "4 proge, 5 ponovitev, ≈ 60 s odmora"],
+  ["27–39", "Zaviranje in sprememba smeri (KO-3)", "4 proge, 45° in 90°, obe strani"],
+  ["39–44", "Voda in povratna informacija", "Lahkotno gibanje"],
+  ["44–64", "Prehodna igra 5v5 + vratar (KO-8)", "2 igrišči, 4 × 2 min / 2 min, leteče menjave"],
+  ["64–80", "Moč in stabilizacija (KO-5)", "4 postaje v parih"],
+  ["80–90", "Ohlajanje z žogo, mobilnost, RPE", "RPE 1–10, bolečina, neobičajna utrujenost"],
+];
+export const KO_ENOTA_OPOMBA = "15 + 12 + 12 + 5 + 20 + 16 + 10 = 90 min. Ciljni RPE ≈ 6 → sRPE ≈ 540 AU. Vzorec, ne obvezna predloga za vsak dan.";
+
+/** Spremljanje obremenitve. [kaj, kako, kaj narediti] */
+export const KO_SPREMLJANJE: [string, string, string][] = [
+  ["RPE", "Vsak igralec 15–30 min po treningu oceni napor 1–10.", "Primerjaj z njegovim običajnim odzivom, ne z drugimi."],
+  ["sRPE (AU)", "Minute × RPE, npr. 90 × 5 = 450 AU.", "Tedenski seštevek primerjaj s ciljem tedna (stran Obremenitev)."],
+  ["Minute", "Dejanske minute treninga in tekme.", "Kdor je igral veliko minut, naslednji dan manj volumna."],
+  ["Počutje", "Kratek pogovor: energija, spanec, bolečina, utrujenost.", "Ob odstopanju prilagodi obseg ali intenzivnost."],
+  ["Kakovost gibanja", "Trenerjevo opazovanje med vajo.", "Če tehnika razpada, serijo skrajšaj ali končaj."],
+];
+export const KO_SPREMLJANJE_OPOMBA = "sRPE je pripomoček za spremljanje odziva posameznika, ne medicinska ocena in ne napoved poškodbe. Pri poškodbi ali zdravstveni težavi odloča zdravstveno usposobljena oseba.";
+
+/** Kontrolni seznam trenerja: pred, med in po vadbi. */
+export const KO_KONTROLA_FAZE: [string, string[]][] = [
+  ["Pred vadbo", ["Podlaga, obutev in vreme preverjeni (ne na zmrznjeni ali drseči podlagi).", "Skupine 8 / 8 / 8 / 7 jasne, vsaka s svojo površino.", "Upoštevane tekme in obremenitev prejšnjih dni.", "Oprema in voda pripravljeni."]],
+  ["Med vadbo", ["Kakovost gibanja ostaja dobra.", "Vsi igralci imajo dovolj aktivnega časa.", "Odmori dovolj dolgi za kakovostne ponovitve.", "Ni križanja poti ali čakanja v nevarnih conah."]],
+  ["Po vadbi", ["RPE in minute zapisani.", "Posebnosti in bolečine zapisane.", "Naslednja vadba prilagojena odzivu.", "Obremenitev nikoli ni kazen."]],
+];
 
 /** Kontrola kakovosti pred vsako kondicijsko vajo. */
 export const KO_KONTROLA: string[] = [

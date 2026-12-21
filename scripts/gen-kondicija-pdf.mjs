@@ -4,7 +4,7 @@
 // Zagon: npm run gen:kondicija-pdf [-- --tehnika] [-- --html]   Izhod: dokumenti/kondicija-u15.pdf. Brez imen igralcev.
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_KONTROLA, KO_NACELA } from "../lib/kondicija-u15.ts";
+import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_NACELA, KO_PRIPRAVE, KO_PRIPRAVE_OPOMBA, KO_ENOTA, KO_ENOTA_OPOMBA, KO_SPREMLJANJE, KO_SPREMLJANJE_OPOMBA, KO_KONTROLA_FAZE } from "../lib/kondicija-u15.ts";
 import { TE_VAJE, TE_POGOJI, TE_POLOZAJI, TE_SPREMLJANJE, TE_SPREMLJANJE_OPOMBA, TE_TEDEN, TE_KONTROLA } from "../lib/tehnika-u15.ts";
 import { esc, diagramSvg, legenda, seznamHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
 
@@ -70,8 +70,11 @@ const konec = TE
 <div class="blok dvo2"><div><h2>Vključitev v teden</h2>${tab2(TE_TEDEN)}</div><div><h2>Kontrola kakovosti</h2><ul style="list-style:none;padding:0">${TE_KONTROLA.map((k) => `<li>☐ ${esc(k)}</li>`).join("")}</ul></div></div>`
   : `<div class="blok dvo2">
 <div><h2>Vključitev v teden</h2><table class="tab">${KO_TEDEN.map(([d, k]) => `<tr><td>${esc(d)}</td><td>${esc(k)}</td></tr>`).join("")}</table><p style="margin-top:1.2mm">${esc(KO_TEDEN_OPOMBA)}</p></div>
-<div><h2>Kontrola kakovosti</h2><ul style="list-style:none;padding:0">${KO_KONTROLA.map((k) => `<li>☐ ${esc(k)}</li>`).join("")}</ul></div>
-</div>`;
+<div><h2>Vzorčna enota 90 min</h2>${tab2(KO_ENOTA.map(([c, v]) => [c, v]))}<p style="margin-top:1.2mm">${esc(KO_ENOTA_OPOMBA)}</p></div>
+</div>
+<div class="blok"><h2>Kondicija po tednih priprav T1–T9</h2>${tab2(KO_PRIPRAVE.map(([t, d, p, v, tr]) => [`${t} ${d}`, p, v.join(", "), tr.map(([id, o]) => `${datum(id)} ${o}`).join(" · ")]))}<p style="margin-top:1.2mm">${esc(KO_PRIPRAVE_OPOMBA)}</p></div>
+<div class="blok"><h2>Spremljanje obremenitve</h2>${tab2(KO_SPREMLJANJE)}<p style="margin-top:1.2mm">${esc(KO_SPREMLJANJE_OPOMBA)}</p></div>
+<div class="blok"><h2>Kontrolni seznam trenerja</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm">${KO_KONTROLA_FAZE.map(([f, t]) => `<div><b>${esc(f)}</b><ul style="list-style:none;padding:0">${t.map((x) => `<li>☐ ${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
 
 const html = `<!doctype html><html lang="sl"><head><meta charset="utf-8"><title>${esc(NASLOV)}</title><style>${CSS}</style></head><body>
 <div class="naslovnica"><div class="klub">Soccer Coach Academy · NK Ljubljana U-15</div>

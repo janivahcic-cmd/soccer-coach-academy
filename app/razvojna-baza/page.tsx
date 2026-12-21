@@ -15,7 +15,7 @@ import {
   RB_BLOK, RB_KAZALNIKI, RB_NACELA, RB_OCENJEVANJE, RB_POGOJI, RB_POZICIJE, RB_TRENING, RB_TRENING_VAJE, RB_VPRASANJE, RB_VSE_VAJE,
   RB_POSTAJE, RB_POSTAJE_CAS, RB_POSTAJE_OPOMBE, RB_LESTVICA, RB_PRAVILO_OCENE, RB_CILJ_BAZE, RB_STANDARD_VAJE, RB_PRESOJA,
 } from "@/lib/razvojna-baza";
-import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_KONTROLA, KO_NACELA, type KoVaja } from "@/lib/kondicija-u15";
+import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_NACELA, KO_PRIPRAVE, KO_PRIPRAVE_OPOMBA, KO_ENOTA, KO_ENOTA_OPOMBA, KO_SPREMLJANJE, KO_SPREMLJANJE_OPOMBA, KO_KONTROLA_FAZE, type KoVaja } from "@/lib/kondicija-u15";
 import { TE_VAJE, TE_POGOJI, TE_POLOZAJI, TE_SPREMLJANJE, TE_SPREMLJANJE_OPOMBA, TE_TEDEN, TE_KONTROLA } from "@/lib/tehnika-u15";
 
 export const metadata: Metadata = {
@@ -173,8 +173,8 @@ export default function RazvojnaBazaPage() {
 
         <section id="rb-kondicija" className="mt-12 scroll-mt-16">
           <h2 className="text-2xl font-black"><span className="text-sky-300">KO</span> · Modul 1 – Kondicijska priprava U-15</h2>
-          <p className="mt-1 text-sm text-slate-300">6 področij: pospeševanje · največja hitrost · zaviranje in sprememba smeri · agilnost in reakcija · moč in stabilizacija · eksplozivnost in skoki.</p>
-          <div className="mt-2"><PdfGumb href="/pdf/kondicija-u15.pdf" oznaka="PDF kondicijskega modula (6 vaj z diagrami)" ime="kondicija-u15.pdf" id="pdf-kondicija" /></div>
+          <p className="mt-1 text-sm text-slate-300">8 področij: pospeševanje · največja hitrost · zaviranje in sprememba smeri · agilnost in reakcija · moč in stabilizacija · eksplozivnost in skoki · aerobna vzdržljivost z žogo · ponavljajoče intenzivne akcije.</p>
+          <div className="mt-2"><PdfGumb href="/pdf/kondicija-u15.pdf" oznaka="PDF kondicijskega modula (8 vaj z diagrami)" ime="kondicija-u15.pdf" id="pdf-kondicija" /></div>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             <div className={blok}>
               <p className={nb}>Organizacija</p>
@@ -201,9 +201,42 @@ export default function RazvojnaBazaPage() {
               </table>
               <p className="mt-2 text-xs text-amber-200">{KO_TEDEN_OPOMBA}</p>
             </div>
-            <div className={blok}>
-              <p className={nb}>Kontrola kakovosti pred vajo</p>
-              <ul className="mt-2 space-y-1 text-sm">{KO_KONTROLA.map((k) => <li key={k}>☐ {k}</li>)}</ul>
+            <div id="rb-kondicija-enota" className={blok}>
+              <p className={nb}>Vzorčna enota 90 min – pospešek, zaviranje, prehodi</p>
+              <table className="mt-2 w-full text-sm">
+                <tbody>{KO_ENOTA.map(([c, v, o]) => <tr key={c} className="border-b border-slate-800 align-top last:border-0"><td className="whitespace-nowrap py-1 pr-3 font-semibold text-sky-300">{c}</td><td className="pr-3">{v}</td><td className="text-xs text-slate-400">{o}</td></tr>)}</tbody>
+              </table>
+              <p className="mt-2 text-xs text-amber-200">{KO_ENOTA_OPOMBA}</p>
+            </div>
+          </div>
+          <div id="rb-kondicija-priprave" className={`mt-3 ${blok}`}>
+            <p className={nb}>Kondicija po tednih priprav T1–T9 (v konkretnih treningih)</p>
+            <table className="mt-2 w-full text-sm">
+              <tbody>{KO_PRIPRAVE.map(([t, d, p, vaje, tr]) => (
+                <tr key={t} className="border-b border-slate-800 align-top last:border-0">
+                  <td className="whitespace-nowrap py-1 pr-3 font-semibold text-sky-300">{t}</td>
+                  <td className="whitespace-nowrap pr-3 text-xs text-slate-400">{d}</td>
+                  <td className="pr-3">{p}</td>
+                  <td className="whitespace-nowrap pr-3 text-xs">{vaje.map((x, i) => <span key={x}>{i ? " · " : ""}<a href={`#rb-${x}`} className="text-blue-300 hover:underline">{x}</a></span>)}</td>
+                  <td className="text-xs text-slate-300">{tr.map(([id, o], i) => <span key={id}>{i ? " · " : ""}<Link href={`/treningi/${id}`} className="text-blue-300 hover:underline">{Number(id.slice(8))}. {Number(id.slice(5, 7))}.</Link> {o}</span>)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+            <p className="mt-2 text-xs text-amber-200">{KO_PRIPRAVE_OPOMBA}</p>
+          </div>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div id="rb-kondicija-obremenitev" className={blok}>
+              <p className={nb}>Spremljanje obremenitve</p>
+              <table className="mt-2 w-full text-sm">
+                <tbody>{KO_SPREMLJANJE.map(([k, a, b]) => <tr key={k} className="border-b border-slate-800 align-top last:border-0"><td className="whitespace-nowrap py-1 pr-3 font-semibold text-sky-300">{k}</td><td className="pr-3 text-xs">{a}</td><td className="text-xs text-slate-400">{b}</td></tr>)}</tbody>
+              </table>
+              <p className="mt-2 text-xs text-slate-400">{KO_SPREMLJANJE_OPOMBA} <Link href="/obremenitev" className="text-blue-300 hover:underline">Obremenitev → vnos sRPE</Link></p>
+            </div>
+            <div id="rb-kondicija-kontrola" className={blok}>
+              <p className={nb}>Kontrolni seznam trenerja</p>
+              <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                {KO_KONTROLA_FAZE.map(([f, t]) => <div key={f}><p className="text-sm font-semibold text-amber-300">{f}</p><ul className="mt-1 space-y-1 text-xs">{t.map((x) => <li key={x}>☐ {x}</li>)}</ul></div>)}
+              </div>
             </div>
           </div>
         </section>
