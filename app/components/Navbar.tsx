@@ -56,6 +56,7 @@ export const RAZDELKI = [
       { href: "/metodika", naslov: "Metodika" },
       { href: "/game-model", naslov: "Model igre" },
       { href: "/moduli", naslov: "Razvojni moduli" },
+      { href: "/ball-mastery", naslov: "Ball Mastery" },
     ],
   },
   { naslov: "AI agenti", kratko: "Agenti", ikona: "⚙", povezave: [{ href: "/agenti", naslov: "AI agenti" }] },

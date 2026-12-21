@@ -1,7 +1,8 @@
 // Zadnje dodano v aplikacijo – okvir »Novo« na začetni strani.
-export const POSODOBLJENO = "20. 12. 2026";
+export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/ball-mastery#bm-vrh", naslov: "Ball Mastery – animacije vseh vaj: 72 vaj v 8 sklopih (podplat, notranji/zunanji, žongliranje, obrati, finte, kombinacije, v paru, poteza pred vratci na barvni klic), animacija vsake vaje od zgoraj z označenim dotikom in delom stopala, stopnje P1–P4, hitrost 0,5×", kje: "Soccer Coach Academy → Ball Mastery" },
   { href: "/moduli#pdf-med-linijami", naslov: "PDF za tisk za vseh 10 razvojnih modulov – gumb »PDF modula za tisk« v vsakem modulu (vaje z diagrami, opazovalni list, kontrolni seznam)", kje: "Soccer Coach Academy → Razvojni moduli" },
   { href: "/treningi/2027-01-11#pdf-trening-2027-01-11", naslov: "PDF vseh treningov je zdaj v aplikaciji (prenos v napravo, posodobljena vsebina); trening 11. 1.: vratarji tečejo 30-15 IFT kot igralci, 3 proge po 13", kje: "Treningi → PDF tega treninga" },
   { href: "/video#vr-sled-auto", naslov: "Samodejno sledenje 2.0: napoved gibanja iz prejšnjih točk, iskalno območje glede na hitrost, grobo + natančno iskanje, manj občutljivo na svetlobo; preverjanje naprej–nazaj (najdeni igralec mora kazati nazaj na istega), vzorec igralca se posodobi samo ob zanesljivem ujemanju; ob prekrivanju z oznako ⚠, ob izgubi, neujemanju, možni zamenjavi ali menjavi kadra se varno ustavi", kje: "Analiza tekem → Video studio" },
