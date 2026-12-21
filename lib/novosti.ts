@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvojna-baza#rb-cilj", naslov: "Baza vaj po pozicijah je dokončana: 79 od 79 vaj (GK 10, CB 12, FB 10, CM 15, W 12, ST 10, kolektivna igra 10), vsaka z diagramom, potekom, individualnim ciljem, merilom, progresijo/regresijo in najpogostejšimi napakami", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-KI", naslov: "Kolektivna igra (modul 07): 10 iger za 31 igralcev na 65 × 30 m – gradnja 8 + vratar proti 7, trije koridorji, cone med linijami, protipritisk 5 s, menjava strani, valovi treh ekip, 10 s po osvojitvi, kompaktni blok, prekinitve med igro, tekma z razvojnimi nalogami", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-CB", naslov: "Centralni branilci 12/12: nove vaje CB-7 do CB-12 (vertikalna podaja, izstopi ali varuj, dolga diagonala, premik linije, odprto telo pod pritiskom, obramba 2v3) in najpogostejše napake pri vseh CB vajah", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-CM", naslov: "Baza vaj po pozicijah, faza 2: 10 popolnih vaj za veziste (vloga 6/8/10, najpogostejše napake s popravkom), vratar 1v1, moduli 01–06 s ključnimi kompetencami in kazalniki, trening »Pozicijski razvoj – 4 postaje«, razvojni karton igralca (1–5, shrani/kopiraj/prenesi) in stanje baze proti cilju 79 vaj", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
