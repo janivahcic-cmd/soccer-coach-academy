@@ -264,15 +264,19 @@ export const skriptaBallMastery = String.raw`
   function imeFaze(f) { var o = OPIS[f.ime]; return o ? o[0] : f.ime; }
   function razlagaFaze(f) { var o = OPIS[f.ime]; return (f.akt === "B" ? "Partner: " : "") + (o ? o[1](f.arg) : "") + (f.n > 1 ? " (" + f.n + "×)" : ""); }
 
+  function narisiSceno(svg, G, vb, svetlo) {
+    el("rect", { x: vb[0], y: vb[1], width: vb[2], height: vb[3], fill: svetlo ? "#ecf7ee" : "#166534" }, svg);
+    for (var i = Math.floor(vb[1] / 40) * 40; i < vb[1] + vb[3]; i += 40) el("rect", { x: vb[0], y: i, width: vb[2], height: 20, fill: svetlo ? "#dcefe0" : "#15803d", opacity: svetlo ? 1 : 0.35 }, svg);
+    G.scena.vratca.forEach(function (c) { var g = el("g", { transform: "translate(" + c[0] + " " + c[1] + ") rotate(" + (c[4] || 0) + ")" }, svg); var w = (c[2] || 30) / 2, b = BARVE[c[3]] || "#fff"; el("line", { x1: -w, y1: 0, x2: w, y2: 0, stroke: b, "stroke-width": 1.4, "stroke-dasharray": "3 3" }, g); el("rect", { x: -w - 2.5, y: -2.5, width: 5, height: 5, fill: b, stroke: "#111", "stroke-width": 0.6 }, g); el("rect", { x: w - 2.5, y: -2.5, width: 5, height: 5, fill: b, stroke: "#111", "stroke-width": 0.6 }, g); });
+    G.scena.stozci.forEach(function (c) { el("path", { d: "M" + c[0] + " " + (c[1] - 5) + " L" + (c[0] - 4.5) + " " + (c[1] + 4) + " L" + (c[0] + 4.5) + " " + (c[1] + 4) + " Z", fill: "#f97316", stroke: "#7c2d12", "stroke-width": 0.7 }, svg); });
+  }
+
   // ─── animacija v SVG ───
   function Animacija(svg, v, naFazo) {
     var G = zgradi(v), F = G.F, vb = meje(F, G.scena);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute("viewBox", vb.join(" "));
-    el("rect", { x: vb[0], y: vb[1], width: vb[2], height: vb[3], fill: "#166534" }, svg);
-    for (var i = Math.floor(vb[1] / 40) * 40; i < vb[1] + vb[3]; i += 40) el("rect", { x: vb[0], y: i, width: vb[2], height: 20, fill: "#15803d", opacity: 0.35 }, svg);
-    G.scena.vratca.forEach(function (c) { var g = el("g", { transform: "translate(" + c[0] + " " + c[1] + ") rotate(" + (c[4] || 0) + ")" }, svg); var w = (c[2] || 30) / 2, b = BARVE[c[3]] || "#fff"; el("line", { x1: -w, y1: 0, x2: w, y2: 0, stroke: b, "stroke-width": 1.4, "stroke-dasharray": "3 3" }, g); el("rect", { x: -w - 2.5, y: -2.5, width: 5, height: 5, fill: b, stroke: "#111", "stroke-width": 0.6 }, g); el("rect", { x: w - 2.5, y: -2.5, width: 5, height: 5, fill: b, stroke: "#111", "stroke-width": 0.6 }, g); });
-    G.scena.stozci.forEach(function (c) { el("path", { d: "M" + c[0] + " " + (c[1] - 5) + " L" + (c[0] - 4.5) + " " + (c[1] + 4) + " L" + (c[0] + 4.5) + " " + (c[1] + 4) + " Z", fill: "#f97316", stroke: "#7c2d12", "stroke-width": 0.7 }, svg); });
+    narisiSceno(svg, G, vb, false);
     var IB = igralec(svg, "#dc2626", "#7f1d1d", "#fca5a5"), Z2 = zoga(svg), IA = igralec(svg, "#1d4ed8", "#1e3a8a", "#93c5fd"), Z = zoga(svg);
     var fs = vb[2] / 26;
     var tNapis = el("text", { x: vb[0] + vb[2] / 2, y: vb[1] + fs * 1.6, "text-anchor": "middle", "font-size": fs * 1.1, "font-weight": 800, fill: "#fde047", stroke: "#000", "stroke-width": fs * 0.12, "paint-order": "stroke" }, svg);
@@ -327,6 +331,53 @@ export const skriptaBallMastery = String.raw`
     return an;
   }
 
+  function oznakaFaze(f) { return (f.akt === "B" ? "Partner: " : "") + imeFaze(f) + (!RITEM[f.ime] && (f.arg[0] === "D" || f.arg[0] === "L") ? " (" + f.arg[0] + ")" : "") + (f.n > 1 ? " ×" + f.n : ""); }
+
+  // ─── statični diagram za tisk: pot igralca, pot žoge, začetni in končni položaj, številke faz ───
+  function Staticna(svg, v) {
+    var G = zgradi(v), F = G.F, vb = meje(F, G.scena), fs = vb[2] / 26, sw = vb[2] / 220;
+    narisiSceno(svg, G, vb, true);
+    svg.setAttribute("viewBox", vb.join(" "));
+    function pozaB(f) { var zr = f.zrc, A = f.A; if (zr && zr.y != null) return { x: A.x, y: 2 * zr.y - A.y, r: 180 - A.r, lf: [8, 2], rf: [-8, 2] }; if (zr && zr.dx) return { x: A.x + zr.dx, y: A.y, r: A.r, lf: A.lf, rf: A.rf }; return f.B; }
+    function crta(t, barva, sirina, crtkano, puscica) {
+      var q = []; t.forEach(function (p) { var z = q[q.length - 1]; if (!z || Math.hypot(p[0] - z[0], p[1] - z[1]) > 1.5) q.push(p); });
+      if (q.length < 2) return;
+      el("polyline", { points: q.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), fill: "none", stroke: barva, "stroke-width": sirina, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": crtkano || "none", opacity: 0.8 }, svg);
+      var a = q[q.length - 2], b = q[q.length - 1], k = Math.atan2(b[1] - a[1], b[0] - a[0]), d = sirina * 4;
+      if (puscica) el("path", { d: "M" + b[0] + " " + b[1] + " L" + (b[0] - d * Math.cos(k - 0.45)) + " " + (b[1] - d * Math.sin(k - 0.45)) + " L" + (b[0] - d * Math.cos(k + 0.45)) + " " + (b[1] - d * Math.sin(k + 0.45)) + " Z", fill: barva }, svg);
+    }
+    var pot = 0; for (var i = 1; i < F.length; i++) pot += Math.hypot(F[i].A.x - F[i - 1].A.x, F[i].A.y - F[i - 1].A.y);
+    crta(F.map(function (f) { return [f.b[0], f.b[1]]; }), "#111", sw * 0.8, (sw * 1.5) + " " + (sw * 2.2), false);
+    var imaB = F.some(function (f) { return pozaB(f); });
+    if (imaB) crta(F.map(pozaB).filter(Boolean).map(function (p) { return [p.x, p.y]; }), "#dc2626", sw * 1.6, null, true);
+    crta(F.map(function (f) { return [f.A.x, f.A.y]; }), "#1d4ed8", sw * 1.6, null, pot > 25);
+    var z = F[F.length - 1], prvi = F[0];
+    if (pot > 25) { var I0 = igralec(svg, "#1d4ed8", "#1e3a8a", "#93c5fd"); postaviIgralca(I0, prvi.A, null, null, null, ""); I0.g.setAttribute("opacity", "0.3"); }
+    var Bz = pozaB(z);
+    if (Bz) { var IB = igralec(svg, "#dc2626", "#7f1d1d", "#fca5a5"); postaviIgralca(IB, Bz, null, null, null, ""); }
+    if (z.zrc && (z.zrc.dx || z.zrc.b)) { var Z2 = zoga(svg); postaviZogo(Z2, z.zrc.dx ? [z.b[0] + z.zrc.dx, z.b[1], 0] : [z.b[0], 2 * z.zrc.y - z.b[1], 0], true); }
+    var IA = igralec(svg, "#1d4ed8", "#1e3a8a", "#93c5fd"); postaviIgralca(IA, z.A, null, null, null, "");
+    var Z = zoga(svg); postaviZogo(Z, [z.b[0], z.b[1], 0], true);
+    // številke faz na mestu, kjer se faza začne
+    var postavljene = [];
+    G.faze.forEach(function (f, j) {
+      var fr = null; for (var q = 0; q < F.length; q++) if (F[q].faza === j) { fr = F[q]; break; }
+      if (!fr) return;
+      var p = f.akt === "B" && fr.B ? fr.B : fr.A, x = p.x + fs * 1.2, y = p.y - fs * 1.2;
+      while (postavljene.some(function (t) { return Math.hypot(t[0] - x, t[1] - y) < fs * 1.1; })) x += fs * 1.15;
+      postavljene.push([x, y]);
+      el("circle", { cx: x, cy: y, r: fs * 0.55, fill: "#fff", stroke: "#0f172a", "stroke-width": sw * 0.8 }, svg);
+      var t = el("text", { x: x, y: y + fs * 0.25, "text-anchor": "middle", "font-size": fs * 0.7, "font-weight": 800, fill: "#0f172a" }, svg); t.textContent = String(j + 1);
+    });
+    return G;
+  }
+  koren.querySelectorAll("svg[data-bm-staticna]").forEach(function (svg) {
+    var v = VAJE[svg.getAttribute("data-bm-staticna")]; if (!v) return;
+    var G = Staticna(svg, v), cilj = koren.querySelector('[data-bm-faze-za="' + v.id + '"]');
+    if (cilj) cilj.textContent = G.faze.map(function (f, j) { return (j + 1) + " " + oznakaFaze(f); }).join(" · ");
+  });
+  koren.dataset.staticno = "1";
+
   var kartice = [];
   koren.querySelectorAll("[data-bm]").forEach(function (fig) { var k = Kartica(fig); if (k) kartice.push(k); });
 
@@ -355,7 +406,7 @@ export const skriptaBallMastery = String.raw`
     document.getElementById("bm-p-opis").textContent = v.opis || "";
     document.getElementById("bm-p-poudarek").textContent = v.poudarek || "";
     while (fazeEl.firstChild) fazeEl.removeChild(fazeEl.firstChild);
-    var gumbi = [[-1, "Vse faze"]].concat(pAn.faze.map(function (f, j) { return [j, (j + 1) + " · " + (f.akt === "B" ? "Partner: " : "") + imeFaze(f) + (!RITEM[f.ime] && (f.arg[0] === "D" || f.arg[0] === "L") ? " (" + f.arg[0] + ")" : "") + (f.n > 1 ? " ×" + f.n : "")]; }));
+    var gumbi = [[-1, "Vse faze"]].concat(pAn.faze.map(function (f, j) { return [j, (j + 1) + " · " + oznakaFaze(f)]; }));
     gumbi.forEach(function (g) { var x = document.createElement("button"); x.type = "button"; x.dataset.faza = g[0]; x.textContent = g[1]; x.className = "bm-faza"; fazeEl.appendChild(x); });
     pIzberiFazo(-1); pNastavi(false);
   }

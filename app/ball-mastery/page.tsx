@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import PdfGumb from "../components/PdfGumb";
+import { skriptaPdfPrenos } from "../components/pdf-prenos";
 import { skriptaBallMastery } from "./skripta";
 import { IME_STRANI } from "@/lib/sistem";
 import { BM_SKLOPI, BM_STOPNJE, BM_VSE } from "@/lib/ball-mastery";
@@ -22,6 +24,7 @@ export default function BallMasteryPage() {
           <h1 className="text-3xl font-black tracking-tight">Ball Mastery – animacije vseh vaj</h1>
           <p className="mt-2 text-lg font-semibold text-sky-300">{BM_VSE.length} vaj · {BM_SKLOPI.length} sklopov · NK Ljubljana U-14/15 · Jani Vahčič</p>
           <p className="mt-1 text-sm text-slate-400">Jani Vahčič, UEFA A licenca · trener NK Ljubljana</p>
+          <PdfGumb href="/pdf/ball-mastery.pdf" oznaka="PDF vseh 72 vaj" ime="ball-mastery-vse-vaje.pdf" id="pdf-ball-mastery" />
         </header>
 
         <section className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -112,7 +115,7 @@ export default function BallMasteryPage() {
         ))}
 
         <p className="mt-10 text-xs text-slate-500">Varnost U-15: pri žongliranju z glavo največ 10 lahkih dotikov na igralca; ball mastery je del ogrevanja ali tehničnega bloka, ne zaključni napor.</p>
-        <ZaganjalnikSkripte koda={skriptaBallMastery} />
+        <ZaganjalnikSkripte koda={skriptaBallMastery + skriptaPdfPrenos} />
       </main>
     </>
   );

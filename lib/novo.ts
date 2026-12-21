@@ -5,6 +5,7 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "pdf-ball-mastery", datum: "2026-12-21", opis: "PDF vseh 72 vaj Ball Mastery" },
   { id: "bm-predvajalnik", datum: "2026-12-21", opis: "Ball Mastery: predvajalnik z izbiro vaje in faze ter razlago" },
   { id: "bm-vrh", datum: "2026-12-21", opis: "Ball Mastery – animacije vseh 72 vaj (8 sklopov)" },
   { id: "pdf-med-linijami", datum: "2026-12-20", opis: "PDF modula Sprejem med linijami" },

@@ -215,4 +215,11 @@ if (existsSync(PDF_MODULI)) {
     console.log(`Kopirano: artifact/pdf/moduli/${f}`);
   }
 }
+// PDF Ball Mastery (vse vaje) → artifact/pdf/ball-mastery.pdf.
+const PDF_BM = new URL("../dokumenti/ball-mastery.pdf", import.meta.url).pathname;
+if (existsSync(PDF_BM)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_BM, join(DEST, "pdf/ball-mastery.pdf"));
+  console.log("Kopirano: artifact/pdf/ball-mastery.pdf");
+}
 console.log(`Skupaj ${sekcije.length} strani.`);
