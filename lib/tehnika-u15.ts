@@ -12,7 +12,6 @@ export const TE_POGOJI = {
 };
 
 type Pt = [number, number];
-type Pu = [number, number, number, number, "p" | "t" | "v", string?];
 const KV = [2, 18, 34, 50]; // levi robovi 4 kvadratov 12 × 12 m, y 9–21
 const TRI: [number, number, number][] = [[23.5, 12, 5], [33.5, 12, 5], [23.5, 18, 25], [33.5, 18, 25]]; // trikotniki 8 m v sredini (TE-5)
 const ven = (x: number, y: number, cx: number, cy: number): Pt => [x + (x < cx ? -1.3 : 1.3), y + (y < cy ? -1.3 : 1.3)];

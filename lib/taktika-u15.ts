@@ -1,0 +1,293 @@
+// Modul 3 – Taktična priprava U-15 v 1-4-3-3: šest taktičnih situacij (izhod iz prve linije, trikotniki na strani žoge,
+// medprostori in globina, visok pritisk, kompaktnost, prehodi) – vsaka z glavnim problemom, tremi opaznimi učnimi izidi,
+// natančno organizacijo za 31 igralcev na 65 × 30 m, animiranim diagramom, vprašanji trenerja in merilom.
+// Lastna vsebina in lastni diagrami. Brez imen igralcev.
+import { dg } from "./razvojna-baza.ts";
+import type { KoVaja } from "./kondicija-u15.ts";
+
+type Pt = [number, number];
+/** Zrcali točke na desno polovico (x → 65 − x). */
+const zr = (a: Pt[]): Pt[] => a.map(([x, y]) => [65 - x, y]);
+const GOLA: [number, number, boolean, number][] = [[0, 15, true, 6], [65, 15, true, 6]];
+const GK2: Pt[] = [[1.5, 15], [63.5, 15], [32.5, 29.2]];
+const POLOVICI: [number, number, number, number, string?, boolean?][] = [[0, 0, 32, 30, "polovica 1"], [33, 0, 32, 30, "polovica 2"]];
+
+export const TA_POGOJI = {
+  igralci: "31 (28 igralcev v polju + 3 vratarji)",
+  skupine: "Pri večini situacij dve polovici po 15 igralcev (vratar + 14), tretji vratar menja po vsaki seriji; pri malih igrah 3 igrišča",
+  igrisce: "65 × 30 m: dve polovici 32 × 30 m z vrati na koncih (1 m razmika na sredini)",
+  nacelo: "1-4-3-3 je izhodiščna razporeditev, ne tog položaj. Vsaka vaja rešuje en glavni problem; trener opazuje tri vidna vedenja in sprašuje, ne kliče rešitev.",
+};
+
+export const TA_VAJE: KoVaja[] = [
+  {
+    id: "TA-1", podrocje: "Napad – izgradnja", naslov: "Izhod iz prve linije proti pritisku",
+    problem: "Ekipa ne najde varne progresivne podaje iz zadnje linije.",
+    izidi: ["Vratar in centralna branilca ustvarijo širino prve linije.", "Šestica se odkrije iz nasprotnikove sence.", "Ekipa prepozna, kdaj skozi sredino in kdaj menjava strani."],
+    vprasanja: ["Kje je prost igralec?", "Ali te šestica vidi – je v vidnem kotu?", "Ali prvi dotik odpre naslednjo podajo?"],
+    organizacija: "Obe polovici 32 × 30 m hkrati: vratar + 7 (2 CB, 2 bočna, 6, dve 8) proti 6 pritiskajočim; v ciljni coni (zadnjih 7 m) ciljni igralec (devetka). 2 × (8 + 6 + 1) = 30 + tretji vratar menja v golu",
+    doza: "4 serije × 6 napadov (≈ 3 min), 90 s odmora; po 2 serijah zamenjava vlog (pritiskajoči ↔ gradnja) · 20 min",
+    cilj: "Nadzorovan izhod iz prve linije v ciljno cono s progresivno podajo.",
+    potek: [
+      "Vratar začne napad, pritiskajoči stojijo na višini 18 m.",
+      "Ekipa v gradnji mora z nadzorovano podajo (ali vodenjem) priti v ciljno cono do devetke.",
+      "Pritiskajoči ob osvojitvi napadejo gol v 8 s.",
+      "1. stopnja: pritiskajo samo 4, dva vstopita po prvi podaji; 2. stopnja: vseh 6 od začetka.",
+    ],
+    poudarki: ["Branilca široko, bočna visoko – razteg prve linije.", "Šestica se premakne iz sence napadalca, ne stoji za njim.", "Prvi dotik naprej ali stran od pritiska.", "Ko je sredina zaprta: menjava strani prek vratarja."],
+    napake: [["Šestica stoji v senci napadalca.", "2–3 koraki vstran, da je odprta linija."], ["Podaja vratarju brez namena.", "Vratar je izhod za menjavo strani, ne skrivališče."], ["Bočna branilca prenizko, ozko.", "Bočni na višino šestice ob robu."]],
+    progresija: "Pritiskajoči svobodno od začetka; po prvi podaji 6 s časa za izhod.",
+    regresija: "Večji prostor (cela širina in 35 m) ali nevtralni igralec v sredini.",
+    merilo: "V seriji 6 napadov vsaj 4-krat nadzorovan izhod v ciljno cono (trener šteje uspešne izhode / poskuse).",
+    principi: ["N1", "N2", "N3"],
+    kdaj: "Enota 1 v tednu (MD-4), glavni del.",
+    varnost: ["Pritisk brez drsnega starta; po osvojitvi zaključek samo v gol."],
+    prenos: "Gradnja na tekmi: ko nasprotnik zapre sredino, je menjava strani boljša rešitev.",
+    vTreningih: [["2027-01-13", "Izhod z vratarjem in 6 (T1)"]],
+    povezave: [["/moduli#visok-pritisk", "Modul Gradnja proti visokemu pritisku"], ["/moduli#gradnja-napada", "Modul Gradnja napada"], ["#rb-KI-1", "KI-1 Gradnja 8 + vratar proti 7"]],
+    diagram: dg({
+      n: "TA-1 – dve polovici: vratar + 7 proti 6, ciljna cona z devetko (65 × 30 m)", s: 65, v: 30, go: GOLA,
+      c: [[0, 0, 32, 30, "polovica 1"], [25, 0, 7, 30, "ciljna cona", true], [33, 0, 7, 30, "ciljna cona", true], [33, 0, 32, 30, "polovica 2"]],
+      G: GK2,
+      A: [...[[7, 9], [7, 21], [12, 3], [12, 27], [11, 15], [17, 10], [17, 20]] as Pt[], ...zr([[7, 9], [7, 21], [12, 3], [12, 27], [11, 15], [17, 10], [17, 20]])],
+      B: [...[[9, 13], [10, 6], [10, 24], [15, 15], [19, 7], [19, 23]] as Pt[], ...zr([[9, 13], [10, 6], [10, 24], [15, 15], [19, 7], [19, 23]])],
+      N: [[29, 15, "9"], [36, 15, "9"]],
+      z: [[2.3, 15.6]],
+      p: [[1.5, 15, 7, 21, "p", "1"], [11, 15, 13, 18, "t", "iz sence"], [7, 21, 13, 18, "p", "2"], [13, 18, 29, 15, "p", "3 v ciljno cono"]],
+      l: ["Modri = gradnja, rdeči = pritisk", "Rumeni = devetka v ciljni coni"],
+    }),
+  },
+  {
+    id: "TA-2", podrocje: "Napad – podpora", naslov: "Trikotniki na strani žoge in prenos",
+    problem: "Igralec ob žogi nima podpore naprej, nazaj in diagonalno.",
+    izidi: ["Bočni branilec in krilo nista v isti liniji.", "Osmica ponudi diagonalno podporo.", "Igralec z žogo pravočasno odigra ali zadrži žogo."],
+    vprasanja: ["Si se odkril pred podajo?", "Si preveril čez ramo?", "Ne stoj za nasprotnikom – kje je kot?"],
+    organizacija: "3 cone 20 × 28 m po dolžini, vsaka razdeljena na stran žoge in drugo stran; v vsaki 4v3 + 2 nevtralna (en je vratar) = 27; 4 igralci na aktivnem odmoru zamenjajo branilce po vsaki seriji",
+    doza: "5 serij × 2 min 30 s, 1 min odmora (rotacija branilcev) · ≈ 18 min",
+    cilj: "Na strani žoge vedno trikotnik: naprej, nazaj in diagonalno.",
+    potek: [
+      "Ekipa 4 + 2 nevtralna ima žogo na eni polovici cone.",
+      "Točka: 3 igralci povezani na isti strani (trikotnik bočni–krilo–osmica) in nato prenos na drugo stran.",
+      "Branilci 3 ob osvojitvi prevodijo čez končno črto (1 točka).",
+      "Po vsaki seriji 3 branilci zamenjajo 3 od 4 na odmoru (vsak pride na vrsto).",
+    ],
+    poudarki: ["Bočni in krilo v dveh različnih koridorjih.", "Osmica diagonalno, ne v isti črti z žogo.", "Po podaji spremeni kot podpore.", "Prenos šele, ko se branilci zgostijo."],
+    napake: [["Krilo in bočni v isti liniji.", "Eden širino, drugi notranji koridor."], ["Osmica za hrbtom branilca.", "Korak v vidni kot podajalca."], ["Prenos prezgodaj, brez privabljanja.", "Najprej 3 podaje na strani žoge."]],
+    progresija: "2 dotika; prenos samo skozi vrata (2 m) na sredini cone.",
+    regresija: "Dodaj tretjega nevtralnega ali povečaj cono.",
+    merilo: "Igralec z žogo ima 2 vidni podporni možnosti v večini akcij (trener 1 min na cono: da / delno / ne).",
+    principi: ["N5", "N6", "N2"],
+    kdaj: "Enota 1 (MD-4) ali ogrevanje enote 4.",
+    varnost: ["2 m razmika med conami, žoga iz cone = nova žoga od trenerja."],
+    prenos: "Sodelovanje bočni–krilo–osmica na boku in menjava strani v 1-4-3-3.",
+    vTreningih: [],
+    povezave: [["/moduli#smerni-rondo", "Modul Smerni rondo – menjava strani"], ["#rb-FB-2", "FB-2 Bočni v notranji poziciji"], ["#rb-CM-6", "CM-6 Menjava strani v 2 dotikih"]],
+    diagram: dg({
+      n: "TA-2 – 3 cone 20 × 28 m, 4v3 + 2 nevtralna, prenos na drugo stran (65 × 30 m)", s: 65, v: 30,
+      c: [[0.5, 1, 20, 14, "druga stran"], [0.5, 15, 20, 14, "stran žoge", true], [22.5, 1, 20, 28], [44.5, 1, 20, 28]],
+      A: [[6, 21], [2.5, 27], [12, 24], [14, 8], [28, 21], [24.5, 27], [34, 24], [36, 8], [50, 21], [46.5, 27], [56, 24], [58, 8]],
+      B: [[7, 25], [11, 19], [15, 21], [29, 25], [33, 19], [37, 21], [51, 25], [55, 19], [59, 21], [21.5, 3], [21.5, 27], [43.5, 3], [43.5, 27]],
+      N: [[18, 27], [40, 27], [62, 27]],
+      G: [[10.5, 2.5], [32.5, 2.5], [54.5, 2.5]],
+      z: [[6.6, 21.4]],
+      p: [[6, 21, 12, 24, "p", "1"], [12, 24, 2.5, 27, "p", "2"], [2.5, 27, 12, 24, "p", "3"], [12, 24, 14, 8, "p", "prenos"]],
+      l: ["Rdeči med conami = aktivni odmor (rotacija)", "Nevtralna: igralec ob robu + vratar"],
+    }),
+  },
+  {
+    id: "TA-3", podrocje: "Napad – medprostori in globina", naslov: "Medprostor ali tek za linijo",
+    problem: "Napadalna linija ostaja pred nasprotnikom in ne ogroža prostora za zadnjo linijo.",
+    izidi: ["Krilo prepozna trenutek za tek v globino.", "Osmica se pravočasno odpre med linijami.", "Devetka veže centralnega branilca ali odpre prostor drugemu."],
+    vprasanja: ["Si tekel prezgodaj?", "Kje je branilec – gleda žogo ali tebe?", "Je bila podaja v tek ali v noge?"],
+    organizacija: "Obe polovici 32 × 30 m: 6 napadalcev (devetka, 2 krili, dve 8, šestica) + 2 nevtralna podajalca na sredini proti 6 branilcem (4 + 2) + vratar; 4 koridorji (2 zunanja, 2 notranja). 2 × 15 = 30 + tretji vratar",
+    doza: "4 serije × 3 min, 90 s odmora; po 2 serijah zamenjava vlog · 18 min",
+    cilj: "Usklajen tek in podaja v prostor za linijo ali sprejem v medprostoru.",
+    potek: [
+      "Nevtralni podajalec začne z žogo pri šestici.",
+      "Točka za sprejem v medprostoru (med linijo branilcev in vezistov) z obratom.",
+      "Dve točki za pravočasen tek za zadnjo linijo s podajo v tek; zadetek še 1.",
+      "Branilci po osvojitvi podajo nevtralnemu na sredini (1 točka).",
+    ],
+    poudarki: ["Tek šele, ko ima podajalec odprto telo in čas.", "Osmica se odpre v medprostor, ko se vezist branilcev obrne k žogi.", "Devetka z odmikom veže centralnega branilca.", "Podaja v tek, ne v noge."],
+    napake: [["Krilo teče prezgodaj in je v prepovedanem položaju.", "Teče šele ob dvignjeni glavi podajalca."], ["Osmica stoji v medprostoru predolgo.", "V medprostor ob pravem trenutku, ne prej."], ["Podaja v noge krilu, ki že teče.", "Podaja pred krilo, v prostor."]],
+    progresija: "Branilec, ki aktivno spremlja vtekajočega igralca; prepovedan položaj šteje.",
+    regresija: "Nevtralni igralec med linijami in širši prostor (celih 30 m za 5 branilcev).",
+    merilo: "Pravočasnost tekov: zapis pravočasno / prezgodaj / prepozno pri 10 tekih na polovico.",
+    principi: ["N4", "N5", "N8"],
+    kdaj: "Enota 1 ali 4 (MD-4, MD-2).",
+    varnost: ["Brez drsnega starta pri vratarju v izhodu."],
+    prenos: "1-4-3-3 v napadu: krilo v globino, osmica v medprostor, devetka veže branilca.",
+    vTreningih: [],
+    povezave: [["/moduli#med-linijami", "Modul Sprejem med linijami"], ["/moduli#lazna-9", "Modul Lažna 9"], ["#rb-W-3", "W-3 Napad na prostor za branilcem"], ["#rb-CM-3", "CM-3 Najdi žep med linijami"]],
+    diagram: dg({
+      n: "TA-3 – dve polovici: 6 + 2 nevtralna proti 6 + vratar, medprostor in tek za linijo (65 × 30 m)", s: 65, v: 30, go: GOLA,
+      c: [[10, 0, 7, 30, "medprostor", true], [48, 0, 7, 30, "medprostor", true], [0, 0, 32, 30], [33, 0, 32, 30]],
+      G: GK2,
+      B: [...[[9, 5], [9, 12], [9, 18], [9, 25], [17, 11], [17, 19]] as Pt[], ...zr([[9, 5], [9, 12], [9, 18], [9, 25], [17, 11], [17, 19]])],
+      A: [...[[13, 15], [16, 3], [16, 27], [21, 10], [21, 20], [26, 15]] as Pt[], ...zr([[13, 15], [16, 3], [16, 27], [21, 10], [21, 20], [26, 15]])],
+      N: [[30, 8], [30, 22], [35, 8], [35, 22]],
+      z: [[26.6, 15.5]],
+      p: [[21, 10, 14, 11, "t", "v medprostor"], [26, 15, 14, 11, "p", "1"], [16, 3, 5, 6, "t", "tek za linijo"], [14, 11, 5, 6, "p", "2 podaja v tek"]],
+      l: ["Rumeni = nevtralna podajalca", "Medprostor med branilci in vezistoma"],
+    }),
+  },
+  {
+    id: "TA-4", podrocje: "Obramba – visok pritisk", naslov: "Visok pritisk 1-4-3-3 na sprožilec",
+    problem: "Pritisk se začne brez usmeritve, igralci pritiskajo vsak zase.",
+    izidi: ["Devetka usmeri prvo podajo nasprotnika.", "Krilo zapre povratno ali zunanjo možnost.", "Osmica skoči na sprejemnika, ko je podaja v teku."],
+    vprasanja: ["Si pritiskal v loku?", "Katero podajo si zaprl?", "Kdo te je zavaroval, ko si skočil?"],
+    organizacija: "Obe polovici 32 × 30 m: ekipa v gradnji (vratar + 7) proti 7 pritiskajočim (devetka, 2 krili, 3 vezisti, bočni za ravnotežje); gradnja doseže točko s prevodom čez sredinsko črto. 2 × 15 = 30 + tretji vratar",
+    doza: "4 serije × 3 min, 2 min odmora; po 2 serijah zamenjava vlog · 20 min",
+    cilj: "Usklajen pritisk celotne ekipe na dogovorjen sprožilec.",
+    potek: [
+      "Vratar začne gradnjo; pritiskajoči stojijo v srednjem bloku.",
+      "Sprožilec: slaba kontrola, podaja nazaj ali podaja proti bočni črti – na znak »ZDAJ« pritisnejo vsi.",
+      "Pritiskajoči po osvojitvi zaključijo na gol v 8 s (2 točki).",
+      "Gradnja s prevodom čez sredino 1 točka.",
+    ],
+    poudarki: ["Devetka pritiska v loku in zapre podajo med branilcema.", "Krilo zapre notranjo podajo bočnemu.", "Najbližji pritisne, ostali pokrivajo.", "Ne preskakuj linije brez zavarovanja."],
+    napake: [["Devetka teče naravnost na vratarja.", "Lok: od strani, ki jo zapira."], ["Krilo pritisne bočnega prezgodaj.", "Počakaj na podajo – pritisk med potjo žoge."], ["Osmica skoči, šestica ostane.", "Ko osmica skoči, šestica zapre njen prostor."]],
+    progresija: "Gradnja ima več izhodov (vratar lahko igra dolgo do ciljnega igralca); sprožilec se spremeni sredi serije.",
+    regresija: "Vnaprej dogovorjena podaja (vratar → levi branilec) sproži pritisk.",
+    merilo: "V vsaki seriji vsaj 3 usklajeni sprožilci (zapis: usklajen / neusklajen) in število osvojitev v 8 s.",
+    principi: ["O1", "O2", "O4"],
+    kdaj: "Enota 2 v tednu (MD-3).",
+    varnost: ["Brez drsnega starta; pritisk na vratarja brez stika."],
+    prenos: "Ekipa pritiska kot celota, prostor za prvim pritiskom je zavarovan.",
+    vTreningih: [],
+    povezave: [["/moduli#visok-pritisk", "Modul Gradnja proti visokemu pritisku"], ["#rb-KI-8", "KI-8 Pritisk na skupni znak »ZDAJ«"], ["#rb-ST-10", "ST-10 Prvi pritisk"], ["#rb-W-11", "W-11 Pritisk krila na bočnega"]],
+    diagram: dg({
+      n: "TA-4 – dve polovici: vratar + 7 v gradnji proti 7 pritiskajočim (65 × 30 m)", s: 65, v: 30, go: GOLA,
+      c: POLOVICI, G: GK2,
+      B: [...[[6, 10], [6, 20], [12, 3], [12, 27], [12, 15], [18, 10], [18, 20]] as Pt[], ...zr([[6, 10], [6, 20], [12, 3], [12, 27], [12, 15], [18, 10], [18, 20]])],
+      A: [...[[11, 13], [15, 7], [15, 23], [21, 12], [21, 18], [25, 15], [27, 26]] as Pt[], ...zr([[11, 13], [15, 7], [15, 23], [21, 12], [21, 18], [25, 15], [27, 26]])],
+      z: [[2.3, 15.6]],
+      p: [[1.5, 15, 6, 20, "p", "1"], [11, 13, 7, 16, "t", "lok"], [6, 20, 12, 27, "p", "sprožilec"], [15, 23, 12.5, 25.5, "t", "pritisk"], [21, 18, 13, 16, "t", "skok na 6"]],
+      l: ["Rdeči = gradnja nasprotnika (z vratarjem)", "Modri = naš pritisk 1-4-3-3"],
+    }),
+  },
+  {
+    id: "TA-5", podrocje: "Obramba – kompaktnost", naslov: "Zapri sredino, usmeri na bok",
+    problem: "Razdalje med linijami so prevelike, nasprotnik igra skozi sredino.",
+    izidi: ["Vezna linija ostane povezana z branilci.", "Oddaljeno krilo se zoži.", "Ekipa usmeri nasprotnika v manj nevaren koridor."],
+    vprasanja: ["Kje je žoga – kam se premakneš?", "Varuješ prostor ali samo igralca?", "Kdo te zavaruje, če izstopiš?"],
+    organizacija: "Obe polovici 32 × 30 m z osrednjim koridorjem 10 m: 6 v obrambi (3 + 3) + vratar proti 6 v posesti + 2 nevtralna ob robu. 2 × 15 = 30 + tretji vratar",
+    doza: "4 serije × 3 min, 90 s odmora; po 2 serijah zamenjava vlog · 18 min",
+    cilj: "Ekipa brez žoge zapre osrednji koridor in se premika skupaj.",
+    potek: [
+      "Ekipa v posesti (6 + 2 nevtralna na bokih) napada gol; točka tudi za sprejem v osrednjem koridorju za vezno linijo.",
+      "Obramba se premika z žogo: stran žoge pritisne, nasprotna stran se zoži.",
+      "Po osvojitvi prva varna podaja nevtralnemu = točka za obrambo.",
+      "Trener ustavi igro (»STOP«) in preveri razdalje med linijami (največ 10–12 m).",
+    ],
+    poudarki: ["Premik ob potovanju žoge, ne po sprejemu.", "Vezna linija povezana z branilci (10–12 m).", "Oddaljeno krilo/vezist se zoži.", "Ne izstopi iz linije brez zavarovanja."],
+    napake: [["Razdalja med linijama 20 m.", "Branilci stopijo naprej, ko je žoga pod pritiskom."], ["Oddaljena stran ostane široka.", "Zoži do roba osrednjega koridorja."], ["Vsi gledajo žogo, nihče igralca za hrbtom.", "Pogled čez ramo pred premikom."]],
+    progresija: "Dodaj napadalca med linijami; ekipa v posesti 2 dotika.",
+    regresija: "Širše igrišče ali obrambni joker v osrednjem koridorju.",
+    merilo: "Število sprejemov nasprotnika v osrednjem koridorju na serijo (cilj ≤ 2) in ohranjena / prekinjena struktura ob STOP.",
+    principi: ["O2", "O3", "O4"],
+    kdaj: "Enota 2 (MD-3).",
+    varnost: ["Brez drsnega starta, odvzem od strani."],
+    prenos: "Na tekmi: bočna stran pritiska, sredina ostane zaprta.",
+    vTreningih: [["2027-03-01", "Srednji blok: kompaktnost in usmerjanje na stran"]],
+    povezave: [["/moduli#Protipritisk-obramba", "Modul Protipritisk in obramba"], ["/moduli#zadnja-linija", "Modul Zadnja linija"], ["#rb-KI-5", "KI-5 kolektivna igra"]],
+    diagram: dg({
+      n: "TA-5 – dve polovici z osrednjim koridorjem 10 m: 6 + vratar proti 6 + 2 (65 × 30 m)", s: 65, v: 30, go: GOLA,
+      c: [[0, 10, 32, 10, "osrednji koridor", true], [33, 10, 32, 10, "osrednji koridor", true], [0, 0, 32, 30], [33, 0, 32, 30]],
+      G: GK2,
+      A: [...[[7, 9], [7, 15], [7, 21], [15, 8], [15, 15], [15, 22]] as Pt[], ...zr([[7, 9], [7, 15], [7, 21], [15, 8], [15, 15], [15, 22]])],
+      B: [...[[24, 5], [24, 25], [26, 15], [19, 12], [19, 19], [11, 27]] as Pt[], ...zr([[24, 5], [24, 25], [26, 15], [19, 12], [19, 19], [11, 27]])],
+      N: [[20, 1], [20, 29], [45, 1], [45, 29]],
+      z: [[26.6, 15.5]],
+      p: [[26, 15, 24, 25, "p", "žoga na bok"], [15, 22, 20, 24, "t", "pritisk"], [15, 15, 16, 19, "t"], [15, 8, 15, 13, "t", "zoži"], [7, 9, 7, 13, "t"]],
+      l: ["Modri = obramba (premik skupaj)", "Rumeni = nevtralna ob robu"],
+    }),
+  },
+  {
+    id: "TA-6", podrocje: "Prehodi", naslov: "Reakcija po izgubi in po osvojitvi",
+    problem: "Po izgubi žoge ekipa reagira pozno ali neusklajeno; po osvojitvi brez prve progresivne podaje.",
+    izidi: ["Najbližji igralec takoj pritisne.", "Dva najbližja zapreta kratke podaje.", "Po osvojitvi ekipa prepozna možnost napredovanja."],
+    vprasanja: ["Kdo je bil najbližji – je pritisnil?", "Katero podajo si zaprl?", "Si po osvojitvi dvignil glavo?"],
+    organizacija: "3 igrišča 20 × 28 m po dolžini z vrati 3 m na obeh koncih: 4v4 + 2, 4v4 + 2, 4v4 + 3 (vratarji so nevtralni) = 31",
+    doza: "3 serije × 3 min, 90 s odmora; po seriji zamenjava nevtralnih · 13 min",
+    cilj: "Igralci sami prepoznajo prehod: pritisk 5 s ali organizacija; po osvojitvi prva podaja naprej.",
+    potek: [
+      "Ekipa v posesti z nevtralnimi napada vrata na koncu igrišča.",
+      "Ob izgubi trener ne kliče – igralci sami: najbližji pritisne, dva zapreta podaje.",
+      "Osvojitev v 5 s po izgubi = 1 točka; zadetek v 6 s po osvojitvi = 2 točki.",
+      "Če žoge v 5 s ni, se ekipa umakne in organizira.",
+    ],
+    poudarki: ["Prve sekunde so kolektivne.", "Ne brezglavo lovljenje – zapri podajo.", "Po osvojitvi dvigni glavo: naprej ali ohrani.", "Podpora takoj po osvojitvi."],
+    napake: [["Po izgubi igralec obstane (»žalovanje«).", "Prvi korak takoj proti žogi."], ["Vsi lovijo žogo.", "Eden pritisne, dva zapreta, ostali varujejo."], ["Po osvojitvi takoj dolga žoga.", "Najprej pogled, nato varna prva podaja."]],
+    progresija: "Smerna vrata in cilj napada po osvojitvi (prva podaja naprej = točka).",
+    regresija: "Večji prostor ali dodaten nevtralni igralec.",
+    merilo: "Zapis prehoda: pritisk / organizacija / progresivna prva podaja – trener opazuje eno ekipo na serijo; ne nagrajuj brezglavega lovljenja.",
+    principi: ["PO2", "PO3", "PN1", "PN2"],
+    kdaj: "Enota 3 v tednu (MD-3 ali MD-2).",
+    varnost: ["Brez drsnega starta; nevtralni ne smejo odvzemati."],
+    prenos: "Reakcija ob izgubi, nato odločitev med protinapadom in ohranitvijo posesti.",
+    vTreningih: [],
+    povezave: [["/moduli#Protipritisk-obramba", "Modul Protipritisk in obramba"], ["#rb-CM-5", "CM-5 5 sekund po izgubi"], ["#rb-KO-8", "KO-8 Prehodna igra"]],
+    diagram: dg({
+      n: "TA-6 – 3 igrišča 20 × 28 m z vrati na koncih: prehodi (65 × 30 m)", s: 65, v: 30,
+      c: [[0.5, 1, 20, 28, "4v4 + 2"], [22.5, 1, 20, 28, "4v4 + 2"], [44.5, 1, 20, 28, "4v4 + 3"]],
+      go: [[10.5, 1, false, 3], [10.5, 29, false, 3], [32.5, 1, false, 3], [32.5, 29, false, 3], [54.5, 1, false, 3], [54.5, 29, false, 3]],
+      A: [[4, 6], [16, 8], [6, 22], [15, 24], [27, 7], [38, 9], [26, 21], [37, 23], [49, 6], [60, 8], [50, 22], [59, 24]],
+      B: [[9, 13], [12, 18], [5, 15], [16, 15], [31, 12], [34, 18], [27, 15], [38, 15], [53, 12], [56, 18], [49, 15], [60, 15]],
+      N: [[1.5, 10], [45.5, 10], [63.5, 20], [63.5, 8]],
+      G: [[19.5, 20], [41.5, 20], [23.5, 10]],
+      z: [[9.6, 12.5]],
+      p: [[12, 18, 9.6, 13.6, "t", "izguba → pritisk"], [16, 15, 12, 16, "t", "zapre"], [6, 22, 7, 17, "t", "zapre"], [9, 13, 15, 24, "p", "osvojitev → naprej"], [15, 24, 10.5, 28.5, "p", "6 s"]],
+      l: ["Vratarji in rumeni = nevtralni", "5 s pritisk, 6 s do zadetka po osvojitvi"],
+    }),
+  },
+];
+
+/** Model igre po fazah – kaj želimo prepoznati. [faza, vedenja, kode principov] */
+export const TA_MODEL: [string, string[], string[]][] = [
+  ["V napadu", ["Širina: krilo in bočni ustvarita širino, ne v istem prostoru.", "Globina: devetka in krila grozijo za zadnjo linijo, vezisti z vteki.", "Podpora: igralec z žogo ima vsaj 2 uporabni možnosti.", "Medprostori: osmica ali krilo med linijama nasprotnika.", "Najprej naprej; če ni varno, ohrani posest in zamenjaj stran."], ["N1", "N2", "N4", "N5", "N6"]],
+  ["Ob izgubi", ["Najbližji takoj na žogo in zapre najbližje podaje.", "Oddaljeni zožijo prostor in varujejo sredino.", "Če pritisk ni mogoč – hitro kompaktno.", "Zadnja linija in vratar uskladita globino."], ["PO2", "PO3", "PO1"]],
+  ["V obrambi", ["Branimo sredino in usmerjamo na bok.", "Razdalje med linijami povezane.", "Krila zapirajo zunanje poti, devetka usmerja začetek pritiska.", "Ko žoga potuje, se premikamo skupaj; nasprotna stran se zoži."], ["O1", "O2", "O3", "O4"]],
+  ["Po osvojitvi", ["Prvi pogled naprej: ali je varen progresiven koridor?", "Če je prostor odprt – hiter prehod s tekom v globino.", "Če je nasprotnik organiziran – zavaruj prvo podajo in zgradi napad."], ["PN1", "PN2", "PN3"]],
+];
+
+/** Vloge linij v 1-4-3-3. */
+export const TA_LINIJE: [string, string][] = [
+  ["Vratar + 2 centralna branilca", "Začetek napada, širina prve linije, varovanje globine, komunikacija."],
+  ["Bočna branilca", "Širina ali podpora v notranjem koridorju – glede na položaj krila."],
+  ["Šestica", "Povezava linij, varovanje prostora pred branilci, menjava strani."],
+  ["Dve osmici", "Podpora napadu, medprostori, pritisk po izgubi."],
+  ["Dve krili", "Širina, napad prostora za hrbtom, vtek v kazenski prostor."],
+  ["Devetka", "Povezovanje igre, napad globine, usmerjanje začetka pritiska."],
+];
+
+/** Štiri enote v tednu. */
+export const TA_TEDEN: [string, string, string, string[]][] = [
+  ["Enota 1 (MD-4)", "Napad – izgradnja", "Izhod iz prve linije, trikotniki, progresivna podaja", ["TA-1", "TA-2", "TA-3"]],
+  ["Enota 2 (MD-3)", "Obramba – pritisk", "Sprožilci visokega pritiska, usmerjanje, kompaktnost", ["TA-4", "TA-5"]],
+  ["Enota 3 (MD-2)", "Prehodi", "Reakcija po izgubi in osvojitvi, protinapad ali organizacija", ["TA-6"]],
+  ["Enota 4 (MD-1 ali igra)", "Integracija", "Igra z vsemi principi tedna (2 × 7v7 na polovicah ali turnir 4 ekip); tekma nadomesti enoto", ["KI-10"]],
+];
+export const TA_TEDEN_OPOMBA = "Razpored je okviren: upoštevaj šolo, tekme, igralne minute in obremenitev. Ne dodajaj intenzivne enote samo zato, ker je v tednu manj treningov. 11 proti 11 na 65 × 30 m ni izvedljivo – integracija je 2 × 7v7 na polovicah.";
+
+/** Opazovalni list: princip, kaj trener opazuje, zapis. */
+export const TA_OPAZOVANJE: [string, string, string][] = [
+  ["Izhod iz prve linije", "Se šestica odkrije, branilci ustvarijo kote?", "uspešen izhod / poskusi"],
+  ["Podpora igralcu z žogo", "Ali obstajata dve uporabni možnosti?", "da / delno / ne"],
+  ["Napad globine", "So teki usklajeni s podajo?", "pravočasno / prezgodaj / prepozno"],
+  ["Visok pritisk", "Je pritisk usmerjen in zavarovan?", "usklajen / neusklajen sprožilec"],
+  ["Kompaktnost", "Ekipa zapre sredino in se premika skupaj?", "ohranjena / prekinjena struktura"],
+  ["Prehod", "Kako hitro in smiselno po spremembi posesti?", "pritisk / organizacija / progresivna prva podaja"],
+];
+export const TA_OPAZOVANJE_OPOMBA = "Video izseki v treh delih: pred akcijo, trenutek odločitve, posledica. Pri vsakem označi eno dobro rešitev in eno izboljšavo. Pri U-15 se osredotoči na vedenje in učenje, ne na javno razvrščanje posameznikov.";
+
+/** Kontrola kakovosti pred izvedbo. */
+export const TA_KONTROLA: string[] = [
+  "Ima vaja en glavni taktični problem?",
+  "So trije učni izidi vidni in opazljivi?",
+  "Dimenzije in število igralcev ustrezajo prostoru 65 × 30 m (vseh 31 razporejenih)?",
+  "So rotacije in odmori jasni?",
+  "Je določeno, kaj trener opazuje in kdaj poseže (vprašanje, ne rešitev)?",
+  "Omogoča vaja prenos v 1-4-3-3 in tekmo?",
+  "Obstajata lažja in zahtevnejša različica?",
+];

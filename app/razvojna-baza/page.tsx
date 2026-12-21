@@ -16,6 +16,7 @@ import {
   RB_POSTAJE, RB_POSTAJE_CAS, RB_POSTAJE_OPOMBE, RB_LESTVICA, RB_PRAVILO_OCENE, RB_CILJ_BAZE, RB_STANDARD_VAJE, RB_PRESOJA,
 } from "@/lib/razvojna-baza";
 import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_NACELA, KO_PRIPRAVE, KO_PRIPRAVE_OPOMBA, KO_ENOTA, KO_ENOTA_OPOMBA, KO_SPREMLJANJE, KO_SPREMLJANJE_OPOMBA, KO_KONTROLA_FAZE, type KoVaja } from "@/lib/kondicija-u15";
+import { TA_VAJE, TA_POGOJI, TA_MODEL, TA_LINIJE, TA_TEDEN, TA_TEDEN_OPOMBA, TA_OPAZOVANJE, TA_OPAZOVANJE_OPOMBA, TA_KONTROLA } from "@/lib/taktika-u15";
 import { TE_VAJE, TE_POGOJI, TE_POLOZAJI, TE_SPREMLJANJE, TE_SPREMLJANJE_OPOMBA, TE_TEDEN, TE_KONTROLA } from "@/lib/tehnika-u15";
 
 export const metadata: Metadata = {
@@ -34,10 +35,14 @@ function KarticaModula({ v }: { v: KoVaja }) {
       <p className="text-xs font-bold uppercase tracking-wide text-amber-300">{v.podrocje}</p>
       <h3 className="text-lg font-bold"><span className="text-sky-300">{v.id}</span> {v.naslov}</h3>
       <p className="mt-1 text-xs text-slate-400">{v.organizacija} · {v.doza}</p>
+      {v.problem && <p className="mt-2 rounded-lg border border-red-800/60 bg-red-950/20 px-2 py-1 text-sm"><b className="text-red-300">Glavni problem:</b> {v.problem}</p>}
       <div className="mt-3"><TakticniDiagram d={v.diagram} id={`rbd-${v.id}`} animacija /></div>
       <p className="mt-2 text-sm"><b className="text-emerald-300">Namen:</b> {v.cilj}</p>
-      <ol className="mt-2 list-decimal space-y-0.5 pl-5 text-sm">{v.potek.map((x) => <li key={x}>{x}</li>)}</ol>
+      {v.izidi && <div className="mt-2 text-sm"><b className="text-emerald-300">3 opazni učni izidi:</b><ol className="mt-0.5 list-decimal pl-5">{v.izidi.map((x) => <li key={x}>{x}</li>)}</ol></div>}
+      {v.izidi && <p className="mt-2 text-sm font-bold text-emerald-300">Izvedba:</p>}
+      <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm">{v.potek.map((x) => <li key={x}>{x}</li>)}</ol>
       <p className="mt-2 text-sm text-amber-200"><b>Poudarki:</b> {v.poudarki.join(" · ")}</p>
+      {v.vprasanja && <p className="mt-1 text-sm text-sky-200"><b>Vprašaj igralce:</b> {v.vprasanja.map((q) => `»${q}«`).join(" ")}</p>}
       {v.napake && (
         <div className="mt-2 text-xs">
           <b className="text-red-300">Najpogostejše napake → popravek</b>
@@ -52,6 +57,7 @@ function KarticaModula({ v }: { v: KoVaja }) {
       </div>
       <p className="mt-2 text-xs text-rose-200"><b>Varnost:</b> {v.varnost.join(" ")}</p>
       <p className="mt-1 text-xs text-slate-300"><b>Prenos v igro:</b> {v.prenos}</p>
+      {v.principi.length > 0 && <p className="mt-1 text-xs text-slate-400">Principi: {v.principi.map((k) => `${k} ${principiPoKodi[k]?.naslov ?? ""}`.trim()).join(" · ")}</p>}
       {v.vTreningih.length > 0 && <p className="mt-1 text-xs text-slate-400">V treningih priprav: {v.vTreningih.map(([id, o], i) => <span key={id + o}>{i ? " · " : ""}<Link href={`/treningi/${id}`} className="text-blue-300 hover:underline">{id.slice(8).replace(/^0/, "")}. {Number(id.slice(5, 7))}.</Link> {o}</span>)}</p>}
     {v.povezave && <p className="mt-1 text-xs text-slate-400">Povezane vaje: {v.povezave.map(([h, o], i) => <span key={h}>{i ? " · " : ""}{h.startsWith("#") ? <a href={h} className="text-blue-300 hover:underline">{o}</a> : <Link href={h} className="text-blue-300 hover:underline">{o}</Link>}</span>)}</p>}
     </article>
@@ -78,6 +84,7 @@ export default function RazvojnaBazaPage() {
           <a href="#rb-postaje" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400">Trening 4 postaje</a>
           <a href="#rb-kondicija" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400"><b className="text-sky-300">KO</b> Kondicija</a>
           <a href="#rb-tehnika" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400"><b className="text-sky-300">TE</b> Tehnika</a>
+          <a href="#rb-taktika" className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400"><b className="text-sky-300">TA</b> Taktika</a>
           {RB_POZICIJE.map((p) => (
             <a key={p.id} href={`#rb-${p.id}`} className="rounded-lg border border-slate-700 px-3 py-1 hover:border-sky-400"><b className="text-sky-300">{p.kratica}</b> {p.pozicija}</a>
           ))}
@@ -279,6 +286,53 @@ export default function RazvojnaBazaPage() {
               <p className={nb}>Kontrola kakovosti pred treningom</p>
               <ul className="mt-2 space-y-1 text-sm">{TE_KONTROLA.map((k) => <li key={k}>☐ {k}</li>)}</ul>
             </div>
+          </div>
+        </section>
+
+        <section id="rb-taktika" className="mt-12 scroll-mt-16">
+          <h2 className="text-2xl font-black"><span className="text-sky-300">TA</span> · Modul 3 – Taktična priprava U-15 (1-4-3-3)</h2>
+          <p className="mt-1 text-sm text-slate-300">Principi po fazah · vloge linij · 6 taktičnih situacij (izhod, trikotniki, medprostori in globina, visok pritisk, kompaktnost, prehodi) · 4 enote v tednu · opazovalni list.</p>
+          <div className="mt-2"><PdfGumb href="/pdf/taktika-u15.pdf" oznaka="PDF taktičnega modula (6 situacij z diagrami)" ime="taktika-u15.pdf" id="pdf-taktika" /></div>
+          <div className={`mt-3 ${blok}`}>
+            <p className={nb}>Organizacija</p>
+            <ul className="mt-1 space-y-0.5 text-sm text-slate-300">
+              <li><b>Igralci:</b> {TA_POGOJI.igralci}</li>
+              <li><b>Skupine:</b> {TA_POGOJI.skupine}</li>
+              <li><b>Igrišče:</b> {TA_POGOJI.igrisce}</li>
+            </ul>
+            <p className="mt-2 text-sm text-amber-200">{TA_POGOJI.nacelo}</p>
+          </div>
+          <div id="rb-taktika-model" className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            {TA_MODEL.map(([f, t, k]) => (
+              <div key={f} className={blok}>
+                <p className={nb}>{f}</p>
+                <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm">{t.map((x) => <li key={x}>{x}</li>)}</ol>
+                <p className="mt-2 text-xs text-slate-400">{k.map((c) => `${c} ${principiPoKodi[c]?.naslov ?? ""}`.trim()).join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+          <div className={`mt-3 ${blok}`}>
+            <p className={nb}>Vloge linij v 1-4-3-3</p>
+            <table className="mt-2 w-full text-sm"><tbody>{TA_LINIJE.map(([l, o]) => <tr key={l} className="border-b border-slate-800 align-top last:border-0"><td className="whitespace-nowrap py-1 pr-3 font-semibold text-sky-300">{l}</td><td>{o}</td></tr>)}</tbody></table>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {TA_VAJE.map((v) => <KarticaModula key={v.id} v={v} />)}
+          </div>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div id="rb-taktika-teden" className={blok}>
+              <p className={nb}>Štiri enote v tednu</p>
+              <table className="mt-2 w-full text-sm"><tbody>{TA_TEDEN.map(([e, t, o, v]) => <tr key={e} className="border-b border-slate-800 align-top last:border-0"><td className="whitespace-nowrap py-1 pr-3 font-semibold text-sky-300">{e}</td><td className="pr-3"><b>{t}</b><span className="block text-xs text-slate-400">{o}</span></td><td className="whitespace-nowrap text-xs">{v.map((x, i) => <span key={x}>{i ? " · " : ""}<a href={`#rb-${x}`} className="text-blue-300 hover:underline">{x}</a></span>)}</td></tr>)}</tbody></table>
+              <p className="mt-2 text-xs text-amber-200">{TA_TEDEN_OPOMBA}</p>
+            </div>
+            <div id="rb-taktika-opazovanje" className={blok}>
+              <p className={nb}>Opazovalni list – merljiva opazovanja</p>
+              <table className="mt-2 w-full text-sm"><tbody>{TA_OPAZOVANJE.map(([p, k, z]) => <tr key={p} className="border-b border-slate-800 align-top last:border-0"><td className="py-1 pr-3 font-semibold text-sky-300">{p}</td><td className="pr-3 text-xs">{k}</td><td className="text-xs text-slate-400">{z}</td></tr>)}</tbody></table>
+              <p className="mt-2 text-xs text-slate-400">{TA_OPAZOVANJE_OPOMBA} <Link href="/video" className="text-blue-300 hover:underline">Video studio</Link></p>
+            </div>
+          </div>
+          <div className={`mt-3 ${blok}`}>
+            <p className={nb}>Kontrola kakovosti pred izvedbo</p>
+            <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{TA_KONTROLA.map((k) => <li key={k}>☐ {k}</li>)}</ul>
           </div>
         </section>
 

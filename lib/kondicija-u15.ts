@@ -15,6 +15,12 @@ export type KoVaja = RbVaja & {
   vTreningih: [string, string][];
   /** Druge povezave v aplikaciji: [href, opis]. */
   povezave?: [string, string][];
+  /** Taktični modul: glavni problem, ki ga vaja rešuje. */
+  problem?: string;
+  /** Taktični modul: trije opazni učni izidi. */
+  izidi?: string[];
+  /** Taktični modul: vprašanja in intervencije trenerja. */
+  vprasanja?: string[];
 };
 
 export const KO_POGOJI = {
@@ -45,7 +51,7 @@ export const KO_VAJE: KoVaja[] = [
     progresija: "Vizualni znak namesto zvočnega; nato start na podajo trenerja – dirka dveh do žoge in zaključek na mala vrata.",
     regresija: "Brez znaka, igralec začne sam; razdalja 10 m.",
     merilo: "Trener pri vsakem igralcu ✓ nagib + delo rok v prvih 3 korakih (vsaj 4 od 5 ponovitev); čas 10 m pri ponovnem testu v T8 (4. 3.).",
-    principi: ["PN1", "PO1"],
+    principi: ["PN1", "PO2"],
     kdaj: "MD-1 ali MD-2, takoj po ogrevanju; pred tekmo 4 × 10 m kot priprava.",
     varnost: ["Pred startom ogrevanje z vsaj 3 stopnjevanimi pospeški.", "Vsaka ponovitev maksimalna: ko hitrost pade, končamo (ni utrujanja)."],
     prenos: "Start za globinsko podajo, prvi pritisk na nosilca, odkritje stran od branilca.",
@@ -107,7 +113,7 @@ export const KO_VAJE: KoVaja[] = [
     progresija: "Smer na znak trenerja ob vstopu v cono; nato reakcija na branilca (zrcalo); nato z žogo (vodenje in rez).",
     regresija: "Brez zaviralne cone kot 45° iz teka; počasnejši pristop.",
     merilo: "Trener ✓ pri vsakem igralcu: koleno nad prsti + zaviranje pred stožcem v 3 od 4 ponovitev na vsako stran; kakovost zaviranja oceni 1–3 posebej za levo in desno in zapiši razliko.",
-    principi: ["O1", "PO1"],
+    principi: ["O2", "PO3"],
     kdaj: "MD-3 po ogrevanju, pred taktičnim delom; 90° in ostrejši kot samo s spočitimi igralci.",
     varnost: ["Enako ponovitev na levo in desno.", "Ostri obrati (nad 120°) v U-15 le z majhnim številom ponovitev in dobro tehniko."],
     prenos: "Branilec pri usmerjanju nosilca, krilo pri rezu notri, vezni ob odkritju po menjavi smeri igre.",
@@ -138,7 +144,7 @@ export const KO_VAJE: KoVaja[] = [
     progresija: "Dvojni znak (barva + »nasprotna«); trener poda žogo k izbrani barvi, izvajalec jo sprejme in vrne; 1 proti 1 zrcalo – branilec sledi napadalcu.",
     regresija: "Samo 2 barvi (levo/desno); klic namesto vizualnega znaka.",
     merilo: "Pravilna smer pri vsaj 5 od 6 ponovitev (soigralec šteje).",
-    principi: ["N3", "PO1"],
+    principi: ["N3", "PO2"],
     kdaj: "MD-2 ali v ogrevanju MD-3; kratko in živahno.",
     varnost: ["Dovolj prostora med kvadrati (vsaj 4 m), da se igralci ne zaletijo.", "Po vsaki ponovitvi popoln povratek v aktivni položaj, ne utrujanje."],
     prenos: "Reakcija na izgubo žoge, odbito žogo in nepričakovano podajo; vezni, ki se obrne na pravo stran.",
@@ -231,7 +237,7 @@ export const KO_VAJE: KoVaja[] = [
     progresija: "Smerna vrata ali prehod v drugo cono za točko; omejitev dotikov po učnem cilju (2 dotika).",
     regresija: "Večje igrišče ali en joker več; serija 2 min.",
     merilo: "Aktivna vključenost (vsak igralec vsaj 1 dotik na 20 s – trener opazuje 2 igralca) in RPE po seriji 5–7.",
-    principi: ["N2", "N3", "PO1"],
+    principi: ["N2", "N3", "PO2"],
     kdaj: "MD-4 (prvi trening v tednu), sredina treninga; v pripravah predvsem T2 in T5.",
     varnost: ["Upoštevaj temperaturo in hidracijo; voda med serijami.", "Če intenzivnost pade zaradi utrujenosti, serijo skrajšaj – ne podaljšaj."],
     prenos: "Kroženje žoge v 1-4-3-3 in protipritisk 5 s po izgubi.",
@@ -264,7 +270,7 @@ export const KO_VAJE: KoVaja[] = [
     progresija: "Cilj iz 1-4-3-3: po izgubi zapri sredino, po osvojitvi prva podaja naprej (točka).",
     regresija: "Serija 90 s ali dodaj nevtralnega igralca, da je manj kaosa.",
     merilo: "Minute vsakega igralca zapisane (enako ± 1 min), RPE po vaji in kakovost odločitve v zadnji minuti serije (trener ✓ 2 igralca).",
-    principi: ["PO1", "PO2", "PN1"],
+    principi: ["PO2", "PN1", "PN2"],
     kdaj: "MD-3 v tednih brez tekme ali v T4–T5; nikoli kot kazen in ne kot dodatek k že polnemu treningu.",
     varnost: ["Brez drsnega starta.", "Upoštevaj skupno tedensko obremenitev in minute na tekmi."],
     prenos: "Protipritisk in hiter napad po osvojitvi – ključna trenutka modela igre.",

@@ -5,6 +5,11 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "rb-taktika", datum: "2026-12-21", opis: "Modul 3 – Taktična priprava U-15 (1-4-3-3)" },
+  { id: "pdf-taktika", datum: "2026-12-21", opis: "PDF taktičnega modula" },
+  { id: "rb-taktika-model", datum: "2026-12-21", opis: "Model igre po fazah" },
+  { id: "rb-taktika-teden", datum: "2026-12-21", opis: "Štiri taktične enote v tednu" },
+  { id: "rb-taktika-opazovanje", datum: "2026-12-21", opis: "Taktični opazovalni list" },
   { id: "rb-KO-7", datum: "2026-12-21", opis: "KO-7 Aerobna vzdržljivost z žogo" },
   { id: "rb-KO-8", datum: "2026-12-21", opis: "KO-8 Prehodna igra z letečimi menjavami" },
   { id: "rb-kondicija-enota", datum: "2026-12-21", opis: "Vzorčna kondicijska enota 90 min" },

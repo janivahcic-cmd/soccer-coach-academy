@@ -5,6 +5,8 @@
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_NACELA, KO_PRIPRAVE, KO_PRIPRAVE_OPOMBA, KO_ENOTA, KO_ENOTA_OPOMBA, KO_SPREMLJANJE, KO_SPREMLJANJE_OPOMBA, KO_KONTROLA_FAZE } from "../lib/kondicija-u15.ts";
+import { TA_VAJE, TA_POGOJI, TA_MODEL, TA_LINIJE, TA_TEDEN, TA_TEDEN_OPOMBA, TA_OPAZOVANJE, TA_OPAZOVANJE_OPOMBA, TA_KONTROLA } from "../lib/taktika-u15.ts";
+import { principiPoKodi } from "../lib/game-model.ts";
 import { TE_VAJE, TE_POGOJI, TE_POLOZAJI, TE_SPREMLJANJE, TE_SPREMLJANJE_OPOMBA, TE_TEDEN, TE_KONTROLA } from "../lib/tehnika-u15.ts";
 import { esc, diagramSvg, legenda, seznamHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
 
@@ -13,10 +15,12 @@ const { chromium } = require("playwright");
 const DEST = new URL("../dokumenti/", import.meta.url).pathname;
 const predogled = process.argv.includes("--html");
 const TE = process.argv.includes("--tehnika");
-const IME = TE ? "tehnika-u15" : "kondicija-u15";
-const NASLOV = TE ? "Modul 2 – Tehnična priprava U-15" : "Modul 1 – Kondicijska priprava U-15";
-const POG = TE ? TE_POGOJI : KO_POGOJI;
-const VAJE = TE ? TE_VAJE : KO_VAJE;
+const TA = process.argv.includes("--taktika");
+const IME = TA ? "taktika-u15" : TE ? "tehnika-u15" : "kondicija-u15";
+const NASLOV = TA ? "Modul 3 – Taktična priprava U-15 (1-4-3-3)" : TE ? "Modul 2 – Tehnična priprava U-15" : "Modul 1 – Kondicijska priprava U-15";
+const POG = TA ? TA_POGOJI : TE ? TE_POGOJI : KO_POGOJI;
+const VAJE = TA ? TA_VAJE : TE ? TE_VAJE : KO_VAJE;
+const pr = (k) => `${k} ${principiPoKodi[k]?.naslov ?? ""}`.trim();
 
 const CSS = `${OSNOVNI_CSS}
 .naslovnica { border: 1.6pt solid #000; padding: 5mm 7mm; margin-top: 2mm; }
@@ -43,29 +47,39 @@ const CSS = `${OSNOVNI_CSS}
 const datum = (id) => `${Number(id.slice(8))}. ${Number(id.slice(5, 7))}.`;
 const vaja = (v) => `<section class="kv">
 <header><span class="id">${esc(v.id)}</span><div><div class="pod2">${esc(v.podrocje)}</div><h3>${esc(v.naslov)}</h3></div></header>
+${v.problem ? `<p class="mer" style="margin-top:1mm"><b>Glavni problem:</b> ${esc(v.problem)}</p>` : ""}
 <p class="org"><b>Organizacija:</b> ${esc(v.organizacija)} &nbsp;·&nbsp; <b>Doza:</b> ${esc(v.doza)}</p>
 <div class="telo">
 <figure>${diagramSvg(v.diagram, `ko-${v.id}`)}${legenda(v.diagram)}</figure>
 <div>
 <p><b>Namen:</b> ${esc(v.cilj)}</p>
+${v.izidi ? `<h4>3 opazni učni izidi</h4><ol style="padding-left:3.6mm">${v.izidi.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
 <h4>Izvedba</h4><ol style="padding-left:3.6mm">${v.potek.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
 <h4>Poudarki</h4>${seznamHtml(v.poudarki)}
+${v.vprasanja ? `<p><b>Vprašaj:</b> ${v.vprasanja.map((q) => `»${esc(q)}«`).join(" ")}</p>` : ""}
 <h4>Napake → popravek</h4><ul class="nap2">${(v.napake ?? []).map(([n, p]) => `<li>${esc(n)} <b>→</b> ${esc(p)}</li>`).join("")}</ul>
 </div></div>
 <div class="noga2">
 <p><b>Lažje:</b> ${esc(v.regresija)} &nbsp; <b>Zahtevneje:</b> ${esc(v.progresija)}</p>
 <p><b>Kdaj:</b> ${esc(v.kdaj)} &nbsp; <b>Prenos v igro:</b> ${esc(v.prenos)}</p>
 <p><b>Varnost:</b> ${esc(v.varnost.join(" "))}</p>
+${v.principi.length ? `<p><b>Principi:</b> ${v.principi.map((k) => esc(pr(k))).join(" · ")}</p>` : ""}
 ${v.vTreningih.length ? `<p><b>V treningih priprav:</b> ${v.vTreningih.map(([id, o]) => `${datum(id)} ${esc(o)}`).join(" · ")}</p>` : ""}
 ${v.povezave ? `<p><b>Povezane vaje:</b> ${v.povezave.map(([, o]) => esc(o)).join(" · ")}</p>` : ""}
 <p class="mer"><b>Merilo:</b> ☐ ${esc(v.merilo)}</p>
 </div></section>`;
 
 const tab2 = (rows) => `<table class="tab">${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`;
-const uvod2 = TE
+const uvod2 = TA
+  ? `<div><h2>Vloge linij v 1-4-3-3</h2>${tab2(TA_LINIJE)}</div>`
+  : TE
   ? `<div><h2>Tehnika po položajih (1-4-3-3)</h2>${tab2(TE_POLOZAJI.map(([p, k, v]) => [p, `${k} (${v.join(", ")})`]))}</div>`
   : `<div><h2>Načela odmerjanja U-15</h2>${tab2(KO_NACELA)}</div>`;
-const konec = TE
+const konec = TA
+  ? `<div class="blok dvo2"><div><h2>Štiri enote v tednu</h2>${tab2(TA_TEDEN.map(([e, t, o, v]) => [e, `${t}: ${o} (${v.join(", ")})`]))}<p style="margin-top:1.2mm">${esc(TA_TEDEN_OPOMBA)}</p></div>
+<div><h2>Kontrola kakovosti</h2><ul style="list-style:none;padding:0">${TA_KONTROLA.map((k) => `<li>☐ ${esc(k)}</li>`).join("")}</ul></div></div>
+<div class="blok"><h2>Opazovalni list</h2><table class="tab"><tr><th>Princip</th><th>Kaj opazujem</th><th>Zapis</th><th style="width:30mm">Serija 1</th><th style="width:30mm">Serija 2</th></tr>${TA_OPAZOVANJE.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td><td></td><td></td></tr>`).join("")}</table><p style="margin-top:1.2mm">${esc(TA_OPAZOVANJE_OPOMBA)}</p></div>`
+  : TE
   ? `<div class="blok"><h2>Spremljanje napredka (začetek T1–T2 in konec T8)</h2>${tab2(TE_SPREMLJANJE)}<p style="margin-top:1.2mm">${esc(TE_SPREMLJANJE_OPOMBA)}</p></div>
 <div class="blok dvo2"><div><h2>Vključitev v teden</h2>${tab2(TE_TEDEN)}</div><div><h2>Kontrola kakovosti</h2><ul style="list-style:none;padding:0">${TE_KONTROLA.map((k) => `<li>☐ ${esc(k)}</li>`).join("")}</ul></div></div>`
   : `<div class="blok dvo2">
@@ -84,6 +98,7 @@ const html = `<!doctype html><html lang="sl"><head><meta charset="utf-8"><title>
 <div><h2>Organizacija</h2><table class="tab"><tr><td>Igralci</td><td>${esc(POG.igralci)}</td></tr><tr><td>Skupine</td><td>${esc(POG.skupine)}</td></tr><tr><td>Igrišče</td><td>${esc(POG.igrisce)}</td></tr><tr><td>Načelo</td><td>${esc(POG.nacelo)}</td></tr></table></div>
 ${uvod2}
 </div>
+${TA ? `<div class="blok"><h2>Model igre – kaj želimo prepoznati</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm">${TA_MODEL.map(([f, t, k]) => `<div><b>${esc(f)}</b><ol style="padding-left:3.6mm">${t.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><span style="font-size:6.8pt">${k.map((c) => esc(pr(c))).join(" · ")}</span></div>`).join("")}</div></div>` : ""}
 ${VAJE.map(vaja).join("\n")}
 ${konec}
 </body></html>`;
