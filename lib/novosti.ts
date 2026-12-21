@@ -2,6 +2,8 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvojna-baza#pdf-razvojna-baza", naslov: "Priročnik PDF »Baza vaj po pozicijah«: vseh 79 vaj z diagrami, potekom, poudarki, napakami, progresijo in merilom; pogoji (31 igralcev, 65 × 30 m), pet stebrov, trening s 4 postajami, ocenjevanje 1–5", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
+  { href: "/razvojna-baza#rb-GK-teden", naslov: "Tedenska uporaba vaj za vsak modul (GK, CB, FB, CM, W, ST, kolektivna igra): katere vaje na 1., 2. in 3. trening v tednu", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/treningi/2027-01-11#2027-01-11-vaja-3", naslov: "Animacije so zdaj na vseh diagramih vaj: v treningih (december, priprave, pomlad), modulih, metodiki in pripravah – igralci tečejo, žoga potuje po puščicah korak za korakom, ▶/❚❚ in ↺", kje: "Treningi, Moduli, Metodika" },
   { href: "/razvojna-baza#rb-GK-1", naslov: "Animacije vseh 79 vaj baze in treninga Skeniranje: igralci tečejo, žoga potuje po puščicah korak za korakom (podaja, tek, vodenje; »podaj v tek« hkrati), vrstica pod diagramom pove korak; predvajanje samodejno, ko je diagram na zaslonu, ▶/❚❚ in ↺", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-cilj", naslov: "Baza vaj po pozicijah je dokončana: 79 od 79 vaj (GK 10, CB 12, FB 10, CM 15, W 12, ST 10, kolektivna igra 10), vsaka z diagramom, potekom, individualnim ciljem, merilom, progresijo/regresijo in najpogostejšimi napakami", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },

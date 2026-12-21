@@ -664,3 +664,15 @@ export const RB_PRESOJA: [string, string][] = [
   ["Kakovost učenja pred količino vaj", "Vaja je dobra, če poveže tehniko, odločitev in igro – 10 preverjenih vaj je več vredno kot 80 nepreverjenih."],
   ["Upoštevaj biološko zrelost", "Fizično zgodnejši igralci niso samodejno bolj perspektivni; oceno in izziv prilagodi razvojni stopnji igralca."],
 ];
+
+// ─── Tedenska uporaba po modulih (3 treningi v tednu, kot v 4-tedenskem bloku) ───
+// [trening, številke vaj, vsebina]. Vaje izbereš glede na individualni cilj igralca; ni treba vseh.
+export const RB_TEDEN: Record<string, [string, number[], string][]> = {
+  GK: [["1. trening", [1, 9, 4], "Igra z nogo, sprejem povratne podaje, postavljanje"], ["2. trening", [2, 8, 6], "Odločitev kratko ali dolgo, dolga podaja, vodenje obrambe"], ["3. trening", [3, 7, 10, 5], "Globinska žoga, 1v1, odbite žoge, hiter začetek napada"]],
+  CB: [["1. trening", [1, 2, 11], "Podaja skozi linijo, vodenje v prostor, odprto telo"], ["2. trening", [5, 7, 9, 4], "Gradnja pod pritiskom, vertikalna in dolga podaja, pritisk – kritje"], ["3. trening", [3, 8, 10, 6, 12], "Globina, izstop ali varovanje, linija, predložki, podštevilo"]],
+  FB: [["1. trening", [3, 8, 4], "1v1 v obrambi, izhod z žogo, zadnja podaja"], ["2. trening", [1, 2, 6, 7], "Prekrivanje, notranja pozicija, spodrezovanje"], ["3. trening", [5, 9, 10], "Ponavljajoči teki, pokrivanje po izgubi, predložek iz teka"]],
+  CM: [["1. trening", [1, 2, 7, 4], "Pregled, sprejem z odprtim telesom, polobrat, zid"], ["2. trening", [3, 6, 8, 10, 11], "Igra med linijami, menjava strani, vloga 6, tempo"], ["3. trening", [5, 9, 12, 13, 14, 15], "Reakcija po izgubi, prehodi, vloga 8 in 10, pritisk, igra 8v8"]],
+  W: [["1. trening", [1, 2, 7, 8], "1v1 v obe smeri, odločitev 1v1 ali podaja, pospešek"], ["2. trening", [3, 4, 9], "Teki za linijo, zid z napadalcem, 3v2 na boku"], ["3. trening", [5, 6, 10, 11, 12], "Zaključek, zadnja podaja, pritisk krila na bočnega"]],
+  ST: [["1. trening", [1, 2, 3], "Odkrivanje, igra s hrbtom, zaključek iz 1–2 dotikov"], ["2. trening", [7, 8, 5], "Globina ali v nogo, povezovanje, vratnici s krilom"], ["3. trening", [4, 6, 9, 10], "Prvi branilec, protinapad, glava (≤10 lahkih), prvi pritisk"]],
+  KI: [["1. trening", [1, 3], "Gradnja in igra med linijami"], ["2. trening", [2, 5, 8], "Širina, menjava strani, kompaktni blok"], ["3. trening", [4, 6, 7, 9, 10], "Prehodi v obe smeri, prekinitve, tekma z nalogami"]],
+};

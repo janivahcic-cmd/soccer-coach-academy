@@ -4,11 +4,14 @@ import Navbar from "../components/Navbar";
 import VajaKartica from "../components/VajaKartica";
 import TakticniDiagram from "../components/TakticniDiagram";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import PdfGumb from "../components/PdfGumb";
+import { skriptaPdfPrenos } from "../components/pdf-prenos";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaKarton } from "./skripta";
 import { IME_STRANI } from "@/lib/sistem";
 import { principiPoKodi } from "@/lib/game-model";
 import {
+  RB_TEDEN,
   RB_BLOK, RB_KAZALNIKI, RB_NACELA, RB_OCENJEVANJE, RB_POGOJI, RB_POZICIJE, RB_TRENING, RB_TRENING_VAJE, RB_VPRASANJE, RB_VSE_VAJE,
   RB_POSTAJE, RB_POSTAJE_CAS, RB_POSTAJE_OPOMBE, RB_LESTVICA, RB_PRAVILO_OCENE, RB_CILJ_BAZE, RB_STANDARD_VAJE, RB_PRESOJA,
 } from "@/lib/razvojna-baza";
@@ -33,6 +36,7 @@ export default function RazvojnaBazaPage() {
           <p className="mt-2 text-slate-300">
             {RB_POGOJI.igralci} igralcev · igrišče {RB_POGOJI.igrisce} · {RB_POGOJI.trajanje} · {RB_VSE_VAJE.length} vaj za 6 pozicij in kolektivno igro · trening »Skeniranje in odločanje« · 4-tedenski blok
           </p>
+          <div className="mt-3"><PdfGumb href="/pdf/razvojna-baza.pdf" oznaka={`Priročnik PDF – vseh ${RB_VSE_VAJE.length} vaj z diagrami`} ime="baza-vaj-po-pozicijah.pdf" id="pdf-razvojna-baza" /></div>
         </header>
 
         <nav className="sticky top-0 z-10 mt-5 flex flex-wrap gap-2 bg-slate-950/90 py-2 text-sm backdrop-blur">
@@ -141,6 +145,14 @@ export default function RazvojnaBazaPage() {
             {p.vloge && <div className="mt-2 flex flex-wrap gap-2 text-xs">{p.vloge.map(([st, o]) => <span key={st} className="rounded-lg border border-slate-600 px-2 py-1"><b className="text-sky-300">Št. {st}</b> – {o}</span>)}</div>}
             {p.kazalniki && <p className="mt-1 text-xs text-slate-400"><b>Kazalniki za karton:</b> {p.kazalniki.map(([k, o]) => `${k} (${o})`).join(" · ")}</p>}
             <p className="mt-1 text-sm text-slate-300"><b>Individualni cilji (izberi enega za 4–6 tednov):</b> {p.cilji.join(" · ")}</p>
+            {RB_TEDEN[p.id] && (
+              <div id={`rb-${p.id}-teden`} className="mt-3 rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Tedenska uporaba ({p.kratica})</p>
+                <table className="mt-1 w-full text-sm">
+                  <tbody>{RB_TEDEN[p.id].map(([t, vaje, o]) => <tr key={t} className="border-b border-slate-800 align-top last:border-0"><td className="whitespace-nowrap py-1 pr-3 font-semibold text-sky-300">{t}</td><td className="whitespace-nowrap pr-3">{vaje.map((n, i) => <span key={n}>{i ? " · " : ""}<a href={`#rb-${p.id}-${n}`} className="text-blue-300 hover:underline">{n}</a></span>)}</td><td className="text-slate-300">{o}</td></tr>)}</tbody>
+                </table>
+              </div>
+            )}
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {p.vaje.map((v) => (
                 <article key={v.id} id={`rb-${v.id}`} className="scroll-mt-16 rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
@@ -230,7 +242,7 @@ export default function RazvojnaBazaPage() {
             {RB_PRESOJA.map(([n, o]) => <div key={n} className="rounded-lg border border-amber-700/50 bg-amber-950/20 p-2 text-sm"><b className="text-amber-300">{n}</b><span className="block text-xs text-slate-300">{o}</span></div>)}
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton + skriptaPdfPrenos} />
       </main>
     </>
   );

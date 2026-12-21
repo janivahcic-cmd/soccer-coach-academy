@@ -216,6 +216,13 @@ if (existsSync(PDF_MODULI)) {
     console.log(`Kopirano: artifact/pdf/moduli/${f}`);
   }
 }
+// PDF priročnika Baza vaj po pozicijah → artifact/pdf/razvojna-baza.pdf.
+const PDF_RB = new URL("../dokumenti/razvojna-baza.pdf", import.meta.url).pathname;
+if (existsSync(PDF_RB)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_RB, join(DEST, "pdf/razvojna-baza.pdf"));
+  console.log("Kopirano: artifact/pdf/razvojna-baza.pdf");
+}
 // PDF Ball Mastery (vse vaje) → artifact/pdf/ball-mastery.pdf.
 const PDF_BM = new URL("../dokumenti/ball-mastery.pdf", import.meta.url).pathname;
 if (existsSync(PDF_BM)) {
