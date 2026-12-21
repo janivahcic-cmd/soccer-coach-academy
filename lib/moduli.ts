@@ -13,6 +13,7 @@ import { modulVeznaTrojka } from "./modul-vezna-trojka.ts";
 import { modulZakljucek } from "./modul-zakljucek.ts";
 import { modulVisokPritisk } from "./modul-visok-pritisk.ts";
 import { modulGradnja } from "./modul-gradnja.ts";
+import { modulUcniCikel } from "./modul-ucni-cikel.ts";
 
 export type Modul = {
   id: string;
@@ -43,6 +44,10 @@ export type Modul = {
   organizacija: string[];
   /** Treningi v sistemu, ki vsebino modula že uporabljajo. */
   povezaniTreningi?: { id: string; opis: string }[];
+  /** Povezan učni cikel več treningov (problem, časovnica, preverba v naslednjem). */
+  cikel?: { st: number; naslov: string; problem: string; vsebina: string[]; casovnica: [string, string][]; cilj: string; preverba: string; vaje: number[] }[];
+  /** Utežena ocena igralca (1–5 na kazalnik). */
+  ocena?: { kazalnik: string; utez: number; ena: string; pet: string }[];
   vaje: Vaja[];
 };
 
@@ -468,6 +473,7 @@ export const moduli: Modul[] = [
   modulZakljucek,
   modulVisokPritisk,
   modulGradnja,
+  modulUcniCikel,
 ];
 
 export function najdiModul(id: string) {

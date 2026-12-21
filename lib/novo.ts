@@ -5,6 +5,10 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "ucni-cikel-6", datum: "2026-12-21", opis: "Modul 11: povezan učni cikel 6 treningov" },
+  { id: "cikel-ucni-cikel-6", datum: "2026-12-21", opis: "Šest treningov kot en učni sistem" },
+  { id: "ocena-ucni-cikel-6", datum: "2026-12-21", opis: "Utežena ocena igralca po številki" },
+  { id: "pdf-ucni-cikel-6", datum: "2026-12-21", opis: "PDF modula Učni cikel 6 treningov" },
   { id: "t2b-evidenca", datum: "2026-12-21", opis: "Kontrolni seznam in evidenčni list T2-B" },
   { id: "pdf-prirocnik-t2b", datum: "2026-12-21", opis: "Tedenski priročnik T2-B (PDF)" },
   { id: "t2-razlicica-b", datum: "2026-12-21", opis: "T2 – različica B" },

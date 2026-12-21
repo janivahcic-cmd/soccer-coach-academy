@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#ucni-cikel-6", naslov: "Modul 11: učni cikel 6 treningov – od izigranega pritiska do zaključka (10 vaj s skicami, preverba v naslednjem treningu, utežena ocena igralca po številki)", kje: "Znanje → Moduli" },
   { href: "/treningi/2027-01-18", naslov: "Bolj urejeno: meni s 5 razdelki (Domov, Treningi, Tekme, Igralci, Znanje), pri vaji najprej bistveno, ostalo v »Več o vaji«; na treningu ozadje in evalvacija zložena", kje: "Celotna aplikacija" },
   { href: "/treningi/2027-01-11", naslov: "Na igrišču: pri vsakem treningu gumb ▶ – vaja za vajo z odštevanjem in zvokom ob koncu, velika skica, koraki, poudarki, napake in hitre oznake (samo številke)", kje: "Treningi" },
   { href: "/treningi/2027-01-11", naslov: "Treningi od 11. 1.: vsaka vaja ima skico, opis izvedbe korak za korakom in tipične napake (tudi v PDF)", kje: "Treningi → Priprave in pomlad" },
