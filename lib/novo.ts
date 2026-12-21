@@ -5,6 +5,10 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "rb-vrh", datum: "2026-12-21", opis: "Razvojni model U-15 – baza vaj po pozicijah" },
+  { id: "rb-skeniranje", datum: "2026-12-21", opis: "Trening Skeniranje in odločanje (31 igralcev, 4 postaje)" },
+  { id: "rb-blok", datum: "2026-12-21", opis: "4-tedenski razvojni blok" },
+  { id: "rb-profil", datum: "2026-12-21", opis: "Razvojni profil igralca – 9 kazalnikov" },
   { id: "pdf-ball-mastery", datum: "2026-12-21", opis: "PDF vseh 72 vaj Ball Mastery" },
   { id: "bm-predvajalnik", datum: "2026-12-21", opis: "Ball Mastery: predvajalnik z izbiro vaje in faze ter razlago" },
   { id: "bm-vrh", datum: "2026-12-21", opis: "Ball Mastery – animacije vseh 72 vaj (8 sklopov)" },

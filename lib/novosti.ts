@@ -2,6 +2,8 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvojna-baza#rb-vrh", naslov: "Razvojni model U-15 – baza vaj po pozicijah: 36 vaj za vratarja, centralna in bočna branilca, veziste, krila in napadalca (diagram, potek, individualni cilj, merilo, progresija/regresija), za 31 igralcev na igrišču 65 × 30 m", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
+  { href: "/razvojna-baza#rb-skeniranje", naslov: "Trening »Skeniranje in odločanje pred sprejemom« (90 min, 4 skupine 8+8+8+7, 4 postaje) in 4-tedenski blok: skeniranje → medprostori → organizacija → pritisk in prenos v tekmo; razvojni profil igralca z 9 kazalniki", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/ball-mastery#pdf-ball-mastery", naslov: "PDF vseh 72 vaj Ball Mastery (9 strani A4): pri vsaki vaji diagram poti igralca in žoge s številkami faz, opis, poudarek in seznam faz; stopnje P1–P4 in organizacija sklopov", kje: "Soccer Coach Academy → Ball Mastery" },
   { href: "/ball-mastery#bm-predvajalnik", naslov: "Ball Mastery – predvajalnik: zgoraj izbereš vajo, spodaj fazo (npr. 1 · Vodenje, 2 · Prestop, 3 · Odvod, 4 · Pospešek), Predvajaj; temno zelena vrstica med predvajanjem razlaga, kaj se dogaja. Gumb ⤢ pri vsaki vaji jo odpre v predvajalniku", kje: "Soccer Coach Academy → Ball Mastery" },
   { href: "/ball-mastery#bm-vrh", naslov: "Ball Mastery – animacije vseh vaj: 72 vaj v 8 sklopih (podplat, notranji/zunanji, žongliranje, obrati, finte, kombinacije, v paru, poteza pred vratci na barvni klic), animacija vsake vaje od zgoraj z označenim dotikom in delom stopala, stopnje P1–P4, hitrost 0,5×", kje: "Soccer Coach Academy → Ball Mastery" },

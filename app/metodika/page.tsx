@@ -36,6 +36,7 @@ const POVEZAVE = [
   { href: "/treningi/arhiv", ikona: "▣", naslov: "Arhiv vaj", opis: "pretekli treningi in vaje" },
   { href: "/priprave#ogrevanje", ikona: "↻", naslov: "Ogrevanje A / B / C", opis: "+ štafeta podaj (MD-1)" },
   { href: "/priprave#hitrost", ikona: "⚡", naslov: "Hitrost", opis: "program za U-15" },
+  { href: "/razvojna-baza#rb-vrh", ikona: "⌖", naslov: "Baza vaj po pozicijah", opis: "GK, CB, FB, CM, W, ST · 4-tedenski blok" },
   { href: "/ball-mastery#bm-vrh", ikona: "●", naslov: "Ball Mastery", opis: "72 animiranih vaj · 8 sklopov" },
   { href: "/nov-trening", ikona: "＋", naslov: "Nov trening", opis: "sestavi iz vaj" },
 ];

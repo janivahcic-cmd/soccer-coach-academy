@@ -34,7 +34,7 @@ function potIzDatoteke(f) {
 
 function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
-    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || pot === "/metodika" || pot === "/gradivo" || pot === "/video" || pot === "/analiziraj" || pot === "/ball-mastery" || sidro === "#kopija")) return `href="${sidro}"`;
+    if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || pot === "/metodika" || pot === "/gradivo" || pot === "/video" || pot === "/analiziraj" || pot === "/ball-mastery" || pot === "/razvojna-baza" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
     if (pot.startsWith("/pdf/")) return `href="${pot.slice(1)}"`; // PDF v artifaktu (pdf/…)
     return `href="#${oznaka(pot)}"`;
@@ -75,7 +75,7 @@ sekcije.sort((a, b) => (a.id === "domov" ? -1 : b.id === "domov" ? 1 : a.id.loca
 /** Datoteka za stran: segmenti in obdobja periodizacije. */
 function datoteka(id) {
   if (["trening-periodizacija", "prioritete", "priprave", "odmor", "priprave-individualizacija"].includes(id)) return "nacrt";
-  if (["game-model", "moduli", "metodika", "trening-arhiv", "nov-trening", "analiziraj", "ball-mastery"].includes(id)) return "metodika";
+  if (["game-model", "moduli", "metodika", "trening-arhiv", "nov-trening", "analiziraj", "ball-mastery", "razvojna-baza"].includes(id)) return "metodika";
   if (/^trening-(2026-|predloga-|program-)/.test(id)) return "december";
   if (/^trening-2027-/.test(id)) return id < "trening-2027-03-14" ? "zima" : "pomlad";
   return "index";
