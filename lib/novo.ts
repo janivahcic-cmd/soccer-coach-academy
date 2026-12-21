@@ -5,6 +5,9 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "rb-W-2", datum: "2026-12-21", opis: "Različica 1 proti 2" },
+  { id: "rb-W-11", datum: "2026-12-21", opis: "Različica po izgubi: pritisk ali povratek" },
+  { id: "rb-KI-8", datum: "2026-12-21", opis: "Različica s skupnim znakom za pritisk" },
   { id: "pdf-razvojna-baza", datum: "2026-12-21", opis: "Priročnik PDF vseh 79 vaj z diagrami" },
   { id: "rb-GK-teden", datum: "2026-12-21", opis: "Tedenska uporaba vaj po modulih" },
   { id: "2027-01-11-vaja-3", datum: "2026-12-21", opis: "Animacije diagramov v vseh treningih, modulih in metodiki" },
