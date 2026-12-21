@@ -223,6 +223,13 @@ if (existsSync(PDF_RB)) {
   copyFileSync(PDF_RB, join(DEST, "pdf/razvojna-baza.pdf"));
   console.log("Kopirano: artifact/pdf/razvojna-baza.pdf");
 }
+// Tedenski priročnik poti B → artifact/pdf/prirocnik-t2b.pdf.
+const PDF_T2B = new URL("../dokumenti/prirocnik-t2b.pdf", import.meta.url).pathname;
+if (existsSync(PDF_T2B)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_T2B, join(DEST, "pdf/prirocnik-t2b.pdf"));
+  console.log("Kopirano: artifact/pdf/prirocnik-t2b.pdf");
+}
 // PDF kondicijskega modula → artifact/pdf/kondicija-u15.pdf.
 const PDF_KO = new URL("../dokumenti/kondicija-u15.pdf", import.meta.url).pathname;
 if (existsSync(PDF_KO)) {

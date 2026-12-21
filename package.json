@@ -22,7 +22,8 @@
     "gen:tehnika-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kondicija-pdf.mjs --tehnika",
     "gen:taktika-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kondicija-pdf.mjs --taktika",
     "gen:razvojna-baza-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-razvojna-baza-pdf.mjs",
-    "gen:kartice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kartice-pdf.mjs"
+    "gen:kartice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kartice-pdf.mjs",
+    "gen:prirocnik-t2b": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-tedenski-prirocnik.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

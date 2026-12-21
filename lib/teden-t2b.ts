@@ -112,7 +112,7 @@ const D_ROMB: Diagram = {
 };
 
 const VZOREC: [number, number, string][] = [[6, 10, "4"], [6, 20, "5"], [9, 3, "2"], [9, 27, "3"], [12, 15, "6"], [17, 9, "8"], [19, 21, "10"], [25, 3, "7"], [25, 27, "11"], [28, 15, "9"]];
-const D_VZOREC: Diagram = {
+export const D_VZOREC: Diagram = {
   naslov: "Vzorec izgradnje 1-4-3-3 – dve polovici 32 × 30 m (11 + 11), po 5 min 4 pasivni presingarji na polovico",
   sirina: 65, visina: 30,
   cone: [{ x: 0, y: 0, s: 32, v: 30, oznaka: "polovica 1" }, { x: 33, y: 0, s: 32, v: 30, oznaka: "polovica 2" }],
@@ -656,3 +656,31 @@ export const treningiT2B: Trening[] = [
     ],
   },
 ];
+
+/** Trije skupni učni poudarki tedna (veljajo za vse 4 enote). */
+export const T2B_POUDARKI = [
+  "Pred sprejemom preveri prostor in nasprotnika.",
+  "Po podaji spremeni kot podpore ali zapolni novo linijo.",
+  "Ekipa ohranja širino in globino in ne zgošča vseh igralcev okoli žoge.",
+];
+
+/** Kontrolni seznam trenerja pred vsako enoto. */
+export const T2B_KONTROLNI = [
+  "Upoštevano je dejansko število prisotnih igralcev.",
+  "Razporeditev 8 / 8 / 8 / 7 je prilagojena dejanski prisotnosti.",
+  "Prostor in varnostni odmiki so preverjeni (največ 2 igralni polji hkrati).",
+  "Če je na voljo le en polni gol, ni dveh sočasnih zaključnih postaj (drugo igrišče: mala vrata ali ciljna linija).",
+  "Sobotna tekma nadomesti sobotni trening.",
+  "Obremenitev je prilagojena odzivu posameznikov.",
+  "Po enoti so zabeleženi prisotnost, trajanje, RPE in glavna ugotovitev.",
+];
+
+/** Vrstice evidenčnega lista: [ključ, dan]. */
+export const T2B_EVIDENCA: [string, string][] = [
+  ["pon", "Ponedeljek 18. 1."],
+  ["tor", "Torek 19. 1."],
+  ["cet", "Četrtek 21. 1."],
+  ["sob", "Sobota 23. 1. / tekma"],
+];
+
+export const T2B_EVIDENCA_OPOMBA = "RPE × trajanje je preprost kazalnik notranje obremenitve enote – ni diagnoza, ne napoved poškodbe in ne nadomešča presoje trenerja ali zdravstvenega strokovnjaka.";

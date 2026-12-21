@@ -13,7 +13,48 @@ import * as TV from "@/lib/vaje-tekmovalne";
 import * as F from "@/lib/forma-13-3";
 import { T1_POGOJI, T1_TEDEN, T1_OPOMBE, T1_KONTROLA, treningiT1 } from "@/lib/teden-t1";
 import { T1B_POGOJI, T1B_TEDEN, T1B_OPOMBE, T1_AB, treningiT1B } from "@/lib/teden-t1b";
-import { T2B_TEDEN, T2B_OPOMBE, treningiT2B } from "@/lib/teden-t2b";
+import { T2B_TEDEN, T2B_OPOMBE, T2B_POUDARKI, T2B_KONTROLNI, T2B_EVIDENCA, T2B_EVIDENCA_OPOMBA, treningiT2B } from "@/lib/teden-t2b";
+import PdfGumb from "../components/PdfGumb";
+import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
+import { skriptaPdfPrenos } from "../components/pdf-prenos";
+
+// Evidenčni list in kontrolni seznam T2-B: vnosi se shranijo v zasebno shrambo (U15Shramba, ključ "evidenca-t2b").
+const skriptaEvidenca = `document.querySelectorAll("[data-evidenca]").forEach(function (s) {
+  if (s.dataset.evZagnano) return; s.dataset.evZagnano = "1";
+  var K = s.dataset.evidenca;
+  var polja = s.querySelectorAll("[data-ev]");
+  function izracun() {
+    var vsota = 0, minut = 0;
+    s.querySelectorAll("[data-ev-vrstica]").forEach(function (v) {
+      var k = v.dataset.evVrstica;
+      var t = Number((s.querySelector("[data-ev='" + k + "-min']") || {}).value) || 0;
+      var r = Number((s.querySelector("[data-ev='" + k + "-rpe']") || {}).value) || 0;
+      var o = v.querySelector("[data-ev-srpe]");
+      o.textContent = t && r ? String(t * r) : "—";
+      vsota += t * r; minut += t;
+    });
+    s.querySelector("[data-ev-vsota]").textContent = vsota ? vsota + " AU" : "—";
+    s.querySelector("[data-ev-minut]").textContent = minut ? minut + " min" : "—";
+  }
+  function zapisi() {
+    var SH = window.U15Shramba; if (!SH) return;
+    var d = {};
+    polja.forEach(function (p) { var v = p.type === "checkbox" ? p.checked : p.value; if (v) d[p.dataset.ev] = v; });
+    SH.nastavi(K, d);
+  }
+  s.addEventListener("input", function () { izracun(); zapisi(); });
+  s.addEventListener("change", function () { izracun(); zapisi(); });
+  function preberi() {
+    var SH = window.U15Shramba;
+    if (SH) SH.nalozi(K).then(function (d) {
+      d = d || {};
+      polja.forEach(function (p) { var v = d[p.dataset.ev]; if (v === undefined) return; if (p.type === "checkbox") p.checked = !!v; else p.value = v; });
+      izracun();
+    });
+  }
+  if (document.readyState === "complete") preberi(); else window.addEventListener("load", preberi);
+  izracun();
+});`;
 import { PRIPRAVE31_TEDNI, treningiPriprave31 } from "@/lib/priprave-31";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
@@ -283,8 +324,46 @@ export default function PripravePage() {
               </tbody>
             </table>
           </div>
-          <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T2B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Trije skupni učni poudarki tedna</h3>
+              <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-200">{T2B_POUDARKI.map((o) => <li key={o}>{o}</li>)}</ol>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T2B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          </div>
+          <div id="t2b-evidenca" data-evidenca="evidenca-t2b" className="mt-5 scroll-mt-20 rounded-lg border border-slate-700 bg-slate-900/40 p-4">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Kontrolni seznam trenerja (pred vsako enoto)</h3>
+            <ul className="mt-2 space-y-1 text-sm text-slate-200">
+              {T2B_KONTROLNI.map((k, i) => (
+                <li key={k}><label className="flex items-start gap-2"><input type="checkbox" data-ev={`kontrola-${i}`} className="mt-1" /> <span>{k}</span></label></li>
+              ))}
+            </ul>
+            <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-slate-400">Evidenčni list tedna</h3>
+            <div className="mt-1 overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left text-sm">
+                <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-2">Dan</th><th className="pr-2">Prisotnih</th><th className="pr-2">Trajanje (min)</th><th className="pr-2">RPE 1–10</th><th className="pr-2">sRPE</th><th>Glavna ugotovitev / prilagoditev</th></tr></thead>
+                <tbody>
+                  {T2B_EVIDENCA.map(([k, d]) => (
+                    <tr key={k} data-ev-vrstica={k} className="border-t border-slate-800">
+                      <td className="whitespace-nowrap py-1 pr-2 font-semibold">{d}</td>
+                      <td className="pr-2"><input data-ev={`${k}-pris`} type="number" inputMode="numeric" min={0} max={31} className="w-16 rounded bg-slate-800 px-2 py-1" /></td>
+                      <td className="pr-2"><input data-ev={`${k}-min`} type="number" inputMode="numeric" min={0} max={120} className="w-16 rounded bg-slate-800 px-2 py-1" /></td>
+                      <td className="pr-2"><input data-ev={`${k}-rpe`} type="number" inputMode="numeric" min={1} max={10} className="w-14 rounded bg-slate-800 px-2 py-1" /></td>
+                      <td className="pr-2 font-semibold" data-ev-srpe="">—</td>
+                      <td><input data-ev={`${k}-ugot`} type="text" maxLength={200} className="w-full rounded bg-slate-800 px-2 py-1" placeholder="brez imen igralcev" /></td>
+                    </tr>
+                  ))}
+                  <tr className="border-t border-slate-700 font-semibold"><td className="py-1">Skupaj</td><td></td><td data-ev-minut="">—</td><td></td><td data-ev-vsota="">—</td><td className="text-xs font-normal text-slate-400">cilj poti B ≈ 2070 AU (brez tekme)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-slate-400">{T2B_EVIDENCA_OPOMBA} Vnosi se shranijo v tvojo zasebno shrambo. Brez imen – samo številke.</p>
+          </div>
+          <PdfGumb href="/pdf/prirocnik-t2b.pdf" oznaka="Tedenski priročnik T2-B (naslovnica, kontrolni in evidenčni list + 4 treningi)" ime="prirocnik-t2b.pdf" id="pdf-prirocnik-t2b" />
+          <ZaganjalnikSkripte koda={skriptaEvidenca + skriptaPdfPrenos} />
         </section>
 
         <section id="priprave-31" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">

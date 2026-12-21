@@ -5,6 +5,8 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "t2b-evidenca", datum: "2026-12-21", opis: "Kontrolni seznam in evidenčni list T2-B" },
+  { id: "pdf-prirocnik-t2b", datum: "2026-12-21", opis: "Tedenski priročnik T2-B (PDF)" },
   { id: "t2-razlicica-b", datum: "2026-12-21", opis: "T2 – različica B" },
   { id: "t1-razlicica-b", datum: "2026-12-21", opis: "T1 – različica B brez maksimalnih testov" },
   { id: "primerjava-36", datum: "2026-12-21", opis: "Primerjava z 9-tedenskim programom (36 enot)" },
