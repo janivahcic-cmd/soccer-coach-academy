@@ -132,8 +132,8 @@ export default function Home() {
         <section id="novo" className="mt-8 rounded-2xl border border-amber-500/60 bg-amber-950/20 p-4">
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-amber-300">Novo · posodobljeno {POSODOBLJENO}</h2>
           <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {NOVOSTI.map((n) => (
-              <li key={n.href}>
+            {NOVOSTI.slice(0, 6).map((n) => (
+              <li key={n.href + n.naslov}>
                 <Link href={n.href} className="block rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 hover:border-amber-400">
                   <span className="block font-semibold text-slate-100">{n.naslov}</span>
                   <span className="block text-xs text-slate-400">{n.kje} →</span>
@@ -141,10 +141,22 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          {NOVOSTI.length > 6 && (
+            <details className="mt-3">
+              <summary className="cursor-pointer text-sm text-amber-200">Starejše novosti ({NOVOSTI.length - 6})</summary>
+              <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+                {NOVOSTI.slice(6).map((n) => (
+                  <li key={n.href + n.naslov}>
+                    <Link href={n.href} className="text-slate-300 hover:text-amber-200 hover:underline">{n.naslov}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </section>
-        <section className="mt-8">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <h2 className="text-xl font-bold">Razvojni poudarek</h2>
+        <details className="mt-8 rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+          <summary className="cursor-pointer text-lg font-bold">Razvojni poudarek tedna</summary>
+          <div className="mb-3 mt-2 flex flex-wrap items-end justify-between gap-2">
             <Link href="/prioritete" className="text-sm text-blue-400 hover:underline">
               Prioritete →
             </Link>
@@ -162,7 +174,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </section>
+        </details>
         <ZaganjalnikSkripte koda={skriptaDanes} />
       </main>
     </>

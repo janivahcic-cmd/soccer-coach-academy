@@ -2,55 +2,47 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// AI Trener Jani: 11 delovnih razdelkov. Vsak razdelek ima glavno stran in (po potrebi) podstrani.
+// AI Trener Jani: 5 preprostih razdelkov. Vsak ima glavno stran in podstrani (vse strani ostanejo dosegljive).
 export const RAZDELKI = [
-  { naslov: "Nadzorna plošča", kratko: "Plošča", ikona: "◆", povezave: [{ href: "/", naslov: "Nadzorna plošča" }] },
-  {
-    naslov: "Tedenski načrt",
-    kratko: "Teden",
-    ikona: "▤",
-    povezave: [
-      { href: "/urnik", naslov: "Urnik tedna" },
-      { href: "/treningi/periodizacija", naslov: "Periodizacija" },
-      { href: "/priprave", naslov: "Priprave" },
-      { href: "/prioritete", naslov: "Prioritete" },
-    ],
-  },
+  { naslov: "Domov", kratko: "Domov", ikona: "◆", povezave: [{ href: "/", naslov: "Domov – ta teden" }] },
   {
     naslov: "Treningi",
     kratko: "Treningi",
     ikona: "▦",
     povezave: [
       { href: "/treningi", naslov: "Vsi treningi" },
+      { href: "/urnik", naslov: "Urnik tedna" },
+      { href: "/priprave", naslov: "Priprave" },
+      { href: "/treningi/periodizacija", naslov: "Periodizacija" },
+      { href: "/treningi/arhiv", naslov: "Arhiv vaj" },
       { href: "/nov-trening", naslov: "Nov trening" },
     ],
   },
-  { naslov: "Arhiv vaj", kratko: "Vaje", ikona: "▣", povezave: [{ href: "/treningi/arhiv", naslov: "Arhiv vaj" }] },
   {
-    naslov: "Analiza tekem",
+    naslov: "Tekme",
     kratko: "Tekme",
     ikona: "◎",
     povezave: [
       { href: "/tekme", naslov: "Tekme in rezultati" },
       { href: "/analiza-tekme", naslov: "Analiza tekme" },
       { href: "/video", naslov: "Video studio" },
+      { href: "/analiziraj", naslov: "Diagnostika problemov" },
     ],
   },
-  { naslov: "Diagnostika problemov", kratko: "Diagnoza", ikona: "✚", povezave: [{ href: "/analiziraj", naslov: "Diagnostika problemov" }] },
   {
-    naslov: "Razvoj igralcev",
+    naslov: "Igralci",
     kratko: "Igralci",
     ikona: "♟",
     povezave: [
       { href: "/razvoj", naslov: "Razvoj igralcev" },
       { href: "/obremenitev", naslov: "Obremenitev" },
       { href: "/ekipe", naslov: "Ekipe" },
+      { href: "/komunikacija", naslov: "Komunikacija" },
     ],
   },
-  { naslov: "Komunikacija", kratko: "Sporočila", ikona: "✉", povezave: [{ href: "/komunikacija", naslov: "Komunikacija" }] },
   {
-    naslov: "Soccer Coach Academy",
-    kratko: "Akademija",
+    naslov: "Znanje in gradivo",
+    kratko: "Znanje",
     ikona: "★",
     povezave: [
       { href: "/metodika", naslov: "Metodika" },
@@ -58,15 +50,9 @@ export const RAZDELKI = [
       { href: "/moduli", naslov: "Razvojni moduli" },
       { href: "/ball-mastery", naslov: "Ball Mastery" },
       { href: "/razvojna-baza", naslov: "Baza vaj po pozicijah" },
-    ],
-  },
-  { naslov: "AI agenti", kratko: "Agenti", ikona: "⚙", povezave: [{ href: "/agenti", naslov: "AI agenti" }] },
-  {
-    naslov: "Dokumenti in podatki",
-    kratko: "Dokumenti",
-    ikona: "▥",
-    povezave: [
+      { href: "/prioritete", naslov: "Prioritete" },
       { href: "/gradivo", naslov: "Dokumenti in gradivo" },
+      { href: "/agenti", naslov: "AI agenti" },
       { href: "/kakovost", naslov: "Center kakovosti" },
     ],
   },
@@ -78,7 +64,7 @@ export default function Navbar() {
   const posebne = ["/treningi/periodizacija", "/treningi/arhiv"];
   const aktivna = (href: string) => (href === "/" ? pot === "/" : pot === href || (href === "/treningi" && pot.startsWith("/treningi/") && !posebne.includes(pot)));
   const vse = RAZDELKI.flatMap((s) => s.povezave);
-  const naslovStrani = pot.startsWith("/treningi/") && !posebne.includes(pot) ? "Trening" : (vse.find((p) => p.href === pot)?.naslov ?? "Nadzorna plošča");
+  const naslovStrani = pot.startsWith("/treningi/") && !posebne.includes(pot) ? "Trening" : (vse.find((p) => p.href === pot)?.naslov ?? "Domov");
   return (
     <nav className="stranska print:hidden" aria-label="Glavni meni">
       <Link href="/" className="znamka">

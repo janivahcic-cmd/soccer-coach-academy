@@ -144,6 +144,38 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </div>
         )}
 
+        <section className="mt-10">
+          <h2 className="text-2xl font-semibold">Časovnica</h2>
+          <ol className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-700">
+            {t.vaje.map((v, i) => (
+              <li key={v.st} className="flex gap-4 px-4 py-2 text-sm">
+                <span className="w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
+                <span className="w-28 shrink-0 text-xs text-blue-300">{v.del && v.del !== t.vaje[i - 1]?.del ? DELI_TRENINGA[v.del] : ""}</span>
+                <a href={`#${sidroVaje(v.st)}`} className="hover:text-blue-300 hover:underline">{v.naslov}</a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {t.vaje.map((v) => (
+          <div key={v.st} id={sidroVaje(v.st)} className="scroll-mt-4">
+            <VajaKartica v={v} />
+          </div>
+        ))}
+
+        {t.vratarji && (
+          <section className="mt-10 break-inside-avoid rounded-2xl border border-yellow-700 bg-yellow-950/20 p-6">
+            <h2 className="text-2xl font-semibold text-yellow-300">🧤 Vratarji (3) – trener vratarjev</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-200">
+              {t.vratarji.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <details className="mt-10 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
+          <summary className="cursor-pointer text-lg font-semibold">Ozadje in priprava: glavni problem, razvoj igralca, kontekst, predpostavke</summary>
         <section className="mt-4 rounded-xl border border-orange-800 bg-orange-950/20 p-5">
           <h2 className="text-lg font-semibold text-orange-200">🔎 Glavni problem</h2>
           <p className="mt-1 text-sm">
@@ -212,38 +244,12 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </div>
         )}
 
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">Časovnica</h2>
-          <ol className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-700">
-            {t.vaje.map((v, i) => (
-              <li key={v.st} className="flex gap-4 px-4 py-2 text-sm">
-                <span className="w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
-                <span className="w-28 shrink-0 text-xs text-blue-300">{v.del && v.del !== t.vaje[i - 1]?.del ? DELI_TRENINGA[v.del] : ""}</span>
-                <a href={`#${sidroVaje(v.st)}`} className="hover:text-blue-300 hover:underline">{v.naslov}</a>
-              </li>
-            ))}
-          </ol>
-        </section>
+        </details>
 
-        {t.vaje.map((v) => (
-          <div key={v.st} id={sidroVaje(v.st)} className="scroll-mt-4">
-            <VajaKartica v={v} />
-          </div>
-        ))}
-
-        {t.vratarji && (
-          <section className="mt-10 break-inside-avoid rounded-2xl border border-yellow-700 bg-yellow-950/20 p-6">
-            <h2 className="text-2xl font-semibold text-yellow-300">🧤 Vratarji (3) – trener vratarjev</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-200">
-              {t.vratarji.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Training Quality Control – po treningu</h2>
+        <details className="mt-4 rounded-2xl border border-green-800 bg-green-950/10 p-5">
+          <summary className="cursor-pointer text-lg font-semibold">Po treningu: kontrola kakovosti, evalvacija in ocena</summary>
+        <section className="mt-4">
+          <h2 className="text-xl font-semibold">Kontrola kakovosti</h2>
           <table className="mt-4 w-full text-left text-sm">
             <thead className="text-slate-400">
               <tr>
@@ -264,8 +270,8 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </table>
         </section>
 
-        <section className="mt-10 rounded-xl border border-green-800 bg-green-950/20 p-5">
-          <h2 className="text-2xl font-semibold">Evalvacija po treningu</h2>
+        <section className="mt-6 rounded-xl border border-green-800 bg-green-950/20 p-5">
+          <h2 className="text-xl font-semibold">Evalvacija po treningu</h2>
           <h3 className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Učni izidi – doseženo / delno / ne</h3>
           <ul className="mt-1 space-y-1 text-sm text-slate-200">
             {evalvacijaIzidi(t).map((i) => (
@@ -306,6 +312,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           {t.ocenjevanje && <p className="mt-2 text-xs text-slate-400">Ocene se shranijo v tvojo zasebno shrambo (<span data-shramba-stanje="">…</span>).</p>}
           <p className="mt-3 text-xs text-slate-400">Zapis ostane pri trenerju (dnevnik); brez imen igralcev v skupnih dokumentih.</p>
         </section>
+        </details>
         {t.ocenjevanje && <ZaganjalnikSkripte koda={skriptaOcena} />}
       </main>
     </>

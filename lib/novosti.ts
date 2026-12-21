@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/treningi/2027-01-18", naslov: "Bolj urejeno: meni s 5 razdelki (Domov, Treningi, Tekme, Igralci, Znanje), pri vaji najprej bistveno, ostalo v »Več o vaji«; na treningu ozadje in evalvacija zložena", kje: "Celotna aplikacija" },
   { href: "/treningi/2027-01-11", naslov: "Na igrišču: pri vsakem treningu gumb ▶ – vaja za vajo z odštevanjem in zvokom ob koncu, velika skica, koraki, poudarki, napake in hitre oznake (samo številke)", kje: "Treningi" },
   { href: "/treningi/2027-01-11", naslov: "Treningi od 11. 1.: vsaka vaja ima skico, opis izvedbe korak za korakom in tipične napake (tudi v PDF)", kje: "Treningi → Priprave in pomlad" },
   { href: "/priprave#t2b-evidenca", naslov: "T2-B dopolnjen: trije skupni učni poudarki tedna, kontrolni seznam trenerja (7 točk, odkljukaš pred enoto) in evidenčni list tedna (prisotnost, trajanje, RPE → sRPE in vsota se izračunata sama, shrani se v tvojo shrambo); tedenski priročnik T2-B v enem PDF (naslovnica s pregledom, diagram izgradnje 1-4-3-3 v merilu, kontrolni, evidenčni in opazovalni list + vsi 4 treningi)", kje: "Priprave → T2 – različica B" },
