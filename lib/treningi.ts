@@ -2,6 +2,7 @@
 // Struktura treninga in vaje po MASTER PROMPTU 8.2 (pogl. 8, 9, 24); starejši treningi so dopolnjeni v lib/treningi-82.ts.
 // Diagrami so podatki (enote = metri), izriše jih komponenta TaktičniDiagram.
 
+import { dopolniStandard } from "./vaje-standard.ts";
 import { dopolnitve82, prehodi82, type Dopolnitev } from "./treningi-82.ts";
 import { DOPOLNITVE_KAKOVOST } from "./diagrami-kakovost.ts";
 import { treningiModelIgre } from "./treningi-model-igre.ts";
@@ -92,6 +93,8 @@ export type Vaja = {
   zacetniPolozaji?: string;
   /** (9.7) Vloge igralcev. */
   vloge?: string;
+  /** Kako izvajamo – korak za korakom (postavitev, začetek, potek, menjave, konec). */
+  izvedba?: string[];
   /** (9.13–14) Najpogostejše napake in konkretni popravki. */
   napake?: { napaka: string; popravek: string }[];
 };
@@ -4003,6 +4006,9 @@ for (const nov of [...treningiT1, ...treningiT1B, ...treningiT2B, ...treningiPri
   if (i >= 0) treningi[i] = nov;
   else treningi.push(nov);
 }
+
+// Od 11. 1. 2027 ima vsaka podporna vaja (ogrevanje, moč, ohlajanje …) skico, izvedbo in napake.
+for (const t of treningi) if (/^2027-/.test(t.id)) t.vaje.forEach(dopolniStandard);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);

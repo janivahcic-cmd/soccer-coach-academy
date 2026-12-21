@@ -153,8 +153,20 @@ const ura = (h: string, plusMin: number) => {
   return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 };
 
+/** Izvedba korak za korakom (prostor in organizacija sta nad njo): začetni položaj → potek → doza → menjava. */
+const piko = (t: string) => (/[.!?…)]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
+function izvedbaIzSpec(x: Spec): string[] {
+  return [
+    ...(x.pol ? [`Začetni položaj: ${piko(x.pol)}`] : []),
+    ...x.pot,
+    ...(x.int ? [`Doza: ${piko(x.int)}`] : []),
+    ...(x.rot ? [`Menjava: ${piko(x.rot)}`] : []),
+  ];
+}
+
 function vaja(st: number, zac: string, kon: string, del: Vaja["del"], x: Spec): Vaja {
   return {
+    izvedba: izvedbaIzSpec(x),
     st,
     del,
     naslov: x.n,
@@ -274,7 +286,7 @@ function mocTorek(m: 1 | 2 | 3): Spec {
     c: m === 2 ? "Prenos moči v hitrost prvega koraka (kontrast) – vzdrževanje iz priprav." : "Vzdrževati moč iz priprav z majhnim volumnom; preventiva zadnje lože in dimelj.",
     k: "Igralec oceni kakovost ponovitve (tehnika pred številom) in sam prekine serijo, ko tehnika pade.",
     p: "Rob igrišča, 4 postaje (ali 4 proge po 15 m za kontrast).",
-    i: "28 igralcev v parih na 4 postajah (7 parov na postajo); vratarji s trenerjem vratarjev.",
+    i: "28 igralcev v parih na 4 postajah (7 igralcev = 3–4 pari na postajo); vratarji s trenerjem vratarjev.",
     o: ["4 klopi ali blazine", "16 stožcev", "Štoparica"],
     int: x.int,
     rot: "Pari menjajo vlogo (izvajalec / opazovalec), nato postajo v smeri urinega kazalca.",

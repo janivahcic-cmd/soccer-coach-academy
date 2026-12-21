@@ -131,7 +131,8 @@ ${v.diagram ? `<figure><figcaption>${esc(v.diagram.naslov)}</figcaption>${diagra
 <p class="cilj"><b>Cilj:</b> ${esc(v.cilj)}</p>
 ${v.kognitivniCilj ? `<p class="cilj"><b>Kognitivni cilj:</b> ${esc(v.kognitivniCilj)}</p>` : ""}
 <table class="org"><tr><th>Prostor</th><td>${esc(v.prostor)}</td></tr><tr><th>Igralci</th><td>${esc(v.igralci)}</td></tr>${v.intervali ? `<tr><th>Intervali</th><td>${esc(v.intervali)}</td></tr>` : ""}${v.zacetniPolozaji ? `<tr><th>Začetek</th><td>${esc(v.zacetniPolozaji)}</td></tr>` : ""}${v.vloge ? `<tr><th>Vloge</th><td>${esc(v.vloge)}</td></tr>` : ""}${v.rotacije ? `<tr><th>Rotacije</th><td>${esc(v.rotacije)}</td></tr>` : ""}${v.oprema.length ? `<tr><th>Oprema</th><td>${esc(v.oprema.join(", "))}</td></tr>` : ""}</table>
-${v.potek.length ? `<h4>Potek</h4>${seznamHtml(v.potek)}` : ""}
+${v.izvedba?.length ? `<h4>Kako izvajamo – korak za korakom</h4><ol class="izv">${v.izvedba.map((k) => `<li>${esc(k)}</li>`).join("")}</ol>` : ""}
+${v.potek.length && !(v.izvedba?.length && v.potek.every((p) => v.izvedba.includes(p))) ? `<h4>Potek</h4>${seznamHtml(v.potek)}` : ""}
 ${v.pravila.length ? `<h4>Pravila</h4>${seznamHtml(v.pravila)}` : ""}
 ${v.poudarki.length ? `<div class="poud"><h4>Trenerski poudarki</h4>${seznamHtml(v.poudarki)}</div>` : ""}
 ${v.napake?.length ? `<h4>Pogoste napake → popravek</h4><ul class="nap">${v.napake.map((n) => `<li>${esc(n.napaka)} <b>→</b> ${esc(n.popravek)}</li>`).join("")}</ul>` : ""}

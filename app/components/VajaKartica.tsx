@@ -18,6 +18,8 @@ export function Seznam({ naslov, items }: { naslov: string; items: string[] }) {
 }
 
 export default function VajaKartica({ v, predpona = "d", animacija = true }: { v: Vaja; predpona?: string; animacija?: boolean }) {
+  // Izvedba, ki že vsebuje ves potek (pomlad), nadomesti ločena razdelka »Potek« in »Začetni položaji«.
+  const zdruzeno = !!v.izvedba?.length && v.potek.every((p) => v.izvedba!.includes(p));
   return (
     <section className="mt-10 break-inside-avoid rounded-2xl border border-slate-700 bg-slate-950/60 p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -44,11 +46,21 @@ export default function VajaKartica({ v, predpona = "d", animacija = true }: { v
           <p className="text-sm"><strong>Prostor:</strong> {v.prostor}</p>
           <p className="text-sm"><strong>Organizacija:</strong> {v.igralci}</p>
           <p className="text-sm"><strong>Oprema:</strong> {v.oprema.join(", ")}</p>
-          {v.intervali && <p className="text-sm"><strong>Intervali in odmori:</strong> {v.intervali}</p>}
-          {v.zacetniPolozaji && <p className="text-sm"><strong>Začetni položaji:</strong> {v.zacetniPolozaji}</p>}
+          {v.intervali && !zdruzeno && <p className="text-sm"><strong>Intervali in odmori:</strong> {v.intervali}</p>}
+          {v.zacetniPolozaji && !zdruzeno && <p className="text-sm"><strong>Začetni položaji:</strong> {v.zacetniPolozaji}</p>}
           {v.vloge && <p className="text-sm"><strong>Vloge igralcev:</strong> {v.vloge}</p>}
-          {v.rotacije && <p className="text-sm"><strong>Rotacije in menjave vlog:</strong> {v.rotacije}</p>}
-          <Seznam naslov="Potek" items={v.potek} />
+          {v.rotacije && !zdruzeno && <p className="text-sm"><strong>Rotacije in menjave vlog:</strong> {v.rotacije}</p>}
+          {v.izvedba && v.izvedba.length > 0 && (
+            <div className="rounded-lg border border-blue-800 bg-blue-950/20 px-3 py-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-blue-300">Kako izvajamo – korak za korakom</h4>
+              <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-100">
+                {v.izvedba.map((k) => (
+                  <li key={k}>{k}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {!zdruzeno && <Seznam naslov="Potek" items={v.potek} />}
           <Seznam naslov="Pravila in omejitve" items={v.pravila} />
           <Seznam naslov="Trenerske intervencije in poudarki" items={v.poudarki} />
           {v.napake && v.napake.length > 0 && (

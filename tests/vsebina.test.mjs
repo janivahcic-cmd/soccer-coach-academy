@@ -41,3 +41,19 @@ test("treningi priprav imajo 3 učne izide in ocenjevanje", () => {
   const slabi = treningi.filter((t) => /^Priprave · T/.test(t.sklop ?? "") && (!t.ucniIzidi || t.ocenjevanje?.length !== 3)).map((t) => t.id);
   assert.deepEqual(slabi, []);
 });
+
+test("od 11. 1. 2027: vsaka vaja ima skico, izvedbo korak za korakom in napake", () => {
+  const slabi = treningi.filter((t) => /^2027-/.test(t.id)).flatMap((t) =>
+    t.vaje.filter((v) => !v.diagram || (v.izvedba?.length ?? 0) < 4 || (v.napake?.length ?? 0) < 1).map((v) => `${t.id} vaja ${v.st}`));
+  assert.deepEqual(slabi, []);
+});
+
+test("skice treningov: stožci, žoge in puščice znotraj prostora", () => {
+  const ven = (p) => p.x < 0 || p.y < 0;
+  const slabi = treningi.flatMap((t) => t.vaje.filter((v) => {
+    const d = v.diagram; if (!d) return false;
+    const z = (p) => ven(p) || p.x > d.sirina || p.y > d.visina;
+    return [...(d.stozci ?? []), ...(d.zoge ?? [])].some(z) || (d.puscice ?? []).some((a) => z(a.od) || z(a.do));
+  }).map((v) => `${t.id} vaja ${v.st}`));
+  assert.deepEqual(slabi, []);
+});
