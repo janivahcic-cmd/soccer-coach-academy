@@ -12,6 +12,7 @@ import * as HZ from "@/lib/hitrost-z-zogo";
 import * as TV from "@/lib/vaje-tekmovalne";
 import * as F from "@/lib/forma-13-3";
 import { T1_POGOJI, T1_TEDEN, T1_OPOMBE, T1_KONTROLA, treningiT1 } from "@/lib/teden-t1";
+import { T1B_POGOJI, T1B_TEDEN, T1B_OPOMBE, T1_AB, treningiT1B } from "@/lib/teden-t1b";
 import { PRIPRAVE31_TEDNI, treningiPriprave31 } from "@/lib/priprave-31";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
@@ -218,6 +219,43 @@ export default function PripravePage() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="t1-razlicica-b" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">T1 – različica B: prvi teden brez maksimalnih testov</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Pon / Tor / Čet / Sob, 4 × 90 min · {T1B_POGOJI.igralci} · {T1B_POGOJI.igrisce} · obremenitev {T1B_POGOJI.obremenitev}. Vsak trening ima glavni problem, tri učne izide in oceno 1–3 po treningu. Izberi A ali B – oba ne.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Glavni problem</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
+              <tbody>
+                {T1B_TEDEN.map(([dan, id, tema, problem, rpe, au]) => {
+                  const t = treningiT1B.find((x) => x.id === id);
+                  return (
+                    <tr key={dan} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
+                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tema}</Link> : tema}</td>
+                      <td className="pr-3 text-slate-300">{problem}</td>
+                      <td className="pr-3">{rpe || "—"}</td>
+                      <td>{au || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">A ali B</h3>
+              <table className="mt-1 w-full text-sm">
+                <thead className="text-xs uppercase text-slate-500"><tr><th className="py-1 pr-2 text-left"></th><th className="pr-2 text-left">A (s testi)</th><th className="text-left">B (brez testov)</th></tr></thead>
+                <tbody>{T1_AB.map(([k, a, b]) => <tr key={k} className="border-t border-slate-800 align-top"><td className="py-1 pr-2 font-semibold text-sky-300">{k}</td><td className="pr-2 text-slate-300">{a}</td><td className="text-slate-300">{b}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
             </div>
           </div>
         </section>

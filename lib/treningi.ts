@@ -26,6 +26,7 @@ import { TV_VAJE } from "./vaje-tekmovalne.ts";
 import { VAJA_ZN_1, VAJA_ZN_2 } from "./izhod-zunaj-notri.ts";
 import { VAJA_KR_3 } from "./hitra-krila.ts";
 import { treningiT1 } from "./teden-t1.ts";
+import { treningiT1B } from "./teden-t1b.ts";
 import { treningiPriprave31 } from "./priprave-31.ts";
 
 export type Tocka = { x: number; y: number };
@@ -3994,7 +3995,7 @@ for (const t of treningi) {
 }
 
 // Priprave za 31 igralcev na 65 × 30 m (T1: lib/teden-t1.ts, T2–T9: lib/priprave-31.ts) – zamenjajo starejše različice v celoti.
-for (const nov of [...treningiT1, ...treningiPriprave31]) {
+for (const nov of [...treningiT1, ...treningiT1B, ...treningiPriprave31]) {
   // Po vsakem treningu priprav: ocena treh učnih izidov (1 = ne, 2 = delno, 3 = da).
   if (!nov.ocenjevanje && nov.ucniIzidi) nov.ocenjevanje = [`Naučeno: ${nov.ucniIzidi.kaj}`, `Odločitev: ${nov.ucniIzidi.odlocitev}`, `Prenos: ${nov.ucniIzidi.prenos}`];
   const i = treningi.findIndex((t) => t.id === nov.id);

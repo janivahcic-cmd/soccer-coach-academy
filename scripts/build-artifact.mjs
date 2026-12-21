@@ -203,7 +203,7 @@ ${skriptaNovo}\n<script>${skriptaShramba}</script>\n<script>${skriptaAnimacijaDi
 const PDF_TR = new URL("../dokumenti/treningi/", import.meta.url).pathname;
 if (existsSync(PDF_TR)) {
   mkdirSync(join(DEST, "pdf/treningi"), { recursive: true });
-  const n = readdirSync(PDF_TR).filter((f) => /^\d{4}-\d{2}-\d{2}\.pdf$/.test(f));
+  const n = readdirSync(PDF_TR).filter((f) => /^\d{4}-\d{2}-\d{2}(-b)?\.pdf$/.test(f));
   for (const f of n) copyFileSync(join(PDF_TR, f), join(DEST, "pdf/treningi", f));
   console.log(`Kopirano: artifact/pdf/treningi/ (${n.length} PDF)`);
 }

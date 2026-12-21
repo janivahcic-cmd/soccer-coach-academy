@@ -64,7 +64,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
   const rz = razvojTreningov[t.id];
   const gp = glavniProblem(t);
   // Prejšnji / naslednji: datirani po datumu, predloge znotraj svojega sklopa.
-  const niz = /^\d/.test(t.id) ? treningi.filter((x) => /^\d/.test(x.id)).sort((a, b) => a.id.localeCompare(b.id)) : treningi.filter((x) => x.sklop === t.sklop);
+  const niz = /^\d{4}-\d{2}-\d{2}$/.test(t.id) ? treningi.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.id)).sort((a, b) => a.id.localeCompare(b.id)) : treningi.filter((x) => x.sklop === t.sklop);
   const ix = niz.findIndex((x) => x.id === t.id);
   const prej = niz[ix - 1];
   const nasl = niz[ix + 1];
