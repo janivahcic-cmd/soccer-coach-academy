@@ -3995,6 +3995,8 @@ for (const t of treningi) {
 
 // Priprave za 31 igralcev na 65 × 30 m (T1: lib/teden-t1.ts, T2–T9: lib/priprave-31.ts) – zamenjajo starejše različice v celoti.
 for (const nov of [...treningiT1, ...treningiPriprave31]) {
+  // Po vsakem treningu priprav: ocena treh učnih izidov (1 = ne, 2 = delno, 3 = da).
+  if (!nov.ocenjevanje && nov.ucniIzidi) nov.ocenjevanje = [`Naučeno: ${nov.ucniIzidi.kaj}`, `Odločitev: ${nov.ucniIzidi.odlocitev}`, `Prenos: ${nov.ucniIzidi.prenos}`];
   const i = treningi.findIndex((t) => t.id === nov.id);
   if (i >= 0) treningi[i] = nov;
   else treningi.push(nov);

@@ -14,12 +14,30 @@ import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
 import { skriptaPdfPrenos } from "../../components/pdf-prenos";
 
 const skriptaOcena = `document.querySelectorAll("[data-ocena-pr]").forEach(function (s) {
+  if (s.dataset.ocenaZagnano) return; s.dataset.ocenaZagnano = "1";
   var stevec = s.querySelector("[data-ocena-stevec]");
   var imena = {}; s.querySelectorAll("input[type=radio]").forEach(function (r) { imena[r.name] = 1; });
   var vseh = Object.keys(imena).length;
   function osvezi() { stevec.textContent = s.querySelectorAll("input[type=radio]:checked").length + "/" + vseh; }
-  s.addEventListener("change", osvezi);
-  s.querySelector("[data-ocena-ponastavi]").addEventListener("click", function () { s.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; }); osvezi(); });
+  var K = "ocene-treningov";
+  function zapisi() {
+    var SH = window.U15Shramba;
+    if (!SH) return;
+    var d = Object.assign({}, SH.dobi(K) || {});
+    Object.keys(imena).forEach(function (n) { var c = s.querySelector("input[name='" + n + "']:checked"); if (c) d[n] = Number(c.value); else delete d[n]; });
+    SH.nastavi(K, d);
+  }
+  s.addEventListener("change", function () { osvezi(); zapisi(); });
+  s.querySelector("[data-ocena-ponastavi]").addEventListener("click", function () { s.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; }); osvezi(); zapisi(); });
+  function preberi() {
+    var SH = window.U15Shramba;
+    if (SH) SH.nalozi(K).then(function (d) {
+      d = d || {};
+      Object.keys(imena).forEach(function (n) { if (d[n]) { var r = s.querySelector("input[name='" + n + "'][value='" + d[n] + "']"); if (r) r.checked = true; } });
+      osvezi();
+    });
+  }
+  if (document.readyState === "complete") preberi(); else window.addEventListener("load", preberi);
   osvezi();
 });`;
 import { organizacijaSkupaj } from "@/lib/ekipe";
@@ -258,7 +276,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
             ))}
           </ul>
           {t.ocenjevanje && (
-            <div data-ocena-pr="" className="mt-5 rounded-lg border border-slate-700 bg-slate-950/50 p-4">
+            <div id={`${t.id}-ocena`} data-ocena-pr="" className="mt-5 scroll-mt-20 rounded-lg border border-slate-700 bg-slate-950/50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Ocena izvedbe principov ({t.ocenaDo === 5 ? "1 = nezadostno, 3 = delno uspešno, 5 = dosledno in kakovostno" : "1 = nezadostno, 2 = v razvoju, 3 = dobro"})</h3>
                 <span className="flex items-center gap-3 text-sm">
@@ -283,6 +301,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
               </ol>
             </div>
           )}
+          {t.ocenjevanje && <p className="mt-2 text-xs text-slate-400">Ocene se shranijo v tvojo zasebno shrambo (<span data-shramba-stanje="">…</span>).</p>}
           <p className="mt-3 text-xs text-slate-400">Zapis ostane pri trenerju (dnevnik); brez imen igralcev v skupnih dokumentih.</p>
         </section>
         {t.ocenjevanje && <ZaganjalnikSkripte koda={skriptaOcena} />}

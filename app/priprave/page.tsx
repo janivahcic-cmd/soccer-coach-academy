@@ -3,6 +3,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import * as PP from "@/lib/priprave-primerjava";
+import * as P36 from "@/lib/program-36";
 import { VAJA_STAFETA, UPORABA_STAFETE } from "@/lib/aktivacija-podaje";
 import VajaKartica from "../components/VajaKartica";
 import { RAZVOJNI_CIKEL, razvojniCikel } from "@/lib/razvojni-cikel";
@@ -245,6 +246,29 @@ export default function PripravePage() {
             </table>
           </div>
           <p className="mt-2 text-xs text-slate-400">sRPE = ciljni RPE × minute treningov (brez tekme). Tekma do 60–70 min doda ≈ 420–490 AU.</p>
+        </section>
+
+        <section id="primerjava-36" className="mt-8 scroll-mt-20 rounded-xl border border-amber-700/70 bg-amber-950/10 p-5">
+          <h2 className="text-2xl font-semibold">Primerjava z 9-tedenskim programom (36 enot)</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Naš načrt T1–T9 ostane (35 treningov, izdelanih do vaje natančno). Iz programa je prevzeto, kar je manjkalo; kjer se razlikujemo, je razlog zapisan, pri »odloči« čaka tvoja odločitev.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-sm">
+              <thead><tr className="border-b border-slate-600 text-left text-xs uppercase text-slate-400"><th className="py-1 pr-3">Teden</th><th className="pr-3">9-tedenski program</th><th className="pr-3">Naš načrt</th><th className="pr-3">Ocena</th><th>Opomba</th></tr></thead>
+              <tbody>{P36.PRIMERJAVA_36.map((r) => (
+                <tr key={r.teden} className="border-b border-slate-800 align-top">
+                  <td className="whitespace-nowrap py-1.5 pr-3 font-semibold text-sky-300">{r.teden}<span className="block text-xs font-normal text-slate-400">{r.datum}</span></td>
+                  <td className="pr-3 text-slate-300">{r.program}</td>
+                  <td className="pr-3">{r.nas}</td>
+                  <td className="pr-3"><span className={`rounded px-1.5 py-0.5 text-xs font-bold ${r.ocena === "enako" ? "bg-emerald-900/60 text-emerald-300" : r.ocena === "drugače" ? "bg-sky-900/60 text-sky-300" : "bg-amber-900/60 text-amber-300"}`}>{r.ocena}</span></td>
+                  <td className="text-xs text-slate-300">{r.opomba}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div><p className="text-sm font-semibold text-emerald-300">Prevzeto</p><ul className="mt-1 list-disc pl-5 text-sm">{P36.PREVZETO_36.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div><p className="text-sm font-semibold text-slate-300">Ne prevzeto – zakaj</p><ul className="mt-1 list-disc pl-5 text-sm text-slate-400">{P36.NE_PREVZETO_36.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          </div>
         </section>
 
         <section id="forma-13-3" className="mt-12 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/20 p-5">

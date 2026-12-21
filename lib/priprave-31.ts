@@ -497,7 +497,7 @@ export const treningiPriprave31: Trening[] = [
   // T4 – 1.–7. 2. (95 %): ponavljajoči šprinti, pliometrija srednja, usklajen pritisk O1/O2, prehod v napad; sobota interna igra
   sestavi("2027-02-01", "Ponedeljek, 1. 2. 2027 (T4-1, predlog)", 7, "Moč in napetost: izbijanje pred napadalcem, program moči (stopnja 3), igra 7v7 s pritiskom na sprožilec",
     "Moč in obramba kazenskega prostora, v igri usklajen pritisk.", ["Kdaj sprožiti pritisk.", "Napadalec zapre podajo na drugega branilca.", "Osvojitve na nasprotnikovi polovici."],
-    [[15, og(15, "A", "smer")], [13, polovici(13, "izbijanje", 2, 5, 1.5)], [20, moc(20, "st3")], [24, igra7(24, "sprozilec", 3, 6, 1.5)], [12, rondo(12)], [6, ohl(6, "rpe")]]),
+    [[15, og(15, "A", "smer")], [13, polovici(13, "izbijanje", 2, 5, 1.5)], [20, moc(20, "st3")], [24, igra7(24, "sprozilec", 3, 6, 1.5)], [12, rondo(12)], [6, ohl(6, "rpe")]], [], ["Dan po tekmi (MD+1, če je bila tekma v nedeljo): igralci z več kot 45 min na tekmi delajo samo ogrevanje, rondo in ohlajanje (≈ 35 min, RPE ≤ 3), nato raztezanje; igralci z ≤ 45 min ves trening. Če je bila tekma v soboto (MD+2), trening za vse."]),
   sestavi("2027-02-03", "Sreda, 3. 2. 2027 (T4-2, predlog)", 8, "Visok pritisk 1-4-3-3 proti gradnji, ponavljajoči šprinti, igra 7v7: pritisk in prehod v napad",
     "Najtežji dan tedna: usklajen visok pritisk in prehod v napad.", ["Krivulja napadalca zapre podajo.", "Pritisni ali zapri.", "Osvojitve v napadalni tretjini."],
     [[15, og(15, "B", "vzdrz")], [12, rsa(12, 2, 5, 20)], [28, polovici(28, "presing", 3, 7, 2)], [29, igra7(29, "sprozilec", 3, 8, 2)], [6, ohl(6, "odlocitev")]]),
@@ -525,7 +525,7 @@ export const treningiPriprave31: Trening[] = [
   // T6 – 15.–21. 2. (70 %): razbremenitev – 3 treningi po 75 min, prost vikend
   sestavi("2027-02-15", "Ponedeljek, 15. 2. 2027 (T6-1, razbremenitev, predlog)", 5, "Razbremenitev: finta in 1v1, moč −40 % volumna, turnir 4v4 na mala vrata",
     "Volumen dol (−30–40 %), kakovost in veselje do igre ostaneta.", ["Finta v pravem trenutku.", "Kdaj finta, kdaj podaja.", "Poskusi 1v1 na tekmi."],
-    [[15, og(15, "A", "smer")], [14, kanal(14, "finta", 5, 1.5, 0.6)], [12, moc(12, "razb")], [27, mala(27)], [7, ohl(7, "idp")]], ["Razbremenilni teden: 3 treningi po 75 min (namesto 4 × 90) – načrtovano zmanjšanje volumna."]),
+    [[15, og(15, "A", "smer")], [14, kanal(14, "finta", 5, 1.5, 0.6)], [12, moc(12, "razb")], [27, mala(27)], [7, ohl(7, "idp")]], ["Razbremenilni teden: 3 treningi po 75 min (namesto 4 × 90) – načrtovano zmanjšanje volumna."], ["Dan po tekmi (MD+1, če je bila tekma v nedeljo): igralci z več kot 45 min na tekmi delajo samo ogrevanje, rondo in ohlajanje (≈ 35 min, RPE ≤ 3), nato raztezanje; igralci z ≤ 45 min ves trening. Če je bila tekma v soboto (MD+2), trening za vse."]),
   sestavi("2027-02-17", "Sreda, 17. 2. 2027 (T6-2, razbremenitev, predlog)", 5, "Razbremenitev: tehnične postaje po individualnih ciljih, zaključek, igra 7v7 brez točkovanja",
     "Individualni cilji pri nizki obremenitvi.", ["Svoj individualni cilj.", "Izberi težavnost glede na cilj.", "Napredek v razvojnem kartonu."],
     [[15, og(15, "B", "vzdrz")], [20, postajeIdp(20)], [15, zakljucek(15, "kombinacija")], [20, igra7(20, "idp", 2, 8, 2)], [5, ohl(5, "idp")]]),
@@ -550,7 +550,7 @@ export const treningiPriprave31: Trening[] = [
   // T8 – 1.–7. 3. (90 %): ponovno testiranje, vzdrževanje moči; generalka 6./7. 3. (potrdi)
   sestavi("2027-03-01", "Ponedeljek, 1. 3. 2027 (T8-1, predlog)", 6, "Ponovni test 30-15 IFT, obrambna linija + 6 (premik, kritje, klici), srednji blok",
     "Preveriti vzdržljivost (primerjava s T1) in organizirano obrambo.", ["Klici in premik linije.", "Pritisk ali kritje.", "Kompaktnost ≤ 35 m na tekmi."],
-    [[15, og(15, "A", "smer")], [25, ift(25)], [18, polovici(18, "linija", 3, 4.5, 1.5)], [22, polovici(22, "blok", 3, 6, 1.5)], [10, ohl(10, "odlocitev")]], ["Ogrevanje pred testom enako kot v T1 (zaporedje A + 3 progresivni teki)."]),
+    [[15, og(15, "A", "smer")], [25, ift(25)], [18, polovici(18, "linija", 3, 4.5, 1.5)], [22, polovici(22, "blok", 3, 6, 1.5)], [10, ohl(10, "odlocitev")]], ["Ogrevanje pred testom enako kot v T1 (zaporedje A + 3 progresivni teki)."], ["Test 30-15 IFT samo spočiti: če je bila tekma 28. 2. (nedelja), test izvedi v sredo 3. 3. namesto igre 7v7 v strukturi tekme, danes pa samo obrambna linija in srednji blok (RPE ≤ 5); če je bila tekma 27. 2. (sobota), test danes.", "Igralci z več kot 60 min na tekmi testa ne tečejo, če ga ni mogoče prestaviti – zanje velja vrednost iz T1 + ocena trenerja."]),
   sestavi("2027-03-03", "Sreda, 3. 3. 2027 (T8-2, predlog)", 7, "Celoten model igre: štirje trenutki, visok pritisk, igra 7v7 v strukturi tekme",
     "Povezati vse 4 trenutke igre.", ["Vedenje v vsakem trenutku.", "Kateri trenutek je zdaj.", "Model igre na generalki."],
     [[15, og(15, "B", "vzdrz")], [20, igra7(20, "stirjeTrenutki", 2, 8, 2)], [23, polovici(23, "presing", 3, 6, 1.5)], [24, igra7(24, "tekma", 3, 6.5, 1.5)], [8, ohl(8, "odlocitev")]]),

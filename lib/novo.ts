@@ -5,6 +5,8 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "primerjava-36", datum: "2026-12-21", opis: "Primerjava z 9-tedenskim programom (36 enot)" },
+  { id: "2027-02-01-ocena", datum: "2026-12-21", opis: "Ocena treh učnih izidov po treningu" },
   { id: "rb-taktika", datum: "2026-12-21", opis: "Modul 3 – Taktična priprava U-15 (1-4-3-3)" },
   { id: "pdf-taktika", datum: "2026-12-21", opis: "PDF taktičnega modula" },
   { id: "rb-taktika-model", datum: "2026-12-21", opis: "Model igre po fazah" },
