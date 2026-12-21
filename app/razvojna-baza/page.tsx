@@ -6,7 +6,6 @@ import TakticniDiagram from "../components/TakticniDiagram";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaShramba } from "../components/shramba";
 import { skriptaKarton } from "./skripta";
-import { skriptaAnimacijaDiagrama } from "../components/animacija-diagrama";
 import { IME_STRANI } from "@/lib/sistem";
 import { principiPoKodi } from "@/lib/game-model";
 import {
@@ -231,7 +230,7 @@ export default function RazvojnaBazaPage() {
             {RB_PRESOJA.map(([n, o]) => <div key={n} className="rounded-lg border border-amber-700/50 bg-amber-950/20 p-2 text-sm"><b className="text-amber-300">{n}</b><span className="block text-xs text-slate-300">{o}</span></div>)}
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton + skriptaAnimacijaDiagrama} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaKarton} />
       </main>
     </>
   );

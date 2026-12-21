@@ -612,7 +612,7 @@ export default function MetodikaPage() {
                   <div><h4 className="font-semibold text-cyan-200">Napake</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{v.napake.map((x) => <li key={x}>{x}</li>)}</ul></div>
                   <p className="flex flex-wrap gap-1 text-xs">{v.kode.map((k) => <span key={k} className="rounded bg-slate-800 px-1.5 py-0.5 font-semibold text-cyan-200">{k}</span>)}</p>
                 </div>
-                <TakticniDiagram d={v.diagram} id={`bb-${v.id}`} />
+                <TakticniDiagram d={v.diagram} id={`bb-${v.id}`} animacija />
               </div>
             </details>
           ))}

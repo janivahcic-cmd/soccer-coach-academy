@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/treningi/2027-01-11#2027-01-11-vaja-3", naslov: "Animacije so zdaj na vseh diagramih vaj: v treningih (december, priprave, pomlad), modulih, metodiki in pripravah – igralci tečejo, žoga potuje po puščicah korak za korakom, ▶/❚❚ in ↺", kje: "Treningi, Moduli, Metodika" },
   { href: "/razvojna-baza#rb-GK-1", naslov: "Animacije vseh 79 vaj baze in treninga Skeniranje: igralci tečejo, žoga potuje po puščicah korak za korakom (podaja, tek, vodenje; »podaj v tek« hkrati), vrstica pod diagramom pove korak; predvajanje samodejno, ko je diagram na zaslonu, ▶/❚❚ in ↺", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-cilj", naslov: "Baza vaj po pozicijah je dokončana: 79 od 79 vaj (GK 10, CB 12, FB 10, CM 15, W 12, ST 10, kolektivna igra 10), vsaka z diagramom, potekom, individualnim ciljem, merilom, progresijo/regresijo in najpogostejšimi napakami", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
   { href: "/razvojna-baza#rb-KI", naslov: "Kolektivna igra (modul 07): 10 iger za 31 igralcev na 65 × 30 m – gradnja 8 + vratar proti 7, trije koridorji, cone med linijami, protipritisk 5 s, menjava strani, valovi treh ekip, 10 s po osvojitvi, kompaktni blok, prekinitve med igro, tekma z razvojnimi nalogami", kje: "Soccer Coach Academy → Baza vaj po pozicijah" },
