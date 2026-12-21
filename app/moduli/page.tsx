@@ -53,6 +53,15 @@ const skriptaOcena = `document.querySelectorAll("[data-ocena]").forEach(function
     if (sh) sh.nastavi(KLJUC, ocene); else try { localStorage.setItem(KLJUC, JSON.stringify(ocene)); } catch (e) {}
     prikazi();
   });
+  var csv = s.querySelector("[data-ocena-csv]");
+  if (csv) csv.addEventListener("click", function () {
+    var glava = ["Stevilka", "Trening"].concat(Array.prototype.map.call(vr, function (r) { return r.querySelector("td").textContent + " (" + r.getAttribute("data-ocena-vrstica") + "%)"; })).concat(["Skupaj /100"]);
+    var vrstice = [glava].concat(ocene.slice().sort(function (a, b) { return a.st - b.st || a.t - b.t; }).map(function (o) { return [o.st, "T" + o.t].concat(o.oc || []).concat([String(o.tocke).replace(".", ",")]); }));
+    var besedilo = "\\ufeff" + vrstice.map(function (v) { return v.map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(";"); }).join("\\r\\n");
+    var blob = new Blob([besedilo], { type: "text/csv;charset=utf-8" }), ime = "ocene-ucni-cikel.csv";
+    if (sh && sh.prenesi) Promise.resolve(sh.prenesi(ime, blob)).catch(function () { prenesi(); }); else prenesi();
+    function prenesi() { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ime; document.body.appendChild(a); a.click(); a.remove(); }
+  });
   if (sh) sh.nalozi(KLJUC).then(function (v) { ocene = (v || []).filter(function (o) { return /^[0-9]{1,2}$/.test(o.st); }); prikazi(); });
   else { try { ocene = JSON.parse(localStorage.getItem(KLJUC) || "[]"); } catch (e) {} prikazi(); }
   izracun();
@@ -199,15 +208,29 @@ export default function ModuliPage() {
                       <p className="mt-2 text-sm"><span className="font-semibold text-red-300">Problem: </span>{t.problem}</p>
                       <table className="mt-3 w-full text-left text-xs">
                         <tbody>
-                          {t.casovnica.map(([min, kaj]) => (
-                            <tr key={kaj} className="border-t border-slate-800">
+                          {t.casovnica.map(([min, kaj, merilo]) => (
+                            <tr key={kaj} className="border-t border-slate-800 align-top">
                               <td className="py-1 pr-2 font-bold text-slate-400">{min}′</td>
-                              <td className="py-1 text-slate-200">{kaj}</td>
+                              <td className="py-1 text-slate-200">
+                                {kaj}
+                                <span className="block text-[11px] text-emerald-300/80">✓ {merilo}</span>
+                              </td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                       <p className="mt-3 text-sm text-slate-200">🎯 {t.cilj}</p>
+                      <div id={`prenos-${m.id}-${t.st}`} className="mt-3">
+                        <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Prenos v tekmo – odkljukaj</p>
+                        <ul className="mt-1 space-y-1 text-xs">
+                          {t.prenos.map((k) => (
+                            <li key={k}>
+                              <label className="flex cursor-pointer items-start gap-2"><input type="checkbox" className="mt-0.5 accent-cyan-400" />{k}</label>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <p id={`manjsa-${m.id}-${t.st}`} className="mt-2 text-xs text-slate-300"><span className="font-bold text-amber-300">18–22 igralcev: </span>{t.manjsa}</p>
                       <p className="mt-2 rounded-lg border border-slate-700 p-2 text-xs text-slate-300"><span className="font-bold text-cyan-300">Preverba: </span>{t.preverba}</p>
                       {t.datum && (
                         <a href={`/treningi/${t.datum}`} className="mt-2 inline-block rounded-lg bg-cyan-900/40 px-2 py-1 text-sm font-semibold text-cyan-200 hover:underline">
@@ -336,6 +359,7 @@ export default function ModuliPage() {
                   <label className="text-sm">Številka igralca <input data-ocena-st="" inputMode="numeric" maxLength={2} className="ml-2 w-16 rounded border border-slate-600 bg-slate-950 px-2 py-1" /></label>
                   <label className="text-sm">Trening <select data-ocena-t="" className="ml-2 rounded border border-slate-600 bg-slate-950 px-2 py-1">{(m.cikel ?? [{ st: 1 }]).map((t) => <option key={t.st} value={t.st}>T{t.st}</option>)}</select></label>
                   <button type="button" data-ocena-shrani="" className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500">Shrani oceno</button>
+                  <button type="button" data-ocena-csv="" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-blue-400">Izvozi CSV (Excel)</button>
                   <button type="button" data-ocena-ponastavi="" className="rounded-lg border border-slate-600 px-3 py-1.5 text-sm hover:border-blue-400">Ponastavi</button>
                   <span data-shramba-stanje="" className="text-sm text-slate-400" />
                 </div>

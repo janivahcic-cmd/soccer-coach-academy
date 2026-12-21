@@ -38,6 +38,11 @@ const CSS = `${OSNOVNI_CSS}
 .tab td, .tab th { border-bottom: .4pt solid #bbb; padding: .8mm 1.6mm .8mm 0; vertical-align: top; text-align: left; }
 .tab th { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: .6pt solid #000; }
 .tab td:first-child { font-weight: 650; white-space: nowrap; }
+.cikel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm; }
+.ck { border: .6pt solid #000; padding: 1.4mm 2mm; break-inside: avoid; font-size: 7.4pt; }
+.ck .k { display: inline-block; background: #000; color: #fff; font-weight: 700; font-size: 6.6pt; padding: .2mm 1.2mm; }
+.ck b { display: block; margin: .6mm 0; }
+.ck p { margin-top: .8mm; }
 .ol td, .ol th { border: .5pt solid #000; padding: .8mm 1mm; font-size: 7pt; text-align: center; }
 .ol td:first-child, .ol th:first-child { text-align: left; font-weight: 650; width: 30mm; }
 .ol td { height: 7mm; }
@@ -79,6 +84,8 @@ function modulHtml(m, st) {
 <h2 style="margin-top:3mm">Organizacija</h2>${seznamHtml(m.organizacija)}</div>
 <div><h2>Naloge po položajih</h2><table class="tab">${m.pozicije.map((p) => `<tr><td>${esc(p.poz)}</td><td>${esc(p.naloga)}</td></tr>`).join("")}</table></div>
 </div>
+${m.cikel?.length ? `<div class="blok" style="break-inside:auto"><h2>Šest treningov kot en učni sistem</h2><div class="cikel">${m.cikel.map((t) => `<div class="ck"><span class="k">TRENING ${t.st}${t.datum ? ` · ${Number(t.datum.slice(8, 10))}. ${Number(t.datum.slice(5, 7))}.` : ""}</span><b>${esc(t.naslov)}</b><p><i>Problem:</i> ${esc(t.problem)}</p><table class="tab">${t.casovnica.map(([a, b, c]) => `<tr><td>${esc(a)}′</td><td>${esc(b)}<br><span style="font-size:6.6pt">✓ ${esc(c)}</span></td></tr>`).join("")}</table><p><i>Cilj:</i> ${esc(t.cilj)}</p><p><i>Preverba:</i> ${esc(t.preverba)}</p><p><i>Prenos v tekmo:</i> ${t.prenos.map((x) => `☐ ${esc(x)}`).join(" ")}</p><p><i>18–22 igralcev:</i> ${esc(t.manjsa)}</p></div>`).join("")}</div></div>` : ""}
+${m.ocena?.length ? `<div class="blok"><h2>Ocena igralca po treningu (1–5, uteženo; samo številka dresa)</h2><table class="ol"><tr><th>Št.</th>${m.ocena.map((k) => `<th>${esc(k.kazalnik)}<br><span class="tag">${k.utez} %</span></th>`).join("")}<th>Skupaj /100</th></tr>${Array.from({ length: 8 }, () => `<tr><td></td>${m.ocena.map(() => "<td></td>").join("")}<td></td></tr>`).join("")}</table><p style="font-size:6.8pt;margin-top:1mm">Skupaj = vsota (utež × ocena / 5). ${m.ocena.map((k) => `${esc(k.kazalnik)}: 1 = ${esc(k.ena)}, 5 = ${esc(k.pet)}.`).join(" ")}</p></div>` : ""}
 ${m.vaje.map((v) => vajaHtml(v, { id: m.id })).join("")}
 <div class="blok nov"><h2>Najpogostejše napake</h2><table class="tab"><tr><th>Kriterij</th><th>Napaka</th><th>Popravek</th></tr>${m.napake.map((n) => `<tr><td>${esc(n.kriterij)}</td><td>${esc(n.napaka)}</td><td>${esc(n.popravek)}</td></tr>`).join("")}</table></div>
 <div class="blok"><h2>Opazovalni list</h2><p style="margin-bottom:1mm">${esc(m.opazovanjeNavodilo)}</p>

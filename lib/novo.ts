@@ -5,6 +5,18 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "prenos-ucni-cikel-6-1", datum: "2026-12-21", opis: "Prenos v tekmo – trening 1" },
+  { id: "manjsa-ucni-cikel-6-1", datum: "2026-12-21", opis: "Različica za 18–22 igralcev – trening 1" },
+  { id: "prenos-ucni-cikel-6-2", datum: "2026-12-21", opis: "Prenos v tekmo – trening 2" },
+  { id: "manjsa-ucni-cikel-6-2", datum: "2026-12-21", opis: "Različica za 18–22 igralcev – trening 2" },
+  { id: "prenos-ucni-cikel-6-3", datum: "2026-12-21", opis: "Prenos v tekmo – trening 3" },
+  { id: "manjsa-ucni-cikel-6-3", datum: "2026-12-21", opis: "Različica za 18–22 igralcev – trening 3" },
+  { id: "prenos-ucni-cikel-6-4", datum: "2026-12-21", opis: "Prenos v tekmo – trening 4" },
+  { id: "manjsa-ucni-cikel-6-4", datum: "2026-12-21", opis: "Različica za 18–22 igralcev – trening 4" },
+  { id: "prenos-ucni-cikel-6-5", datum: "2026-12-21", opis: "Prenos v tekmo – trening 5" },
+  { id: "manjsa-ucni-cikel-6-5", datum: "2026-12-21", opis: "Različica za 18–22 igralcev – trening 5" },
+  { id: "prenos-ucni-cikel-6-6", datum: "2026-12-21", opis: "Prenos v tekmo – trening 6" },
+  { id: "manjsa-ucni-cikel-6-6", datum: "2026-12-21", opis: "Različica za 18–22 igralcev – trening 6" },
   { id: "2027-02-24-vaja-3", datum: "2026-12-21", opis: "Učni cikel 1/6 v pripravah" },
   { id: "2027-02-26-vaja-5", datum: "2026-12-21", opis: "Učni cikel 2/6 v pripravah" },
   { id: "2027-03-03-vaja-4", datum: "2026-12-21", opis: "Učni cikel 3/6 v pripravah" },

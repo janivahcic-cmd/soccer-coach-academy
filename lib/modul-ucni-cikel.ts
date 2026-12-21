@@ -695,7 +695,12 @@ export const CIKEL_6: {
   naslov: string;
   problem: string;
   vsebina: string[];
-  casovnica: [string, string][];
+  /** [minute, vsebina, merilo uspeha] */
+  casovnica: [string, string, string][];
+  /** Organizacija, ko je na treningu le 18–22 igralcev. */
+  manjsa: string;
+  /** Kontrolni seznam prenosa v tekmo. */
+  prenos: string[];
   cilj: string;
   preverba: string;
   vaje: number[];
@@ -708,7 +713,9 @@ export const CIKEL_6: {
     naslov: "Izgradnja napada in izigravanje pritiska",
     problem: "Igralci pod pritiskom ne prepoznajo prostega igralca.",
     vsebina: ["Vratar + centralna branilca", "Povezovalni 6", "3 proti 2 in 2 proti 1", "Izigravanje prve linije", "Napredovanje v naslednjo linijo"],
-    casovnica: [["10", "Orientacija pred sprejemom"], ["15", "5 proti 2 s povezovalnim"], ["20", "5 + V proti 3"], ["20", "5 + V proti 4"], ["20", "Igra 9 + V proti 9 + V"], ["5", "Analiza"]],
+    casovnica: [["10", "Orientacija pred sprejemom", "pogled pred 8 od 10 sprejemov"], ["15", "5 proti 2 s povezovalnim", "4 akcije za 2–3 točke na interval"], ["20", "5 + V proti 3", "preboj prve linije 6 od 10"], ["20", "5 + V proti 4", "5 zaključkov po izigranem pritisku od 10"], ["20", "Igra 9 + V proti 9 + V", "3 točke za izigran pritisk na ekipo / 4 min"], ["5", "Analiza", "vsak igralec pove 1 odločitev"]],
+    manjsa: "Aktivacija in rondo v 3 skupinah po 6–7; 2 postaji 5 + V proti 3 (ostali v menjavi); 5 + V proti 4 na enem polju z 2 skupinama; igra 8 + V proti 8 + V, 2–4 v menjavi.",
+    prenos: ["Prepozna prostega igralca (7 od 10).", "Uporabi povezovalnega (6).", "Pogled pred sprejemom.", "Po izigranem pritisku naprej."],
     cilj: "Nadzorovana gradnja proti aktivnemu pritisku.",
     preverba: "T2 začne s 5 proti 2: ali igralci najdejo povezovalnega brez pomoči trenerja?",
     vaje: [1, 2, 3, 4, 5],
@@ -719,7 +726,9 @@ export const CIKEL_6: {
     naslov: "Številčna prednost v sredini",
     problem: "Vezisti ne izkoriščajo prostora med linijami nasprotnika.",
     vsebina: ["Postavitev 6", "Sodelovanje 6, 8 in 10", "Tretji igralec", "3 proti 2, 4 proti 3", "Podaja med linije in obrat"],
-    casovnica: [["10", "Sprejem, obrat, skeniranje"], ["15", "Rondo 4 proti 2 s tretjim igralcem"], ["20", "3 proti 2 v sredini"], ["20", "5 proti 4 z napredovanjem skozi sredino"], ["20", "Igra 9 + V proti 9 + V"], ["5", "Analiza"]],
+    casovnica: [["10", "Sprejem, obrat, skeniranje", "pogled pred 8 od 10 sprejemov"], ["15", "Rondo 4 proti 2 s tretjim igralcem", "10 zaporednih podaj"], ["20", "3 proti 2 v sredini", "7 od 10 izkoriščenih prednosti"], ["20", "5 proti 4 z napredovanjem skozi sredino", "5 prodorov skozi sredino od 10"], ["20", "Igra 9 + V proti 9 + V", "4 obrati igre skozi sredino / ekipo"], ["5", "Analiza", "vsak igralec pove 1 odločitev"]],
+    manjsa: "Rondo 4 proti 2 v 4 skupinah po 5; 3 proti 2 na 2 postajah z menjavo vlog; 5 proti 4 na enem polju; igra 8 + V proti 8 + V.",
+    prenos: ["6 ustvarja kot podpore.", "8 in 10 nista v isti liniji.", "Nosilec žoge ima vsaj 2 možnosti.", "Po izigranem branilcu naprej."],
     cilj: "Ustvariti prostega igralca in napredovati skozi sredino.",
     preverba: "T3 v igri 9 proti 9 šteje sprejeme med linijami z obratom naprej.",
     vaje: [6],
@@ -730,7 +739,9 @@ export const CIKEL_6: {
     naslov: "Izzivanje pritiska",
     problem: "Igralci podajajo prehitro in ne izkoristijo gibanja nasprotnika.",
     vsebina: ["Vabljenje prvega napadalca", "Čakanje na pravi trenutek", "Kratko ali dolgo", "Igra za hrbtom prve linije", "Napadanje odprtega prostora"],
-    casovnica: [["10", "Aktivacija z žogo"], ["15", "Vabljenje 2 proti 1 z vodenjem"], ["20", "6 + V proti 3 – izberi rešitev"], ["20", "7 proti 6 z izhodom iz prve tretjine"], ["20", "Igra 9 + V proti 9 + V"], ["5", "Analiza"]],
+    casovnica: [["10", "Aktivacija z žogo", "pogled pred 8 od 10 sprejemov"], ["15", "Vabljenje 2 proti 1 z vodenjem", "8 od 10 podaj v pravem trenutku"], ["20", "6 + V proti 3 – izberi rešitev", "7 od 10 pravih rešitev"], ["20", "7 proti 6 z izhodom iz prve tretjine", "4 izigrani pritiski od 10"], ["20", "Igra 9 + V proti 9 + V", "točka za izzvan in izigran pritisk"], ["5", "Analiza", "vsak igralec pove 1 odločitev"]],
+    manjsa: "Vabljenje v 3 skupinah; 6 + V proti 3 na 2 postajah; 7 proti 6 na enem polju, ostali v menjavi na 3 min; igra 8 + V proti 8 + V.",
+    prenos: ["Prepozna vrsto pritiska (7 od 10).", "Centralni privabi nasprotnika.", "Izbira: kratko / medprostor / dolgo.", "Napad odprtega prostora."],
     cilj: "Igralec razume, kdaj igrati kratko in kdaj preskočiti pritisk.",
     preverba: "T4 v aktivaciji: igralec pove, kakšen pritisk je videl, preden poda.",
     vaje: [7],
@@ -741,7 +752,9 @@ export const CIKEL_6: {
     naslov: "Napad proti obrambnemu bloku",
     problem: "Ekipa ima posest, a ne ustvarja nevarnih situacij.",
     vsebina: ["Rotacije v 1-4-3-3", "Medprostori", "Spust 9", "Vtekanja 8", "2 proti 1 na strani"],
-    casovnica: [["10", "Aktivacija"], ["15", "Kombinacije in odkrivanje med linijami"], ["20", "3 proti 3 v zadnji tretjini"], ["20", "5 proti 3 + 2 senčna"], ["20", "Igra proti organiziranemu bloku"], ["5", "Analiza"]],
+    casovnica: [["10", "Aktivacija v trikotnikih", "pogled pred 8 od 10 sprejemov"], ["15", "Kombinacije in odkrivanje med linijami", "8 od 10 sprejemov z obratom"], ["20", "3 proti 3 v zadnji tretjini", "5 strelov od 10 akcij"], ["20", "5 proti 3 + 2 senčna", "5 prodorov v nevarno območje od 10"], ["20", "Igra proti organiziranemu bloku", "6 vstopov v kazenski prostor / ekipo"], ["5", "Analiza", "vsak igralec pove 1 odločitev"]],
+    manjsa: "Kombinacije v 3 skupinah; 3 proti 3 na 2 postajah; 5 proti 3 + 2 senčna na enem polju z 2 skupinama; igra 8 + V proti 8 + V, rdeči v srednjem bloku.",
+    prenos: ["9 se spusti, krilo napade hrbet.", "8 vteka v globino.", "Nasprotno krilo drži širino.", "5 prodorov od 10 napadov."],
     cilj: "Ustvariti prednost v zadnji liniji nasprotnika.",
     preverba: "T5 začne z istim 5 proti 3: ali se po spustu 9 prostor zapolni brez klica?",
     vaje: [8],
@@ -752,7 +765,9 @@ export const CIKEL_6: {
     naslov: "Napadanje globine in zaključevanje",
     problem: "Igralci ne napadajo pravočasno prostora za obrambno linijo.",
     vsebina: ["Vtekanja kril", "Prekrivanje bočnih", "Vtekanja 8", "Podaje v medprostor", "Zaključek s štirimi v kazenskem prostoru"],
-    casovnica: [["10", "Aktivacija"], ["15", "Tehnična priprava kombinacij"], ["20", "Vtekanja iz druge linije"], ["20", "Napad s strani 5 proti 4 + V"], ["20", "Zaključevanje v igri"], ["5", "Analiza"]],
+    casovnica: [["10", "Koordinacija in podaje v korak", "pogled pred 8 od 10 sprejemov"], ["15", "Tehnična priprava kombinacij", "7 od 10 natančnih podaj v korak"], ["20", "Vtekanja iz druge linije", "6 od 10 sprejemov za linijo"], ["20", "Napad s strani 5 proti 4 + V", "6 kakovostnih zaključkov od 10"], ["20", "Zaključevanje v igri", "nadzorovan strel iz smiselnega položaja"], ["5", "Analiza", "vsak igralec pove 1 odločitev"]],
+    manjsa: "Kombinacije v 3 skupinah; vtekanja na 2 postajah; napad s strani na 1–2 poljih; igra 8 + V proti 8 + V.",
+    prenos: ["Pravočasen vtek za obrambno linijo.", "Zasedeni prva in druga vratnica.", "6 kakovostnih zaključkov od 10.", "Ravnotežje za prehod v obrambo."],
     cilj: "Kakovosten zaključek po ustvarjeni prednosti.",
     preverba: "T6 v vodeni igri šteje kakovostne zaključke po vteku iz druge linije.",
     vaje: [9],
@@ -763,7 +778,9 @@ export const CIKEL_6: {
     naslov: "Prenos v tekmo – celovit model 1-4-3-3",
     problem: "Naučeno je treba prenesti v tekmovalno igro.",
     vsebina: ["Gradnja", "Različne oblike pritiska", "Napad proti bloku", "Prehodi", "Vodena igra"],
-    casovnica: [["10", "Aktivacija"], ["15", "Ponovitev gradnje"], ["20", "Situacije proti različnim pritiskom"], ["40", "Vodena igra proti 3 načinom branjenja"], ["5", "Analiza"]],
+    casovnica: [["10", "Tekmovalna aktivacija", "pogled pred 8 od 10 sprejemov"], ["15", "Ponovitev gradnje proti 3", "7 od 10 čistih gradenj"], ["20", "Situacije proti različnim pritiskom", "7 od 10 pravih rešitev"], ["40", "Vodena igra proti 3 načinom branjenja", "način prepoznan v 60 s, prava rešitev v 70 %"], ["5", "Analiza", "vsak igralec pove 1 odločitev"]],
+    manjsa: "Gradnja in situacije na 2 postajah; vodena igra 8 + V proti 8 + V, 2–4 v menjavi.",
+    prenos: ["Prepozna način branjenja nasprotnika.", "Samostojno izbere rešitev.", "Prehodi v obrambo in napad.", "Kratke povratne informacije med igro."],
     cilj: "Samostojno prepoznavanje in reševanje igralnih situacij.",
     preverba: "Naslednja tekma: kontrolni list prenosa (kazalniki spodaj) za oba polčasa.",
     vaje: [10],
@@ -859,9 +876,9 @@ export const modulUcniCikel: Modul = {
   opombe: [
     "Popravljeno glede na izvirno gradivo: situacija »4 + vratar proti 3« ima v resnici 5 igralcev polja (2 centralna, 2 bočna, 6) – v naši različici 5 + vratar proti 3.",
     "Tri vzporedne postaje 25 × 22 m se na 65 × 30 m ne izidejo; uporabljamo 3 postaje 21 × 30 m. Imamo 2 vratarja, zato je tretja postaja brez vratarja (začne trener, strel na mali gol).",
-    "Zaključna igra: 31 igralcev = 3 ekipe po 9 + 2 vratarja + 2 menjavi. Na 65 × 30 m je 9 proti 9 zadnja meja gostote (~98 m² na igralca).",
+    "Igra 10 proti 10 z vratarjema in 11 igralci v rotaciji pomeni 33 igralcev, ne 31. Zaključna igra: 31 igralcev = 3 ekipe po 9 + 2 vratarja + 2 menjavi. Na 65 × 30 m je 9 proti 9 zadnja meja gostote (~98 m² na igralca).",
     "Merila »7 od 10« so začetna. Po prvem treningu jih nastavi glede na izmerjeno izhodišče, da ostanejo dosegljiva in zahtevna.",
-    "Ocena igralca je trenerjevo strukturirano opazovanje po dogovorjenih kriterijih, ne objektivna meritev. V aplikaciji samo po številki.",
+    "Ocena igralca je trenerjevo strukturirano opazovanje po dogovorjenih kriterijih, ne objektivna meritev. V aplikaciji samo po številki dresa; izvoz CSV za Excel prav tako vsebuje le številke.",
   ],
   organizacija: [
     "Vsak trening 90 min: aktivacija 10 · situacijska tehnika 15 · situacija 20 · igralna oblika 20 · igra 20 · analiza 5.",
