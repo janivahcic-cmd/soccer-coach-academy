@@ -209,6 +209,11 @@ export default function ModuliPage() {
                       </table>
                       <p className="mt-3 text-sm text-slate-200">🎯 {t.cilj}</p>
                       <p className="mt-2 rounded-lg border border-slate-700 p-2 text-xs text-slate-300"><span className="font-bold text-cyan-300">Preverba: </span>{t.preverba}</p>
+                      {t.datum && (
+                        <a href={`/treningi/${t.datum}`} className="mt-2 inline-block rounded-lg bg-cyan-900/40 px-2 py-1 text-sm font-semibold text-cyan-200 hover:underline">
+                          V pripravah: {Number(t.datum.slice(8, 10))}. {Number(t.datum.slice(5, 7))}. 2027 →
+                        </a>
+                      )}
                       <p className="mt-auto flex flex-wrap gap-x-3 pt-3 text-xs">
                         {t.vaje.map((st) => (
                           <a key={st} href={`#m-${m.id}-vaja-${st}`} className="text-blue-400 hover:underline">Vaja {st} →</a>

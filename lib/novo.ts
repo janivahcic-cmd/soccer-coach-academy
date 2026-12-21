@@ -5,6 +5,12 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "2027-02-24-vaja-3", datum: "2026-12-21", opis: "Učni cikel 1/6 v pripravah" },
+  { id: "2027-02-26-vaja-5", datum: "2026-12-21", opis: "Učni cikel 2/6 v pripravah" },
+  { id: "2027-03-03-vaja-4", datum: "2026-12-21", opis: "Učni cikel 3/6 v pripravah" },
+  { id: "2027-03-05-vaja-5", datum: "2026-12-21", opis: "Učni cikel 4/6 v pripravah" },
+  { id: "2027-03-08-vaja-3", datum: "2026-12-21", opis: "Učni cikel 5/6 v pripravah" },
+  { id: "2027-03-10-vaja-4", datum: "2026-12-21", opis: "Učni cikel 6/6 v pripravah" },
   { id: "ucni-cikel-6", datum: "2026-12-21", opis: "Modul 11: povezan učni cikel 6 treningov" },
   { id: "cikel-ucni-cikel-6", datum: "2026-12-21", opis: "Šest treningov kot en učni sistem" },
   { id: "ocena-ucni-cikel-6", datum: "2026-12-21", opis: "Utežena ocena igralca po številki" },

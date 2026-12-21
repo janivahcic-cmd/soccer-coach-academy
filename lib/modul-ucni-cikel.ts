@@ -347,7 +347,7 @@ const dVodena: Diagram = {
 
 // --- Vaje -----------------------------------------------------------------------
 
-const vaje: Vaja[] = [
+export const VAJE_CIKEL: Vaja[] = [
   {
     st: 1,
     naslov: "T1 · Orientacija pred sprejemom (4 prostori)",
@@ -699,8 +699,11 @@ export const CIKEL_6: {
   cilj: string;
   preverba: string;
   vaje: number[];
+  /** Trening priprav, v katerega je vstavljena glavna vaja (pred 13. 3.). */
+  datum?: string;
 }[] = [
   {
+    datum: "2027-02-24",
     st: 1,
     naslov: "Izgradnja napada in izigravanje pritiska",
     problem: "Igralci pod pritiskom ne prepoznajo prostega igralca.",
@@ -711,6 +714,7 @@ export const CIKEL_6: {
     vaje: [1, 2, 3, 4, 5],
   },
   {
+    datum: "2027-02-26",
     st: 2,
     naslov: "Številčna prednost v sredini",
     problem: "Vezisti ne izkoriščajo prostora med linijami nasprotnika.",
@@ -721,6 +725,7 @@ export const CIKEL_6: {
     vaje: [6],
   },
   {
+    datum: "2027-03-03",
     st: 3,
     naslov: "Izzivanje pritiska",
     problem: "Igralci podajajo prehitro in ne izkoristijo gibanja nasprotnika.",
@@ -731,6 +736,7 @@ export const CIKEL_6: {
     vaje: [7],
   },
   {
+    datum: "2027-03-05",
     st: 4,
     naslov: "Napad proti obrambnemu bloku",
     problem: "Ekipa ima posest, a ne ustvarja nevarnih situacij.",
@@ -741,6 +747,7 @@ export const CIKEL_6: {
     vaje: [8],
   },
   {
+    datum: "2027-03-08",
     st: 5,
     naslov: "Napadanje globine in zaključevanje",
     problem: "Igralci ne napadajo pravočasno prostora za obrambno linijo.",
@@ -751,6 +758,7 @@ export const CIKEL_6: {
     vaje: [9],
   },
   {
+    datum: "2027-03-10",
     st: 6,
     naslov: "Prenos v tekmo – celovit model 1-4-3-3",
     problem: "Naučeno je treba prenesti v tekmovalno igro.",
@@ -859,6 +867,15 @@ export const modulUcniCikel: Modul = {
     "Vsak trening 90 min: aktivacija 10 · situacijska tehnika 15 · situacija 20 · igralna oblika 20 · igra 20 · analiza 5.",
     "Začetni del v 4 skupinah (8 + 7 + 7 + 7), glavni del v 2–3 postajah, zaključna igra 3 ekipe po 9 z rotacijo na 4 min.",
     "Vaje 1–5 so celoten trening T1; vaje 6–10 so glavne vaje T2–T6 (ostale dele sestavi po časovnici iz cikla zgoraj).",
+    "V pripravah pred 13. 3. je glavna vaja vsakega treninga cikla vstavljena v obstoječi trening (24. 2. – 10. 3.); ogrevanje, moč, testi, prekinitve in zmanjševanje obremenitve ostanejo. Dneva pred tekmo in generalko (26. 2., 5. 3.) imata različico z nizko intenzivnostjo.",
   ],
-  vaje,
+  povezaniTreningi: [
+    { id: "2027-02-24", opis: "Učni cikel 1/6 – 5 + vratar proti 3 (vaja 3)" },
+    { id: "2027-02-26", opis: "Učni cikel 2/6 – 3 proti 2 v sredini, nizka intenzivnost (vaja 5)" },
+    { id: "2027-03-03", opis: "Učni cikel 3/6 – privabi in izberi rešitev (vaja 4)" },
+    { id: "2027-03-05", opis: "Učni cikel 4/6 – napad proti bloku, nizka intenzivnost (vaja 5)" },
+    { id: "2027-03-08", opis: "Učni cikel 5/6 – napad s strani (vaja 3)" },
+    { id: "2027-03-10", opis: "Učni cikel 6/6 – vodena igra, plan za 13. 3. (vaja 4)" },
+  ],
+  vaje: VAJE_CIKEL,
 };

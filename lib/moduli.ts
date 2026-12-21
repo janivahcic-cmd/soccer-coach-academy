@@ -45,7 +45,7 @@ export type Modul = {
   /** Treningi v sistemu, ki vsebino modula že uporabljajo. */
   povezaniTreningi?: { id: string; opis: string }[];
   /** Povezan učni cikel več treningov (problem, časovnica, preverba v naslednjem). */
-  cikel?: { st: number; naslov: string; problem: string; vsebina: string[]; casovnica: [string, string][]; cilj: string; preverba: string; vaje: number[] }[];
+  cikel?: { st: number; naslov: string; problem: string; vsebina: string[]; casovnica: [string, string][]; cilj: string; preverba: string; vaje: number[]; datum?: string }[];
   /** Utežena ocena igralca (1–5 na kazalnik). */
   ocena?: { kazalnik: string; utez: number; ena: string; pet: string }[];
   vaje: Vaja[];

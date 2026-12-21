@@ -30,6 +30,7 @@ import { treningiT1 } from "./teden-t1.ts";
 import { treningiT1B } from "./teden-t1b.ts";
 import { treningiT2B } from "./teden-t2b.ts";
 import { treningiPriprave31 } from "./priprave-31.ts";
+import { vstaviUcniCikel } from "./cikel-priprave.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -4006,6 +4007,9 @@ for (const nov of [...treningiT1, ...treningiT1B, ...treningiT2B, ...treningiPri
   if (i >= 0) treningi[i] = nov;
   else treningi.push(nov);
 }
+
+// Učni cikel 6 treningov (modul 11): glavne vaje v 6 treningih pred 13. 3.
+vstaviUcniCikel(treningi);
 
 // Od 11. 1. 2027 ima vsaka podporna vaja (ogrevanje, moč, ohlajanje …) skico, izvedbo in napake.
 for (const t of treningi) if (/^2027-/.test(t.id)) t.vaje.forEach(dopolniStandard);
