@@ -42,6 +42,7 @@ const skriptaOcena = `document.querySelectorAll("[data-ocena-pr]").forEach(funct
   osvezi();
 });`;
 import { organizacijaSkupaj } from "@/lib/ekipe";
+import { verigaTreninga, VPRASANJA_PROTI_GOLU, OPOMBA_NEPOSREDNO } from "@/lib/veriga-treninga";
 import { PODROCJA, razvojTreningov, trendi } from "@/lib/razvoj";
 import { kontekstPreveri, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "@/lib/protokol83";
 
@@ -64,6 +65,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
   const prio = prioritete.find((p) => p.rang === t.prioriteta);
   const rz = razvojTreningov[t.id];
   const gp = glavniProblem(t);
+  const veriga = verigaTreninga(t);
   // Prejšnji / naslednji: datirani po datumu, predloge znotraj svojega sklopa.
   const niz = /^\d{4}-\d{2}-\d{2}$/.test(t.id) ? treningi.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.id)).sort((a, b) => a.id.localeCompare(b.id)) : treningi.filter((x) => x.sklop === t.sklop);
   const ix = niz.findIndex((x) => x.id === t.id);
@@ -129,7 +131,28 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           🎯 <strong>Cilj treninga:</strong> {t.ciljTreninga}
         </p>
 
-        {t.ucniIzidi && (
+        {veriga ? (
+          <section id={`veriga-${t.id}`} className="mt-4 rounded-xl border border-green-800 bg-green-950/20 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-green-300">Veriga treninga: igra → prepoznaj → odločitev → izvedba → tekma</p>
+            <ol className="mt-2 grid gap-2 md:grid-cols-5">
+              {veriga.map((k) => (
+                <li key={k.st} className="rounded-lg border border-green-900 bg-slate-950/50 p-3 text-sm">
+                  <p className="text-xs font-bold text-green-300">{k.st} · {k.naslov}</p>
+                  <p className="mt-1 text-slate-200">{k.besedilo}</p>
+                </li>
+              ))}
+            </ol>
+            <details id={`proti-golu-${t.id}`} className="mt-3 text-sm">
+              <summary className="cursor-pointer font-semibold text-slate-200">Usmerjenost proti golu – 6 vprašanj za ta trening</summary>
+              <ul className="mt-2 grid gap-1 md:grid-cols-2">
+                {VPRASANJA_PROTI_GOLU.map((q) => (
+                  <li key={q}><label className="flex cursor-pointer items-start gap-2"><input type="checkbox" className="mt-1 accent-green-400" />{q}</label></li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-slate-400">{OPOMBA_NEPOSREDNO}</p>
+            </details>
+          </section>
+        ) : t.ucniIzidi && (
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {[
               ["1 · KAJ se naučimo", t.ucniIzidi.kaj],

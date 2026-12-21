@@ -57,3 +57,9 @@ test("skice treningov: stožci, žoge in puščice znotraj prostora", () => {
   }).map((v) => `${t.id} vaja ${v.st}`));
   assert.deepEqual(slabi, []);
 });
+
+test("od 11. 1. 2027: vsak trening ima verigo igra → prepoznaj → odločitev → izvedba → tekma", async () => {
+  const { verigaTreninga } = await import("../lib/veriga-treninga.ts");
+  const brez = treningi.filter((t) => /^2027-/.test(t.id) && t.id >= "2027-01-11").filter((t) => !verigaTreninga(t)?.every((k) => k.besedilo?.length > 10));
+  assert.deepEqual(brez.map((t) => t.id), []);
+});

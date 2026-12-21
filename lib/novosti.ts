@@ -2,6 +2,9 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/treningi/2027-01-11#veriga-2027-01-11", naslov: "Nov standard za vsak trening od 11. 1.: veriga v 5 korakih (kaj želimo v igri → kaj igralec prepozna → odločitev → izvedba → ali to uporabi na tekmi) in 6 vprašanj usmerjene igre proti golu za odkljukati", kje: "Treningi → vsak trening" },
+  { href: "/moduli#proti-golu", naslov: "Modul 12: usmerjena igra proti golu – 3 proti 2 proti golu, podaja na tretjega, igra treh barv, prehod v napad (skice, merila, PDF); neposredna igra ne pomeni vedno dolge podaje", kje: "Znanje → Moduli" },
+  { href: "/treningi/periodizacija#per-teden", naslov: "Tekmovalni teden po našem urniku: torek MD-4 (70 min), sreda MD-3 (75 min), četrtek regeneracija doma, petek MD-1 (60 min) – postaje, merila, prilagoditve za nedeljsko in sredino tekmo", kje: "Treningi → Periodizacija" },
   { href: "/razvoj#rz-90", naslov: "Razvojna pot igralca: prvih 90 dni (11. 1. – 10. 4.), mesečni profil 6 področij po številki s trendom in CSV, 5 pasti pri ocenjevanju potenciala, 5 vprašanj za vsakega igralca", kje: "Igralci → Razvoj" },
   { href: "/moduli#cikel-ucni-cikel-6", naslov: "Učni cikel: merilo za vsak del treninga, kontrolni seznam prenosa v tekmo, različica za 18–22 igralcev in izvoz ocen v CSV (samo številke)", kje: "Znanje → Moduli → Modul 11" },
   { href: "/moduli#cikel-ucni-cikel-6", naslov: "Učni cikel 6 treningov v pripravah pred 13. 3.: 24. 2., 26. 2., 3. 3., 5. 3., 8. 3. in 10. 3. (glavna vaja vsakega treninga cikla, preverba v naslednjem)", kje: "Treningi → priprave" },

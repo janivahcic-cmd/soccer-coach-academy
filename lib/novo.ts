@@ -144,4 +144,9 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "trening-2027-03-08", datum: "2026-12-21", opis: "T9: vsaka vaja s skico, izvedbo korak za korakom in napakami" },
   { id: "trening-2027-03-16", datum: "2026-12-21", opis: "P1: vsaka vaja s skico, izvedbo korak za korakom in napakami" },
   { id: "igrisce-2027-01-11", datum: "2026-12-21", opis: "Na igrišču: odštevanje po vajah, skica, koraki, napake, hitre oznake" },
+  { id: "per-teden", datum: "2026-12-21", opis: "Tekmovalni teden (tor MD-4, sre MD-3, čet regeneracija, pet MD-1) s postajami in prilagoditvami" },
+  { id: "proti-golu", datum: "2026-12-21", opis: "Modul 12: usmerjena igra proti golu – 4 vaje s skicami" },
+  { id: "pdf-proti-golu", datum: "2026-12-21", opis: "PDF modula 12" },
+  { id: "veriga-2027-01-11", datum: "2026-12-21", opis: "Veriga treninga v 5 korakih + 6 vprašanj proti golu (na vseh treningih od 11. 1.)" },
+  { id: "proti-golu-2027-01-11", datum: "2026-12-21", opis: "6 vprašanj usmerjene igre proti golu" },
 ];

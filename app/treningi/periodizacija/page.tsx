@@ -9,6 +9,7 @@ import { PRO_STANDARD } from "@/lib/pro-pomlad";
 import { PRO_TEDNI } from "@/lib/treningi-pomlad";
 import { SKLOPI, treningiSklopa, type Sklop } from "@/lib/sklopi-periodizacije";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
+import { TEKMOVALNI_TEDEN, PRILAGODITEV_TEDNA, POPRAVKI_TEDNA } from "@/lib/tekmovalni-teden";
 
 const skriptaSidra = String.raw`
 (function () {
@@ -171,6 +172,46 @@ export default function PeriodizacijaPage() {
             </details>
           );
         })}
+
+        <details id="per-teden" className="group mt-3 scroll-mt-20 rounded-2xl border border-rose-700/60 bg-slate-900/40 p-5">
+          <summary className="cursor-pointer text-xl font-bold text-slate-200"><span className="inline-block transition group-open:rotate-90">▸</span> Vzorec tekmovalnega tedna (od 15. 3.): torek MD-4 · sreda MD-3 · četrtek prost · petek MD-1</summary>
+          <p className="mt-1 text-sm text-slate-400">Vsak dan ima temo, postajni krog P1–P4 (4 skupine po 7, menjava na 5 min, največ 2–3 min čakanja), merilo za vsak del in različico za 18–22 igralcev. Vsebino tedna (teme P1–P13) vstaviš v ta okvir.</p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {TEKMOVALNI_TEDEN.map((d) => (
+              <article key={d.id} id={`teden-${d.id}`} className="rounded-xl border border-slate-700 bg-slate-950/60 p-4">
+                <p className="text-xs font-bold tracking-widest text-rose-300">{d.dan.toUpperCase()} · {d.md}{d.trajanje ? ` · ${d.trajanje} min` : ""}</p>
+                <p className="mt-1 font-bold">{d.tema}</p>
+                {d.postaje && (
+                  <ul className="mt-2 space-y-0.5 text-xs text-cyan-200">
+                    {d.postaje.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                )}
+                <table className="mt-3 w-full text-left text-xs">
+                  <tbody>
+                    {d.deli.map((x) => (
+                      <tr key={x.del} className="border-t border-slate-800 align-top">
+                        <td className="py-1 pr-2 font-bold text-slate-400">{x.min}′</td>
+                        <td className="py-1 text-slate-200"><b>{x.del}:</b> {x.kaj}<span className="block text-emerald-300/80">✓ {x.merilo}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {d.manjsa && <p className="mt-2 text-xs text-slate-300"><b className="text-amber-300">18–22 igralcev:</b> {d.manjsa}</p>}
+                {d.pozor && <p className="mt-1 text-xs text-red-300">⚠ {d.pozor}</p>}
+              </article>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 text-sm">
+            <div>
+              <h3 className="font-semibold text-slate-200">Prilagoditev glede na dan tekme</h3>
+              <ul className="mt-1 space-y-1 text-slate-300">{PRILAGODITEV_TEDNA.map((p) => <li key={p.kdaj}><b>{p.kdaj}:</b> {p.kaj}</li>)}</ul>
+            </div>
+            <div className="rounded-lg border border-amber-700 bg-amber-950/20 p-3 text-amber-100">
+              <h3 className="font-semibold">Popravljeno glede na gradivo</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5">{POPRAVKI_TEDNA.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+          </div>
+        </details>
 
         <details id="per-predloge" className="group mt-3 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
           <summary className="cursor-pointer text-xl font-bold text-slate-200"><span className="inline-block transition group-open:rotate-90">▸</span> Predloge in programi brez datuma ({BREZ_DATUMA.length})</summary>
