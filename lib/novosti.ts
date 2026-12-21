@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/treningi/2027-01-11", naslov: "Na igrišču: pri vsakem treningu gumb ▶ – vaja za vajo z odštevanjem in zvokom ob koncu, velika skica, koraki, poudarki, napake in hitre oznake (samo številke)", kje: "Treningi" },
   { href: "/treningi/2027-01-11", naslov: "Treningi od 11. 1.: vsaka vaja ima skico, opis izvedbe korak za korakom in tipične napake (tudi v PDF)", kje: "Treningi → Priprave in pomlad" },
   { href: "/priprave#t2b-evidenca", naslov: "T2-B dopolnjen: trije skupni učni poudarki tedna, kontrolni seznam trenerja (7 točk, odkljukaš pred enoto) in evidenčni list tedna (prisotnost, trajanje, RPE → sRPE in vsota se izračunata sama, shrani se v tvojo shrambo); tedenski priročnik T2-B v enem PDF (naslovnica s pregledom, diagram izgradnje 1-4-3-3 v merilu, kontrolni, evidenčni in opazovalni list + vsi 4 treningi)", kje: "Priprave → T2 – različica B" },
   { href: "/priprave#t2-razlicica-b", naslov: "T2 – različica B (18.–24. 1.): Pon podporni koti in posest (4v2 z menjalcem, 6v6 + 2), Tor aerobna vzdržljivost skozi posest, Čet izgradnja napada iz prve linije 1-4-3-3 (vzorec, izhod 6v4, 8v6 od vratarja, prehod v srednjo tretjino), Sob prenos v igro in opazovanje – 4 × 90 min za 31 igralcev na 65 × 30 m z diagrami, glavnim problemom, 3 učnimi izidi in PDF; testi na poti B v T3 (IFT 25. 1., šprint/CMJ 28. 1.)", kje: "Priprave → T2 – različica B" },

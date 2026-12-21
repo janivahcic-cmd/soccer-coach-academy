@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFile
 import { join, relative } from "node:path";
 import { NOVO, DNI_NOVO } from "../lib/novo.ts";
 import { skriptaShramba } from "../app/components/shramba.ts";
+import { skriptaNaIgriscu } from "../app/components/na-igriscu-skripta.ts";
 import { skriptaAnimacijaDiagrama } from "../app/components/animacija-diagrama.ts";
 
 const OUT = new URL("../out/", import.meta.url).pathname;
@@ -66,6 +67,8 @@ for (const f of datoteke) {
     .replace(/<script type="text\/plain" data-artifact-skripta="">/g, "<script>")
     // Skupni modul shrambe je v vsaki datoteki samo enkrat (na začetku telesa) – iz skript strani ga odstranimo.
     .split(skriptaShramba).join("")
+    // Način »Na igrišču« je pri vsakem treningu – skripto vstavimo enkrat na datoteko (na koncu telesa).
+    .split(`<script>${skriptaNaIgriscu}</script>`).join("")
     .replace(/id="(d\d+-[pt])"/g, `id="${id}-$1"`)
     .replace(/url\(#(d\d+-[pt])\)/g, `url(#${id}-$1)`);
   const naslov = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? id;
@@ -197,7 +200,7 @@ for (const dat of DATOTEKE) {
     .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${povezaveMedDatotekami(s.main, dat, lokalne)}</section>`)
     .join("\n");
   const html = `${glava}\n<script>${skriptaShramba}</script>\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
-${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>\n</body></html>`;
+${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("data-igrisce") ? `\n<script>${skriptaNaIgriscu}</script>` : ""}\n</body></html>`;
   writeFileSync(join(DEST, `${dat}.html`), html);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
 }

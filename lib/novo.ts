@@ -117,4 +117,5 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "trening-2027-03-01", datum: "2026-12-21", opis: "T8: vsaka vaja s skico, izvedbo korak za korakom in napakami" },
   { id: "trening-2027-03-08", datum: "2026-12-21", opis: "T9: vsaka vaja s skico, izvedbo korak za korakom in napakami" },
   { id: "trening-2027-03-16", datum: "2026-12-21", opis: "P1: vsaka vaja s skico, izvedbo korak za korakom in napakami" },
+  { id: "igrisce-2027-01-11", datum: "2026-12-21", opis: "Na igrišču: odštevanje po vajah, skica, koraki, napake, hitre oznake" },
 ];

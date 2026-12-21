@@ -10,6 +10,7 @@ import { PDF_TRENINGI, karticaZa } from "@/lib/dokumenti";
 import { tedenCiklaZaTrening } from "@/lib/razvojni-cikel";
 import { moduli } from "@/lib/moduli";
 import PdfGumb from "../../components/PdfGumb";
+import NaIgriscu from "../../components/NaIgriscu";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
 import { skriptaPdfPrenos } from "../../components/pdf-prenos";
 
@@ -94,6 +95,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           <PdfGumb href={PDF_TRENINGI[t.id]} oznaka="PDF tega treninga" ime={`trening-${t.id}.pdf`} id={`pdf-trening-${t.id}`} />
           <ZaganjalnikSkripte koda={skriptaPdfPrenos} />
           <PdfGumb href={karticaZa(t.id)?.href} oznaka="Kartica za igrišče (1 list)" />
+          <NaIgriscu t={t} />
         </div>
         <nav aria-label="Vaje" className="mt-4 flex flex-wrap gap-2 print:hidden">
           {t.vaje.map((v) => (
