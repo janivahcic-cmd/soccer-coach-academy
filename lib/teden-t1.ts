@@ -29,7 +29,7 @@ export const T1_OPOMBE = [
 ];
 
 // ─── Diagrami (enote = metri; igrišče 65 × 30) ───
-const D_IFT: Diagram = {
+export const D_IFT: Diagram = {
   naslov: "30-15 IFT – 3 proge po 40 m, vsaka 10 m široka (65 × 30)",
   sirina: 65, visina: 30,
   cone: [
@@ -49,7 +49,7 @@ const D_IFT: Diagram = {
   legenda: ["Tek 30 s v ritmu signala, 15 s hoje do najbližje črte", "Razmik ~1 m, vsak teče po svoji ravni liniji", "T = merilec na vsaki progi (3)"],
 };
 
-const D_RONDO4: Diagram = {
+export const D_RONDO4: Diagram = {
   naslov: "4 mreže 12 × 12 m (5v2) + vratarji na drugi polovici širine",
   sirina: 65, visina: 30,
   cone: [
@@ -70,7 +70,7 @@ const D_RONDO4: Diagram = {
   ],
 };
 
-const D_INTERVALI: Diagram = {
+export const D_INTERVALI: Diagram = {
   naslov: "Intervali 15/15 – 3 proge po VIFT, obrat na individualni razdalji",
   sirina: 65, visina: 30,
   cone: [
@@ -93,7 +93,7 @@ const D_INTERVALI: Diagram = {
   legenda: ["Modri = val 1 teče, rdeči = val 2 počiva 15 s, nato zamenjata", "Stožec obrata = individualna razdalja (tabela v vaji)"],
 };
 
-const D_RONDO_TROJKA: Diagram = {
+export const D_RONDO_TROJKA: Diagram = {
   naslov: "Pozicijski rondo: vezna trojka + 4 zunanji proti 3 (24 × 20 m)",
   sirina: 24, visina: 20,
   cone: [{ x: 7, y: 5, s: 10, v: 10, oznaka: "sredina", poudarjena: true }],
@@ -111,7 +111,7 @@ const D_RONDO_TROJKA: Diagram = {
   legenda: ["Zunanji: 2 dotika, vezna trojka: prosto", "Točka: podaja skozi sredino od zunanjega do zunanjega"],
 };
 
-const D_IZHOD: Diagram = {
+export const D_IZHOD: Diagram = {
   naslov: "Izhod z vratarjem in šestico – polovica 32 × 30 m (dve polovici hkrati)",
   sirina: 32, visina: 30,
   cone: [{ x: 27, y: 0, s: 5, v: 30, oznaka: "ciljna cona", poudarjena: true }],
@@ -133,7 +133,7 @@ const D_IZHOD: Diagram = {
   legenda: ["Modri: vratar + 7 (2, 3, 4, 5, 6, 8, 10) – točka, ko z vodenjem ali podajo pridejo v ciljno cono", "Rdeči: 5 pritiska, 2 branita ciljno cono; po osvojitvi napadajo gol"],
 };
 
-const D_TESTI: Diagram = {
+export const D_TESTI: Diagram = {
   naslov: "Testne postaje na 65 × 30 m: šprint 30 m · vodenje z 3 rezi · CMJ",
   sirina: 65, visina: 30,
   cone: [
@@ -161,7 +161,7 @@ const D_TESTI: Diagram = {
   legenda: ["3 skupine (11, 10, 10) – menjava postaj vsakih 8 min", "T = trener beleži čas / višino skoka"],
 };
 
-const D_KANAL: Diagram = {
+export const D_KANAL: Diagram = {
   naslov: "1v1 v kanalu 20 × 10 m (7 kanalov na 65 × 30)",
   sirina: 20, visina: 10,
   cone: [{ x: 18, y: 0, s: 2, v: 10, oznaka: "črta", poudarjena: true }],
@@ -177,7 +177,7 @@ const D_KANAL: Diagram = {
   legenda: ["Branilec poda in zapira, napadalec prečka črto z vodenjem", "Branilec usmeri na zunanjo stran (svojo nogo naprej)"],
 };
 
-const D_IGRA6: Diagram = {
+export const D_IGRA6: Diagram = {
   naslov: "Igra 6v6 + 2 jokerja na 4 mala vrata (32 × 30 m, dve igrišči)",
   sirina: 32, visina: 30,
   goli: [{ x: 0, y: 7, navpicen: true, velikost: 2 }, { x: 0, y: 23, navpicen: true, velikost: 2 }, { x: 32, y: 7, navpicen: true, velikost: 2 }, { x: 32, y: 23, navpicen: true, velikost: 2 }],
@@ -195,7 +195,7 @@ const D_IGRA6: Diagram = {
   legenda: ["Jokerja na bočnih črtah igrata z ekipo v posesti (2 dotika)", "Gol samo z vodenjem skozi mala vrata"],
 };
 
-const D_KOT: Diagram = {
+export const D_KOT: Diagram = {
   naslov: "Kot – osnovna organizacija (konec igrišča, širina 30 m)",
   sirina: 30, visina: 20,
   cone: [{ x: 6, y: 0, s: 18, v: 6, oznaka: "vratarjev prostor (s stožci)" }, { x: 2, y: 0, s: 26, v: 16, oznaka: "kazenski prostor (s stožci)" }],
@@ -214,7 +214,7 @@ const D_KOT: Diagram = {
   legenda: ["Obramba: 3 v liniji na vratarjevem prostoru + 3 za igralcem + 1 za odbito", "Napad: 3 teki na 1., srednjo in 2. vratnico, 1 za odbito, 1 varovanje"],
 };
 
-const D_ZAKLJUCEK: Diagram = {
+export const D_ZAKLJUCEK: Diagram = {
   naslov: "Zaključek po zidu – polovica 32 × 30 m (dva gola hkrati)",
   sirina: 32, visina: 30,
   goli: [{ x: 0, y: 15, navpicen: true, velikost: 5 }],
@@ -378,7 +378,7 @@ export const treningiT1: Trening[] = [
         st: 1, del: "uvodni", naslov: "Ogrevanje B z žogo – podajni trikotniki", zacetek: "0'", konec: "15'",
         cilj: "Segrevanje po sistemu B in podaja v gibanju (odprto telo, podaja na pravo nogo).",
         prostor: "7 trikotnikov s stranico 12 m v dveh vrstah (4 + 3) po 15 × 14 m.",
-        igralci: "7 × 4 = 28 igralcev v polju; 3 vratarji ogrevanje s trenerjem vratarjev ob golu.",
+        igralci: "7 × 4 = 28 igralcev v polju + 3 vratarji (ogrevanje s trenerjem vratarjev ob golu) = 31.",
         oprema: ["21 stožcev", "7 žog"],
         potek: ["Segrevanje, mobilnost in aktivacija po zaporedju B (9 min).", "Podaja in tek za žogo v trikotniku, smer menjaj vsake 90 s (6 min)."],
         pravila: ["2 dotika, sprejem s sprednjo nogo stran od stožca."],

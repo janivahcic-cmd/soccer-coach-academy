@@ -26,6 +26,7 @@ import { TV_VAJE } from "./vaje-tekmovalne.ts";
 import { VAJA_ZN_1, VAJA_ZN_2 } from "./izhod-zunaj-notri.ts";
 import { VAJA_KR_3 } from "./hitra-krila.ts";
 import { treningiT1 } from "./teden-t1.ts";
+import { treningiPriprave31 } from "./priprave-31.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -3992,8 +3993,8 @@ for (const t of treningi) {
   }
 }
 
-// Prvi mikrocikel priprav (11.–17. 1.): 31 igralcev, 65 × 30 m, 4 × 90 min – zamenja starejšo različico v celoti (lib/teden-t1.ts).
-for (const nov of treningiT1) {
+// Priprave za 31 igralcev na 65 × 30 m (T1: lib/teden-t1.ts, T2–T9: lib/priprave-31.ts) – zamenjajo starejše različice v celoti.
+for (const nov of [...treningiT1, ...treningiPriprave31]) {
   const i = treningi.findIndex((t) => t.id === nov.id);
   if (i >= 0) treningi[i] = nov;
   else treningi.push(nov);

@@ -11,6 +11,7 @@ import * as HZ from "@/lib/hitrost-z-zogo";
 import * as TV from "@/lib/vaje-tekmovalne";
 import * as F from "@/lib/forma-13-3";
 import { T1_POGOJI, T1_TEDEN, T1_OPOMBE, T1_KONTROLA, treningiT1 } from "@/lib/teden-t1";
+import { PRIPRAVE31_TEDNI, treningiPriprave31 } from "@/lib/priprave-31";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
   PRIPRAVE,
@@ -218,6 +219,32 @@ export default function PripravePage() {
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
             </div>
           </div>
+        </section>
+
+        <section id="priprave-31" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">Tedni T2–T9 do prvenstva 13. 3. – 31 igralcev, 65 × 30 m</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Vsak trening ima razdelitev igralcev na 31, površine znotraj 65 × 30 m, časi se seštejejo v trajanje (90 min; razbremenitev T6 3 × 75 min, zmanjševanje T9 75–60 min) in merila pri glavnih vajah. Dnevi so predlog, tekme iz programa priprav – potrdi.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[820px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="pr-3">Poudarek</th><th className="pr-3">Treningi</th><th className="pr-3">sRPE treningov</th><th>Konec tedna</th></tr></thead>
+              <tbody>
+                {PRIPRAVE31_TEDNI.map(([tt, dat, p, konec]) => {
+                  const tr = treningiPriprave31.filter((x) => x.sklop === `Priprave · ${tt}`);
+                  const au = tr.reduce((s, x) => s + Number(x.posebnosti[0].match(/sRPE ≈ (\d+)/)?.[1] ?? 0), 0);
+                  return (
+                    <tr key={tt} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3"><b>{tt}</b><br /><span className="text-xs text-slate-400">{dat}</span></td>
+                      <td className="pr-3 text-slate-300">{p}</td>
+                      <td className="pr-3">{tr.map((x, i) => <span key={x.id}>{i ? " · " : ""}<Link href={`/treningi/${x.id}`} className="text-blue-300 hover:underline">{x.datum.split(",")[0].slice(0, 3)} {x.id.slice(8).replace(/^0/, "")}. {Number(x.id.slice(5, 7))}.</Link> <span className="text-xs text-slate-500">{x.trajanje}′</span></span>)}</td>
+                      <td className="pr-3">{au} AU</td>
+                      <td className="text-slate-300">{konec}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-slate-400">sRPE = ciljni RPE × minute treningov (brez tekme). Tekma do 60–70 min doda ≈ 420–490 AU.</p>
         </section>
 
         <section id="forma-13-3" className="mt-12 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/20 p-5">
