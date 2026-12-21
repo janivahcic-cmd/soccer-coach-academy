@@ -5,6 +5,7 @@ import ZaganjalnikSkripte from "@/app/components/ZaganjalnikSkripte";
 import { skriptaShramba } from "@/app/components/shramba";
 import { skriptaRazvoj } from "./skripta";
 import { skriptaRazvojZapisi } from "./zapisi";
+import ProgramRazvoja, { skriptaProfil } from "./ProgramRazvoja";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { IME_STRANI, VERZIJA, razvojnaPodrocja, elementiOcene } from "@/lib/sistem";
@@ -137,6 +138,8 @@ export default function RazvojPage() {
           </ul>
           <p className="mt-2 text-xs text-slate-400">Naloge po pozicijah v posesti in brez nje: <Link href="/game-model" className="text-cyan-300 underline">Model igre</Link>.</p>
         </section>
+
+        <ProgramRazvoja />
 
         <section id="rz-zapisi" data-zacetni={zacetniSeznam()} data-podrocja={JSON.stringify(razvojnaPodrocja)} className="mt-12">
           <h2 className="text-2xl font-semibold">Razvojni zapisi posameznikov (IDP)</h2>
@@ -335,7 +338,7 @@ export default function RazvojPage() {
           </table>
         </section>
 
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj + skriptaRazvojZapisi} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj + skriptaRazvojZapisi + skriptaProfil} />
       </main>
     </>
   );

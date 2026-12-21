@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "21. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvoj#rz-90", naslov: "Razvojna pot igralca: prvih 90 dni (11. 1. – 10. 4.), mesečni profil 6 področij po številki s trendom in CSV, 5 pasti pri ocenjevanju potenciala, 5 vprašanj za vsakega igralca", kje: "Igralci → Razvoj" },
   { href: "/moduli#cikel-ucni-cikel-6", naslov: "Učni cikel: merilo za vsak del treninga, kontrolni seznam prenosa v tekmo, različica za 18–22 igralcev in izvoz ocen v CSV (samo številke)", kje: "Znanje → Moduli → Modul 11" },
   { href: "/moduli#cikel-ucni-cikel-6", naslov: "Učni cikel 6 treningov v pripravah pred 13. 3.: 24. 2., 26. 2., 3. 3., 5. 3., 8. 3. in 10. 3. (glavna vaja vsakega treninga cikla, preverba v naslednjem)", kje: "Treningi → priprave" },
   { href: "/moduli#ucni-cikel-6", naslov: "Modul 11: učni cikel 6 treningov – od izigranega pritiska do zaključka (10 vaj s skicami, preverba v naslednjem treningu, utežena ocena igralca po številki)", kje: "Znanje → Moduli" },
