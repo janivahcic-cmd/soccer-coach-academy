@@ -13,6 +13,7 @@ import * as TV from "@/lib/vaje-tekmovalne";
 import * as F from "@/lib/forma-13-3";
 import { T1_POGOJI, T1_TEDEN, T1_OPOMBE, T1_KONTROLA, treningiT1 } from "@/lib/teden-t1";
 import { T1B_POGOJI, T1B_TEDEN, T1B_OPOMBE, T1_AB, treningiT1B } from "@/lib/teden-t1b";
+import { T2B_TEDEN, T2B_OPOMBE, treningiT2B } from "@/lib/teden-t2b";
 import { PRIPRAVE31_TEDNI, treningiPriprave31 } from "@/lib/priprave-31";
 import { hitrostBloki, hitrostNacela, hitrostPozicije, hitrostTedni, hitrostVarnost } from "@/lib/hitrost-priprave";
 import {
@@ -258,6 +259,32 @@ export default function PripravePage() {
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
             </div>
           </div>
+        </section>
+
+        <section id="t2-razlicica-b" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">T2 – različica B: podporni koti, posest in izgradnja napada (18.–24. 1.)</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Nadaljevanje poti B: Pon / Tor / Čet / Sob, 4 × 90 min, 31 igralcev (8 / 8 / 8 / 7) na 65 × 30 m. Največ 2 igralni polji hkrati, ostali v tehnični nalogi ali valu. Pot A za ta teden je v tabeli T2–T9 spodaj.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Glavni problem</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
+              <tbody>
+                {T2B_TEDEN.map(([dan, id, tema, problem, rpe, au]) => {
+                  const t = treningiT2B.find((x) => x.id === id);
+                  return (
+                    <tr key={dan} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
+                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tema}</Link> : tema}</td>
+                      <td className="pr-3 text-slate-300">{problem}</td>
+                      <td className="pr-3">{rpe || "—"}</td>
+                      <td>{au || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T2B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
         </section>
 
         <section id="priprave-31" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">

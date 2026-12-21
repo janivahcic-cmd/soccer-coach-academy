@@ -24,19 +24,18 @@ export const T1B_TEDEN: [string, string, string, string, number, number][] = [
 export const T1B_OPOMBE = [
   "Prvi teden ni namenjen maksimalnemu testiranju: telo se po odmoru najprej privadi na žogo, smer in kontakt.",
   "Ocena tedna ≈ 1710 AU (A: ≈ 2200 AU s testom in tekmo). Če je v soboto potrjena tekma, nadomesti enoto 16. 1. (največ 45 min na igralca).",
-  "Ker v B ni 30-15 IFT, nimamo VIFT za intervale v T2. Če izbereš B, test prestavimo na ponedeljek 18. 1. (T2), intervali po VIFT pa začnejo v sredo 20. 1.",
-  "Šprint 30 m in CMJ v B izmerimo v T3 (22. 1.) – po dveh tednih privajanja.",
+  "Ker v B ni 30-15 IFT, nimamo VIFT za intervale. Pot B nadaljuje s T2-B (18.–24. 1., vzdržljivost skozi posest), testi pridejo v T3: IFT v ponedeljek 25. 1., šprint 30 m in CMJ v četrtek 28. 1.",
   "Meritve rasti (višina, sedna višina, masa) opravi v ponedeljek 11. 1. pred treningom v garderobi (10 min, 2 pomočnika) – niso napor.",
 ];
 
 /** Primerjava različic A in B: [vidik, A, B] */
 export const T1_AB: [string, string, string][] = [
   ["Dnevi", "Pon, Sre, Čet, Pet (+ tekma)", "Pon, Tor, Čet, Sob (sobota lahko tekma)"],
-  ["Testi", "30-15 IFT (11. 1.), šprint, vodenje, CMJ (14. 1.)", "brez maksimalnih testov; IFT 18. 1., šprint/CMJ 22. 1."],
+  ["Testi", "30-15 IFT (11. 1.), šprint, vodenje, CMJ (14. 1.)", "brez maksimalnih testov v T1 in T2; IFT 25. 1., šprint/CMJ 28. 1."],
   ["Obremenitev", "≈ 2200 AU, en dan RPE 7", "≈ 1710 AU, RPE 4–5"],
   ["Poudarek", "izhodiščna ocena + aerobna osnova", "pogled pred sprejemom, obrambna razdalja, podpora po podaji, opazovanje igre"],
   ["Prednost", "VIFT takoj na voljo za intervale v T2", "manj tveganja za mišične poškodbe po odmoru, več dela z žogo"],
-  ["Slabost", "maksimalen napor prvi dan po odmoru", "intervali po VIFT začnejo teden kasneje"],
+  ["Slabost", "maksimalen napor prvi dan po odmoru", "intervali po VIFT začnejo dva tedna kasneje (T3)"],
 ];
 
 // ─── Diagrami (enote = metri; igrišče 65 × 30) ───
@@ -120,7 +119,7 @@ const D_RONDO_CONI: Diagram = {
   legenda: ["Po 4 podajah v coni 1 podaja v cono 2 = 1 točka; en branilec gre za žogo, drugi ostane", "Kdor izgubi žogo, zamenja branilca; branilca, ki osvojita žogo, jo podata v drugo cono"],
 };
 
-const D_POSEST6: Diagram = {
+export const D_POSEST6: Diagram = {
   naslov: "Posest 6v6 + 2 jokerja – 2 polji 31 × 30 m (5 podaj ali prenos na drugo stran = točka)",
   sirina: 65, visina: 30,
   cone: [{ x: 0, y: 0, s: 31, v: 30, oznaka: "polje 1" }, { x: 34, y: 0, s: 31, v: 30, oznaka: "polje 2" }],
@@ -181,7 +180,7 @@ const D_ZAPIRANJE: Diagram = {
   legenda: ["Ekipa v posesti: 6 podaj = točka, podaja skozi sredino (10 m) do nasprotnega nevtralnega = 2 točki", "Obramba: osvojena žoga v sredini = 2 točki, drugje = 1 točka", "Vratarji v pasu ob strani s trenerjem vratarjev"],
 };
 
-const D_KORIDOR: Diagram = {
+export const D_KORIDOR: Diagram = {
   naslov: "Usmerjena igra 7v7 s srednjim koridorjem – 2 igrišči 32 × 30 m",
   sirina: 65, visina: 30,
   cone: [
@@ -260,7 +259,7 @@ const D_TROJKE: Diagram = {
   legenda: ["Trije v posesti, senca (rdeči) zapira podajne linije s 50 % intenzivnosti", "Po vsaki podaji podajalec in prost igralec poiščeta nov diagonalni kot – nihče ne stoji v liniji s senco", "Senca se menja vsakih 90 s; vratarji: igra z nogo v trikotniku s trenerjem vratarjev"],
 };
 
-const D_DVE_CONI: Diagram = {
+export const D_DVE_CONI: Diagram = {
   naslov: "6v6 + 2 jokerja v dveh conah – 2 polji 31 × 30 m (cona 15,5 m)",
   sirina: 65, visina: 30,
   cone: [
@@ -301,7 +300,7 @@ const D_MENJAVA: Diagram = {
   legenda: ["Točka: žoga iz enega stranskega koridorja v drugega v največ 4 podajah", "V koridorju je lahko le 1 igralec ekipe v posesti, branilec ne vstopa", "Vratarji (zunaj, ob daljši strani): s trenerjem vratarjev"],
 };
 
-const D_TRI_KORIDORJI: Diagram = {
+export const D_TRI_KORIDORJI: Diagram = {
   naslov: "Igra 7v7 v treh koridorjih – 2 igrišči 32 × 30 m (koridorji 10 m)",
   sirina: 65, visina: 30,
   cone: [
@@ -325,7 +324,7 @@ const D_TRI_KORIDORJI: Diagram = {
 
 const brez = { principi: [] as string[], progresija: [] as string[], regresija: [] as string[] };
 
-const umirjanje = (zac: string, kon: string, vprasanje: string): Vaja => ({
+export const umirjanje = (zac: string, kon: string, vprasanje: string): Vaja => ({
   st: 0, del: "zakljucni", naslov: "Umirjanje, vprašanje dneva in RPE", zacetek: zac, konec: kon,
   cilj: "Spustiti obremenitev, preveriti razumevanje glavnega problema in zbrati RPE.",
   prostor: "Polovica igrišča.",
@@ -339,7 +338,7 @@ const umirjanje = (zac: string, kon: string, vprasanje: string): Vaja => ({
   povezavaSTekmo: "Igralec zna povedati, kaj je danes reševal – to je pogoj za prenos.",
 });
 
-const st = (vaje: Vaja[]) => vaje.map((v, i) => ({ ...v, st: i + 1 }));
+export const st = (vaje: Vaja[]) => vaje.map((v, i) => ({ ...v, st: i + 1 }));
 
 const skupno = {
   sklop: "Priprave · T1 – različica B",
