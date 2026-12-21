@@ -114,8 +114,8 @@ export default function Navbar() {
           <p className="obrv">Delovno okolje <span aria-hidden="true">/</span> <span className="stran" data-naslov-strani="">{naslovStrani}</span></p>
         </div>
         <div className="dejanja">
-          <span className="cip lokalni" title="Vaši zapisi (RPE, preizkusi, opombe) so shranjeni samo v tem brskalniku – nič se ne pošilja drugam.">
-            <span className="pika" aria-hidden="true">●</span> LOKALNI NAČIN
+          <span className="cip" title="Delovno okolje NK Ljubljana U-15. Kje so shranjeni tvoji zapisi, pove stanje shrambe v posameznem orodju (oblak ali ta naprava).">
+            NK LJUBLJANA · U-15
           </span>
           <span className="avatar" title="Trener">JV</span>
         </div>

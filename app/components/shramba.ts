@@ -4,31 +4,37 @@
 // Vsa orodja na isti strani si delijo isti predpomnilnik in se obveščajo o spremembah.
 export const skriptaShramba = String.raw`
 window.U15Shramba = window.U15Shramba || (function () {
-  var cache = {}, obljube = {}, cakalnica = {}, stanje = "nalagam", povP = null;
+  var cache = {}, obljube = {}, cakalnica = {}, stanje = "nalagam", povP = null, izOblaka = {};
   var BESEDILA = {
     nalagam: "⏳ Nalagam podatke …",
     oblak: "☁️ Shranjeno v tvoji zasebni shrambi (enako na vseh napravah)",
     shranjujem: "⏳ Shranjujem …",
     lokalno: "📱 Shranjeno samo v tej napravi – občasno naredi varnostno kopijo",
     napaka: "⚠️ Shranjevanje v oblak ni uspelo – podatki so zaenkrat v tej napravi",
+    ponavljam: "⏳ Oblak se ne odziva – podatki so v tej napravi, poskušam znova …",
+    konflikt: "⚠️ V oblaku so podatki, ki jih ta stran ni naložila – osveži stran (tvoji vnosi ostanejo v tej napravi)",
   };
   function obvesti(s) {
     stanje = s;
     document.querySelectorAll("[data-shramba-stanje]").forEach(function (el) {
       el.textContent = BESEDILA[s] || s;
-      el.className = "text-sm " + (s === "oblak" ? "text-green-300" : s === "napaka" ? "text-red-300" : s === "lokalno" ? "text-amber-300" : "text-slate-400");
+      el.className = "text-sm " + (s === "oblak" ? "text-green-300" : s === "napaka" || s === "konflikt" ? "text-red-300" : s === "lokalno" || s === "ponavljam" ? "text-amber-300" : "text-slate-400");
     });
   }
   function povezi() {
     if (povP) return povP;
+    // Če okolje še ni pripravljeno ali je poskus potekel, se povezava ne zapomni kot trajno neuspešna:
+    // naslednji klic poskusi znova. Brez okolja claude.ai ostane lokalni način.
     povP = new Promise(function (res) {
       if (!(window.claude && typeof window.claude.use === "function")) return res(null);
-      var t = setTimeout(function () { res(null); }, 10000);
+      var konec = false;
+      function zakljuci(v) { if (konec) return; konec = true; clearTimeout(t); if (!v) povP = null; res(v); }
+      var t = setTimeout(function () { zakljuci(null); }, 10000);
       Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
         var db = r[0], user = r[1];
-        if (!db || !user) { clearTimeout(t); return res(null); }
-        return Promise.resolve(user.id()).then(function (id) { clearTimeout(t); res(id ? { db: db, id: String(id) } : null); });
-      }).catch(function () { clearTimeout(t); res(null); });
+        if (!db || !user) return zakljuci(null);
+        return Promise.resolve(user.id()).then(function (id) { zakljuci(id ? { db: db, id: String(id) } : null); });
+      }).catch(function () { zakljuci(null); });
     });
     return povP;
   }
@@ -60,6 +66,7 @@ window.U15Shramba = window.U15Shramba || (function () {
       if (!c) { obvesti("lokalno"); return lok("u15:" + k) || staro(k); }
       return c.db.doc("data/users/" + c.id + "/" + k).get().then(function (s) {
         if (stanje === "nalagam") obvesti("oblak");
+        izOblaka[k] = true;
         if (s.exists) { var b = s.data() || {}; return kopija(b.v); }
         // Prvič v oblaku: prenesi, kar je bilo shranjeno v tej napravi.
         var l = lok("u15:" + k) || staro(k);
@@ -80,21 +87,34 @@ window.U15Shramba = window.U15Shramba || (function () {
     clearTimeout(q.timer);
     q.timer = setTimeout(function () { izvedi(k); }, 700);
   }
+  var PREMORI = [2000, 5000, 12000];
   function izvedi(k) {
     var q = cakalnica[k];
     if (q.tece || !q.caka) return;
     povezi().then(function (c) {
       if (!c) { q.caka = false; obvesti("lokalno"); return; }
       q.caka = false; q.tece = true; obvesti("shranjujem");
-      c.db.doc("data/users/" + c.id + "/" + k).set({ v: kopija(cache[k]), posodobljeno: new Date().toISOString() }).then(function () {
-        q.tece = false;
-        if (q.caka) izvedi(k); else obvesti("oblak");
-      }, function (e) {
-        q.tece = false; obvesti("napaka");
-        if (e && e.code === "unavailable") setTimeout(function () { q.caka = true; izvedi(k); }, 1500 + Math.random() * 1500);
+      var ref = c.db.doc("data/users/" + c.id + "/" + k);
+      // Varovalo: ključa, ki ga ta stran ni naložila iz oblaka (npr. prvo nalaganje je poteklo), ne prepišemo,
+      // če v oblaku že obstaja – sicer bi lokalna kopija lahko izbrisala novejše podatke z druge naprave.
+      var preveri = izOblaka[k] ? Promise.resolve(true) : ref.get().then(function (s) { if (!s.exists) izOblaka[k] = true; return !s.exists; });
+      preveri.then(function (lahko) {
+        if (!lahko) { q.tece = false; obvesti("konflikt"); return; }
+        return ref.set({ v: kopija(cache[k]), posodobljeno: new Date().toISOString() }).then(function () {
+          q.tece = false; q.poskus = 0;
+          if (q.caka) izvedi(k); else obvesti("oblak");
+        });
+      }).catch(function () {
+        // Lokalna kopija je že zapisana; ob katerikoli napaki poskusi znova (največ 3-krat), nato ob vrnitvi omrežja.
+        q.tece = false; q.caka = true;
+        var i = q.poskus || 0;
+        if (i < PREMORI.length) { q.poskus = i + 1; obvesti("ponavljam"); setTimeout(function () { izvedi(k); }, PREMORI[i] + Math.random() * 1000); }
+        else { q.poskus = 0; obvesti("napaka"); }
       });
     });
   }
+  // Ob vrnitvi omrežja pošlji vse, kar še čaka.
+  window.addEventListener("online", function () { Object.keys(cakalnica).forEach(function (k) { if (cakalnica[k].caka) izvedi(k); }); });
   function naSpremembo(k, f) { document.addEventListener("u15-spremembe", function (ev) { if (ev.detail.kljuc === k) f(); }); }
 
   // Seznam igralcev: privzeti/začetni seznam in dodajanje novih iz začetnega seznama (Z).
