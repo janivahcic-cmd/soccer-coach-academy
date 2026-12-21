@@ -19,6 +19,7 @@
     "gen:moduli-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-moduli-pdf.mjs",
     "gen:ball-mastery-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-ball-mastery-pdf.mjs",
     "gen:kondicija-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kondicija-pdf.mjs",
+    "gen:tehnika-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kondicija-pdf.mjs --tehnika",
     "gen:razvojna-baza-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-razvojna-baza-pdf.mjs",
     "gen:kartice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kartice-pdf.mjs"
   },

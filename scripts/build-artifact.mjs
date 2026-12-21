@@ -230,6 +230,13 @@ if (existsSync(PDF_KO)) {
   copyFileSync(PDF_KO, join(DEST, "pdf/kondicija-u15.pdf"));
   console.log("Kopirano: artifact/pdf/kondicija-u15.pdf");
 }
+// PDF tehničnega modula → artifact/pdf/tehnika-u15.pdf.
+const PDF_TE = new URL("../dokumenti/tehnika-u15.pdf", import.meta.url).pathname;
+if (existsSync(PDF_TE)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_TE, join(DEST, "pdf/tehnika-u15.pdf"));
+  console.log("Kopirano: artifact/pdf/tehnika-u15.pdf");
+}
 // PDF Ball Mastery (vse vaje) → artifact/pdf/ball-mastery.pdf.
 const PDF_BM = new URL("../dokumenti/ball-mastery.pdf", import.meta.url).pathname;
 if (existsSync(PDF_BM)) {

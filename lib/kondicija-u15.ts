@@ -13,6 +13,8 @@ export type KoVaja = RbVaja & {
   prenos: string;
   /** Treningi priprav, ki to vsebino že uporabljajo: [id treninga, opis]. */
   vTreningih: [string, string][];
+  /** Druge povezave v aplikaciji: [href, opis]. */
+  povezave?: [string, string][];
 };
 
 export const KO_POGOJI = {
