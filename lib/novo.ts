@@ -156,4 +156,5 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "m-proti-golu-vaja-7", datum: "2026-12-21", opis: "Globinska prosta" },
   { id: "m-proti-golu-vaja-8", datum: "2026-12-21", opis: "Vodena igra 8 + V proti 8 + V" },
   { id: "pdf-trening-2027-03-17", datum: "2026-12-21", opis: "PDF za vse pomladne treninge (16. 3. – 11. 6.)" },
+  { id: "trening-2027-03-17", datum: "2026-12-22", opis: "Pomladne srede: vaja 2 iz Modula 12 po temi tedna" },
 ];

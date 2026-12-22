@@ -663,6 +663,9 @@ const TEKMA_PG: NonNullable<Modul["tekma"]> = [
   { kazalnik: "Izgube po dolgi žogi na silo", cilj: "≤ 3", trening: 6 },
 ];
 
+/** Vse vaje modula (1–8) – za vstavljanje v pomladne treninge. */
+export const VAJE_PROTI_GOLU: Vaja[] = [...vaje, ...vajeB];
+
 export const modulProtiGolu: Modul = {
   id: "proti-golu",
   naslov: "Usmerjena igra proti golu – najkrajša učinkovita pot",
@@ -743,8 +746,9 @@ export const modulProtiGolu: Modul = {
     "Vaje 1–3 na 2 poljih / 4 mrežah, vaja 4 čez celoten prostor 65 × 30 m z rotacijo postaje zaključka.",
     "Enota B (75 min): vaje 5–8 – sredina, bočni in globinski prosti, vodena igra; vsi 28 igralcev ves čas v igri ali v kratki menjavi.",
     "Cikel 6 treningov (spodaj) je pripravljen za sredo MD-3 (75 min); ob torku MD-4 (70 min) skrajšaj zadnjo igro za 5 min. Na petek MD-1 ga ne dajemo.",
+    "V pomladi je po ena vaja modula vstavljena v sredo, ki ima isto temo tedna: 17. 3. tretji, 24. 3. sredina, 31. 3. prehod, 7. 4. 3 proti 2, 14. 4. prosti igralci, 21. 4. tri barve, 5. 5. vodena igra (termini se potrdijo tedensko).",
   ],
   cikel: CIKEL_PG,
   tekma: TEKMA_PG,
-  vaje: [...vaje, ...vajeB],
+  vaje: VAJE_PROTI_GOLU,
 };
