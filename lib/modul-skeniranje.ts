@@ -18,9 +18,13 @@ const dZaporedje: Diagram = {
   ],
   puscice: [
     { od: { x: 5.6, y: 5.8 }, do: { x: 13.4, y: 4.2 }, vrsta: "podaja", oznaka: "1→2" },
+    { od: { x: 5, y: 6.6 }, do: { x: 8, y: 12 }, vrsta: "tek", oznaka: "1 nov položaj" },
     { od: { x: 14.6, y: 4.2 }, do: { x: 23.4, y: 8.6 }, vrsta: "podaja", oznaka: "2→3" },
-    { od: { x: 24, y: 9.6 }, do: { x: 22, y: 13 }, vrsta: "tek" },
-    { od: { x: 20.6, y: 20.6 }, do: { x: 8.6, y: 9.6 }, vrsta: "podaja", oznaka: "1→2" },
+    { od: { x: 14, y: 4.6 }, do: { x: 17, y: 8 }, vrsta: "tek" },
+    { od: { x: 23.6, y: 9.4 }, do: { x: 9.6, y: 15.6 }, vrsta: "podaja", oznaka: "3→4" },
+    { od: { x: 9.6, y: 16.4 }, do: { x: 25.4, y: 23.6 }, vrsta: "podaja", oznaka: "4→5" },
+    { od: { x: 25.4, y: 24.4 }, do: { x: 4.6, y: 25.6 }, vrsta: "podaja", oznaka: "5→6" },
+    { od: { x: 4.6, y: 25.4 }, do: { x: 16.6, y: 12.4 }, vrsta: "podaja", oznaka: "6→7" },
   ],
   legenda: [
     "Vsi se gibljejo po prostoru; vsaka ekipa podaja po vrsti 1 → 2 → … → 7 → 1 s svojo žogo.",
@@ -46,6 +50,9 @@ const dZnak: Diagram = {
   puscice: [
     { od: { x: 6.6, y: 8.6 }, do: { x: 15.4, y: 13.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 16.6, y: 13.4 }, do: { x: 24.4, y: 6.6 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 25, y: 6.6 }, do: { x: 22, y: 23.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 6, y: 8.6 }, do: { x: 10, y: 19 }, vrsta: "tek", oznaka: "1 se odpre" },
+    { od: { x: 21.4, y: 24 }, do: { x: 10.6, y: 19.4 }, vrsta: "podaja", oznaka: "4" },
   ],
   legenda: [
     "Ko 1 poda 2, igralec 3 dvigne barvni stožec ali kartico (rdeča, rumena, modra).",
@@ -73,7 +80,11 @@ const dMreza: Diagram = {
   puscice: [
     { od: { x: 5.6, y: 5.6 }, do: { x: 14.4, y: 14.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 15.6, y: 15.4 }, do: { x: 24.4, y: 25.4 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 6.4, y: 24.6 }, do: { x: 14, y: 24 }, vrsta: "tek", oznaka: "4 mora iz A" },
+    { od: { x: 6.4, y: 24.6 }, do: { x: 14, y: 5 }, vrsta: "tek", oznaka: "4 iz vrste 3 v B1" },
+    { od: { x: 24.4, y: 25.4 }, do: { x: 14.6, y: 5.6 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 24, y: 6.6 }, do: { x: 25, y: 15 }, vrsta: "tek", oznaka: "5 iz vrste 1 v C2" },
+    { od: { x: 14.6, y: 5.6 }, do: { x: 24.4, y: 14.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 24.4, y: 15.4 }, do: { x: 5.6, y: 5.6 }, vrsta: "podaja", oznaka: "5" },
   ],
   legenda: [
     "1 (A1) → 2 (B2) → 3 (C3): vsak prejemnik je v drugi vrsti in drugem stolpcu – podaja je pravilna.",
@@ -100,8 +111,13 @@ const dTriCone: Diagram = {
     { x: 26, y: 10, ekipa: "B" },
   ],
   puscice: [
-    { od: { x: 8.4, y: 16.6 }, do: { x: 15.4, y: 14.2 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 16.6, y: 13.8 }, do: { x: 29.4, y: 10.4 }, vrsta: "podaja", oznaka: "2 lihi" },
+    { od: { x: 2.6, y: 10.4 }, do: { x: 7.6, y: 3.6 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 8, y: 3.6 }, do: { x: 8, y: 16.4 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 8.4, y: 16.6 }, do: { x: 15.4, y: 14.2 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 16.6, y: 13.8 }, do: { x: 29.4, y: 10.4 }, vrsta: "podaja", oznaka: "4 lihi" },
+    { od: { x: 29.6, y: 9.6 }, do: { x: 24.6, y: 3.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 24, y: 3.6 }, do: { x: 24, y: 16.4 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 23.6, y: 16.6 }, do: { x: 16.4, y: 6.6 }, vrsta: "podaja", oznaka: "7 nazaj" },
   ],
   legenda: [
     "3 modri ohranjajo posest proti 1 v coni 1 in podajo nevtralnemu v sredini (1); sredinski rdeči prestreza.",
@@ -123,7 +139,12 @@ const dStetje: Diagram = {
   ],
   puscice: [
     { od: { x: 1.6, y: 6 }, do: { x: 7.4, y: 6 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 8.6, y: 6 }, do: { x: 11.6, y: 1 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 8.6, y: 5.6 }, do: { x: 11.6, y: 1.2 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 12.4, y: 1 }, do: { x: 14.6, y: 5.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 14.6, y: 6.6 }, do: { x: 12.4, y: 10.8 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 11.4, y: 11.4 }, do: { x: 4.6, y: 11.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 5, y: 8 }, do: { x: 4.6, y: 10 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 3.6, y: 11 }, do: { x: 1.4, y: 6.6 }, vrsta: "podaja", oznaka: "6" },
   ],
   legenda: [
     "Modri na dolgih straneh + 3 nevtralni (konca in sredina) = 7 proti 4. Ob osvojitvi rdeči gredo ven, modri noter (protipritisk).",
