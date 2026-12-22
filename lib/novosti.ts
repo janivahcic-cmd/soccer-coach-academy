@@ -2,6 +2,9 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#obramba-1v1", naslov: "Modul 13 Individualna obramba 1 proti 1: približevanje in drža, usmerjanje stran od sredine, pritisk in kritje v paru, lovljenje napadalca pred golom (PDF)", kje: "Znanje → Moduli" },
+  { href: "/moduli#standardne", naslov: "Modul 14 Standardne situacije: 3 različice kotnega udarca, mešana obramba kota, prosti strel s strani, 3 vzorci avta; vedno dva varujeta (PDF)", kje: "Znanje → Moduli" },
+  { href: "/moduli#vratarji", naslov: "Modul 15 Vratarji: drža in lovljenje, postavljanje na loku, igra z nogo pod pritiskom, izhod na predložek in 1 proti 1, razpored po dnevih do tekme (PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#m-proti-golu-vaja-9", naslov: "Ogrevanje z žogo (12 min): podajni vzorec s tretjim, dva zaključka z enim dotikom in tek v treh hitrostih – 4 postaje za 31 igralcev, vratarji podajajo", kje: "Znanje → Moduli → Modul 12" },
   { href: "/treningi/2027-03-17", naslov: "Usmerjena igra v pomladnih sredah (izhodišče, potrdi se tedensko): 17. 3. tretji, 24. 3. sredina, 31. 3. prehod, 7. 4. 3 proti 2, 14. 4. prosti igralci, 21. 4. tri barve, 5. 5. vodena igra; v torek preverba s tekme", kje: "Treningi → pomlad" },
   { href: "/treningi/2027-03-17#pdf-trening-2027-03-17", naslov: "PDF s skicami za vseh 38 pomladnih treningov (16. 3. – 11. 6.); na dan treninga med 8:00 in 9:00 dobiš e-pošto s celotnim treningom: postavitev, oprema po vajah, izvedba korak za korakom, pravila, poudarki, napake in merila", kje: "Treningi → pomlad" },

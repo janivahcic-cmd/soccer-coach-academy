@@ -1,0 +1,362 @@
+// Razvojni modul 13: Individualna obramba 1 proti 1 (22. 12. 2026).
+// Približevanje, drža, usmerjanje, odvzem, kritje in lovljenje napadalca pred golom.
+// Lastna priredba za 28 igralcev + 3 vratarje na 65 × 30 m. Brez imen igralcev.
+import type { Diagram, Vaja } from "./treningi.ts";
+import type { Modul } from "./moduli.ts";
+
+// --- Diagrami -------------------------------------------------------------------
+
+const dPriblizevanje: Diagram = {
+  naslov: "Vaja 1: približevanje in drža – 1 proti 1 na črto (eden od 6 koridorjev, 10 × 20 m)",
+  sirina: 20,
+  visina: 10,
+  cone: [
+    { x: 0, y: 0, s: 3, v: 10, oznaka: "start B" },
+    { x: 17, y: 0, s: 3, v: 10, oznaka: "črta N", poudarjena: true },
+  ],
+  stozci: [{ x: 0, y: 0 }, { x: 20, y: 0 }, { x: 0, y: 10 }, { x: 20, y: 10 }, { x: 3, y: 0 }, { x: 3, y: 10 }, { x: 17, y: 0 }, { x: 17, y: 10 }],
+  zoge: [{ x: 1.6, y: 4.6 }],
+  igralci: [
+    { x: 1, y: 5, ekipa: "B", oznaka: "B" },
+    { x: 1, y: 8, ekipa: "B" },
+    { x: 19, y: 5, ekipa: "A", oznaka: "N" },
+    { x: 19, y: 2, ekipa: "A" },
+  ],
+  puscice: [
+    { od: { x: 2, y: 4.8 }, do: { x: 18.2, y: 5 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 2, y: 5.4 }, do: { x: 11, y: 5.4 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 18.4, y: 5.6 }, do: { x: 4, y: 8 }, vrsta: "vodenje", oznaka: "3" },
+  ],
+  legenda: [
+    "B poda N (1) in takoj steče naproti (2): hitro do 4–5 m, nato kratki koraki, nizka drža, bočno postavljen.",
+    "N poskuša prevoditi čez črto B (3); B osvoji žogo in jo prevodi čez črto N = 1 točka za branilca.",
+  ],
+};
+
+const dUsmerjanje: Diagram = {
+  naslov: "Vaja 2: usmerjanje – 1 proti 1 na 2 mala gola, sredinski gol 2 točki, bočni 1 (eno od 4 polj, 15 × 20 m)",
+  sirina: 20,
+  visina: 15,
+  goli: [
+    { x: 20, y: 7.5, navpicen: true, velikost: 2 },
+    { x: 20, y: 1.5, navpicen: true, velikost: 2 },
+  ],
+  cone: [{ x: 0, y: 0, s: 20, v: 4, oznaka: "ob črti" }],
+  stozci: [{ x: 0, y: 0 }, { x: 0, y: 15 }, { x: 20, y: 15 }, { x: 4, y: 15 }],
+  zoge: [{ x: 1.6, y: 10.6 }],
+  igralci: [
+    { x: 1, y: 11, ekipa: "A", oznaka: "N" },
+    { x: 1, y: 13.5, ekipa: "A" },
+    { x: 9, y: 9, ekipa: "B", oznaka: "B" },
+    { x: 19, y: 13.5, ekipa: "B" },
+  ],
+  puscice: [
+    { od: { x: 1.8, y: 10.8 }, do: { x: 8, y: 9.8 }, vrsta: "vodenje", oznaka: "1" },
+    { od: { x: 9.6, y: 8.6 }, do: { x: 8.6, y: 6.2 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 8.4, y: 10.2 }, do: { x: 17, y: 3.2 }, vrsta: "vodenje", oznaka: "3" },
+  ],
+  legenda: [
+    "N vodi proti golom (1); B se postavi med žogo in sredinski gol (2) – odpre mu le pot ob črti (3).",
+    "Gol v sredinski gol = 2 točki, v bočnega = 1; odvzem in podaja trenerju = 2 točki za branilca.",
+  ],
+};
+
+const dKritje: Diagram = {
+  naslov: "Vaja 3: pritisk in kritje – 2 proti 2 na prevodno črto (eno od 3 polj, 20 × 25 m)",
+  sirina: 25,
+  visina: 20,
+  cone: [
+    { x: 0, y: 0, s: 3, v: 20, oznaka: "črta B" },
+    { x: 22, y: 0, s: 3, v: 20, oznaka: "črta N", poudarjena: true },
+  ],
+  stozci: [{ x: 0, y: 0 }, { x: 25, y: 0 }, { x: 0, y: 20 }, { x: 25, y: 20 }, { x: 3, y: 0 }, { x: 3, y: 20 }, { x: 22, y: 0 }, { x: 22, y: 20 }],
+  zoge: [{ x: 19.4, y: 6.6 }],
+  igralci: [
+    { x: 19, y: 7, ekipa: "A", oznaka: "N1" },
+    { x: 18, y: 14, ekipa: "A", oznaka: "N2" },
+    { x: 14, y: 8, ekipa: "B", oznaka: "B1" },
+    { x: 10, y: 11, ekipa: "B", oznaka: "B2" },
+    { x: 24, y: 3, ekipa: "N" },
+  ],
+  puscice: [
+    { od: { x: 13.6, y: 8 }, do: { x: 17.4, y: 7.2 }, vrsta: "tek", oznaka: "1" },
+    { od: { x: 10.4, y: 11.2 }, do: { x: 14.4, y: 10.6 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 18.8, y: 7.6 }, do: { x: 18.2, y: 13.2 }, vrsta: "podaja", oznaka: "3" },
+  ],
+  legenda: [
+    "B1 pritisne nosilca (1), B2 krije diagonalno 3–5 m za njim (2) – ne v isti liniji.",
+    "Ob podaji N1 → N2 (3) se vlogi zamenjata: B2 pritisne, B1 zdrsne v kritje.",
+  ],
+};
+
+const dLov: Diagram = {
+  naslov: "Vaja 4: lovljenje napadalca – vzporedni šprint 1 proti 1 + vratar (ena od 2 postaj, 30 × 25 m)",
+  sirina: 30,
+  visina: 25,
+  cone: [{ x: 16, y: 4, s: 14, v: 17, oznaka: "kazenski prostor" }],
+  goli: [{ x: 30, y: 12.5, navpicen: true, velikost: 6 }],
+  stozci: [{ x: 2, y: 9 }, { x: 2, y: 13 }, { x: 0, y: 0 }, { x: 0, y: 25 }],
+  zoge: [{ x: 9, y: 11 }],
+  igralci: [
+    { x: 29, y: 12.5, ekipa: "GK" },
+    { x: 2, y: 11, ekipa: "N", oznaka: "T" },
+    { x: 3, y: 8, ekipa: "A", oznaka: "N" },
+    { x: 3, y: 14.5, ekipa: "B", oznaka: "B" },
+  ],
+  puscice: [
+    { od: { x: 2.6, y: 11 }, do: { x: 8.6, y: 11 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 3.6, y: 8 }, do: { x: 8.6, y: 10.4 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 3.6, y: 14.4 }, do: { x: 12, y: 13 }, vrsta: "tek", oznaka: "3" },
+    { od: { x: 9.6, y: 10.8 }, do: { x: 22, y: 11.6 }, vrsta: "vodenje", oznaka: "4" },
+  ],
+  legenda: [
+    "Trener poda v prostor (1); N in B štartata hkrati (2, 3), N ima 1–2 m prednosti.",
+    "B teče na notranjo stran – med N in gol, telo pred telo; odvzem s strani, drsni štart samo s strani.",
+  ],
+};
+
+// --- Vaje ---------------------------------------------------------------------------
+
+const vaje: Vaja[] = [
+  {
+    st: 1,
+    naslov: "Približevanje in drža – 1 proti 1 na črto (6 koridorjev)",
+    del: "uvodni",
+    zacetek: "0′",
+    konec: "14′",
+    cilj: "Hitro zapreti razdaljo, se pravočasno upočasniti in stati v nizki, bočni drži, da napadalec ne preide.",
+    kognitivniCilj: "Branilec prepozna trenutek, ko mora iz šprinta v kratke korake: ko je napadalec 4–5 m pred njim ali ko ima žogo pod nadzorom.",
+    prostor: "6 koridorjev 10 × 20 m (3 po dolžini × 2 po širini 65 × 30 m); na vsakem koncu 3 m cona.",
+    igralci: "28 igralcev v 6 koridorjih po 4–5 (2 branilca, 2–3 napadalci); vratarji delajo svoj program (Modul 15).",
+    oprema: ["32 stožcev", "Po 4 žoge na koridor", "Markirne majice 2 barv"],
+    intervali: "2 min ogrevalno gibanje v drži + 4 × 2 min / 1 min",
+    rotacije: "Po vsaki akciji gre branilec na stran napadalcev in obratno; po 2 min menjava stran koridorja (leva/desna noga).",
+    potek: [
+      "Branilec poda napadalcu na nasprotni strani in takoj steče naproti.",
+      "Napadalec sprejme in poskuša prevoditi čez branilčevo črto.",
+      "Branilec osvoji žogo in jo prevodi čez napadalčevo črto, ali pa izbije žogo iz koridorja.",
+    ],
+    pravila: ["Napadalec čez črto = 1 točka napadu; žoga izbita iz koridorja = 1 točka obrambi; osvojena in prevojena = 2 točki obrambi.", "Akcija traja največ 8 s."],
+    poudarki: ["Šprint do 4–5 m, nato kratki hitri koraki.", "Nizko, kolena pokrčena, teža na sprednjem delu stopal.", "Bočno postavljen – ena noga spredaj, ne ravno nasproti.", "Gledaj žogo, ne bokov ali nog napadalca."],
+    principi: ["O4"],
+    progresija: ["Napadalec ima 2 cilja: črto ali mali gol ob strani.", "Branilec začne 2 m za podajalno črto (večja razdalja)."],
+    regresija: ["Napadalec samo vodi brez finte (polaktivno).", "Krajši koridor 15 m."],
+    abc: { A: "Akcija 6 s, napadalec sme vse finte.", B: "Akcija 8 s.", C: "Napadalec vodi v hitrosti teka, brez finte v prvih 2 m." },
+    merila: ["Branilec 6 od 10 akcij prepreči prehod.", "Trener v vsaki akciji vidi upočasnitev pred napadalcem."],
+    povezavaSTekmo: "Prvi kontakt z napadalcem odloči, ali preide: na tekmi se branilec, ki prihiti, da preigrati, branilec, ki se pravočasno upočasni, ga zadrži.",
+    izvedba: [
+      "Razdeli 65 × 30 m na 6 koridorjev 10 × 20 m; na obeh koncih stožca za 3 m cono.",
+      "V koridorju 2 branilca na eni in 2–3 napadalci na drugi strani; vsak napadalec ima žogo.",
+      "Branilec poda, šprinta in na 4–5 m preide v kratke korake in nizko bočno držo.",
+      "Napadalec poskuša prevoditi čez črto, branilec ga zadrži, izbije ali odvzame in prevodi.",
+      "Po akciji menjava vlog; po 2 min menjava strani, da branilec usmerja na obe nogi.",
+    ],
+    napake: [
+      { napaka: "Branilec prihiti v polni hitrosti in ga napadalec preigra s prvo finto.", popravek: "»Šprint – zavora – nizko!« Zadnji 4 m kratki koraki." },
+      { napaka: "Stoji ravno nasproti, noge vzporedno.", popravek: "Ena noga spredaj, bok obrnjen – napadalca usmeriš na stran, kjer je zadnja noga." },
+    ],
+    diagram: dPriblizevanje,
+  },
+  {
+    st: 2,
+    naslov: "Usmerjanje – 1 proti 1 na 2 mala gola, sredina 2 točki",
+    del: "glavni",
+    zacetek: "14′",
+    konec: "28′",
+    cilj: "Napadalca usmeriti stran od nevarnega prostora (sredine) proti črti in na njegovo slabšo nogo.",
+    kognitivniCilj: "Branilec odloči, katero stran zapre: sredino in močnejšo nogo; napadalcu pusti samo pot, ki ne vodi v gol.",
+    prostor: "4 polja 15 × 20 m; na končni črti 2 mala gola (sredinski in bočni).",
+    igralci: "28 igralcev v 4 poljih po 7 (napadalci in branilci v 2 vrstah); trener ali igralec ob strani kot podajalec po odvzemu.",
+    oprema: ["8 malih golov", "16 stožcev", "Po 5 žog na polje"],
+    intervali: "4 × 3 min / 1 min",
+    rotacije: "Napadalec → branilec → na konec vrste napadalcev; po 2. seriji goli zamenjajo stran (druga noga).",
+    potek: [
+      "Napadalec začne voditi iz kota, branilec iz sredine končne črte.",
+      "Branilec se postavi med žogo in sredinski gol ter zapre močnejšo nogo.",
+      "Napadalec zadeva sredinski (2 točki) ali bočni gol (1 točka); branilec po odvzemu poda podajalcu ob strani (2 točki).",
+    ],
+    pravila: ["Gol v sredinski gol = 2, bočni = 1, odvzem in podaja = 2 obrambi.", "Akcija največ 10 s."],
+    poudarki: ["Stoj med žogo in sredino – »notranja stran je moja«.", "Zadnja noga kaže, kam ga pošiljaš.", "Ne skoči na žogo, ko jo napadalec ščiti – počakaj na dolg dotik."],
+    principi: ["O2", "O4"],
+    progresija: ["Napadalec ima soigralca za steno ob črti (2 proti 1 za 3 s).", "Bočni gol se umakne globlje – ob črti je dlje do gola."],
+    regresija: ["Brez bočnega gola – napadalec se mora ustaviti ob črti.", "Branilec začne bližje."],
+    abc: { A: "Napadalec z obema nogama, akcija 8 s.", B: "10 s.", C: "Napadalec samo vodi, brez finte z zamahom." },
+    merila: ["Največ 2 gola v sredinski gol na 10 akcij.", "Branilec v 7 od 10 akcij stoji na notranji strani."],
+    povezavaSTekmo: "Na tekmi bočni branilec ali stoper pošlje krilo ob črto, kjer pomaga soigralec in kjer je strel najtežji.",
+    izvedba: [
+      "Postavi 4 polja 15 × 20 m; na končni črti mali gol v sredini in mali gol v kotu.",
+      "Napadalci v vrsti v nasprotnem kotu z žogami, branilci v vrsti na sredini končne črte.",
+      "Branilec poda napadalcu in mu steče naproti; postavi se na notranjo stran in ga usmeri ob črto.",
+      "Napadalec zadeva; branilec po odvzemu poda trenerju ob strani.",
+      "Po 2 serijah goli zamenjajo stran, da branilec usmerja na obe strani.",
+    ],
+    napake: [
+      { napaka: "Branilec stoji v sredini in pusti obe poti odprti.", popravek: "Korak proti sredini – z zadnjo nogo pokaži pot ob črti." },
+      { napaka: "Zaleti se v žogo, ko jo napadalec ščiti s telesom.", popravek: "Počakaj – udari, ko je žoga od noge (dolg dotik, slab sprejem)." },
+    ],
+    diagram: dUsmerjanje,
+  },
+  {
+    st: 3,
+    naslov: "Pritisk in kritje – 2 proti 2 na prevodno črto",
+    del: "glavni",
+    zacetek: "28′",
+    konec: "44′",
+    cilj: "Povezati dva branilca: eden pritisne nosilca, drugi krije diagonalno in ob podaji vlogi zamenjata.",
+    kognitivniCilj: "Branilec, ki krije, bere podajo: ali bo podaja k mojemu igralcu (pritisnem) ali bo nosilec preigral soigralca (pokrijem).",
+    prostor: "3 polja 20 × 25 m; na obeh koncih 3 m prevodna cona.",
+    igralci: "28 igralcev v 3 poljih po 8–10 (2 proti 2 v polju, ostali čakajo v parih ob strani); 1 nevtralni podajalec na polje.",
+    oprema: ["24 stožcev", "Po 6 žog na polje", "Markirne majice 2 barv"],
+    intervali: "5 × 90 s / 1 min (par v igri, ostali pari čakajo)",
+    rotacije: "Par napadalcev → par branilcev → čaka; vsak par vsaj 3-krat v obrambi.",
+    potek: [
+      "Nevtralni poda napadalcu; branilca se postavita: prvi pritisne, drugi krije.",
+      "Napadalca poskušata prevoditi čez črto branilcev (1 točka).",
+      "Branilca po odvzemu prevodita čez nasprotno črto (2 točki).",
+    ],
+    pravila: ["Prevod čez črto = 1 napadu, odvzem in prevod = 2 obrambi.", "Ko je žoga iz igre, nova od nevtralnega."],
+    poudarki: ["Kritje diagonalno 3–5 m – ne v isti liniji in ne predaleč.", "Ob podaji: pritiskajoči zdrsne v kritje, kritje gre na pritisk (»zamenjaj!«).", "Govori: »imam ga«, »kritje«, »zamenjaj«."],
+    principi: ["O4", "O3"],
+    progresija: ["3 proti 2 za 5 s, nato se tretji napadalec umakne.", "Mala gola namesto črte."],
+    regresija: ["Napadalca smeta samo podajati in voditi, brez stene.", "Večje polje."],
+    abc: { A: "Polje 18 × 22 m.", B: "20 × 25 m.", C: "22 × 28 m in napadalca morata podati 1-krat pred prevodom." },
+    merila: ["Par branilcev zamenja vlogi ob vsaki podaji (opazuj 5 akcij).", "Največ 3 prevodi napada v 90 s."],
+    povezavaSTekmo: "Stoper in bočni ter dva vezista delujeta v paru: brez kritja vsak preigran dvoboj pomeni prazen prostor za branilcem.",
+    izvedba: [
+      "Postavi 3 polja 20 × 25 m s 3 m conami na koncih; nevtralni podajalec na strani napadalcev.",
+      "V polju par napadalcev in par branilcev; ostali pari čakajo ob strani.",
+      "Nevtralni poda napadalcu, prvi branilec pritisne, drugi krije diagonalno 3–5 m.",
+      "Ob podaji med napadalcema vlogi zamenjata; po odvzemu branilca prevodita čez nasprotno črto.",
+      "Po 90 s nov par; vsak par vsaj 3-krat brani.",
+    ],
+    napake: [
+      { napaka: "Oba branilca skočita na žogo.", popravek: "Samo prvi gre na žogo, drugi krije – »eden žoga, eden kritje«." },
+      { napaka: "Kritje stoji v liniji za pritiskajočim (ena podaja izigra oba).", popravek: "Diagonalno, na strani proti sredini ali gol." },
+    ],
+    diagram: dKritje,
+  },
+  {
+    st: 4,
+    naslov: "Lovljenje napadalca – vzporedni šprint 1 proti 1 + vratar",
+    del: "glavni",
+    zacetek: "44′",
+    konec: "60′",
+    cilj: "Branilec, ki zaostaja, napadalca ujame na notranji strani, mu zapre pot do gola in odvzame žogo s strani.",
+    kognitivniCilj: "Branilec odloči: telo pred telo (notranja stran) ali počakaj, da napadalec upočasni pred strelom.",
+    prostor: "2 postaji 30 × 25 m z velikim golom (polovica 65 × 30 m na vsaki strani).",
+    igralci: "28 igralcev v 2 postajah po 14 (2 vrsti po 7), 2 vratarja, trener podaja; tretji vratar se menja po seriji.",
+    oprema: ["2 velika gola", "12 stožcev", "Po 8 žog na postajo"],
+    intervali: "3 × 4 min / 2 min (vsak igralec 4–5 šprintov na serijo)",
+    rotacije: "Napadalec → branilec → druga vrsta; po seriji vrsti zamenjata stran.",
+    potek: [
+      "Trener poda v prostor proti golu, napadalec in branilec štartata hkrati iz 2 vrst.",
+      "Napadalec poskuša zaključiti v 6 s; branilec teče na notranjo stran in ga odrine s poti.",
+      "Branilec po odvzemu poda trenerju (1 točka obrambi).",
+    ],
+    pravila: ["Gol = 1 napadu, odvzem ali strel izven okvirja = 1 obrambi.", "Drsni štart samo s strani, nikoli od zadaj.", "Kontakt rame ob ramo je dovoljen, potiskanje z rokami ne."],
+    poudarki: ["Notranja stran – med napadalca in gol.", "Rama ob rami, odvzem z nogo, ki je bliže žogi.", "Ko si pred njim, se upočasni in počakaj na dolg dotik."],
+    principi: ["O4", "PO3"],
+    progresija: ["Napadalec ima 2 m prednosti.", "Drugi napadalec štarta 2 s pozneje (2 proti 1 za branilca)."],
+    regresija: ["Brez prednosti – štart v isti liniji.", "Napadalec mora voditi z obema nogama (počasneje)."],
+    abc: { A: "Prednost 2 m.", B: "1 m.", C: "Isti štart, napadalec vodi pod kotom." },
+    merila: ["Branilec v 5 od 10 akcij prepreči strel v okvir.", "Nobenega drsnega štarta od zadaj."],
+    povezavaSTekmo: "Po izgubi žoge visoko na igrišču je ta dvoboj zadnja možnost: notranja stran in pravilen odvzem preprečita gol in rdeči karton.",
+    izvedba: [
+      "Na vsaki polovici 65 × 30 m velik gol z vratarjem; stožca za 2 vrsti na 25 m od gola.",
+      "Vrsti napadalcev in branilcev 3–4 m narazen; trener z žogami med njima.",
+      "Trener poda v prostor, oba štartata; napadalec zaključi, branilec ga lovi po notranji strani.",
+      "Po akciji igralca v drugo vrsto; trener začne naslednjo akcijo po 15–20 s.",
+      "Po seriji vrsti zamenjata stran (napad z leve in desne).",
+    ],
+    napake: [
+      { napaka: "Branilec teče za napadalcem in ga drži z rokami.", popravek: "Teci na notranjo stran – roke ob telesu, rama ob rami." },
+      { napaka: "Drsni štart od zadaj.", popravek: "Samo s strani in z nogo, ki je bližje žogi; drugače ostani na nogah." },
+    ],
+    diagram: dLov,
+  },
+];
+
+// --- Modul ------------------------------------------------------------------------
+
+export const modulObramba1v1: Modul = {
+  id: "obramba-1v1",
+  naslov: "Individualna obramba 1 proti 1 – približaj se, usmeri, odvzemi",
+  za: "vsi igralci; posebej branilci 2 / 3 / 4 / 5, vezni 6 in krila pri vračanju",
+  kratko: "Modul 13: približevanje in drža, usmerjanje stran od sredine, pritisk in kritje v paru, lovljenje napadalca pred golom.",
+  izvirnik: "Pregled tem trenerjeve literature (22. 12. 2026): individualna obramba pri nas ni imela svojega modula; lastna priredba vaj za 31 igralcev na 65 × 30 m.",
+  cilj: "Vsak igralec zna v dvoboju 1 proti 1 zapreti razdaljo, stati v pravilni drži, usmeriti napadalca stran od gola in počakati na pravi trenutek za odvzem.",
+  bistvo:
+    "Dvoboja ne dobi hitrejši, ampak tisti, ki izbere čas: branilec se hitro približa, pravočasno upočasni, zapre sredino in odvzame, ko je žoga od noge. Drugi branilec vedno krije.",
+  faze: [
+    { kdaj: "Približevanje", kaj: "Šprint, ko je žoga v zraku ali na poti; zavora na 4–5 m – vaja 1." },
+    { kdaj: "Drža in usmerjanje", kaj: "Nizko, bočno, notranja stran zaprta – vaja 2 (O2)." },
+    { kdaj: "Pritisk in kritje", kaj: "Eden na žogo, drugi diagonalno; zamenjava ob podaji – vaja 3 (O4)." },
+    { kdaj: "Lovljenje", kaj: "Notranja stran, rama ob rami, odvzem s strani – vaja 4 (PO3)." },
+  ],
+  principiNaslov: "Pet pravil dvoboja",
+  principi: [
+    { kljuc: "ZAVORA", naslov: "Približevanje", tocke: ["Hitro do 4–5 m.", "Zadnji metri kratki koraki."] },
+    { kljuc: "NIZKO", naslov: "Drža", tocke: ["Kolena pokrčena, teža spredaj.", "Bočno – ena noga spredaj."] },
+    { kljuc: "NOTRI", naslov: "Usmerjanje", tocke: ["Zapri sredino in gol.", "Pošlji ga ob črto in na slabšo nogo."] },
+    { kljuc: "ČAKAJ", naslov: "Trenutek odvzema", tocke: ["Dolg dotik, slab sprejem, obrat s hrbtom.", "Ne skači na finto."] },
+    { kljuc: "KRITJE", naslov: "Drugi branilec", tocke: ["Diagonalno 3–5 m.", "Ob podaji zamenjaj vlogo."] },
+  ],
+  pozicije: [
+    { poz: "Stoper 4 / 5", naloga: "Ne skače na napadalca s hrbtom proti golu; ob obratu ga usmeri stran od sredine, drugi stoper krije." },
+    { poz: "Bočni 2 / 3", naloga: "Krilo pošlje ob črto, ne pusti vtekanja v sredino; ob prehitevanju pokliče vezista za kritje." },
+    { poz: "Vezni 6", naloga: "Pred obrambno linijo zapre podajo v sredino in krije stoperja, ki gre ven." },
+    { poz: "Krila in 8", naloga: "Pri vračanju lovijo po notranji strani; v visokem pritisku usmerjajo nosilca ob črto." },
+  ],
+  napake: [
+    { napaka: "Prihiti in je preigran s prvo finto.", popravek: "Šprint – zavora – nizko.", kriterij: "Približevanje" },
+    { napaka: "Stoji ravno nasproti, noge vzporedno.", popravek: "Bočno, zadnja noga kaže pot.", kriterij: "Drža" },
+    { napaka: "Pusti pot v sredino.", popravek: "Notranja stran je moja.", kriterij: "Usmerjanje" },
+    { napaka: "Skoči na žogo, ko jo napadalec ščiti.", popravek: "Počakaj na dolg dotik.", kriterij: "Trenutek" },
+    { napaka: "Drugi branilec v isti liniji.", popravek: "Diagonalno 3–5 m.", kriterij: "Kritje" },
+    { napaka: "Drsni štart od zadaj.", popravek: "Samo s strani ali ostani na nogah.", kriterij: "Varnost" },
+  ],
+  opazovanje: [
+    { kriterij: "Zavora", vprasanje: "Ali se pred napadalcem upočasni na 4–5 m?", koda: "O4" },
+    { kriterij: "Drža", vprasanje: "Ali stoji nizko in bočno?", koda: "O4" },
+    { kriterij: "Usmerjanje", vprasanje: "Ali zapre sredino in pošlje napadalca ob črto?", koda: "O2" },
+    { kriterij: "Trenutek", vprasanje: "Ali odvzame ob dolgem dotiku namesto ob finti?", koda: "O4" },
+    { kriterij: "Kritje", vprasanje: "Ali drugi branilec krije diagonalno in zamenja vlogo ob podaji?", koda: "O3" },
+    { kriterij: "Lovljenje", vprasanje: "Ali teče na notranjo stran in odvzame s strani?", koda: "PO3" },
+  ],
+  opazovanjeNavodilo: "V vajah 2–4 izberi 4 igralce po številki; ✓ = kriterij izpolnjen, ✗ = ni izpolnjen.",
+  opazovanjeVrstice: ["Igralec 1 (številka)", "Igralec 2 (številka)", "Igralec 3 (številka)", "Igralec 4 (številka)"],
+  kontrolniSeznam: [
+    "Šprint do 4–5 m, nato kratki koraki.",
+    "Nizka bočna drža.",
+    "Notranja stran zaprta.",
+    "Odvzem ob dolgem dotiku, ne ob finti.",
+    "Kritje diagonalno 3–5 m.",
+    "Zamenjava vlog ob podaji.",
+    "Lovljenje po notranji strani.",
+    "Drsni štart samo s strani.",
+  ],
+  podrocja: [
+    { naslov: "Tehnika obrambe", izvirnik: "Defending Technique", kode: ["TECH", "PHY"], opis: "Približevanje, drža, odvzem z nogo, ki je bliže žogi, telo pred telo." },
+    { naslov: "Branje dvoboja", izvirnik: "Decision Making", kode: ["COG", "TAC"], opis: "Kdaj zavora, katero stran zapreti, kdaj odvzeti." },
+    { naslov: "Sodelovanje v paru", izvirnik: "Cover & Balance", kode: ["TAC", "TEAM"], opis: "Pritisk in kritje, komunikacija, zamenjava vlog." },
+  ],
+  principiGM: ["O2", "O3", "O4", "PO3"],
+  kazalniki: [
+    "Dobljeni dvoboji 1 proti 1 na tleh (%) na tekmi – štej za 4 izbrane igralce po številki.",
+    "Kolikokrat je bil branilec preigran s prvo finto (cilj: največ 2 na tekmo za linijo).",
+    "Prodori nasprotnika skozi sredino po preigranem dvoboju (cilj: 0–1 na polčas).",
+    "Prekrški in kartoni zaradi pozne obrambe od zadaj (cilj: 0).",
+  ],
+  opombe: [
+    "Drsni štart samo s strani in z nogo, ki je bližje žogi; od zadaj nikoli – tudi na treningu ne.",
+    "Igralci v obdobju hitre rasti: krajše serije šprintov v vaji 4 (3 namesto 5).",
+    "Vratarji med vajami 1–3 delajo svoj program (Modul 15), v vaji 4 branijo velik gol.",
+  ],
+  organizacija: [
+    "60 min za 28 igralcev + 3 vratarje na 65 × 30 m: vaja 1 v 6 koridorjih, vaja 2 v 4 poljih, vaja 3 v 3 poljih, vaja 4 na 2 postajah z velikim golom.",
+    "V tednu: na MD-4 (moč in dvoboji) ena od vaj 1–3 v 12–15 min; vaja 4 na MD-3 kot šprint z žogo.",
+    "Preverba v naslednjem treningu: 2 min v ogrevanju – 3 akcije vaje 1 na igralca.",
+  ],
+  povezaniTreningi: [],
+  vaje,
+};

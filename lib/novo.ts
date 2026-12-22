@@ -158,4 +158,10 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pdf-trening-2027-03-17", datum: "2026-12-21", opis: "PDF za vse pomladne treninge (16. 3. – 11. 6.)" },
   { id: "trening-2027-03-17", datum: "2026-12-22", opis: "Pomladne srede: vaja 2 iz Modula 12 po temi tedna" },
   { id: "m-proti-golu-vaja-9", datum: "2026-12-22", opis: "Ogrevanje z žogo: podaja, dva zaključka, tek z menjavo hitrosti" },
+  { id: "obramba-1v1", datum: "2026-12-22", opis: "Modul 13: individualna obramba 1 proti 1 – 4 vaje s skicami" },
+  { id: "standardne", datum: "2026-12-22", opis: "Modul 14: standardne situacije – kot, prosti strel, avt" },
+  { id: "vratarji", datum: "2026-12-22", opis: "Modul 15: vratarji – drža, lok, igra z nogo, izhod" },
+  { id: "pdf-obramba-1v1", datum: "2026-12-22", opis: "PDF modula 13" },
+  { id: "pdf-standardne", datum: "2026-12-22", opis: "PDF modula 14" },
+  { id: "pdf-vratarji", datum: "2026-12-22", opis: "PDF modula 15" },
 ];
