@@ -164,4 +164,8 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pdf-obramba-1v1", datum: "2026-12-22", opis: "PDF modula 13" },
   { id: "pdf-standardne", datum: "2026-12-22", opis: "PDF modula 14" },
   { id: "pdf-vratarji", datum: "2026-12-22", opis: "PDF modula 15" },
+  { id: "krogi", datum: "2026-12-22", opis: "Modul 16: ogrevanja in podajalni krogi – 7 vaj" },
+  { id: "rondi", datum: "2026-12-22", opis: "Modul 17: rondi, prehodi in pritisk – 8 vaj" },
+  { id: "pdf-krogi", datum: "2026-12-22", opis: "PDF modula 16" },
+  { id: "pdf-rondi", datum: "2026-12-22", opis: "PDF modula 17" },
 ];

@@ -2,6 +2,8 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#krogi", naslov: "Modul 16 Ogrevanja in podajalni krogi (7 vaj): reakcije s klicem številk, trikotnik in romb, en dotik z visoko podajo, dvojna stena na mali gol, prekrivanje tretjega, rotacija bočni–krilo–vezni, šprinterski krog (PDF)", kje: "Znanje → Moduli" },
+  { href: "/moduli#rondi", naslov: "Modul 17 Rondi, prehodi in pritisk (8 vaj): rondo 4 + 4 + 3, 5 proti 2 v 6 podajah, pritisk v paru, srednji stožec, hkratni rondi s prehodom, 2 proti 4 v treh ekipah, izhod iz pritiska, pritisk proti trem branilcem (PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#obramba-1v1", naslov: "Modul 13 Individualna obramba 1 proti 1: približevanje in drža, usmerjanje stran od sredine, pritisk in kritje v paru, lovljenje napadalca pred golom (PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#standardne", naslov: "Modul 14 Standardne situacije: 3 različice kotnega udarca, mešana obramba kota, prosti strel s strani, 3 vzorci avta; vedno dva varujeta (PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#vratarji", naslov: "Modul 15 Vratarji: drža in lovljenje, postavljanje na loku, igra z nogo pod pritiskom, izhod na predložek in 1 proti 1, razpored po dnevih do tekme (PDF)", kje: "Znanje → Moduli" },
