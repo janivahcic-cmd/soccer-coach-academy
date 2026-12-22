@@ -1,7 +1,8 @@
 // Razvojni modul 17: Rondi, prehodi in pritisk (22. 12. 2026).
-// Zbirka 8 vaj: rondo 4 + 4 + 3 pred tekmo, 5 proti 2 – osvoji v 6 podajah, 6 proti 2 + 1 s pritiskom v paru,
+// Zbirka 9 vaj: rondo 4 + 4 + 3 pred tekmo, 5 proti 2 – osvoji v 6 podajah, 6 proti 2 + 1 s pritiskom v paru,
 // 5 proti 2 – zadeni srednji stožec, hkratni rondi 4 proti 2 v 3 kvadratih, pritisk 2 proti 4 v igri treh ekip,
-// izhod iz pritiska (obrni se ali podaj nazaj), pritisk 1-4-3-3 proti gradnji s tremi branilci.
+// izhod iz pritiska (obrni se ali podaj nazaj), pritisk 1-4-3-3 proti gradnji s tremi branilci,
+// rondo 5 + 2 proti 3 v peterokotniku.
 // Lastna priredba javno dostopnih idej za 31 igralcev na 65 × 30 m. Brez imen igralcev.
 import type { Diagram, Vaja } from "./treningi.ts";
 import type { Modul } from "./moduli.ts";
@@ -261,6 +262,36 @@ const dPritisk352: Diagram = {
   legenda: [
     "Rdeči gradijo z vratarjem, tremi branilci, 6 in dvema bočnima vezistoma; zadenejo, ko kontrolirano podajo na polovico do enega od 2 nevtralnih.",
     "Naši modri (6) pritiskajo: krilo na zunanjega branilca ob podaji vstran (sprožilec), 9 v senci zapira srednjega, 8/10 zapre 6. Po osvojitvi zaključek v 6 s.",
+  ],
+};
+
+const dPeterokotnik: Diagram = {
+  naslov: "Vaja 9: rondo 5 + 2 proti 3 v peterokotniku – igra skozi sredino in protipritisk (eden od 3 prostorov, 20 × 20 m)",
+  sirina: 20,
+  visina: 20,
+  stozci: [{ x: 10, y: 0.2 }, { x: 19.4, y: 7 }, { x: 15.8, y: 18.2 }, { x: 4.2, y: 18.2 }, { x: 0.6, y: 7 }],
+  zoge: [{ x: 2, y: 7.6 }],
+  igralci: [
+    { x: 1.4, y: 7.2, ekipa: "A" }, { x: 10, y: 1, ekipa: "A" }, { x: 18.6, y: 7.2, ekipa: "A" }, { x: 15.3, y: 17.3, ekipa: "A" }, { x: 4.7, y: 17.3, ekipa: "A" },
+    { x: 8, y: 8.5, ekipa: "A", oznaka: "6" }, { x: 12, y: 12.5, ekipa: "A", oznaka: "8" },
+    { x: 10, y: 5.5, ekipa: "B" }, { x: 6.5, y: 12, ekipa: "B" }, { x: 13.5, y: 9, ekipa: "B" },
+  ],
+  puscice: [
+    { od: { x: 2, y: 7.6 }, do: { x: 7.6, y: 8.4 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 10, y: 5.9 }, do: { x: 8.6, y: 7 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 8.4, y: 9 }, do: { x: 14.8, y: 16.6 }, vrsta: "podaja", oznaka: "2 tretji" },
+    { od: { x: 15.6, y: 16.8 }, do: { x: 11.8, y: 12 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 13.5, y: 9.4 }, do: { x: 12.6, y: 11.2 }, vrsta: "tek" },
+    { od: { x: 12.4, y: 12.6 }, do: { x: 2, y: 7.4 }, vrsta: "podaja", oznaka: "4 = točka" },
+    { od: { x: 6.5, y: 12 }, do: { x: 4.4, y: 9.4 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 2, y: 7.6 }, do: { x: 4.6, y: 9.6 }, vrsta: "podaja", oznaka: "5 izguba" },
+    { od: { x: 8, y: 8.5 }, do: { x: 5.6, y: 9.2 }, vrsta: "tek", oznaka: "protipritisk" },
+    { od: { x: 4.7, y: 17.3 }, do: { x: 4.8, y: 12 }, vrsta: "tek" },
+    { od: { x: 1.4, y: 7.2 }, do: { x: 3.2, y: 8.4 }, vrsta: "tek" },
+  ],
+  legenda: [
+    "5 zunanjih v peterokotniku (stranica ~11 m) + notranja 6 in 8 proti 3 rdečim. Zunanji → notranji (1) → odložena podaja tretjemu (2); 8 se obrne in prenese žogo na nasprotno stran (3–4) = točka",
+    "Ob izgubi (5) najbližji trije takoj v protipritisk: osvojitev v 5 s = točka; če rdeči podajo žogo iz peterokotnika, točka rdečim",
   ],
 };
 
@@ -579,6 +610,48 @@ const vaje: Vaja[] = [
     ],
     diagram: dPritisk352,
   },
+  {
+    st: 9,
+    naslov: "Rondo 5 + 2 proti 3 v peterokotniku – igra skozi sredino in protipritisk",
+    del: "glavni",
+    zacetek: "12′",
+    konec: "28′",
+    cilj: "Igra skozi sredino prek dveh notranjih igralcev, podaja na tretjega in prenos na nasprotno stran; ob izgubi takojšen protipritisk.",
+    kognitivniCilj: "Notranji igralec pred sprejemom ve, ali se lahko obrne ali mora odložiti; zunanji vidi, kdo je tretji igralec.",
+    prostor: "3 peterokotniki, stranica ~11 m (prostor 20 × 20 m).",
+    igralci: "28 igralcev: 2 skupini po 10 (5 zunanjih + 2 notranja proti 3) in 1 skupina po 8 (5 + 1 proti 2); vratarji svoj program (Modul 15).",
+    oprema: ["15 stožcev", "Po 6 žog na prostor", "Markirne majice 3 barv"],
+    intervali: "4 × 3 min / 1 min",
+    rotacije: "Po vsaki seriji trije branilci zamenjajo z notranjima in enim zunanjim; vsak igralec je vsaj enkrat notranji.",
+    potek: [
+      "Zunanji podajajo po robu in iščejo notranja igralca (6 in 8) za hrbtom branilcev.",
+      "Notranji se obrne, kadar je prost; kadar je pritisnjen, odloži tretjemu zunanjemu.",
+      "Podaja prek notranjega na nasprotno stran peterokotnika = 1 točka.",
+      "Ob izgubi trije najbližji takoj pritisnejo 5 s; osvojitev v 5 s = 1 točka.",
+      "Rdeči dobijo točko, če osvojeno žogo podajo iz peterokotnika (na trenerja).",
+    ],
+    pravila: ["Zunanji 2 dotika, notranja 1–2 dotika.", "Zunanji ne smejo podati sosedu dvakrat zapored – vsaka tretja podaja skozi sredino."],
+    poudarki: ["Notranji v vrzeli med branilci, telo odprto.", "Pogled pred sprejemom: obrat ali odložitev.", "Izguba = trije takoj na žogo, ostali zapirajo podaje."],
+    principi: ["N3", "N4", "N6", "PO2"],
+    progresija: ["Notranja en dotik.", "Protipritisk le 4 s."],
+    regresija: ["Večji peterokotnik (stranica 13 m).", "Le 2 branilca."],
+    abc: { A: "Notranja en dotik, 4 s.", B: "Osnovna pravila.", C: "Stranica 13 m, 2 branilca." },
+    merila: ["Vsaj 3 točke skozi sredino na serijo.", "Pri vsaj polovici izgub osvojitev v 5 s."],
+    povezavaSTekmo: "Vezna trojka igra skozi sredino in prenaša žogo na drugo stran; po izgubi blizu žoge takoj protipritisk.",
+    izvedba: [
+      "S 5 stožci postavi peterokotnik (stranica ~11 m), tri take prostore v vrsto.",
+      "Na vsak stožec en zunanji, v sredino 2 notranja iste barve in 3 branilci.",
+      "Trener poda žogo zunanjemu; igra se začne.",
+      "Ko gre žoga ven, trener takoj poda novo žogo naslednjemu zunanjemu.",
+      "Po vsaki seriji menjava vlog po vrsti.",
+    ],
+    napake: [
+      { napaka: "Notranja stojita v senci branilcev.", popravek: "Korak v vrzel – vidiš žogo in dva zunanja." },
+      { napaka: "Zunanji krožijo žogo samo po robu.", popravek: "Vsaka tretja podaja skozi sredino." },
+      { napaka: "Po izgubi igralci obstanejo.", popravek: "Trije najbližji takoj na žogo – 5 s." },
+    ],
+    diagram: dPeterokotnik,
+  },
 ];
 
 // --- Modul ------------------------------------------------------------------------
@@ -587,7 +660,7 @@ export const modulRondi: Modul = {
   id: "rondi",
   naslov: "Rondi, prehodi in pritisk – od 4 proti 2 do pritiska na gradnjo",
   za: "cela ekipa; posebej vezna trojka in prva linija pritiska",
-  kratko: "Modul 17: 8 vaj – rondo 4 + 4 + 3, 5 proti 2 v 6 podajah, 6 proti 2 + 1 s pritiskom v paru, zadeni srednji stožec, hkratni rondi s prehodom, pritisk 2 proti 4 v treh ekipah, izhod iz pritiska, pritisk proti trem branilcem.",
+  kratko: "Modul 17: 9 vaj – rondo 4 + 4 + 3, 5 proti 2 v 6 podajah, 6 proti 2 + 1 s pritiskom v paru, zadeni srednji stožec, hkratni rondi s prehodom, pritisk 2 proti 4 v treh ekipah, izhod iz pritiska, pritisk proti trem branilcem, rondo 5 + 2 proti 3 v peterokotniku.",
   izvirnik: "Javno dostopne brezplačne vaje iz trenerjeve literature (22. 12. 2026), predelane v naš format s svojimi besedami in skicami; prirejeno za 31 igralcev na 65 × 30 m.",
   cilj: "Posest pod pritiskom, takojšen prehod po izgubi in usklajen pritisk v paru in v liniji – od malega ronda do pritiska na celotno gradnjo nasprotnika.",
   bistvo:
@@ -654,7 +727,7 @@ export const modulRondi: Modul = {
     "Rondi z manj igralci se lahko izvedejo tudi v 3 skupinah; vedno vsaj en rondo z ritmom pred tekmo.",
   ],
   organizacija: [
-    "Vaje 1, 2, 4 kot ogrevanje (12 min); vaje 3, 5 kot vmesni del (14–18 min); vaje 6, 7, 8 kot glavni del (16–20 min).",
+    "Vaje 1, 2, 4 kot ogrevanje (12 min); vaje 3, 5, 9 kot vmesni del (14–18 min); vaje 6, 7, 8 kot glavni del (16–20 min).",
     "MD-4: vaja 5 ali 6. MD-3: vaja 7 ali 8. MD-1: vaja 1 (kratko, 3 × 2 min).",
     "Vse vaje na 65 × 30 m za 28 igralcev + 3 vratarje; vratarji v vajah 1–6 svoj program (Modul 15).",
   ],
