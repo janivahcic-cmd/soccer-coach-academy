@@ -19,9 +19,13 @@ const dLovljenje: Diagram = {
     { x: 1.4, y: 12, ekipa: "GK", oznaka: "V3" },
   ],
   puscice: [
-    { od: { x: 2.4, y: 2.6 }, do: { x: 13.2, y: 6.6 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 2.4, y: 11.4 }, do: { x: 13.2, y: 7.6 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 14, y: 5.6 }, do: { x: 14, y: 8.6 }, vrsta: "tek" },
+    { od: { x: 2.4, y: 2.6 }, do: { x: 13.2, y: 6.6 }, vrsta: "podaja", oznaka: "1 prsi" },
+    { od: { x: 13.4, y: 6.4 }, do: { x: 2.2, y: 11.2 }, vrsta: "podaja", oznaka: "vrne V3" },
+    { od: { x: 14, y: 6.6 }, do: { x: 14, y: 8.4 }, vrsta: "tek", oznaka: "bočno" },
+    { od: { x: 2.4, y: 11.4 }, do: { x: 13.2, y: 8.2 }, vrsta: "podaja", oznaka: "2 nizka" },
+    { od: { x: 13.4, y: 8.4 }, do: { x: 2.2, y: 2.8 }, vrsta: "podaja", oznaka: "vrne V2" },
+    { od: { x: 14, y: 8.4 }, do: { x: 14, y: 6 }, vrsta: "tek", oznaka: "bočno" },
+    { od: { x: 2.4, y: 2.6 }, do: { x: 13.2, y: 5.6 }, vrsta: "podaja", oznaka: "3 visoka" },
   ],
   legenda: [
     "V2 in V3 izmenično mečeta ali streljata na V1: prsi, nizka žoga, visoka žoga, ob telesu (1, 2).",
@@ -43,12 +47,21 @@ const dLok: Diagram = {
     { x: 19, y: 16, ekipa: "GK", oznaka: "V2" },
   ],
   puscice: [
-    { od: { x: 6.6, y: 5.6 }, do: { x: 19.4, y: 6.6 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 17.5, y: 8 }, do: { x: 17.8, y: 11 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 4, y: 9 }, do: { x: 9, y: 2.6 }, vrsta: "tek", oznaka: "T k stožcu 1" },
+    { od: { x: 17.5, y: 7.5 }, do: { x: 17.4, y: 5.6 }, vrsta: "tek", oznaka: "simetrala" },
+    { od: { x: 9.6, y: 1.8 }, do: { x: 19.2, y: 5.4 }, vrsta: "podaja", oznaka: "strel 1" },
+    { od: { x: 19, y: 5.6 }, do: { x: 6.4, y: 5.4 }, vrsta: "podaja", oznaka: "vrne" },
+    { od: { x: 9, y: 2.6 }, do: { x: 6, y: 5.8 }, vrsta: "tek" },
+    { od: { x: 17.4, y: 5.6 }, do: { x: 17.2, y: 7.4 }, vrsta: "tek", oznaka: "nova simetrala" },
+    { od: { x: 6.6, y: 5.6 }, do: { x: 19.2, y: 8 }, vrsta: "podaja", oznaka: "strel 2" },
+    { od: { x: 19, y: 8.2 }, do: { x: 5.6, y: 9.4 }, vrsta: "podaja", oznaka: "vrne" },
+    { od: { x: 6, y: 5.8 }, do: { x: 5, y: 9.6 }, vrsta: "tek" },
+    { od: { x: 17.2, y: 7.4 }, do: { x: 17.4, y: 9.2 }, vrsta: "tek", oznaka: "simetrala" },
+    { od: { x: 5.6, y: 9.2 }, do: { x: 19.2, y: 10.4 }, vrsta: "podaja", oznaka: "strel 3" },
   ],
   legenda: [
     "Zaključevalec (trener ali vratar V2) strelja iz enega od 5 stožcev; V1 pred strelom stoji na loku na simetrali kota (žoga – sredina gola).",
-    "Med zaporednima streloma se V1 premakne na novo simetralo (2) – v drži, ko se zaključevalec dotakne žoge.",
+    "Med zaporednima streloma se V1 premakne na novo simetralo – v drži, ko se zaključevalec dotakne žoge.",
   ],
 };
 
@@ -72,13 +85,15 @@ const dNoga: Diagram = {
     { x: 11, y: 16, ekipa: "B" },
   ],
   puscice: [
-    { od: { x: 7.4, y: 5.6 }, do: { x: 2.2, y: 11.8 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 9.4, y: 10.6 }, do: { x: 3.6, y: 12.6 }, vrsta: "tek", oznaka: "2" },
-    { od: { x: 2.2, y: 13 }, do: { x: 6.6, y: 19.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 2.4, y: 12.2 }, do: { x: 6.6, y: 5.6 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 6.8, y: 5.8 }, do: { x: 2.4, y: 11.8 }, vrsta: "podaja", oznaka: "2 vrne" },
+    { od: { x: 9.4, y: 10.6 }, do: { x: 3.6, y: 12.6 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 2.4, y: 13 }, do: { x: 6.6, y: 19.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 11.4, y: 16.4 }, do: { x: 10.5, y: 18 }, vrsta: "tek", oznaka: "zapre" },
     { od: { x: 7.6, y: 20 }, do: { x: 27, y: 21 }, vrsta: "vodenje", oznaka: "4" },
   ],
   legenda: [
-    "Branilec vrne vratarju (1), napadalec pritisne (2); vratar s prvim dotikom v smeri proste strani poda prostemu (3).",
+    "Vratar poda branilcu (1), ta vrne (2), napadalec pritisne; vratar s prvim dotikom v smeri proste strani poda prostemu (3).",
     "Cilj: prevod v eno od 2 ciljnih con (4) = 1 točka; odvzem in gol = 1 točka za napadalca.",
   ],
 };
@@ -104,7 +119,12 @@ const dIzhod: Diagram = {
   puscice: [
     { od: { x: 14.6, y: 1.8 }, do: { x: 20.4, y: 13 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 23, y: 14.4 }, do: { x: 20.8, y: 12.8 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 20.6, y: 12.6 }, do: { x: 13.6, y: 12 }, vrsta: "podaja", oznaka: "izmet" },
+    { od: { x: 20.8, y: 13 }, do: { x: 23.4, y: 15 }, vrsta: "tek", oznaka: "nazaj na črto" },
     { od: { x: 4.6, y: 15 }, do: { x: 15, y: 15 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 23.4, y: 15 }, do: { x: 21, y: 15 }, vrsta: "tek", oznaka: "zapre kot" },
+    { od: { x: 15.4, y: 15 }, do: { x: 18.4, y: 15.6 }, vrsta: "vodenje" },
+    { od: { x: 18.8, y: 15.6 }, do: { x: 21.2, y: 15.2 }, vrsta: "podaja", oznaka: "strel – ubrani" },
   ],
   legenda: [
     "A: predložek (1) – vratar odloči »moja« in gre ven v najvišji točki (2) ali ostane na črti in komandira.",

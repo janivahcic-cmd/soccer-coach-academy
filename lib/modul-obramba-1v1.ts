@@ -25,7 +25,9 @@ const dPriblizevanje: Diagram = {
   puscice: [
     { od: { x: 2, y: 4.8 }, do: { x: 18.2, y: 5 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 2, y: 5.4 }, do: { x: 11, y: 5.4 }, vrsta: "tek", oznaka: "2" },
-    { od: { x: 18.4, y: 5.6 }, do: { x: 4, y: 8 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 18.4, y: 5.6 }, do: { x: 13.6, y: 7.4 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 11, y: 5.6 }, do: { x: 12, y: 6.6 }, vrsta: "tek", oznaka: "drža" },
+    { od: { x: 12.2, y: 6.8 }, do: { x: 18.5, y: 5 }, vrsta: "vodenje", oznaka: "odvzem in prevod" },
   ],
   legenda: [
     "B poda N (1) in takoj steče naproti (2): hitro do 4–5 m, nato kratki koraki, nizka drža, bočno postavljen.",
@@ -53,7 +55,10 @@ const dUsmerjanje: Diagram = {
   puscice: [
     { od: { x: 1.8, y: 10.8 }, do: { x: 8, y: 9.8 }, vrsta: "vodenje", oznaka: "1" },
     { od: { x: 9.6, y: 8.6 }, do: { x: 8.6, y: 6.2 }, vrsta: "tek", oznaka: "2" },
-    { od: { x: 8.4, y: 10.2 }, do: { x: 17, y: 3.2 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 8.4, y: 10.2 }, do: { x: 15, y: 5 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 8.6, y: 6.2 }, do: { x: 14, y: 4 }, vrsta: "tek", oznaka: "spremlja" },
+    { od: { x: 15.2, y: 4.8 }, do: { x: 17.6, y: 3 }, vrsta: "vodenje" },
+    { od: { x: 17.8, y: 2.8 }, do: { x: 19.8, y: 1.8 }, vrsta: "podaja", oznaka: "bočni gol" },
   ],
   legenda: [
     "N vodi proti golom (1); B se postavi med žogo in sredinski gol (2) – odpre mu le pot ob črti (3).",
@@ -82,6 +87,13 @@ const dKritje: Diagram = {
     { od: { x: 13.6, y: 8 }, do: { x: 17.4, y: 7.2 }, vrsta: "tek", oznaka: "1" },
     { od: { x: 10.4, y: 11.2 }, do: { x: 14.4, y: 10.6 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 18.8, y: 7.6 }, do: { x: 18.2, y: 13.2 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 14.4, y: 10.6 }, do: { x: 17, y: 13 }, vrsta: "tek", oznaka: "zamenjava" },
+    { od: { x: 17.4, y: 7.2 }, do: { x: 14.5, y: 10.5 }, vrsta: "tek" },
+    { od: { x: 18.4, y: 14 }, do: { x: 13.5, y: 16.5 }, vrsta: "vodenje" },
+    { od: { x: 17, y: 13 }, do: { x: 14.5, y: 15 }, vrsta: "tek" },
+    { od: { x: 13.4, y: 16 }, do: { x: 18.6, y: 7.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 14.5, y: 10.5 }, do: { x: 17.4, y: 8 }, vrsta: "tek" },
+    { od: { x: 14.5, y: 15 }, do: { x: 14.5, y: 11 }, vrsta: "tek" },
   ],
   legenda: [
     "B1 pritisne nosilca (1), B2 krije diagonalno 3–5 m za njim (2) – ne v isti liniji.",
@@ -107,7 +119,9 @@ const dLov: Diagram = {
     { od: { x: 2.6, y: 11 }, do: { x: 8.6, y: 11 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 3.6, y: 8 }, do: { x: 8.6, y: 10.4 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 3.6, y: 14.4 }, do: { x: 12, y: 13 }, vrsta: "tek", oznaka: "3" },
-    { od: { x: 9.6, y: 10.8 }, do: { x: 22, y: 11.6 }, vrsta: "vodenje", oznaka: "4" },
+    { od: { x: 9.6, y: 10.8 }, do: { x: 19.4, y: 11 }, vrsta: "vodenje", oznaka: "4" },
+    { od: { x: 12, y: 13.2 }, do: { x: 20.6, y: 12.4 }, vrsta: "tek", oznaka: "notranja stran" },
+    { od: { x: 20, y: 11.2 }, do: { x: 15, y: 19 }, vrsta: "podaja", oznaka: "odvzem s strani" },
   ],
   legenda: [
     "Trener poda v prostor (1); N in B štartata hkrati (2, 3), N ima 1–2 m prednosti.",

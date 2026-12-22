@@ -39,11 +39,13 @@ const dKotNapad: Diagram = {
     { od: { x: 19.4, y: 25.2 }, do: { x: 25.5, y: 22.5 }, vrsta: "tek" },
     { od: { x: 17.4, y: 29 }, do: { x: 25, y: 27 }, vrsta: "tek", oznaka: "B" },
     { od: { x: 29, y: 1.4 }, do: { x: 26, y: 16.4 }, vrsta: "podaja", oznaka: "1" },
-    { od: { x: 29, y: 1.2 }, do: { x: 25.4, y: 3.8 }, vrsta: "podaja", oznaka: "C" },
+    { od: { x: 26.2, y: 17 }, do: { x: 25.4, y: 22 }, vrsta: "podaja", oznaka: "podaljša" },
+    { od: { x: 25.8, y: 22.4 }, do: { x: 29.6, y: 21.4 }, vrsta: "podaja", oznaka: "gol" },
+    { od: { x: 12.4, y: 22 }, do: { x: 17, y: 22 }, vrsta: "tek", oznaka: "odbitek" },
   ],
   legenda: [
     "A: »prva vratnica« – 1 podaljša na prvi vratnici, 2 in 3 tečeta na sredino vratarjevega prostora. B: 4 napade drugo vratnico.",
-    "C: kratki kot – K poda 6, 6 vrne ali predloži iz boljšega kota. 5 čaka odbitek na 11 m, V in V varujeta proti protinapadu.",
+    "C (ni na skici): kratki kot – K poda 6, 6 vrne ali predloži iz boljšega kota. 5 čaka odbitek na 11 m, V in V varujeta proti protinapadu.",
   ],
 };
 
@@ -78,7 +80,12 @@ const dKotObramba: Diagram = {
     { od: { x: 29, y: 1.4 }, do: { x: 25.6, y: 21 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 25.6, y: 23 }, do: { x: 23.6, y: 21.6 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 24.6, y: 21.2 }, do: { x: 12, y: 34 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 12, y: 21.4 }, do: { x: 12, y: 33.4 }, vrsta: "tek" },
     { od: { x: 3.6, y: 22 }, do: { x: 9, y: 22 }, vrsta: "tek" },
+    { od: { x: 20, y: 21.4 }, do: { x: 15, y: 21 }, vrsta: "tek", oznaka: "ven!" },
+    { od: { x: 19, y: 26.4 }, do: { x: 14, y: 27 }, vrsta: "tek" },
+    { od: { x: 25.5, y: 27.4 }, do: { x: 20, y: 28 }, vrsta: "tek" },
+    { od: { x: 12.4, y: 33.4 }, do: { x: 9.4, y: 22.6 }, vrsta: "podaja", oznaka: "protinapad" },
   ],
   legenda: [
     "C1–C4 branijo svojo cono pred vratarjem (napadejo žogo naprej, ne nazaj); O krijejo 3 najnevarnejše skakalce, R pokriva kratki kot in odbitek.",
@@ -116,7 +123,11 @@ const dProstiStrel: Diagram = {
     { od: { x: 13, y: 19.2 }, do: { x: 24, y: 20.5 }, vrsta: "tek" },
     { od: { x: 12.6, y: 23.2 }, do: { x: 22.5, y: 25 }, vrsta: "tek" },
     { od: { x: 12.2, y: 27.2 }, do: { x: 21, y: 30 }, vrsta: "tek" },
+    { od: { x: 15.6, y: 14.2 }, do: { x: 20, y: 15.4 }, vrsta: "tek", oznaka: "sledi" },
+    { od: { x: 15.6, y: 22.2 }, do: { x: 21, y: 24.4 }, vrsta: "tek", oznaka: "sledi" },
     { od: { x: 12.6, y: 5.4 }, do: { x: 21.5, y: 19 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 24.2, y: 20.6 }, do: { x: 29.6, y: 22 }, vrsta: "podaja", oznaka: "glava" },
+    { od: { x: 8.4, y: 13.2 }, do: { x: 14, y: 16 }, vrsta: "tek", oznaka: "odbitek" },
   ],
   legenda: [
     "Napad: 4 tekači v liniji v višini obrambe (ne v prepovedanem položaju), štart na K-jev dvig roke; žoga v ciljno cono med obrambo in vratarja.",
@@ -151,6 +162,9 @@ const dAvt: Diagram = {
     { od: { x: 13, y: 12.6 }, do: { x: 13, y: 5.5 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 12.4, y: 1.2 }, do: { x: 12.8, y: 5.2 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 13.4, y: 5.6 }, do: { x: 21.4, y: 9.8 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 21, y: 12 }, do: { x: 23.5, y: 11.6 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 22.4, y: 10 }, do: { x: 27, y: 13 }, vrsta: "vodenje" },
+    { od: { x: 27.4, y: 13 }, do: { x: 31.6, y: 10.4 }, vrsta: "podaja", oznaka: "gol v 8 s" },
   ],
   legenda: [
     "Vzorec »križ«: 1 steče proti črti in odpre prostor (1), 3 pride naproti (2), M vrže v noge (3), 3 z enim dotikom 4 (4).",
