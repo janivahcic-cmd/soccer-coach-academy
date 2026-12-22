@@ -172,4 +172,5 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "blok", datum: "2026-12-22", opis: "Modul 19: srednji blok, past in druga žoga – 4 vaje" },
   { id: "pdf-skeniranje", datum: "2026-12-22", opis: "PDF modula 18" },
   { id: "pdf-blok", datum: "2026-12-22", opis: "PDF modula 19" },
+  { id: "m-proti-golu-vaja-10", datum: "2026-12-22", opis: "Modul 12, vaja 10: gor–nazaj–skozi z nizko povratno podajo" },
 ];

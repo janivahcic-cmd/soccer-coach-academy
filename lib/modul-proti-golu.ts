@@ -743,13 +743,91 @@ const TEKMA_PG: NonNullable<Modul["tekma"]> = [
 ];
 
 /** Vse vaje modula (1–8) – za vstavljanje v pomladne treninge. */
-export const VAJE_PROTI_GOLU: Vaja[] = [...vaje, ...vajeB, vajaOgrevanje];
+// Vaja 10 (22. 12. 2026): kombinacija gor–nazaj–skozi z vtekom krila za bočnim in nizko povratno podajo.
+const dGorNazajSkozi: Diagram = {
+  naslov: "Vaja 10: gor–nazaj–skozi – podaja v žep, odložena žoga, globina v kanal, nizka povratna podaja (polovica 32 × 30 m)",
+  sirina: 32,
+  visina: 30,
+  cone: [{ x: 22, y: 7, s: 10, v: 16, oznaka: "kazenski" }],
+  goli: [{ x: 32, y: 15, navpicen: true, velikost: 6 }],
+  zoge: [{ x: 6.6, y: 15.4 }],
+  igralci: [
+    { x: 31, y: 15, ekipa: "GK" },
+    { x: 22, y: 6, ekipa: "B" }, { x: 23, y: 12, ekipa: "B" }, { x: 23, y: 18, ekipa: "B" }, { x: 22, y: 24, ekipa: "B" },
+    { x: 15, y: 12, ekipa: "B" }, { x: 15, y: 18, ekipa: "B" },
+    { x: 6, y: 15, ekipa: "A", oznaka: "6" },
+    { x: 11, y: 21, ekipa: "A", oznaka: "8" },
+    { x: 13, y: 15, ekipa: "A", oznaka: "10" },
+    { x: 16, y: 27, ekipa: "A", oznaka: "7" },
+    { x: 16, y: 3, ekipa: "A", oznaka: "11" },
+    { x: 20, y: 15, ekipa: "A", oznaka: "9" },
+  ],
+  puscice: [
+    { od: { x: 13.6, y: 14 }, do: { x: 15, y: 15 }, vrsta: "tek", oznaka: "v žep" },
+    { od: { x: 6.6, y: 15.2 }, do: { x: 14.4, y: 15 }, vrsta: "podaja", oznaka: "1 gor" },
+    { od: { x: 11.4, y: 21 }, do: { x: 13.5, y: 19.5 }, vrsta: "tek" },
+    { od: { x: 15, y: 15.6 }, do: { x: 13.4, y: 19 }, vrsta: "podaja", oznaka: "2 nazaj" },
+    { od: { x: 16.4, y: 26.6 }, do: { x: 27, y: 21.5 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 13.8, y: 19.6 }, do: { x: 26.6, y: 21.4 }, vrsta: "podaja", oznaka: "3 skozi" },
+    { od: { x: 20.4, y: 14.6 }, do: { x: 27, y: 12.5 }, vrsta: "tek", oznaka: "1. vratnica" },
+    { od: { x: 16.4, y: 3.6 }, do: { x: 23.5, y: 15.5 }, vrsta: "tek", oznaka: "11 m" },
+    { od: { x: 27, y: 21.8 }, do: { x: 23.8, y: 15.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 24, y: 15.4 }, do: { x: 31.4, y: 16.6 }, vrsta: "podaja", oznaka: "5" },
+  ],
+  legenda: [
+    "Rdeči so lutke ali pasivni branilci (zadnja četverica + 2 vezista). 10 se spusti v žep med vezista, 6 mu poda (1), 10 z enim dotikom odloži 8 (2), 8 s prvim dotikom v kanal med bočnega in stoperja (3).",
+    "7 vteče diagonalno za bočnega in poda nizko nazaj (4); 9 s tekom na prvo vratnico odpre sredino, 11 pride na 11 m in zaključi z enim dotikom (5). Nato zrcalno po levi.",
+  ],
+};
+
+const vajaGorNazajSkozi: Vaja = {
+  st: 10,
+  naslov: "Gor–nazaj–skozi: podaja v žep, odložena žoga, vtek za bočnim in nizka povratna podaja",
+  zacetek: "0",
+  konec: "25",
+  del: "glavni",
+  cilj: "Naučiti napadalni vzorec v 1-4-3-3: igra v žep, odložena žoga za igralca, obrnjenega naprej, globina v kanal in zaključek po nizki povratni podaji.",
+  kognitivniCilj: "10 pred sprejemom ve, kje je 8; 7 prepozna, ali bočni branilec sledi (globina za 9 ali prenos na 11).",
+  prostor: "2 polji 32 × 30 m (polovici 65 × 30 m), na vsakem velik gol z vratarjem",
+  igralci: "2 skupini po 6 napadalcev + vratar (13 in 13); faza 2: 6 proti 4 + vratar, ostali v menjavi ali na postaji zaključevanja",
+  oprema: ["2 velika gola", "12 lutk ali stožcev", "Po 12 žog na polje", "Markirne majice"],
+  potek: [
+    "Faza 1 (8 min): vzorec z lutkami – 6 → 10 v žep, 10 odloži 8, 8 v kanal za vtek 7, 7 nizko nazaj, 11 zaključi; 9 odpira prvo vratnico.",
+    "Po vsaki akciji zrcalno po levi (8 ↔ 10, 7 ↔ 11).",
+    "Faza 2 (15 min): lutke zamenjajo 4 aktivni branilci + vratar (6 proti 4 + V). Napad bere sprožilec: bočni sledi 7 → globina za 9 ali prenos na 11.",
+  ],
+  pravila: ["Faza 1: 10 in 8 z enim dotikom.", "Faza 2: zaključek v 10 s; branilci po osvojitvi prevodijo čez sredinsko črto (1 točka).", "Gol po nizki povratni podaji = 2 točki."],
+  poudarki: ["10 se spusti v žep in je obrnjen bočno – vidi 8.", "Podaja 8 v kanal s prvim dotikom, pred 7, ne v noge.", "Nizka povratna podaja na 11 m, ne v vratarja.", "9 s tekom na prvo vratnico odpre sredino."],
+  principi: ["N4", "N6", "N8"],
+  progresija: ["Faza 2 z 2 vezistoma branilcev (6 proti 6 + V).", "Zaključek v 8 s."],
+  regresija: ["Faza 1 brez lutk na mestu vezistov.", "8 sme 2 dotika."],
+  abc: { A: "6 proti 6 + V, 8 s.", B: "6 proti 4 + V, 10 s.", C: "Vzorec z lutkami." },
+  merila: ["Faza 1: vsaj 7 od 10 akcij do zaključka brez napake.", "Faza 2: vsaj 1 gol po nizki povratni podaji na 4 napade."],
+  povezavaSTekmo: "Najnevarnejša žoga v kazenski prostor je nizka povratna podaja z gol-črte – branilci tečejo proti svojemu golu, zaključevalec pa ima žogo pred sabo.",
+  intervali: "Faza 1: 8 min; faza 2: 3 × 4 min / 1 min",
+  rotacije: "Po vsaki akciji napadalci na naslednji položaj (6 → 10 → 8 → 7 → 11 → 9 → 6); v fazi 2 menjava napadalcev in branilcev po seriji.",
+  izvedba: [
+    "Razdeli 65 × 30 m na 2 polji; na vsakem velik gol z vratarjem in 6 lutk (zadnja četverica + 2 vezista).",
+    "Postavi 6 napadalcev: 6 v sredini, 8 v desnem polprostoru, 10 za vezisti, 7 široko desno, 11 široko levo, 9 na robu kazenskega prostora.",
+    "6 poda 10 v žep, 10 odloži 8, 8 poda v kanal, 7 vteče in poda nizko nazaj, 11 zaključi; 9 odpre prvo vratnico.",
+    "Naslednja akcija zrcalno po levi; po 8 min lutke zamenja 4 + vratar.",
+    "V fazi 2 trener po vsakem napadu vpraša 7: »Je bočni sledil?« – če da, globina za 9 ali prenos na 11.",
+  ],
+  napake: [
+    { napaka: "10 sprejme s hrbtom in se obrača.", popravek: "Odloži z enim dotikom – 8 je obrnjen naprej." },
+    { napaka: "7 vteče prezgodaj in je v prepovedanem položaju.", popravek: "Vtek, ko 8 dvigne glavo." },
+    { napaka: "Povratna podaja visoka ali v vratarja.", popravek: "Nizko, na 11 m, pred zaključevalca." },
+  ],
+  diagram: dGorNazajSkozi,
+};
+
+export const VAJE_PROTI_GOLU: Vaja[] = [...vaje, ...vajeB, vajaOgrevanje, vajaGorNazajSkozi];
 
 export const modulProtiGolu: Modul = {
   id: "proti-golu",
   naslov: "Usmerjena igra proti golu – najkrajša učinkovita pot",
   za: "cela ekipa 1-4-3-3; posebej vezisti 6 / 8 / 10, krila in 9",
-  kratko: "Prepoznaj skupno idejo → odloči → izvedi: 8 vaj, ogrevanje z dvema zaključkoma, cikel 6 treningov in štetje na tekmi.",
+  kratko: "Prepoznaj skupno idejo → odloči → izvedi: 8 vaj, ogrevanje z dvema zaključkoma, vzorec gor–nazaj–skozi, cikel 6 treningov in štetje na tekmi.",
   izvirnik: "Trenerjevo gradivo o hitrosti usmerjene igre proti nasprotnikovemu golu, predelano v naš format; vaje prirejene za 31 igralcev na 65 × 30 m.",
   cilj: "Igralec prepozna trenutek, ko lahko z najmanj akcijami napreduje proti golu – in trenutek, ko mora najprej zavarovati posest.",
   bistvo:

@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#m-proti-golu-vaja-10", naslov: "Modul 12, vaja 10 – gor–nazaj–skozi: podaja v žep, odložena žoga, vtek krila za bočnim, nizka povratna podaja in zaključek; nadgradnja 6 proti 4 + vratar (animacija, PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#skeniranje", naslov: "Modul 18 Skeniranje – pogled pred sprejemom (5 vaj): zaporedne podaje, barvni znak pred dotikom, mreža 3 × 3, »lihi« znak v treh conah, 4 proti 4 + 3 s štetjem pogledov (PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#blok", naslov: "Modul 19 Srednji blok, past in druga žoga (4 vaje): prva linija zapira prodorne podaje, past s kotom napadalca, dolga žoga + druga žoga, lok okoli kazenskega prostora (PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#krogi", naslov: "Modul 16 Ogrevanja in podajalni krogi (7 vaj): reakcije s klicem številk, trikotnik in romb, en dotik z visoko podajo, dvojna stena na mali gol, prekrivanje tretjega, rotacija bočni–krilo–vezni, šprinterski krog (PDF)", kje: "Znanje → Moduli" },
