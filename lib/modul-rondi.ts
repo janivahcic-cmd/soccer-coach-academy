@@ -1,8 +1,8 @@
 // Razvojni modul 17: Rondi, prehodi in pritisk (22. 12. 2026).
-// Zbirka 9 vaj: rondo 4 + 4 + 3 pred tekmo, 5 proti 2 – osvoji v 6 podajah, 6 proti 2 + 1 s pritiskom v paru,
+// Zbirka 10 vaj: rondo 4 + 4 + 3 pred tekmo, 5 proti 2 – osvoji v 6 podajah, 6 proti 2 + 1 s pritiskom v paru,
 // 5 proti 2 – zadeni srednji stožec, hkratni rondi 4 proti 2 v 3 kvadratih, pritisk 2 proti 4 v igri treh ekip,
 // izhod iz pritiska (obrni se ali podaj nazaj), pritisk 1-4-3-3 proti gradnji s tremi branilci,
-// rondo 5 + 2 proti 3 v peterokotniku.
+// rondo 5 + 2 proti 3 v peterokotniku, igra 6 proti 6 + 1 v štirih kvadratih.
 // Lastna priredba javno dostopnih idej za 31 igralcev na 65 × 30 m. Brez imen igralcev.
 import type { Diagram, Vaja } from "./treningi.ts";
 import type { Modul } from "./moduli.ts";
@@ -292,6 +292,40 @@ const dPeterokotnik: Diagram = {
   legenda: [
     "5 zunanjih v peterokotniku (stranica ~11 m) + notranja 6 in 8 proti 3 rdečim. Zunanji → notranji (1) → odložena podaja tretjemu (2); 8 se obrne in prenese žogo na nasprotno stran (3–4) = točka",
     "Ob izgubi (5) najbližji trije takoj v protipritisk: osvojitev v 5 s = točka; če rdeči podajo žogo iz peterokotnika, točka rdečim",
+  ],
+};
+
+const dStiriKvadrati: Diagram = {
+  naslov: "Vaja 10: igra 6 proti 6 + 1 v štirih kvadratih – posest z zasedenostjo prostora (eno od 2 polj, 30 × 30 m)",
+  sirina: 30,
+  visina: 30,
+  cone: [
+    { x: 0, y: 0, s: 15, v: 15, oznaka: "1" },
+    { x: 15, y: 0, s: 15, v: 15, oznaka: "2" },
+    { x: 0, y: 15, s: 15, v: 15, oznaka: "3" },
+    { x: 15, y: 15, s: 15, v: 15, oznaka: "4" },
+  ],
+  stozci: [{ x: 0, y: 0 }, { x: 15, y: 0 }, { x: 30, y: 0 }, { x: 0, y: 15 }, { x: 30, y: 15 }, { x: 0, y: 30 }, { x: 15, y: 30 }, { x: 30, y: 30 }],
+  zoge: [{ x: 4.6, y: 4.6 }],
+  igralci: [
+    { x: 4, y: 4, ekipa: "A" }, { x: 27, y: 6, ekipa: "A" }, { x: 5, y: 26, ekipa: "A" }, { x: 26, y: 25, ekipa: "A" }, { x: 11, y: 13, ekipa: "A" }, { x: 20, y: 19, ekipa: "A" },
+    { x: 8, y: 9, ekipa: "B" }, { x: 21, y: 10, ekipa: "B" }, { x: 10, y: 21, ekipa: "B" }, { x: 19, y: 25.5, ekipa: "B" }, { x: 16, y: 5, ekipa: "B" }, { x: 24, y: 15.5, ekipa: "B" },
+    { x: 15, y: 15, ekipa: "N", oznaka: "J" },
+  ],
+  puscice: [
+    { od: { x: 4.6, y: 4.6 }, do: { x: 10.6, y: 12.4 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 8, y: 9.4 }, do: { x: 10, y: 11.2 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 11.6, y: 13.4 }, do: { x: 14.4, y: 14.6 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 15.6, y: 15.4 }, do: { x: 25.4, y: 24.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 19.4, y: 25.4 }, do: { x: 24.2, y: 24.8 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 15, y: 15 }, do: { x: 17, y: 11.6 }, vrsta: "tek", oznaka: "J nov položaj" },
+    { od: { x: 26, y: 24.4 }, do: { x: 26.6, y: 6.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 26.4, y: 6.6 }, do: { x: 5.6, y: 25.4 }, vrsta: "podaja", oznaka: "5 diagonala = 2" },
+    { od: { x: 10, y: 21.4 }, do: { x: 6.6, y: 24 }, vrsta: "tek", oznaka: "pritisk" },
+  ],
+  legenda: [
+    "Prostor razdeljen na 4 kvadrate 15 × 15 m. Vsaka ekipa ima v vsakem kvadratu vsaj enega igralca, v istem kvadratu največ tri; joker J igra z ekipo v posesti",
+    "8 podaj = 1 točka; podaja v diagonalni kvadrat (npr. iz 2 v 3), ki jo soigralec nadzorovano sprejme = 2 točki (5). Ob izgubi takoj protipritisk",
   ],
 };
 
@@ -652,6 +686,51 @@ const vaje: Vaja[] = [
     ],
     diagram: dPeterokotnik,
   },
+  {
+    st: 10,
+    naslov: "Igra 6 proti 6 + 1 v štirih kvadratih – posest z zasedenostjo prostora",
+    del: "glavni",
+    zacetek: "12′",
+    konec: "30′",
+    cilj: "Ohranjanje posesti z razporeditvijo po vsem prostoru: vsak kvadrat zaseden, širina in globina, prenos žoge v oddaljeni (diagonalni) kvadrat.",
+    kognitivniCilj: "Igralec pred sprejemom ve, kateri kvadrat je prazen in kje je soigralec v diagonalnem kvadratu; ob odhodu iz kvadrata preveri, ali ga zasede soigralec.",
+    prostor: "2 polji 30 × 30 m (na 65 × 30 m, vmes 5 m), vsako razdeljeno s stožci na 4 kvadrate 15 × 15 m.",
+    igralci: "28 igralcev: 2 polji po 13 (6 proti 6 + 1 joker) + 2 v menjavi, ki po seriji zamenjata jokerja; vratarji svoj program (Modul 15).",
+    oprema: ["18 stožcev (oglišča in sredine stranic)", "Po 8 žog na polje", "Markirne majice 3 barv"],
+    intervali: "4 × 3,5 min / 1 min",
+    rotacije: "Po vsaki seriji nov joker; ekipi zamenjata polje po 2 serijah.",
+    potek: [
+      "Ekipa v posesti z jokerjem ohranja žogo, nasprotnik pritiska.",
+      "Vsaka ekipa mora imeti v vsakem kvadratu vsaj enega igralca; ko igralec zapusti kvadrat, ga zasede soigralec.",
+      "8 zaporednih podaj = 1 točka.",
+      "Podaja v diagonalni kvadrat, ki jo soigralec nadzorovano sprejme = 2 točki.",
+      "Ob izgubi ekipa takoj pritisne; trener ob izhodu žoge takoj poda novo.",
+    ],
+    pravila: [
+      "Ekipa 2 dotika, joker 1–2 dotika.",
+      "V vsakem kvadratu vsaj 1, največ 3 igralci iste ekipe – kršitev ob podaji = žoga nasprotniku.",
+    ],
+    poudarki: ["Zasedi prazen kvadrat, preden ga zapusti soigralec.", "Telo odprto proti diagonalnemu kvadratu.", "Joker se po podaji takoj premakne v novo vrzel."],
+    principi: ["N4", "N5", "N6", "PO2"],
+    progresija: ["Ekipa en dotik v kvadratu z žogo.", "Osvojitev v 5 s po izgubi = 1 točka."],
+    regresija: ["Polje 34 × 34 m.", "2 jokerja (6 proti 6 + 2)."],
+    abc: { A: "En dotik v kvadratu z žogo, protipritisk 5 s.", B: "Osnovna pravila.", C: "34 × 34 m, 2 jokerja." },
+    merila: ["Vsaj 2 diagonalni podaji na ekipo v seriji.", "Kršitev zasedenosti največ 1-krat na serijo."],
+    povezavaSTekmo: "Ekipa v posesti zasede širino in globino; ko je ena stran zaprta, žoga hitro v oddaljeni prostor.",
+    izvedba: [
+      "S stožci označi 2 polji 30 × 30 m in v vsakem s stožci na sredinah stranic 4 kvadrate 15 × 15 m.",
+      "Vsaka ekipa razporedi igralce: po en v vsak kvadrat, dva prosta.",
+      "Joker začne v sredini; trener poda žogo modrim.",
+      "Trener šteje podaje glasno in preverja zasedenost kvadratov.",
+      "Po seriji nov joker, ekipi zapišeta točke.",
+    ],
+    napake: [
+      { napaka: "Vsi se zberejo v kvadratu z žogo.", popravek: "Največ 3 v kvadratu – ostali držijo prostor." },
+      { napaka: "Žoga kroži samo med sosednjima kvadratoma.", popravek: "Pogled na diagonalo pred vsakim sprejemom." },
+      { napaka: "Joker po podaji obstane.", popravek: "Po vsaki podaji nova vrzel med branilci." },
+    ],
+    diagram: dStiriKvadrati,
+  },
 ];
 
 // --- Modul ------------------------------------------------------------------------
@@ -660,7 +739,7 @@ export const modulRondi: Modul = {
   id: "rondi",
   naslov: "Rondi, prehodi in pritisk – od 4 proti 2 do pritiska na gradnjo",
   za: "cela ekipa; posebej vezna trojka in prva linija pritiska",
-  kratko: "Modul 17: 9 vaj – rondo 4 + 4 + 3, 5 proti 2 v 6 podajah, 6 proti 2 + 1 s pritiskom v paru, zadeni srednji stožec, hkratni rondi s prehodom, pritisk 2 proti 4 v treh ekipah, izhod iz pritiska, pritisk proti trem branilcem, rondo 5 + 2 proti 3 v peterokotniku.",
+  kratko: "Modul 17: 10 vaj – rondo 4 + 4 + 3, 5 proti 2 v 6 podajah, 6 proti 2 + 1 s pritiskom v paru, zadeni srednji stožec, hkratni rondi s prehodom, pritisk 2 proti 4 v treh ekipah, izhod iz pritiska, pritisk proti trem branilcem, rondo 5 + 2 proti 3 v peterokotniku, 6 proti 6 + 1 v štirih kvadratih.",
   izvirnik: "Javno dostopne brezplačne vaje iz trenerjeve literature (22. 12. 2026), predelane v naš format s svojimi besedami in skicami; prirejeno za 31 igralcev na 65 × 30 m.",
   cilj: "Posest pod pritiskom, takojšen prehod po izgubi in usklajen pritisk v paru in v liniji – od malega ronda do pritiska na celotno gradnjo nasprotnika.",
   bistvo:
@@ -727,7 +806,7 @@ export const modulRondi: Modul = {
     "Rondi z manj igralci se lahko izvedejo tudi v 3 skupinah; vedno vsaj en rondo z ritmom pred tekmo.",
   ],
   organizacija: [
-    "Vaje 1, 2, 4 kot ogrevanje (12 min); vaje 3, 5, 9 kot vmesni del (14–18 min); vaje 6, 7, 8 kot glavni del (16–20 min).",
+    "Vaje 1, 2, 4 kot ogrevanje (12 min); vaje 3, 5, 9 kot vmesni del (14–18 min); vaje 6, 7, 8, 10 kot glavni del (16–20 min).",
     "MD-4: vaja 5 ali 6. MD-3: vaja 7 ali 8. MD-1: vaja 1 (kratko, 3 × 2 min).",
     "Vse vaje na 65 × 30 m za 28 igralcev + 3 vratarje; vratarji v vajah 1–6 svoj program (Modul 15).",
   ],

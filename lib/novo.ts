@@ -172,6 +172,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "blok", datum: "2026-12-22", opis: "Modul 19: srednji blok, past in druga žoga – 4 vaje" },
   { id: "pdf-skeniranje", datum: "2026-12-22", opis: "PDF modula 18" },
   { id: "pdf-blok", datum: "2026-12-22", opis: "PDF modula 19" },
+  { id: "m-rondi-vaja-10", datum: "2026-12-22", opis: "Modul 17, vaja 10: 6 proti 6 + 1 v štirih kvadratih" },
   { id: "m-rondi-vaja-9", datum: "2026-12-22", opis: "Modul 17, vaja 9: rondo 5 + 2 proti 3 v peterokotniku" },
   { id: "m-proti-golu-vaja-10", datum: "2026-12-22", opis: "Modul 12, vaja 10: gor–nazaj–skozi z nizko povratno podajo" },
 ];
