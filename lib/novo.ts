@@ -168,4 +168,8 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "rondi", datum: "2026-12-22", opis: "Modul 17: rondi, prehodi in pritisk – 8 vaj" },
   { id: "pdf-krogi", datum: "2026-12-22", opis: "PDF modula 16" },
   { id: "pdf-rondi", datum: "2026-12-22", opis: "PDF modula 17" },
+  { id: "skeniranje", datum: "2026-12-22", opis: "Modul 18: skeniranje – pogled pred sprejemom, 5 vaj" },
+  { id: "blok", datum: "2026-12-22", opis: "Modul 19: srednji blok, past in druga žoga – 4 vaje" },
+  { id: "pdf-skeniranje", datum: "2026-12-22", opis: "PDF modula 18" },
+  { id: "pdf-blok", datum: "2026-12-22", opis: "PDF modula 19" },
 ];

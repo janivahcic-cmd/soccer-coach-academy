@@ -20,6 +20,8 @@ import { modulStandardne } from "./modul-standardne.ts";
 import { modulVratarji } from "./modul-vratarji.ts";
 import { modulKrogi } from "./modul-krogi.ts";
 import { modulRondi } from "./modul-rondi.ts";
+import { modulSkeniranje } from "./modul-skeniranje.ts";
+import { modulBlok } from "./modul-blok.ts";
 
 export type Modul = {
   id: string;
@@ -488,6 +490,8 @@ export const moduli: Modul[] = [
   modulVratarji,
   modulKrogi,
   modulRondi,
+  modulSkeniranje,
+  modulBlok,
 ];
 
 export function najdiModul(id: string) {
