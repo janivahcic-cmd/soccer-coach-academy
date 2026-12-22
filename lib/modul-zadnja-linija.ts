@@ -21,7 +21,11 @@ const d1v1: Diagram = {
   ],
   puscice: [
     { od: { x: 3.8, y: 5.8 }, do: { x: 8.6, y: 7.4 }, vrsta: "vodenje", oznaka: "1" },
-    { od: { x: 14.3, y: 5.2 }, do: { x: 10.6, y: 6.2 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 14.3, y: 5.2 }, do: { x: 10.6, y: 6.2 }, vrsta: "tek", oznaka: "2 pristop" },
+    { od: { x: 8.6, y: 7.6 }, do: { x: 11, y: 8.6 }, vrsta: "vodenje", oznaka: "k robu" },
+    { od: { x: 10.6, y: 6.2 }, do: { x: 11, y: 7.6 }, vrsta: "tek", oznaka: "usmeri" },
+    { od: { x: 11, y: 7.4 }, do: { x: 16, y: 5 }, vrsta: "vodenje", oznaka: "odvzem" },
+    { od: { x: 16.4, y: 5 }, do: { x: 19.6, y: 5 }, vrsta: "podaja", oznaka: "trenerju" },
   ],
   legenda: [
     "Branilec pristopi hitro, zadnja 2 m s kratkimi koraki; bočna drža usmeri napadalca k robu kanala, stran od obeh golov",
@@ -53,6 +57,10 @@ const dIzbijanje: Diagram = {
     { od: { x: 20.2, y: 4 }, do: { x: 27.4, y: 14.4 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 26.8, y: 12.2 }, do: { x: 27.8, y: 13.8 }, vrsta: "tek", oznaka: "4" },
     { od: { x: 23.6, y: 14 }, do: { x: 26.4, y: 15.6 }, vrsta: "tek", oznaka: "9" },
+    { od: { x: 27.8, y: 13.6 }, do: { x: 14.4, y: 3.4 }, vrsta: "podaja", oznaka: "izbije" },
+    { od: { x: 17, y: 8 }, do: { x: 14.4, y: 3.8 }, vrsta: "tek", oznaka: "druga žoga" },
+    { od: { x: 14.4, y: 3.8 }, do: { x: 6, y: 6 }, vrsta: "vodenje" },
+    { od: { x: 5.6, y: 6.4 }, do: { x: 0.4, y: 8 }, vrsta: "podaja", oznaka: "mali gol" },
   ],
   legenda: [
     "Predložek iz koridorja: branilec napade žogo PRED napadalcem (glava ali noga) – visoko, široko, daleč; bočni zapre podajalca",
@@ -83,9 +91,15 @@ const dLinija: Diagram = {
     { x: 20, y: 14, ekipa: "B" },
   ],
   puscice: [
-    { od: { x: 11, y: 11.8 }, do: { x: 9.2, y: 10.6 }, vrsta: "tek", oznaka: "8" },
+    { od: { x: 11, y: 11.8 }, do: { x: 9.2, y: 10.6 }, vrsta: "tek", oznaka: "8 pritisk" },
     { od: { x: 23.4, y: 11.5 }, do: { x: 21.2, y: 11.5 }, vrsta: "tek", oznaka: "GOR" },
     { od: { x: 23.4, y: 18.5 }, do: { x: 21.2, y: 18.5 }, vrsta: "tek" },
+    { od: { x: 8.6, y: 11 }, do: { x: 6.4, y: 19.6 }, vrsta: "podaja", oznaka: "nazaj" },
+    { od: { x: 21.2, y: 11.5 }, do: { x: 24, y: 11.5 }, vrsta: "tek", oznaka: "NAZAJ" },
+    { od: { x: 21.2, y: 18.5 }, do: { x: 24, y: 18.5 }, vrsta: "tek" },
+    { od: { x: 6.6, y: 19.6 }, do: { x: 24, y: 19 }, vrsta: "podaja", oznaka: "dolga" },
+    { od: { x: 24, y: 19.4 }, do: { x: 17, y: 20.4 }, vrsta: "vodenje" },
+    { od: { x: 16.6, y: 20.6 }, do: { x: 0.4, y: 21.6 }, vrsta: "podaja", oznaka: "mali gol" },
   ],
   legenda: [
     "Zaprta žoga (pritisk na igralca z žogo): linija GOR skupaj. Odprta žoga (čas za dolgo podajo): NAZAJ – korak nazaj pred podajo",
@@ -126,6 +140,11 @@ const dIgraLinija: Diagram = {
   puscice: [
     { od: { x: 30.6, y: 9.4 }, do: { x: 37.4, y: 3.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 13.6, y: 11.2 }, do: { x: 11.4, y: 14 }, vrsta: "tek", oznaka: "5" },
+    { od: { x: 38.4, y: 3.6 }, do: { x: 40, y: 14.4 }, vrsta: "podaja", oznaka: "predložek" },
+    { od: { x: 40.6, y: 15 }, do: { x: 46.6, y: 15.2 }, vrsta: "podaja", oznaka: "strel" },
+    { od: { x: 46.4, y: 15 }, do: { x: 35.6, y: 13.2 }, vrsta: "podaja", oznaka: "izmet" },
+    { od: { x: 21, y: 15 }, do: { x: 28, y: 14.2 }, vrsta: "tek", oznaka: "6 zapre" },
+    { od: { x: 35, y: 13.6 }, do: { x: 11.6, y: 14.2 }, vrsta: "podaja", oznaka: "5 prestreže" },
   ],
   legenda: [
     "Modri napadajo veliki gol; v označenem polju vedno 3 + 1 (2 centralna + nasprotni bočni + 6). Bližji centralni pokriva rdečega 9 (5 m, na strani gola)",

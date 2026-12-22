@@ -30,6 +30,12 @@ const dTrojka: Diagram = {
     { od: { x: 1.4, y: 10 }, do: { x: 5.6, y: 10 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 7.2, y: 9.4 }, do: { x: 14.2, y: 5.9 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 15.6, y: 6.2 }, do: { x: 22.6, y: 9.6 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 22.6, y: 10.4 }, do: { x: 16, y: 14.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 11, y: 13 }, do: { x: 13.4, y: 14 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 15, y: 15 }, do: { x: 7.2, y: 10.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 15, y: 5.5 }, do: { x: 14, y: 7.5 }, vrsta: "tek" },
+    { od: { x: 7.2, y: 9.6 }, do: { x: 13.4, y: 7.6 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 14.6, y: 7.6 }, do: { x: 22.6, y: 9.8 }, vrsta: "podaja", oznaka: "7 = točka" },
   ],
   legenda: [
     "Trojka v trikotniku na treh višinah (6 nizko, 8 vsak v svojem polprostoru); nikoli dva v isti liniji",
@@ -63,8 +69,13 @@ const dObrambaTrojke: Diagram = {
     { x: 23, y: 15, ekipa: "B" },
   ],
   puscice: [
-    { od: { x: 11, y: 10.2 }, do: { x: 8.2, y: 9.4 }, vrsta: "tek", oznaka: "8" },
-    { od: { x: 15, y: 13.8 }, do: { x: 13.6, y: 12.2 }, vrsta: "tek", oznaka: "6" },
+    { od: { x: 7.6, y: 9.2 }, do: { x: 12.6, y: 3 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 11, y: 10.2 }, do: { x: 11.4, y: 4.8 }, vrsta: "tek", oznaka: "8 pritisk" },
+    { od: { x: 15, y: 13.8 }, do: { x: 13.2, y: 8.2 }, vrsta: "tek", oznaka: "6 kritje" },
+    { od: { x: 13, y: 21 }, do: { x: 14, y: 16 }, vrsta: "tek", oznaka: "8 ravnotežje" },
+    { od: { x: 13.4, y: 3.2 }, do: { x: 13.4, y: 7.8 }, vrsta: "podaja", oznaka: "prestreže" },
+    { od: { x: 13.2, y: 8.2 }, do: { x: 6, y: 8 }, vrsta: "vodenje" },
+    { od: { x: 5.6, y: 8 }, do: { x: 0.4, y: 8 }, vrsta: "podaja", oznaka: "mali gol" },
   ],
   legenda: [
     "Pritisk–kritje–ravnotežje: bližji 8 pritisne žogo, 6 pokrije za njim (zapre pot v sredino), drugi 8 zoži in drži ravnotežje",
@@ -226,6 +237,14 @@ const vaje: Vaja[] = [
     diagram: {
       ...dIgraBlok,
       naslov: "Vaja 5: igra 8v8 + vratar proti bloku 4-4 – vsi trije vezisti v akciji (48 × 30 m) + postaja ob strani",
+      puscice: [
+        { od: { x: 20.6, y: 14.6 }, do: { x: 32.2, y: 10.4 }, vrsta: "podaja", oznaka: "1" },
+        { od: { x: 33.6, y: 10.6 }, do: { x: 35.4, y: 14.2 }, vrsta: "podaja", oznaka: "2" },
+        { od: { x: 35.6, y: 15.4 }, do: { x: 33.4, y: 20.4 }, vrsta: "podaja", oznaka: "3" },
+        { od: { x: 38, y: 27.5 }, do: { x: 45.6, y: 25.4 }, vrsta: "tek", oznaka: "vtek" },
+        { od: { x: 33.6, y: 21 }, do: { x: 45.2, y: 25.4 }, vrsta: "podaja", oznaka: "4" },
+        { od: { x: 46, y: 25.2 }, do: { x: 47.8, y: 16.4 }, vrsta: "podaja", oznaka: "gol = 2" },
+      ],
       legenda: [
         "Gol, pri katerem so v akciji sodelovali vsi trije vezisti (6, 8, 8) = 2; rdeči po osvojitvi 10 s za enega od 3 malih golov",
         "Po izgubi trojka v 3 s zapre sredino; tretja skupina na postaji ob strani (pozicijski rondo)",

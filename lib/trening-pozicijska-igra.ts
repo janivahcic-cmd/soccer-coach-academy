@@ -78,6 +78,10 @@ export const d8v6: Diagram = {
     { od: { x: 10.4, y: 9.6 }, do: { x: 7.4, y: 14.4 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 7.6, y: 14.6 }, do: { x: 18.4, y: 9.4 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 19.6, y: 9.4 }, do: { x: 21.6, y: 14.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 22.4, y: 14.8 }, do: { x: 19.4, y: 20.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 20, y: 27.5 }, do: { x: 28, y: 24 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 19.6, y: 21 }, do: { x: 27.6, y: 23.8 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 28.2, y: 23.4 }, do: { x: 31.6, y: 16 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "Napad v 3-5: bočna v polprostorih ob 6, pet igralcev v petih koridorjih; v istem koridorju največ 2 napadalca",

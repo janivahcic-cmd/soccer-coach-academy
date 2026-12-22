@@ -25,6 +25,12 @@ const dRondo: Diagram = {
   puscice: [
     { od: { x: 1.6, y: 9.6 }, do: { x: 9.3, y: 1.4 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 10, y: 1.7 }, do: { x: 10, y: 18.3 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 10.6, y: 19 }, do: { x: 19, y: 10.6 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 12, y: 11 }, do: { x: 14, y: 13.4 }, vrsta: "tek" },
+    { od: { x: 8, y: 8 }, do: { x: 11, y: 6 }, vrsta: "tek" },
+    { od: { x: 19, y: 9.6 }, do: { x: 10.6, y: 1 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 10, y: 1.6 }, do: { x: 1.2, y: 9.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 1.6, y: 10.4 }, do: { x: 18.4, y: 10.2 }, vrsta: "podaja", oznaka: "6 razcepna = 2" },
   ],
   legenda: [
     "Sprejem z odprto držo v smeri naslednje podaje (1); ko se rdeča razmakneta, razcepna podaja med njima (2) = 2 točki",
@@ -56,8 +62,13 @@ const dPrvaLinija: Diagram = {
     { x: 37, y: 22, ekipa: "B" },
   ],
   puscice: [
+    { od: { x: 11, y: 12 }, do: { x: 9, y: 10.6 }, vrsta: "tek", oznaka: "zapre" },
     { od: { x: 7.8, y: 8.4 }, do: { x: 16.2, y: 3.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 17.8, y: 3.4 }, do: { x: 32.3, y: 10.4 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 36.5, y: 15 }, do: { x: 35, y: 12.2 }, vrsta: "tek", oznaka: "2 proti 2" },
+    { od: { x: 33, y: 10.6 }, do: { x: 37, y: 8 }, vrsta: "vodenje", oznaka: "obrat" },
+    { od: { x: 37, y: 8.6 }, do: { x: 34.6, y: 24.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 34.6, y: 25 }, do: { x: 39, y: 28 }, vrsta: "vodenje", oznaka: "točka" },
   ],
   legenda: [
     "Napadalec rdečih zapre 4 proti sredini – 4 počaka, da pride, in igra bočnemu 3 (1); 3 sprejme z odprto držo in poda v ciljno cono (2)",
@@ -92,8 +103,11 @@ const dDvaSpredaj: Diagram = {
   puscice: [
     { od: { x: 13.4, y: 25 }, do: { x: 8.4, y: 25 }, vrsta: "tek" },
     { od: { x: 8.8, y: 12.6 }, do: { x: 14, y: 9.4 }, vrsta: "vodenje", oznaka: "1" },
+    { od: { x: 22, y: 9 }, do: { x: 16.6, y: 9.6 }, vrsta: "tek", oznaka: "izstopi" },
     { od: { x: 14.8, y: 8.8 }, do: { x: 23.2, y: 4.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 24.8, y: 4.8 }, do: { x: 36.3, y: 16.3 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 37, y: 16.6 }, do: { x: 41, y: 14 }, vrsta: "vodenje", oznaka: "obrat" },
+    { od: { x: 41, y: 14.6 }, do: { x: 37.6, y: 32.4 }, vrsta: "podaja", oznaka: "4" },
   ],
   legenda: [
     "6 se spusti med centralna (3 proti 2); napadalec ne zapre 4 – 4 vodi naprej (1) in privabi krilnega veznega; ko ta izstopi, podaja bočnemu 3 (2)",
@@ -142,6 +156,9 @@ const dIzziv: Diagram = {
     { od: { x: 10.8, y: 17.4 }, do: { x: 17.4, y: 26.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 18.8, y: 27 }, do: { x: 31.4, y: 18.8 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 32.8, y: 18.4 }, do: { x: 51.2, y: 27 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 46, y: 6.6 }, do: { x: 58, y: 18 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 52.6, y: 27 }, do: { x: 57.6, y: 18.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 58.4, y: 18.6 }, do: { x: 69.4, y: 26.4 }, vrsta: "podaja", oznaka: "gol = 3" },
   ],
   legenda: [
     "Gradnja po tleh skozi vse tri tretjine (1–4) in gol = 3; gol po dolgi ali neposredni podaji = 1",

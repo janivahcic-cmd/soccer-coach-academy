@@ -83,6 +83,12 @@ const dIskanje: Diagram = {
     { od: { x: 10, y: 12 }, do: { x: 10, y: 8.2 }, vrsta: "tek" },
     { od: { x: 1.8, y: 7.6 }, do: { x: 9.3, y: 7.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 10.7, y: 7.5 }, do: { x: 18.3, y: 7.5 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 14, y: 3.9 }, do: { x: 14, y: 6.8 }, vrsta: "tek", oznaka: "zapre" },
+    { od: { x: 18.4, y: 7.2 }, do: { x: 1.8, y: 7.2 }, vrsta: "podaja", oznaka: "3 nazaj" },
+    { od: { x: 6, y: 4.4 }, do: { x: 6, y: 6.4 }, vrsta: "tek", oznaka: "zapre" },
+    { od: { x: 10, y: 8.2 }, do: { x: 10, y: 3.4 }, vrsta: "tek", oznaka: "nova vrzel" },
+    { od: { x: 1.8, y: 7.4 }, do: { x: 9.4, y: 3.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 10.6, y: 3.6 }, do: { x: 18.4, y: 7 }, vrsta: "podaja", oznaka: "5" },
   ],
   legenda: [
     "Branilci (rdeči) se premikajo samo bočno po svoji črti; 10 se odkrije v vrzel prve linije, ko P dvigne glavo – iz vidnega polja branilca",
@@ -108,6 +114,11 @@ const dRondo: Diagram = {
   puscice: [
     { od: { x: 0.8, y: 10.4 }, do: { x: 9.8, y: 10.9 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 11.2, y: 10.9 }, do: { x: 19.2, y: 10.2 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 19.2, y: 9.6 }, do: { x: 10.6, y: 0.8 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 7.5, y: 5.5 }, do: { x: 9, y: 3 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 10.5, y: 11 }, do: { x: 11, y: 7.5 }, vrsta: "tek", oznaka: "vrzel" },
+    { od: { x: 10.6, y: 0.8 }, do: { x: 10.8, y: 6.9 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 11, y: 8.1 }, do: { x: 10, y: 19.2 }, vrsta: "podaja", oznaka: "5 na drugo stran" },
   ],
   legenda: [
     "Igralec v sredini (10) se postavi v vrzel med branilcema; točka: podaja do 10 in njegovo nadaljevanje na drugo stran",
@@ -140,6 +151,10 @@ const dPozicijska: Diagram = {
     { od: { x: 0.8, y: 13 }, do: { x: 9.8, y: 14 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 11, y: 13.4 }, do: { x: 14, y: 10.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 15.2, y: 10.4 }, do: { x: 24.2, y: 12.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 24.2, y: 13 }, do: { x: 20.4, y: 19.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 10.5, y: 14 }, do: { x: 14, y: 15 }, vrsta: "tek", oznaka: "v vrzel" },
+    { od: { x: 19.6, y: 19.6 }, do: { x: 14.6, y: 15.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 13.4, y: 15 }, do: { x: 1, y: 12.8 }, vrsta: "podaja", oznaka: "6 na rob" },
   ],
   legenda: [
     "4 modri na robu, 2 modra v sredinski coni (med linijami), 2 nevtralna (sivi) igrata z ekipo v posesti; 4 rdeči branijo",
@@ -181,6 +196,11 @@ const dIgra: Diagram = {
     { od: { x: 4.6, y: 18.4 }, do: { x: 14.4, y: 17.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 15.6, y: 17.2 }, do: { x: 27.8, y: 13 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 23, y: 21.4 }, do: { x: 26, y: 17 }, vrsta: "tek" },
+    { od: { x: 28, y: 13.4 }, do: { x: 26.2, y: 16.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 9, y: 8.4 }, do: { x: 12, y: 7.6 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 25.6, y: 16.6 }, do: { x: 14.6, y: 8 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 14.6, y: 7.2 }, do: { x: 22.6, y: 3.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 23.6, y: 3.4 }, do: { x: 28, y: 12 }, vrsta: "podaja", oznaka: "6" },
   ],
   legenda: [
     "Modri napadajo desno: točka, ko žoga prek igralca, ki je sprejel v coni »med linijami«, pride do jokerja v končni coni",

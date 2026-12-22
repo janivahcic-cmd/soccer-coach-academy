@@ -28,6 +28,10 @@ const dAktivacija: Diagram = {
     { od: { x: 2.6, y: 3.4 }, do: { x: 8.4, y: 6.2 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 2.4, y: 3.6 }, do: { x: 3.6, y: 8.6 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 9.5, y: 6 }, do: { x: 11.4, y: 4.2 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 11.6, y: 4.6 }, do: { x: 12.6, y: 9.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 11.4, y: 4.2 }, do: { x: 10, y: 1 }, vrsta: "tek", oznaka: "zamenja prostor" },
+    { od: { x: 13, y: 10 }, do: { x: 11, y: 8.4 }, vrsta: "vodenje" },
+    { od: { x: 10.6, y: 8.6 }, do: { x: 2.6, y: 10.2 }, vrsta: "podaja", oznaka: "5" },
   ],
   legenda: [
     "Pred sprejemom pogled čez ramo; sprejem z odprto držo v smer prostega prostora (3), podaja naslednjemu, ki ni tisti, od katerega je žoga prišla",
@@ -55,6 +59,10 @@ const dPovezovalni: Diagram = {
     { od: { x: 1.6, y: 7.4 }, do: { x: 8.2, y: 7.1 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 9.6, y: 6.6 }, do: { x: 9, y: 1.8 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 9.5, y: 1.4 }, do: { x: 16.4, y: 6.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 16.4, y: 7.4 }, do: { x: 9.6, y: 12.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 12.5, y: 8.5 }, do: { x: 11, y: 10.8 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 9.2, y: 12.4 }, do: { x: 9.2, y: 7.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 8.4, y: 7 }, do: { x: 1.6, y: 7.2 }, vrsta: "podaja", oznaka: "6" },
   ],
   legenda: [
     "Povezovalni V se postavi v senco med branilcema in se odpre šele, ko P dvigne glavo (1); prenese žogo do prostega igralca (2)",
@@ -83,8 +91,12 @@ const dPrvaLinija: Diagram = {
   ],
   puscice: [
     { od: { x: 1.8, y: 15.4 }, do: { x: 3.6, y: 9.8 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 7, y: 11.5 }, do: { x: 5, y: 9.8 }, vrsta: "tek", oznaka: "stopi na 4" },
     { od: { x: 4.6, y: 8.6 }, do: { x: 8.4, y: 3.2 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 12, y: 15 }, do: { x: 13, y: 8 }, vrsta: "tek", oznaka: "pritisk" },
     { od: { x: 9.6, y: 3 }, do: { x: 17.5, y: 6 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 9, y: 15 }, do: { x: 17, y: 13 }, vrsta: "tek", oznaka: "6 v cono" },
+    { od: { x: 17.6, y: 6.6 }, do: { x: 17, y: 12.4 }, vrsta: "podaja", oznaka: "4" },
   ],
   legenda: [
     "Vratar je šesti igralec: 6 proti 3 v prvi liniji. Ko napadalec stopi na 4, je prost bočni (2) ali 6 za njegovim hrbtom",
@@ -119,7 +131,11 @@ const dPetStiri: Diagram = {
     { od: { x: 2, y: 15.4 }, do: { x: 4.6, y: 21.2 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 5.6, y: 21.4 }, do: { x: 10.4, y: 15.8 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 11.6, y: 14.6 }, do: { x: 18, y: 7 }, vrsta: "podaja", oznaka: "3" },
-    { od: { x: 18.6, y: 7 }, do: { x: 31, y: 7.5 }, vrsta: "vodenje" },
+    { od: { x: 18.6, y: 7 }, do: { x: 25.6, y: 7.4 }, vrsta: "vodenje" },
+    { od: { x: 22, y: 14 }, do: { x: 25.4, y: 8.4 }, vrsta: "tek", oznaka: "odvzem" },
+    { od: { x: 25.4, y: 8.4 }, do: { x: 14, y: 12 }, vrsta: "vodenje", oznaka: "napad na velik gol" },
+    { od: { x: 11, y: 15 }, do: { x: 13.6, y: 12.8 }, vrsta: "tek", oznaka: "protipritisk" },
+    { od: { x: 19, y: 23 }, do: { x: 15, y: 13.4 }, vrsta: "tek", oznaka: "protipritisk" },
   ],
   legenda: [
     "Modri napadajo mala gola na desni: 5 + vratar proti 4. Vsak napad se začne pri vratarju",
@@ -168,6 +184,9 @@ const dIgra99: Diagram = {
     { od: { x: 6.8, y: 21.2 }, do: { x: 12.4, y: 26.4 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 13.6, y: 26.4 }, do: { x: 27.4, y: 21.6 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 28.6, y: 20.6 }, do: { x: 43.4, y: 16.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 40, y: 4.6 }, do: { x: 52, y: 10 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 44.6, y: 16 }, do: { x: 51.6, y: 10.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 52.4, y: 10.6 }, do: { x: 63.6, y: 14.6 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "Igra se začne pri vratarju. Gol po izigranem pritisku (žoga je iz prve tretjine prišla nadzorovano čez črto) = 2, ostali goli = 1",
@@ -190,7 +209,9 @@ const dSredina: Diagram = {
   ],
   puscice: [
     { od: { x: 3.2, y: 9.4 }, do: { x: 7.6, y: 3.8 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 2.5, y: 9 }, do: { x: 8, y: 9.6 }, vrsta: "tek", oznaka: "podpora" },
     { od: { x: 11, y: 13.4 }, do: { x: 15, y: 14 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 14, y: 10 }, do: { x: 14.6, y: 12.4 }, vrsta: "tek", oznaka: "zapre" },
     { od: { x: 8.6, y: 3.6 }, do: { x: 15, y: 13.6 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 15.6, y: 13.8 }, do: { x: 19.6, y: 13.5 }, vrsta: "vodenje" },
   ],
@@ -222,9 +243,13 @@ const dVabljenje: Diagram = {
   ],
   puscice: [
     { od: { x: 6.4, y: 7.6 }, do: { x: 8.6, y: 9.4 }, vrsta: "vodenje", oznaka: "1" },
-    { od: { x: 9, y: 9.6 }, do: { x: 13.4, y: 2.6 }, vrsta: "podaja", oznaka: "A" },
+    { od: { x: 9, y: 9.4 }, do: { x: 13.4, y: 2.6 }, vrsta: "podaja", oznaka: "A" },
+    { od: { x: 13.4, y: 2.6 }, do: { x: 9.2, y: 9 }, vrsta: "podaja", oznaka: "nazaj" },
     { od: { x: 9, y: 9.8 }, do: { x: 17.4, y: 18.4 }, vrsta: "podaja", oznaka: "B" },
+    { od: { x: 17.4, y: 18.4 }, do: { x: 12.6, y: 12.8 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 12, y: 12.4 }, do: { x: 9.2, y: 9.6 }, vrsta: "podaja", oznaka: "4" },
     { od: { x: 9.2, y: 9.2 }, do: { x: 25.4, y: 8.2 }, vrsta: "podaja", oznaka: "C" },
+    { od: { x: 26, y: 8.2 }, do: { x: 28, y: 9.6 }, vrsta: "vodenje", oznaka: "za linijo" },
   ],
   legenda: [
     "4 vodi proti napadalcu (1) in počaka, da se ta odloči. A = kratko prostemu bočnemu, B = v medprostor do 8, C = dolgo za hrbet, ko rdeči pokrivajo vsak svojega",
@@ -258,6 +283,9 @@ const dBlok: Diagram = {
     { od: { x: 8.6, y: 15.4 }, do: { x: 16, y: 12.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 17, y: 2.6 }, do: { x: 26, y: 6 }, vrsta: "tek", oznaka: "3" },
     { od: { x: 15.4, y: 10.6 }, do: { x: 27, y: 11 }, vrsta: "tek" },
+    { od: { x: 17, y: 12.4 }, do: { x: 25.6, y: 6.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 26, y: 6.6 }, do: { x: 26.6, y: 10.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 27.4, y: 11 }, do: { x: 31.4, y: 14.4 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "9 se spusti proti žogi (1) in odpre prostor; krilo 11 napade prostor za njegovim hrbtom (3), 8 vteče v globino, 7 drži širino",
@@ -290,6 +318,9 @@ const dBok: Diagram = {
     { od: { x: 12.6, y: 11.6 }, do: { x: 25, y: 8.4 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 22.6, y: 13.6 }, do: { x: 29.5, y: 12.6 }, vrsta: "tek", oznaka: "3" },
     { od: { x: 18.6, y: 25.4 }, do: { x: 29.5, y: 18 }, vrsta: "tek", oznaka: "4" },
+    { od: { x: 14.6, y: 3.4 }, do: { x: 22.6, y: 2.2 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 23, y: 2.4 }, do: { x: 29, y: 12.2 }, vrsta: "podaja", oznaka: "predložek" },
+    { od: { x: 29.6, y: 13 }, do: { x: 31.6, y: 14.6 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "Krilo 11 ima žogo: bočni prekrije (1) ali vteče noter, 8 napade globino v medprostoru (2), 9 prvo vratnico (3), 7 drugo vratnico (4)",
@@ -335,9 +366,12 @@ const dVodena: Diagram = {
     { x: 48, y: 19, ekipa: "B" },
   ],
   puscice: [
-    { od: { x: 2, y: 15.4 }, do: { x: 13.4, y: 3.8 }, vrsta: "podaja", oznaka: "A" },
-    { od: { x: 13.8, y: 15.4 }, do: { x: 26.4, y: 20.4 }, vrsta: "podaja", oznaka: "B" },
-    { od: { x: 6.6, y: 9.4 }, do: { x: 45.2, y: 14.6 }, vrsta: "podaja", oznaka: "C" },
+    { od: { x: 2, y: 15.4 }, do: { x: 5.6, y: 9.4 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 6.6, y: 9.4 }, do: { x: 45.2, y: 14.6 }, vrsta: "podaja", oznaka: "A: dolga" },
+    { od: { x: 45.4, y: 15.6 }, do: { x: 27.6, y: 20.6 }, vrsta: "podaja", oznaka: "odloži" },
+    { od: { x: 26.4, y: 20.6 }, do: { x: 13.8, y: 15.6 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 13.6, y: 14.6 }, do: { x: 14, y: 3.6 }, vrsta: "podaja", oznaka: "B: menjava" },
+    { od: { x: 14.6, y: 3.4 }, do: { x: 40.4, y: 4.2 }, vrsta: "podaja", oznaka: "naprej" },
   ],
   legenda: [
     "Na sliki rdeči pokrivajo vsak svojega (A): prost je prostor za hrbtom – dolga podaja na 9 ali vtek krila",

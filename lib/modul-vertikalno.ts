@@ -33,6 +33,11 @@ const dPozRondo: Diagram = {
     { od: { x: 1.2, y: 10.4 }, do: { x: 5.4, y: 12.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 6.6, y: 12.8 }, do: { x: 10.4, y: 12.2 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 11.6, y: 11.8 }, do: { x: 18.8, y: 10.2 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 15, y: 15 }, do: { x: 17, y: 12.4 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 19, y: 10.6 }, do: { x: 12.4, y: 18 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 14, y: 6 }, do: { x: 12.5, y: 10 }, vrsta: "tek", oznaka: "med linije" },
+    { od: { x: 12, y: 18 }, do: { x: 12.4, y: 10.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 12, y: 10 }, do: { x: 1, y: 10 }, vrsta: "podaja", oznaka: "6 nov napad" },
   ],
   legenda: [
     "Nevtralni (sivi): 6 in 9 na kratkih stranicah, 10 v sredini; modri: bočna (2, 3) samo v bočnih pasovih, 8-ki v sredini",
@@ -62,6 +67,8 @@ const dTretji: Diagram = {
     { od: { x: 13, y: 4.6 }, do: { x: 11.2, y: 6 }, vrsta: "tek" },
     { od: { x: 11.4, y: 6.4 }, do: { x: 25, y: 11.6 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 17.6, y: 13.2 }, do: { x: 24.6, y: 12 }, vrsta: "tek", oznaka: "7" },
+    { od: { x: 25, y: 11.2 }, do: { x: 22.4, y: 7.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 22.6, y: 7.2 }, do: { x: 29.6, y: 7.5 }, vrsta: "podaja", oznaka: "5 zaključek" },
   ],
   legenda: [
     "6 poda 8 (pritisk od zadaj); 8 odloži v prostor, kamor priteče 10 (sprejem v gibanju); 10 igra v globinski tek 7; 7 zaključi ali poda 9",
@@ -104,6 +111,10 @@ const dPozIgra: Diagram = {
     { od: { x: 8.6, y: 14.6 }, do: { x: 14.4, y: 9.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 15.4, y: 9.6 }, do: { x: 17.4, y: 14.4 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 18.6, y: 15 }, do: { x: 34.2, y: 15 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 34.4, y: 15.6 }, do: { x: 27.6, y: 27.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 20, y: 20.6 }, do: { x: 21, y: 16.4 }, vrsta: "tek", oznaka: "med linije" },
+    { od: { x: 27.6, y: 27.4 }, do: { x: 21, y: 16.8 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 21.6, y: 16 }, do: { x: 34.2, y: 15.4 }, vrsta: "podaja", oznaka: "7" },
   ],
   legenda: [
     "Nevtralni: 4 (začetek), 9 (cilj) in 10 v srednji coni; modri v 1-4-3-3 brez CB: bočna v pasovih, 6, dva 8, krili",

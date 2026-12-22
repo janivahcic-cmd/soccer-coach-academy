@@ -31,6 +31,9 @@ const dDiamant: Diagram = {
     { od: { x: 15, y: 3.3 }, do: { x: 16, y: 6.8 }, vrsta: "tek" },
     { od: { x: 8.7, y: 11.8 }, do: { x: 15.4, y: 7.4 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 16.8, y: 7.8 }, do: { x: 26.8, y: 12 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 27, y: 12.8 }, do: { x: 16.6, y: 19.4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 19.5, y: 14.5 }, do: { x: 17.6, y: 17 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 15.4, y: 20 }, do: { x: 3.2, y: 17.6 }, vrsta: "podaja", oznaka: "5 nov krog" },
   ],
   legenda: [
     "4 privabi in poda diagonalno 6 (1); 8 se odpre za hrbtom branilca šele, ko 6 dvigne glavo, in sprejme z odprto držo (2)",
@@ -72,6 +75,8 @@ const dGradnja: Diagram = {
     { od: { x: 8.9, y: 13.3 }, do: { x: 15.3, y: 5.8 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 16.8, y: 5.6 }, do: { x: 23.4, y: 14.2 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 24.8, y: 14.5 }, do: { x: 33, y: 10 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 29, y: 19 }, do: { x: 31.4, y: 13.4 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 33.6, y: 9.8 }, do: { x: 49.4, y: 8.2 }, vrsta: "podaja", oznaka: "skozi vratca" },
   ],
   legenda: [
     "Rdeči pritiskajo s tremi spredaj; ko krilo zapre notranjo podajo (4 → 6), 4 takoj odigra bočnemu 3 (1), 8 se spusti v prostor za krilom (2) in vodi naprej (3)",
@@ -106,7 +111,11 @@ const dBok: Diagram = {
     { od: { x: 3.8, y: 6.6 }, do: { x: 13.2, y: 7 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 3.5, y: 5 }, do: { x: 22, y: 1.8 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 14.8, y: 6.5 }, do: { x: 21.6, y: 2.6 }, vrsta: "podaja", oznaka: "3" },
-    { od: { x: 24.6, y: 16.4 }, do: { x: 31, y: 11 }, vrsta: "tek" },
+    { od: { x: 24.6, y: 16.4 }, do: { x: 31, y: 11 }, vrsta: "tek", oznaka: "1. vratnica" },
+    { od: { x: 12, y: 14 }, do: { x: 26, y: 15.6 }, vrsta: "tek", oznaka: "11 m" },
+    { od: { x: 19, y: 23 }, do: { x: 31, y: 19.6 }, vrsta: "tek", oznaka: "2. vratnica" },
+    { od: { x: 22, y: 2.4 }, do: { x: 26.2, y: 15 }, vrsta: "podaja", oznaka: "rez nazaj" },
+    { od: { x: 26.6, y: 15.2 }, do: { x: 34.4, y: 14.4 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "3 poda krilu (1) in ga prekrije po zunanji strani (2); 8 v polprostoru je tretja možnost (rez nazaj ali podaja v polprostor). Krilo izbere: prekrivanje (3), 1v1 noter ali 8",
@@ -154,6 +163,9 @@ const dBlok: Diagram = {
     { od: { x: 14.8, y: 28.3 }, do: { x: 21.4, y: 51 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 22.6, y: 51.3 }, do: { x: 31.3, y: 42.4 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 41.6, y: 27.3 }, do: { x: 47, y: 30 }, vrsta: "tek", oznaka: "3" },
+    { od: { x: 31, y: 16 }, do: { x: 40, y: 23.6 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 32.6, y: 41.6 }, do: { x: 46.6, y: 30.2 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 47.4, y: 29.6 }, do: { x: 51.4, y: 27.8 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "Menjava strani premakne blok (1); bočni 2 takoj v polprostor na 10 (2), ko se blok še premika; 9 v istem trenutku napade prostor za linijo (3)",

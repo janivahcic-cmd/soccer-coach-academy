@@ -27,9 +27,12 @@ const dPrehod: Diagram = {
   ],
   puscice: [
     { od: { x: 4.2, y: 12.6 }, do: { x: 13, y: 12.5 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 15.6, y: 13.6 }, do: { x: 14.8, y: 12.9 }, vrsta: "tek", oznaka: "pritisk" },
     { od: { x: 13.4, y: 11.8 }, do: { x: 10, y: 8.8 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 10, y: 7.8 }, do: { x: 28.6, y: 11 }, vrsta: "podaja", oznaka: "3" },
-    { od: { x: 11, y: 20.4 }, do: { x: 22.5, y: 21 }, vrsta: "tek" },
+    { od: { x: 11, y: 20.4 }, do: { x: 22.5, y: 21 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 10, y: 7.8 }, do: { x: 28.6, y: 11 }, vrsta: "podaja", oznaka: "3 strel" },
+    { od: { x: 28.6, y: 11.4 }, do: { x: 22.6, y: 20.6 }, vrsta: "podaja", oznaka: "odbitek" },
+    { od: { x: 23, y: 20.6 }, do: { x: 29.6, y: 13.4 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "Podaja v noge 9 (1), branilec pritiska od zadaj. 9 izbere: obrat in strel, odigra na 8 za strel s prve (2–3) ali poda v vtek krila",
@@ -60,10 +63,11 @@ const dPredlozek: Diagram = {
   ],
   puscice: [
     { od: { x: 23.2, y: 3.8 }, do: { x: 31.5, y: 4 }, vrsta: "vodenje", oznaka: "1" },
-    { od: { x: 32, y: 4.8 }, do: { x: 29, y: 15.8 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 22.8, y: 14.2 }, do: { x: 34.6, y: 9.4 }, vrsta: "tek" },
-    { od: { x: 20.8, y: 23.4 }, do: { x: 35, y: 20.8 }, vrsta: "tek" },
-    { od: { x: 17.8, y: 10.8 }, do: { x: 27, y: 16.6 }, vrsta: "tek" },
+    { od: { x: 22.8, y: 14.2 }, do: { x: 34.6, y: 9.4 }, vrsta: "tek", oznaka: "1. vratnica" },
+    { od: { x: 20.8, y: 23.4 }, do: { x: 35, y: 20.8 }, vrsta: "tek", oznaka: "2. vratnica" },
+    { od: { x: 17.8, y: 10.8 }, do: { x: 27, y: 16.6 }, vrsta: "tek", oznaka: "11 m" },
+    { od: { x: 32, y: 4.8 }, do: { x: 27.2, y: 16.4 }, vrsta: "podaja", oznaka: "2 rez nazaj" },
+    { od: { x: 27.6, y: 16.4 }, do: { x: 39.6, y: 14.4 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "Krilo izbere: rez nazaj na 11 m (2), predložek na 1. vratnico ali strel; ob predložku morajo biti zasedene vse 3 cone",
@@ -97,6 +101,11 @@ const dIgra: Diagram = {
   puscice: [
     { od: { x: 19.8, y: 8.6 }, do: { x: 26.4, y: 5.4 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 26.8, y: 12.4 }, do: { x: 31, y: 11 }, vrsta: "tek", oznaka: "2" },
+    { od: { x: 29, y: 16 }, do: { x: 30.6, y: 12.8 }, vrsta: "tek", oznaka: "≤ 2 m" },
+    { od: { x: 27, y: 5.6 }, do: { x: 30.6, y: 10.6 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 31.2, y: 10.8 }, do: { x: 34.6, y: 14.4 }, vrsta: "podaja", oznaka: "strel" },
+    { od: { x: 34, y: 15 }, do: { x: 15.4, y: 9.4 }, vrsta: "podaja", oznaka: "izmet" },
+    { od: { x: 15, y: 9.8 }, do: { x: 6.4, y: 19.6 }, vrsta: "podaja", oznaka: "v izhodno cono" },
   ],
   legenda: [
     "Obe ekipi napadata isti gol; po osvojitvi mora ekipa žogo najprej odigrati v izhodno cono, nato ima 10 s za zaključek",

@@ -29,6 +29,11 @@ const dRondo: Diagram = {
     { od: { x: 1.3, y: 4.8 }, do: { x: 13.2, y: 8.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 13.6, y: 9.8 }, do: { x: 8.6, y: 16.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 9.2, y: 16.8 }, do: { x: 20.8, y: 9.8 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 18.5, y: 9 }, do: { x: 15.2, y: 8.6 }, vrsta: "tek", oznaka: "CB v cono" },
+    { od: { x: 21, y: 9.6 }, do: { x: 1.2, y: 13.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 8, y: 1.2 }, do: { x: 18, y: 5 }, vrsta: "tek", oznaka: "vtek za CB" },
+    { od: { x: 1.4, y: 13.4 }, do: { x: 13.4, y: 9.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 14, y: 8.6 }, do: { x: 17.6, y: 5.2 }, vrsta: "podaja", oznaka: "6" },
   ],
   legenda: [
     "Modri: 5 na robu (4, 5, dve 8, ciljni C) + 9 v coni med linijami; rdeči: 2 pred cono (vezna linija), 1 za cono (CB)",
@@ -60,9 +65,12 @@ const dDilema: Diagram = {
   ],
   puscice: [
     { od: { x: 22.4, y: 13.2 }, do: { x: 16.6, y: 15.6 }, vrsta: "tek", oznaka: "9" },
+    { od: { x: 24.5, y: 9.5 }, do: { x: 18.4, y: 14.2 }, vrsta: "tek", oznaka: "CB gre za 9" },
     { od: { x: 5.8, y: 13 }, do: { x: 15.8, y: 15.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 9.8, y: 5.4 }, do: { x: 25.4, y: 6.6 }, vrsta: "tek", oznaka: "8" },
     { od: { x: 16.8, y: 15 }, do: { x: 24.8, y: 7.6 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 18, y: 23 }, do: { x: 25.5, y: 17 }, vrsta: "tek", oznaka: "2. vratnica" },
+    { od: { x: 25.4, y: 7 }, do: { x: 29.6, y: 11.4 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "9 se spusti v cono med linijami. CB gre za 9 → za njim nastane prostor za vtek 8 ali krila (gol = 2)",
@@ -96,8 +104,11 @@ const dPolprostor: Diagram = {
   puscice: [
     { od: { x: 22.6, y: 13.2 }, do: { x: 17.6, y: 17.8 }, vrsta: "tek", oznaka: "9" },
     { od: { x: 11.8, y: 13.2 }, do: { x: 16.8, y: 17.6 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 23.5, y: 21.5 }, do: { x: 20.4, y: 19.2 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 11, y: 12.5 }, do: { x: 18, y: 12.5 }, vrsta: "tek", oznaka: "podpora" },
     { od: { x: 19.6, y: 2.2 }, do: { x: 25, y: 11.2 }, vrsta: "tek", oznaka: "7" },
     { od: { x: 18.2, y: 17.4 }, do: { x: 24.4, y: 11.8 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 25, y: 11.6 }, do: { x: 29.6, y: 12.4 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "9 iz sredine vodoravno v polprostor (prejem v polprostoru); krilo 7 diagonalno vteče v izpraznjeno sredino",
@@ -139,9 +150,12 @@ const dIgra: Diagram = {
   ],
   puscice: [
     { od: { x: 36.4, y: 15.6 }, do: { x: 30.8, y: 18 }, vrsta: "tek", oznaka: "9" },
+    { od: { x: 34.5, y: 11.5 }, do: { x: 31.6, y: 15.6 }, vrsta: "tek", oznaka: "pritisk" },
     { od: { x: 22.8, y: 15.4 }, do: { x: 29.8, y: 17.8 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 28.8, y: 6.8 }, do: { x: 42.6, y: 13 }, vrsta: "tek", oznaka: "8" },
+    { od: { x: 28, y: 23 }, do: { x: 40, y: 19.5 }, vrsta: "tek", oznaka: "vtek" },
     { od: { x: 31.2, y: 17.4 }, do: { x: 42, y: 13.6 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 42.6, y: 13.6 }, do: { x: 49.6, y: 14.6 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "Prikazan del igralcev. Rdeči branijo nizko: brez žoge 6 igralcev v coni »nizek blok« (zadnjih 18 m)",

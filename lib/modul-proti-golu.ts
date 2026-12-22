@@ -23,9 +23,12 @@ const d32: Diagram = {
   ],
   puscice: [
     { od: { x: 4.8, y: 15.4 }, do: { x: 14, y: 15 }, vrsta: "vodenje", oznaka: "1" },
-    { od: { x: 14.6, y: 14.6 }, do: { x: 21, y: 6 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 18, y: 11 }, do: { x: 15.6, y: 13.6 }, vrsta: "tek", oznaka: "stopi" },
     { od: { x: 4.6, y: 5 }, do: { x: 20.6, y: 5.6 }, vrsta: "tek" },
+    { od: { x: 14.6, y: 14.6 }, do: { x: 21, y: 6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 4.6, y: 25 }, do: { x: 26, y: 18 }, vrsta: "tek", oznaka: "3" },
+    { od: { x: 21.4, y: 6.4 }, do: { x: 25.6, y: 17.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 26.4, y: 17.6 }, do: { x: 31.6, y: 15.6 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "8 vodi naravnost proti branilcema (1), dokler eden ne stopi – nato poda prostemu (2); 9 napade prvo vratnico (3)",
@@ -52,8 +55,11 @@ const dTretji: Diagram = {
   puscice: [
     { od: { x: 2, y: 7.9 }, do: { x: 7.3, y: 7.5 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 8.6, y: 7.2 }, do: { x: 2.4, y: 7.2 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 2.2, y: 7.0 }, do: { x: 12.4, y: 12.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 2.2, y: 7 }, do: { x: 12.4, y: 12.4 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 13.6, y: 12.6 }, do: { x: 21.4, y: 8 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 21.4, y: 7.4 }, do: { x: 9.4, y: 2.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 12, y: 8 }, do: { x: 10.2, y: 4.4 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 8.6, y: 2.4 }, do: { x: 2, y: 7 }, vrsta: "podaja", oznaka: "6" },
   ],
   legenda: [
     "4 → 6 (1) privabi branilca, 6 vrne z enim dotikom (2), 4 že vidi 10, ki je bil tretji (3) – 10 obrnjen naprej poda 9 v cilj (4)",
@@ -94,7 +100,10 @@ const dBarve: Diagram = {
   puscice: [
     { od: { x: 8.6, y: 9.4 }, do: { x: 16.4, y: 7.2 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 17.6, y: 7.2 }, do: { x: 24.4, y: 14.6 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 25.6, y: 15 }, do: { x: 31, y: 15 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 24, y: 18 }, do: { x: 27, y: 15.6 }, vrsta: "tek", oznaka: "zapre gol" },
+    { od: { x: 24.4, y: 14.6 }, do: { x: 13.4, y: 25.4 }, vrsta: "podaja", oznaka: "menjava" },
+    { od: { x: 13, y: 25.4 }, do: { x: 4, y: 18 }, vrsta: "vodenje" },
+    { od: { x: 3.6, y: 17.6 }, do: { x: 0.4, y: 15.4 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "Modri in rumeni napadajo skupaj (12 proti 6) na katerikoli mali gol; rdeči branijo. Kdor izgubi žogo, postane branilec",
@@ -135,6 +144,9 @@ const dPrehod: Diagram = {
     { od: { x: 33.6, y: 12.4 }, do: { x: 47.4, y: 21.4 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 39.6, y: 5.6 }, do: { x: 50, y: 4 }, vrsta: "tek", oznaka: "2" },
     { od: { x: 48.6, y: 8 }, do: { x: 58, y: 10 }, vrsta: "tek" },
+    { od: { x: 55, y: 19 }, do: { x: 52, y: 20.4 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 48.4, y: 21 }, do: { x: 57.6, y: 10.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 58.6, y: 10.6 }, do: { x: 63.6, y: 14.4 }, vrsta: "podaja", oznaka: "gol" },
   ],
   legenda: [
     "Modri osvojijo žogo v sredini: prvi pogled naprej – podaja 9 (1) in 8 se pridruži (2): 3 proti 2 na velik gol v 10 s",
@@ -313,6 +325,11 @@ const dSredina: Diagram = {
     { od: { x: 4.6, y: 8.4 }, do: { x: 13.4, y: 9 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 14.6, y: 9.4 }, do: { x: 17.4, y: 17.4 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 18.6, y: 18 }, do: { x: 27.4, y: 20.6 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 27, y: 21 }, do: { x: 15.6, y: 24.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 25, y: 12 }, do: { x: 16.2, y: 22 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 14.4, y: 25 }, do: { x: 7.6, y: 22.4 }, vrsta: "podaja", oznaka: "5 odbij" },
+    { od: { x: 7.4, y: 21.6 }, do: { x: 13.6, y: 9.6 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 14.6, y: 8.8 }, do: { x: 25.4, y: 6.4 }, vrsta: "podaja", oznaka: "7" },
   ],
   legenda: [
     "Modri v coni A začnejo: žoga mora skozi sredino (1–2) do soigralca v coni B (3) = 1 točka; z enim dotikom sredinskega = 2",
@@ -347,7 +364,12 @@ const dBocni: Diagram = {
   puscice: [
     { od: { x: 9.6, y: 15.4 }, do: { x: 15.6, y: 1.6 }, vrsta: "podaja", oznaka: "1" },
     { od: { x: 16.6, y: 1.6 }, do: { x: 24.4, y: 11.4 }, vrsta: "podaja", oznaka: "2" },
-    { od: { x: 25.6, y: 12.4 }, do: { x: 31.4, y: 7.4 }, vrsta: "vodenje", oznaka: "3" },
+    { od: { x: 26, y: 18 }, do: { x: 26, y: 14 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 25.6, y: 12.4 }, do: { x: 20.6, y: 19.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 25, y: 12.6 }, do: { x: 27, y: 22 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 20.6, y: 20.4 }, do: { x: 16, y: 28.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 16.6, y: 29 }, do: { x: 26.6, y: 22.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 27.6, y: 22.2 }, do: { x: 31.4, y: 22.8 }, vrsta: "vodenje", oznaka: "gol = 2" },
   ],
   legenda: [
     "Rumena bočna prosta igrata z ekipo v posesti (1 dotik pri progresiji); podaja prostemu, ki lahko igra naprej (1–2), nato zaključek na mali gol (3)",
@@ -384,6 +406,9 @@ const dGlobina: Diagram = {
     { od: { x: 15.6, y: 15 }, do: { x: 29.8, y: 15 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 23.6, y: 23.4 }, do: { x: 27, y: 19 }, vrsta: "tek", oznaka: "3" },
     { od: { x: 30.2, y: 15.6 }, do: { x: 27.4, y: 18.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 19, y: 13 }, do: { x: 17, y: 15 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 26.8, y: 18.6 }, do: { x: 15.6, y: 15.6 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 14.4, y: 15 }, do: { x: 2.2, y: 15 }, vrsta: "podaja", oznaka: "6 nasprotna smer" },
   ],
   legenda: [
     "Modri: podaja v globino do rumenega prostega na nasprotni končni črti (1–2) = 1 točka; ko 9 vteče in prosti vrne naprej (3–4) = 2",
@@ -429,6 +454,9 @@ const dVodenaPG: Diagram = {
     { od: { x: 9.6, y: 21 }, do: { x: 23.4, y: 15.6 }, vrsta: "podaja", oznaka: "2" },
     { od: { x: 24.6, y: 15 }, do: { x: 37.4, y: 20.6 }, vrsta: "podaja", oznaka: "3" },
     { od: { x: 38.6, y: 21 }, do: { x: 51.4, y: 15.6 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 36, y: 9.4 }, do: { x: 54, y: 9 }, vrsta: "tek", oznaka: "vtek" },
+    { od: { x: 52.6, y: 14.6 }, do: { x: 53.6, y: 9.4 }, vrsta: "podaja", oznaka: "5" },
+    { od: { x: 54.4, y: 9.6 }, do: { x: 63.6, y: 14.4 }, vrsta: "podaja", oznaka: "gol = 2" },
   ],
   legenda: [
     "Gol po prodoru skozi srednjo tretjino ali v 6 s po osvojitvi = 2; trener ustavi največ 3-krat na interval in vpraša, ne razlaga",
