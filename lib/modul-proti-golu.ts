@@ -575,6 +575,85 @@ const vajeB: Vaja[] = [
   },
 ];
 
+// ── Ogrevanje z žogo (vaja 9): podajni vzorec, dva zaključka, tek z menjavo hitrosti ──
+
+const dOgrevanje: Diagram = {
+  naslov: "Vaja 9: ogrevanje – podaja, dva zaključka in tek z menjavo hitrosti (ena od 4 postaj, 32 × 15 m)",
+  sirina: 32,
+  visina: 15,
+  goli: [
+    { x: 31, y: 3.5, navpicen: true, velikost: 2 },
+    { x: 31, y: 10.5, navpicen: true, velikost: 2 },
+  ],
+  cone: [
+    { x: 10, y: 12, s: 9, v: 3, oznaka: "šprint", poudarjena: true },
+    { x: 2, y: 12, s: 8, v: 3, oznaka: "¾ hitrosti" },
+  ],
+  stozci: [{ x: 15, y: 8.5 }, { x: 17, y: 8.5 }, { x: 19, y: 8.5 }, { x: 10, y: 13.5 }, { x: 19, y: 13.5 }, { x: 2, y: 13.5 }],
+  zoge: [{ x: 1.5, y: 6.5 }, { x: 3.6, y: 7.4 }],
+  igralci: [
+    { x: 3, y: 7, ekipa: "A", oznaka: "A" },
+    { x: 1, y: 5, ekipa: "A" },
+    { x: 1, y: 9, ekipa: "A" },
+    { x: 8, y: 3.5, ekipa: "A", oznaka: "B" },
+    { x: 13, y: 8.5, ekipa: "A", oznaka: "C" },
+    { x: 27, y: 14, ekipa: "GK", oznaka: "P" },
+  ],
+  puscice: [
+    { od: { x: 3.6, y: 7.4 }, do: { x: 7.6, y: 4 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 7.4, y: 4.2 }, do: { x: 4, y: 6.6 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 4, y: 7.4 }, do: { x: 12.4, y: 8.4 }, vrsta: "podaja", oznaka: "3" },
+    { od: { x: 13.6, y: 8.2 }, do: { x: 23, y: 4 }, vrsta: "podaja", oznaka: "4" },
+    { od: { x: 8.6, y: 3.4 }, do: { x: 22.6, y: 3.6 }, vrsta: "tek", oznaka: "5" },
+    { od: { x: 23.4, y: 3.8 }, do: { x: 30.6, y: 3.6 }, vrsta: "podaja", oznaka: "6" },
+    { od: { x: 13.4, y: 9 }, do: { x: 21.5, y: 9.4 }, vrsta: "tek", oznaka: "7" },
+    { od: { x: 26.6, y: 13.6 }, do: { x: 22.2, y: 10 }, vrsta: "podaja", oznaka: "8" },
+    { od: { x: 22.6, y: 10 }, do: { x: 30.6, y: 10.6 }, vrsta: "podaja", oznaka: "9" },
+    { od: { x: 22.4, y: 10.6 }, do: { x: 10.4, y: 13 }, vrsta: "tek", oznaka: "10" },
+    { od: { x: 10, y: 13 }, do: { x: 2.4, y: 13 }, vrsta: "tek" },
+    { od: { x: 2.2, y: 12.4 }, do: { x: 1.4, y: 9.6 }, vrsta: "tek" },
+  ],
+  legenda: [
+    "A–B–A (1–2), A poda C (3), C poda v prostor (4) za vtek B (5), B zaključi z 1 dotikom (6); C skozi koridor stožcev (7) prejme od P (8) in zaključi (9)",
+    "C nato teče: šprint do stožca (10) → ¾ hitrosti do naslednjega → pol hitrosti nazaj na začetek. Menjava: A → B → C → A",
+  ],
+};
+
+const vajaOgrevanje: Vaja = {
+  st: 9,
+  naslov: "Ogrevanje z žogo – podaja, dva zaključka in tek z menjavo hitrosti",
+  zacetek: "0",
+  konec: "12",
+  del: "uvodni",
+  cilj: "Ogreti se z žogo: podajni vzorec s tretjim igralcem, vtek za podajo v prostor, zaključek z enim dotikom in tek v treh hitrostih.",
+  kognitivniCilj: "Kdaj steči v prostor – ko soigralec dvigne glavo, ne ko je žoga že podana.",
+  prostor: "4 postaje 32 × 15 m (2 po dolžini × 2 po širini 65 × 30 m); na vsaki 2 mala gola, koridor 3 stožcev in 2 oznaki za tek",
+  igralci: "4 postaje po 7 = 28 (A, B, C v vzorcu, 4 čakajo na mestu A z žogami); podajalec P: na 3 postajah vratar (podaja z roko ali nogo), na 4. igralec, ki se menja po seriji",
+  oprema: ["8 malih golov", "24 stožcev", "Po 8 žog na postajo"],
+  potek: ["A poda B, B vrne, A poda naprej C.", "C poda v prostor za vtek B, B zaključi z enim dotikom; C gre skozi stožce, dobi podajo od P in zaključi.", "C teče: šprint → ¾ hitrosti → pol hitrosti nazaj na začetek."],
+  pravila: ["Zaključek z enim dotikom.", "Menjava vlog A → B → C → A; nova akcija, ko je B zaključil.", "Po 4 min vzorec zrcalno (druga noga, druga stran)."],
+  poudarki: ["Podaja v nogo, ki je dlje od smeri teka.", "Vtek ob dvignjeni glavi podajalca.", "Šprint res na polno, ¾ kontrolirano, nazaj pol – to je del ogrevanja, ne počitek."],
+  principi: ["N2", "N4", "N6"],
+  progresija: ["C poda B z enim dotikom.", "Pasivni branilec pred malim golom."],
+  regresija: ["Brez teka v treh hitrostih – samo vzorec in zaključka.", "Dva dotika pri zaključku."],
+  povezavaSTekmo: "Podaja v prostor za vtek in zaključek z enim dotikom po kombinaciji s tretjim.",
+  intervali: "2 × 4 min / 1 min (zrcalno) + 2 min postavitev",
+  rotacije: "A → B → C → A; C po teku na konec vrste A. Podajalec na 4. postaji se menja po seriji.",
+  izvedba: [
+    "Razdeli 65 × 30 m na 4 postaje 32 × 15 m; na vsaki 2 mala gola na koncu, koridor 3 stožcev in oznaki za šprint in ¾ hitrosti ob strani.",
+    "Na postaji 7 igralcev: A z žogo na začetku, B 5 m levo spredaj, C 10 m naprej; P (vratar) pri golih.",
+    "A poda B, B vrne z enim dotikom, A poda naprej C; C poda v prostor za vtek B, ki zaključi z enim dotikom na prvi mali gol.",
+    "C gre skozi koridor stožcev, prejme podajo od P in zaključi na drugi mali gol.",
+    "C nato teče: šprint do prve oznake, ¾ hitrosti do druge, pol hitrosti nazaj na začetek; menjava A → B → C → A.",
+  ],
+  napake: [
+    { napaka: "B steče prezgodaj in čaka žogo.", popravek: "Vtek, ko C dvigne glavo – podaja in tek se srečata." },
+    { napaka: "Tek v treh hitrostih postane enakomeren tek.", popravek: "Glasno: »ZDAJ!« na začetku šprinta, »¾« na oznaki, »pol« nazaj." },
+  ],
+  merila: ["Vsaj 7 od 10 zaključkov z enim dotikom v okvir malega gola.", "Nihče ne čaka dlje od 30 s."],
+  diagram: dOgrevanje,
+};
+
 /** Cikel 6 treningov usmerjene igre (75 min, sreda MD-3; ob torkih 70 min – skrajšaj zadnjo igro za 5 min). */
 const CIKEL_PG: NonNullable<Modul["cikel"]> = [
   {
@@ -664,13 +743,13 @@ const TEKMA_PG: NonNullable<Modul["tekma"]> = [
 ];
 
 /** Vse vaje modula (1–8) – za vstavljanje v pomladne treninge. */
-export const VAJE_PROTI_GOLU: Vaja[] = [...vaje, ...vajeB];
+export const VAJE_PROTI_GOLU: Vaja[] = [...vaje, ...vajeB, vajaOgrevanje];
 
 export const modulProtiGolu: Modul = {
   id: "proti-golu",
   naslov: "Usmerjena igra proti golu – najkrajša učinkovita pot",
   za: "cela ekipa 1-4-3-3; posebej vezisti 6 / 8 / 10, krila in 9",
-  kratko: "Prepoznaj skupno idejo → odloči → izvedi: 8 vaj, cikel 6 treningov in štetje na tekmi.",
+  kratko: "Prepoznaj skupno idejo → odloči → izvedi: 8 vaj, ogrevanje z dvema zaključkoma, cikel 6 treningov in štetje na tekmi.",
   izvirnik: "Trenerjevo gradivo o hitrosti usmerjene igre proti nasprotnikovemu golu, predelano v naš format; vaje prirejene za 31 igralcev na 65 × 30 m.",
   cilj: "Igralec prepozna trenutek, ko lahko z najmanj akcijami napreduje proti golu – in trenutek, ko mora najprej zavarovati posest.",
   bistvo:
@@ -744,6 +823,7 @@ export const modulProtiGolu: Modul = {
   organizacija: [
     "75 min za 31 igralcev (28 + 3 vratarji): 71 min vaj + 4 min ohlajanja; ogrevanje z žogo je prvih 5 min vaje 1 (trojke brez branilcev).",
     "Vaje 1–3 na 2 poljih / 4 mrežah, vaja 4 čez celoten prostor 65 × 30 m z rotacijo postaje zaključka.",
+    "Vaja 9 je ogrevanje z žogo (12 min) – uporabiš ga lahko pred katerokoli enoto ali v sredo namesto podajnega vzorca ogrevanja B.",
     "Enota B (75 min): vaje 5–8 – sredina, bočni in globinski prosti, vodena igra; vsi 28 igralcev ves čas v igri ali v kratki menjavi.",
     "Cikel 6 treningov (spodaj) je pripravljen za sredo MD-3 (75 min); ob torku MD-4 (70 min) skrajšaj zadnjo igro za 5 min. Na petek MD-1 ga ne dajemo.",
     "V pomladi je po ena vaja modula vstavljena v sredo, ki ima isto temo tedna: 17. 3. tretji, 24. 3. sredina, 31. 3. prehod, 7. 4. 3 proti 2, 14. 4. prosti igralci, 21. 4. tri barve, 5. 5. vodena igra (termini se potrdijo tedensko).",

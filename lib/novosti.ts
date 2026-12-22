@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#m-proti-golu-vaja-9", naslov: "Ogrevanje z žogo (12 min): podajni vzorec s tretjim, dva zaključka z enim dotikom in tek v treh hitrostih – 4 postaje za 31 igralcev, vratarji podajajo", kje: "Znanje → Moduli → Modul 12" },
   { href: "/treningi/2027-03-17", naslov: "Usmerjena igra v pomladnih sredah (izhodišče, potrdi se tedensko): 17. 3. tretji, 24. 3. sredina, 31. 3. prehod, 7. 4. 3 proti 2, 14. 4. prosti igralci, 21. 4. tri barve, 5. 5. vodena igra; v torek preverba s tekme", kje: "Treningi → pomlad" },
   { href: "/treningi/2027-03-17#pdf-trening-2027-03-17", naslov: "PDF s skicami za vseh 38 pomladnih treningov (16. 3. – 11. 6.); na dan treninga med 8:00 in 9:00 dobiš e-pošto s celotnim treningom: postavitev, oprema po vajah, izvedba korak za korakom, pravila, poudarki, napake in merila", kje: "Treningi → pomlad" },
   { href: "/moduli#cikel-proti-golu", naslov: "Modul 12 dopolnjen: cikel 6 treningov usmerjene igre (situacije 3 proti 2, tretji, sredina, prosti igralci, tri barve in prehod, vodena igra), 4 nove vaje s skicami in list »Štetje na tekmi« s cilji, shrambo in CSV", kje: "Znanje → Moduli → Modul 12" },
