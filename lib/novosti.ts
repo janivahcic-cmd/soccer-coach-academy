@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/treningi/2027-01-22", naslov: "Nove vaje v programu priprav: 22. 1. rondo 5 + 2 proti 3 v peterokotniku, 27. 1. igra 6 proti 6 + 1 v štirih kvadratih, 19. 2. klic »SAM« ali »HRBET«, 22. 2. obramba v rombu proti jokerju (minute treningov ostanejo, PDF-ji posodobljeni)", kje: "Treningi → Priprave T2, T3, T6, T7" },
   { href: "/moduli#m-skeniranje-vaja-6", naslov: "Modul 18, vaja 6 – klic »SAM« ali »HRBET«: sprejem z obratom ali povratna podaja in igra na tretjega; lutka → pasiven → aktiven branilec (animacija, PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#m-blok-vaja-5", naslov: "Modul 19, vaja 5 – 4 + 2 proti 4: obramba v rombu zapira jokerja v sredini, klic »MOJ«, prehod po osvojitvi (animacija, PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#m-rondi-vaja-10", naslov: "Modul 17, vaja 10 – igra 6 proti 6 + 1 v štirih kvadratih: vsak kvadrat zaseden, 8 podaj = 1 točka, diagonalna podaja = 2 točki, joker in protipritisk (animacija, PDF)", kje: "Znanje → Moduli" },
