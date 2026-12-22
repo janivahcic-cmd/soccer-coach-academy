@@ -1,6 +1,6 @@
 // Razvojni modul 18: Skeniranje – pogled pred sprejemom (22. 12. 2026).
 // 5 vaj od zaporednih podaj do igre: zaporedje, barvni znak, mreža 3 × 3, posest v treh conah z »lihim« znakom,
-// 4 proti 4 + 3 s štetjem pogledov. Lastna priredba trenerjevega gradiva za 31 igralcev na 65 × 30 m. Brez imen.
+// 4 proti 4 + 3 s štetjem pogledov, klic »SAM« ali »HRBET«. Lastna priredba trenerjevega gradiva za 31 igralcev na 65 × 30 m. Brez imen.
 import type { Diagram, Vaja } from "./treningi.ts";
 import type { Modul } from "./moduli.ts";
 
@@ -149,6 +149,34 @@ const dStetje: Diagram = {
   legenda: [
     "Modri na dolgih straneh + 3 nevtralni (konca in sredina) = 7 proti 4. Ob osvojitvi rdeči gredo ven, modri noter (protipritisk).",
     "Š = štetec (igralec v odmoru): za izbranega igralca šteje poglede v zadnjih 3 s pred sprejemom (0, 1, 2+).",
+  ],
+};
+
+const dSamHrbet: Diagram = {
+  naslov: "Vaja 6: klic »SAM« ali »HRBET« – sprejem z obratom ali povratna podaja in podaja na tretjega (eno od 4 polj, 30 × 15 m)",
+  sirina: 30,
+  visina: 15,
+  stozci: [{ x: 0, y: 0 }, { x: 30, y: 0 }, { x: 0, y: 15 }, { x: 30, y: 15 }, { x: 15, y: 4 }, { x: 15, y: 11 }],
+  zoge: [{ x: 2.6, y: 7.5 }],
+  igralci: [
+    { x: 2, y: 7.5, ekipa: "A" }, { x: 0.8, y: 5.6, ekipa: "A" }, { x: 0.8, y: 9.4, ekipa: "A" },
+    { x: 28, y: 7.5, ekipa: "A" }, { x: 29.2, y: 9.4, ekipa: "A" },
+    { x: 15, y: 7.5, ekipa: "A", oznaka: "8" },
+    { x: 17.5, y: 7.5, ekipa: "B" },
+  ],
+  puscice: [
+    { od: { x: 15, y: 7.5 }, do: { x: 14, y: 5.2 }, vrsta: "tek", oznaka: "odpiranje" },
+    { od: { x: 2.6, y: 7.5 }, do: { x: 13.6, y: 5.4 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 17.5, y: 7.5 }, do: { x: 15.2, y: 5.8 }, vrsta: "tek", oznaka: "za hrbtom" },
+    { od: { x: 13.6, y: 5 }, do: { x: 3, y: 7.1 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 28, y: 7.5 }, do: { x: 23, y: 10 }, vrsta: "tek", oznaka: "tretji" },
+    { od: { x: 3, y: 7.7 }, do: { x: 22.6, y: 10.2 }, vrsta: "podaja", oznaka: "3 v globino" },
+    { od: { x: 23.4, y: 10.2 }, do: { x: 27.4, y: 8.4 }, vrsta: "vodenje" },
+    { od: { x: 2, y: 7.5 }, do: { x: 13.6, y: 8.6 }, vrsta: "tek" },
+  ],
+  legenda: [
+    "Na skici podajalec zakliče »HRBET« (1): branilec je tik za 8 – povratna podaja z zunanjim delom stopala (2) in podaja v globino na tretjega iz nasprotne kolone (3); podajalec gre na mesto 8 (menjava za podano žogo)",
+    "»SAM«: branilec ostane zadaj – 8 sprejme z oddaljeno nogo, se obrne in poda v nasprotno kolono. Klic da podajalec, 8 pred sprejemom tudi sam pogleda čez ramo",
   ],
 };
 
@@ -350,6 +378,48 @@ const vaje: Vaja[] = [
     ],
     diagram: dStetje,
   },
+  {
+    st: 6,
+    naslov: "Klic »SAM« ali »HRBET« – odločitev po položaju branilca",
+    del: "glavni",
+    zacetek: "24′",
+    konec: "40′",
+    cilj: "Igralec v sredini se pred sprejemom odloči po položaju branilca: prost – obrat in podaja naprej; pokrit – povratna podaja in igra na tretjega.",
+    kognitivniCilj: "Pogled čez ramo pred sprejemom in klic soigralca povežeta v eno odločitev; podajalec bere branilca in klic da pravočasno.",
+    prostor: "4 polja 30 × 15 m (2 × 2 na 65 × 30 m), v sredini vratca iz 2 stožcev 7 m narazen.",
+    igralci: "28 igralcev v 4 skupinah po 7: 3 v levi koloni, 2 v desni, 1 v sredini, 1 branilec; vratarji svoj program (Modul 15).",
+    oprema: ["24 stožcev", "4 lutke (1. stopnja)", "Po 6 žog na polje", "Markirne majice 2 barv"],
+    intervali: "3 stopnje × 4 min / 1 min",
+    rotacije: "Menjava za podano žogo: podajalec gre v sredino, igralec iz sredine v kolono, v katero je podal; branilec se zamenja po vsaki stopnji.",
+    potek: [
+      "1. stopnja – lutka: lutka stoji za igralcem v sredini (»HRBET«) ali 3 m stran (»SAM«); trener jo premakne pred vsako ponovitvijo.",
+      "2. stopnja – pasiven branilec: sam izbere, ali stopi za hrbet ali ostane zadaj; ne odvzema.",
+      "3. stopnja – aktiven branilec: lahko odvzame; igralec v sredini se odloči sam, klic podajalca je le pomoč.",
+      "»SAM«: sprejem z oddaljeno nogo, obrat skozi vratca, podaja v nasprotno kolono.",
+      "»HRBET«: povratna podaja z zunanjim delom stopala, podajalec z enim dotikom v globino na tretjega iz nasprotne kolone.",
+    ],
+    pravila: ["Podajalec da klic, ko je žoga na poti.", "Igralec v sredini se odpre bočno, preden dobi žogo.", "3. stopnja: pravilna odločitev in izvedba = 1 točka."],
+    poudarki: ["Bočna drža – vidiš žogo in branilca.", "Pogled čez ramo pred sprejemom.", "»SAM« = oddaljena noga in obrat; »HRBET« = zunanji del stopala in tretji."],
+    principi: ["N3", "N4", "N5"],
+    progresija: ["Brez klica – igralec v sredini se odloči sam.", "Branilec sme takoj odvzemati."],
+    regresija: ["Ostani na 1. stopnji (lutka).", "Daljša razdalja do branilca."],
+    abc: { A: "Brez klica, aktiven branilec.", B: "Klic, pasiven branilec.", C: "Lutka, trener pove položaj vnaprej." },
+    merila: ["V 3. stopnji vsaj 7 od 10 pravilnih odločitev na igralca.", "Pri »SAM« prvi dotik v smer obrata."],
+    povezavaSTekmo: "Vezist med linijami se odloči pred sprejemom: obrat, ko je prost, igra na tretjega, ko ima nasprotnika za hrbtom.",
+    izvedba: [
+      "V vsakem polju na sredini postavi vratca (2 stožca, 7 m), kolone na obeh koncih 13 m od vratc.",
+      "1. stopnja z lutko za igralcem ali stran od njega.",
+      "Podajalec poda in zakliče »SAM« ali »HRBET«; igralec v sredini izvede.",
+      "Menjava za podano žogo; po 4 min naslednja stopnja.",
+      "Na 3. stopnji trener šteje pravilne odločitve.",
+    ],
+    napake: [
+      { napaka: "Igralec v sredini stoji s hrbtom proti nasprotni koloni.", popravek: "Bočna drža pred podajo – vidiš obe strani." },
+      { napaka: "Klic pride prepozno.", popravek: "Klic, ko je žoga na poti, ne ob sprejemu." },
+      { napaka: "Pri »SAM« sprejem z bližnjo nogo.", popravek: "Oddaljena noga – telo je med branilcem in žogo." },
+    ],
+    diagram: dSamHrbet,
+  },
 ];
 
 // --- Modul ------------------------------------------------------------------------
@@ -358,7 +428,7 @@ export const modulSkeniranje: Modul = {
   id: "skeniranje",
   naslov: "Skeniranje – pogled pred sprejemom",
   za: "vsi igralci; posebej vezisti 6 / 8 / 10 in branilci pri gradnji",
-  kratko: "Modul 18: 5 vaj od zaporednih podaj do igre – barvni znak pred dotikom, mreža 3 × 3, »lihi« znak v treh conah, 4 proti 4 + 3 s štetjem pogledov.",
+  kratko: "Modul 18: 6 vaj od zaporednih podaj do igre – barvni znak pred dotikom, mreža 3 × 3, »lihi« znak v treh conah, 4 proti 4 + 3 s štetjem pogledov, klic »SAM« ali »HRBET«.",
   izvirnik: "Trenerjevo gradivo o treniranju skeniranja (22. 12. 2026), predelano v naš format s svojimi besedami in skicami; prirejeno za 31 igralcev na 65 × 30 m.",
   cilj: "Igralec pred sprejemom ve, kje je naslednji soigralec, kje je branilec in kje je prostor – in to vidimo ter štejemo.",
   bistvo:
@@ -424,6 +494,7 @@ export const modulSkeniranje: Modul = {
   organizacija: [
     "55 min za 28 igralcev + 3 vratarje: vaje 1–3 v 2 poljih 30 × 30 m, vaja 4 v 2 poljih 32 × 20 m, vaja 5 v 3 prostorih 16 × 12 m.",
     "V tednu: vaja 2 ali 3 kot ogrevanje na MD-4 ali MD-3; vaja 5 kot rondo na MD-1 (kratko).",
+    "Vaja 6 namesto vaje 4 (4 polja 30 × 15 m); pri vaji 6 začni z lutko, aktiven branilec šele, ko je 1. stopnja zanesljiva.",
     "Preverba: v naslednjem treningu 2 min zaporednih podaj z barvnim znakom.",
   ],
   povezaniTreningi: [],

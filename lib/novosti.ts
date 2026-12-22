@@ -2,6 +2,8 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/moduli#m-skeniranje-vaja-6", naslov: "Modul 18, vaja 6 – klic »SAM« ali »HRBET«: sprejem z obratom ali povratna podaja in igra na tretjega; lutka → pasiven → aktiven branilec (animacija, PDF)", kje: "Znanje → Moduli" },
+  { href: "/moduli#m-blok-vaja-5", naslov: "Modul 19, vaja 5 – 4 + 2 proti 4: obramba v rombu zapira jokerja v sredini, klic »MOJ«, prehod po osvojitvi (animacija, PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#m-rondi-vaja-10", naslov: "Modul 17, vaja 10 – igra 6 proti 6 + 1 v štirih kvadratih: vsak kvadrat zaseden, 8 podaj = 1 točka, diagonalna podaja = 2 točki, joker in protipritisk (animacija, PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#m-rondi-vaja-9", naslov: "Modul 17, vaja 9 – rondo 5 + 2 proti 3 v peterokotniku: dva notranja igralca, podaja na tretjega, obrat in prenos na nasprotno stran, protipritisk 5 s po izgubi (animacija, PDF)", kje: "Znanje → Moduli" },
   { href: "/moduli#m-proti-golu-vaja-10", naslov: "Modul 12, vaja 10 – gor–nazaj–skozi: podaja v žep, odložena žoga, vtek krila za bočnim, nizka povratna podaja in zaključek; nadgradnja 6 proti 4 + vratar (animacija, PDF)", kje: "Znanje → Moduli" },

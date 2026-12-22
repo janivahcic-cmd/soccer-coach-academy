@@ -1,6 +1,6 @@
 // Razvojni modul 19: Srednji blok, past in druga žoga (22. 12. 2026).
-// 4 vaje: prva linija blokira prodorne podaje, past s kotom napadalca, dolga žoga + druga žoga, obramba okoli
-// kazenskega prostora z lokom. Lastna priredba trenerjevega gradiva za 31 igralcev na 65 × 30 m. Brez imen.
+// 5 vaj: prva linija blokira prodorne podaje, past s kotom napadalca, dolga žoga + druga žoga, obramba okoli
+// kazenskega prostora z lokom, obramba v rombu proti jokerju. Lastna priredba trenerjevega gradiva za 31 igralcev na 65 × 30 m. Brez imen.
 import type { Diagram, Vaja } from "./treningi.ts";
 import type { Modul } from "./moduli.ts";
 
@@ -127,6 +127,34 @@ const dLok: Diagram = {
   legenda: [
     "Rdeči (8) napadajo z vezistom in krili proti modri zadnji četverici + 6 in 8. Žoga na boku: linija se postavi v lok (2 pritisne, 5–4–3 se zapognejo za njim).",
     "Modri po osvojitvi prevodijo čez črto pri stožcih (1 točka). Žoga v sredini: strni linijo, žoga vedno pred nami.",
+  ],
+};
+
+const dRomb: Diagram = {
+  naslov: "Vaja 5: 4 + 2 proti 4 – obramba v rombu zapira jokerja v sredini (eno od 3 polj, 20 × 20 m)",
+  sirina: 20,
+  visina: 20,
+  stozci: [{ x: 0, y: 0 }, { x: 20, y: 0 }, { x: 0, y: 20 }, { x: 20, y: 20 }],
+  zoge: [{ x: 1.6, y: 10 }],
+  igralci: [
+    { x: 1, y: 10, ekipa: "A" }, { x: 10, y: 1, ekipa: "A" }, { x: 19, y: 10, ekipa: "A" }, { x: 10, y: 19, ekipa: "A" },
+    { x: 4, y: 15, ekipa: "N", oznaka: "J" }, { x: 16, y: 5, ekipa: "N", oznaka: "J" },
+    { x: 10, y: 6, ekipa: "B" }, { x: 6, y: 10, ekipa: "B" }, { x: 14, y: 10, ekipa: "B" }, { x: 10, y: 14, ekipa: "B" },
+  ],
+  puscice: [
+    { od: { x: 1.6, y: 10 }, do: { x: 9.4, y: 1.6 }, vrsta: "podaja", oznaka: "1" },
+    { od: { x: 10, y: 6 }, do: { x: 10, y: 3.6 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 10.6, y: 1.4 }, do: { x: 18.4, y: 9.4 }, vrsta: "podaja", oznaka: "2" },
+    { od: { x: 14, y: 10 }, do: { x: 16.4, y: 9.4 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 16, y: 5 }, do: { x: 11, y: 10.4 }, vrsta: "tek", oznaka: "joker v romb" },
+    { od: { x: 10, y: 3.6 }, do: { x: 10.6, y: 8.6 }, vrsta: "tek", oznaka: "napade jokerja" },
+    { od: { x: 18.4, y: 10.4 }, do: { x: 10.6, y: 18.4 }, vrsta: "podaja", oznaka: "3 okoli" },
+    { od: { x: 6, y: 10 }, do: { x: 9, y: 16 }, vrsta: "tek", oznaka: "pritisk" },
+    { od: { x: 10, y: 18.4 }, do: { x: 1.8, y: 10.6 }, vrsta: "podaja", oznaka: "4" },
+  ],
+  legenda: [
+    "Modri: 4 na robu + 2 jokerja krožijo žogo; podaja jokerju v sredini romba, ki jo sprejme z obratom = 1 točka",
+    "Rdeči v rombu: najbližji pritisne žogo, ostali zožijo; ko joker vstopi v romb, ga napade tisti, ki je za njim (na skici zgornji). Osvojitev in podaja čez stranico do trenerja = točka rdečim",
   ],
 };
 
@@ -289,6 +317,48 @@ const vaje: Vaja[] = [
     ],
     diagram: dLok,
   },
+  {
+    st: 5,
+    naslov: "4 + 2 proti 4 – obramba v rombu zapira jokerja v sredini",
+    del: "glavni",
+    zacetek: "0′",
+    konec: "15′",
+    cilj: "Četverica v rombu brani sredino: ožanje, varovanje, razdalje; dogovor, kdo napade igralca, ki vstopi v sredino romba.",
+    kognitivniCilj: "Branilec ve, za katerega soigralca varuje, in prepozna trenutek, ko joker vstopi za njegov hrbet.",
+    prostor: "3 polja 20 × 20 m.",
+    igralci: "28 igralcev: 2 polji po 10 (4 + 2 proti 4) in 1 polje po 8 (4 + 1 proti 3); vratarji svoj program (Modul 15).",
+    oprema: ["12 stožcev", "Po 6 žog na polje", "Markirne majice 3 barv"],
+    intervali: "4 × 2,5 min / 1 min",
+    rotacije: "Po vsaki seriji rdeči zamenjajo z modrimi na robu; jokerja se menjata po 2 serijah.",
+    potek: [
+      "Modri na robu podajajo, jokerja se gibljeta in iščeta prostor v sredini romba.",
+      "Rdeči ohranjajo romb: najbližji pritisne žogo, sosednja zožita, zadnji varuje sredino.",
+      "Ko joker vstopi v romb, ga napade tisti rdeči, ki je za njim; romb se takoj zapre okoli njega.",
+      "Podaja jokerju v sredini, ki jo sprejme z obratom = točka modrim.",
+      "Rdeči ob osvojitvi podajo čez eno od stranic do trenerja = točka rdečim (prehod v protinapad).",
+    ],
+    pravila: ["Modri na robu 2 dotika, jokerja 1–2.", "Jokerja ne smeta stati v sredini dlje kot 3 s brez žoge."],
+    poudarki: ["Razdalja med branilci 5–7 m.", "Kdo je za jokerjem, ta ga napade – klic »MOJ«.", "Ko eden pritisne, ostali stopijo za njim."],
+    principi: ["O1", "O2", "O3", "O4"],
+    progresija: ["Modri en dotik na robu.", "Tretji joker."],
+    regresija: ["Le en joker.", "Polje 18 × 18 m."],
+    abc: { A: "En dotik na robu.", B: "Osnovna pravila.", C: "En joker." },
+    merila: ["Največ 2 točki modrim prek jokerja v seriji.", "Ob vstopu jokerja v romb pritisk v 1 s."],
+    povezavaSTekmo: "Vezna trojka in napadalec v srednjem bloku zapirata igralca med linijami; romb je osnova za ožanje sredine.",
+    izvedba: [
+      "Postavi 3 polja 20 × 20 m.",
+      "Modri na sredinah stranic, jokerja ob robu, rdeči v romb v sredini.",
+      "Trener poda žogo modrim; igra teče do osvojitve ali izhoda žoge.",
+      "Trener glasno šteje točke obeh ekip.",
+      "Po seriji menjava vlog.",
+    ],
+    napake: [
+      { napaka: "Dva rdeča pritisneta isto žogo.", popravek: "Eden pritisk, drugi varuje – klic »MOJ«." },
+      { napaka: "Romb se raztegne, sredina je odprta.", popravek: "Ko žoga potuje okoli, se ves romb premakne skupaj." },
+      { napaka: "Joker v sredini ostane nepokrit.", popravek: "Napade ga tisti, ki je za njim – ne čakaj, da ga vidiš." },
+    ],
+    diagram: dRomb,
+  },
 ];
 
 // --- Modul ------------------------------------------------------------------------
@@ -297,7 +367,7 @@ export const modulBlok: Modul = {
   id: "blok",
   naslov: "Srednji blok, past in druga žoga",
   za: "vsa ekipa; posebej napadalci (prva linija), vezisti in zadnja četverica",
-  kratko: "Modul 19: 4 vaje obrambe v bloku – prva linija zapira prodorne podaje, past s kotom napadalca, dolga žoga + druga žoga, lok okoli kazenskega prostora.",
+  kratko: "Modul 19: 5 vaj obrambe v bloku – prva linija zapira prodorne podaje, past s kotom napadalca, dolga žoga + druga žoga, lok okoli kazenskega prostora, romb zapira jokerja v sredini.",
   izvirnik: "Trenerjevo gradivo o obrambi v bloku (22. 12. 2026), predelano v naš format s svojimi besedami in skicami; prirejeno za 31 igralcev na 65 × 30 m.",
   cilj: "Ekipa brani kot celota: zapira poti skozi sredino, usmerja žogo na bok, osvoji drugo žogo in brez panike brani pred kazenskim prostorom.",
   bistvo:
@@ -364,6 +434,7 @@ export const modulBlok: Modul = {
   organizacija: [
     "Za 28 igralcev + 3 vratarje: 2 polji 40–45 × 30 m na 65 × 30 m (vaje 1, 2, 4), za vajo 3 eno igrišče 50 × 30 m in postaja 15 × 30 m.",
     "V tednu: MD-4 vaje 1 + 2 (več prostora), MD-3 vaji 3 + 4 (krajše serije).",
+    "Vaja 5 (romb, 3 polja 20 × 20 m) kot uvod v vajo 1 ali 2 na MD-4.",
     "Preverba: v naslednji igri na 2 gola štej prodorne podaje nasprotnika skozi sredino.",
   ],
   povezaniTreningi: [],
