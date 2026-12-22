@@ -635,6 +635,7 @@ const dOgrevanje: Diagram = {
     { od: { x: 8.6, y: 3.4 }, do: { x: 22.6, y: 3.6 }, vrsta: "tek", oznaka: "5" },
     { od: { x: 23.4, y: 3.8 }, do: { x: 30.6, y: 3.6 }, vrsta: "podaja", oznaka: "6" },
     { od: { x: 13.4, y: 9 }, do: { x: 21.5, y: 9.4 }, vrsta: "tek", oznaka: "7" },
+    { od: { x: 30.4, y: 4.4 }, do: { x: 26.8, y: 13.2 }, vrsta: "podaja", oznaka: "nova žoga" },
     { od: { x: 26.6, y: 13.6 }, do: { x: 22.2, y: 10 }, vrsta: "podaja", oznaka: "8" },
     { od: { x: 22.6, y: 10 }, do: { x: 30.6, y: 10.6 }, vrsta: "podaja", oznaka: "9" },
     { od: { x: 22.4, y: 10.6 }, do: { x: 10.4, y: 13 }, vrsta: "tek", oznaka: "10" },
@@ -642,7 +643,7 @@ const dOgrevanje: Diagram = {
     { od: { x: 2.2, y: 12.4 }, do: { x: 1.4, y: 9.6 }, vrsta: "tek" },
   ],
   legenda: [
-    "A–B–A (1–2), A poda C (3), C poda v prostor (4) za vtek B (5), B zaključi z 1 dotikom (6); C skozi koridor stožcev (7) prejme od P (8) in zaključi (9)",
+    "A–B–A (1–2), A poda C (3), C poda v prostor (4) za vtek B (5), B zaključi z 1 dotikom (6); C skozi koridor stožcev (7) prejme od P, ki vzame novo žogo (8) in zaključi (9)",
     "C nato teče: šprint do stožca (10) → ¾ hitrosti do naslednjega → pol hitrosti nazaj na začetek. Menjava: A → B → C → A",
   ],
 };
