@@ -132,7 +132,7 @@ export const tedniPomlad: TedenSezone[] = [
     tekma: "Sobota 20. 3. – prvenstvo (nasprotnik: še zberi)",
     merilo: "Število uspešnih izhodov iz prve tretjine po tleh; izgube v prvi tretjini (cilj ≤ 3)",
     posebnost: "Analiza tekme 13. 3. v torek (10 min pred treningom).",
-    osnova: [{ id: "predloga-pozicijska-igra", oznaka: "Predloga – pozicijska igra (gradnja)" }, { id: "2027-03-10", oznaka: "T9-2 Gradnja proti pritisku" }],
+    osnova: [{ id: "predloga-pozicijska-igra", oznaka: "Predloga – pozicijska igra (gradnja)" }, { id: "2027-03-09", oznaka: "T9-2 Gradnja proti pritisku" }],
     treningi: treningi(1, {
       tehnika: "Gradnja 3 + V proti 2 v 30 × 25 m: izhod na mini gola na sredinski črti; po 4 izhodih menjava branilcev",
       igraMala: "5v5 + 2 nevtralna (25 × 30 m), točka za podajo skozi linijo dveh; 4 × 4 min / 1,5 min",
@@ -208,7 +208,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Moč-hitrost (kontrast); najvišja tedenska obremenitev mezocikla",
     tekma: "Sobota 17. 4. – prvenstvo (še zberi)",
     merilo: "Nasprotnikovi protinapadi po naši izgubi (cilj ≤ 2 z zaključkom)",
-    osnova: [{ id: "2027-02-24", oznaka: "T7-2 Organiziran napad – vezna trojka" }],
+    osnova: [{ id: "2027-02-23", oznaka: "T7-2 Organiziran napad – vezna trojka" }],
     treningi: treningi(2, {
       tehnika: "Pet koridorjev: vzorec podaj z zasedbo širine in globine (polprostori), 2 skupini",
       igraMala: "6v6 na 4 koridorje: največ 2 igralca v koridorju; po izgubi 3 + 1 zavaruje; 4 × 4 min",
@@ -227,7 +227,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Moč-hitrost; ponavljajoči šprinti v igralnih oblikah (6–8 ponovitev)",
     tekma: "Sobota 24. 4. – prvenstvo (še zberi)",
     merilo: "Izhod iz cone pritiska po osvojitvi (cilj ≥ 60 %); pravočasen umik (brez preigravanja skozi sredino)",
-    osnova: [{ id: "2027-02-05", oznaka: "T4-3 Hitrost in prehod v napad" }],
+    osnova: [{ id: "2027-02-04", oznaka: "T4-3 Hitrost in prehod v napad" }],
     treningi: treningi(2, {
       tehnika: "Osvojitev → izhod: 3v3 v coni 15 × 15 m, po osvojitvi podaja ven k tretjemu igralcu",
       igraMala: "5v5 + 1 s tremi conami: po osvojitvi izhod iz cone v 3 s; 5 × 3 min",
@@ -247,7 +247,7 @@ export const tedniPomlad: TedenSezone[] = [
     tekma: "Prvomajske počitnice – preveri razpored (27. 4. praznik, 1. in 2. 5. praznika); verjetno prost krog",
     merilo: "Prisotnost in počutje (Počutje) – priprava na zadnjo tretjino sezone",
     posebnost: "Torek 27. 4. (MD-4) je praznik in prost dan razbremenitve – v P7 sta samo 2 treninga (sreda MD-3, petek MD-1), zato ima pomlad skupaj 38 treningov (12 tednov × 3 + 2). Če je v soboto 1. 5. tekma, petek izvedemo kot MD-1.",
-    osnova: [{ id: "2027-02-17", oznaka: "T6-2 Tehnične postaje po IDP" }],
+    osnova: [{ id: "2027-02-16", oznaka: "T6-2 Tehnične postaje po IDP" }],
     treningi: treningi(2, {
       tehnika: "",
       igraMala: "",
@@ -266,7 +266,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Vmesni testi v torek (CMJ, šprint 30 m z vmesnim 10 m) – po popolnem ogrevanju; moč-hitrost",
     tekma: "Sobota 8. 5. – prvenstvo (še zberi)",
     merilo: "Primerjava testov s T1 in T8 priprav; tekma: goli iz igre v posesti in po prehodu",
-    osnova: [{ id: "2027-03-03", oznaka: "T8-2 Celoten model igre" }],
+    osnova: [{ id: "2027-03-02", oznaka: "T8-2 Celoten model igre" }],
     treningi: treningi(2, {
       tehnika: "Testi: CMJ (3 skoki) in šprint 30 m (2 poskusa) – nadomesti tehnično vajo",
       igraMala: "6v6 + 2: vsaka faza igre ima svojo točko (gradnja, prehod, protipritisk), 4 × 4 min",
@@ -304,7 +304,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Moč – vzdrževanje; zadnji teden z najvišjo obremenitvijo",
     tekma: "Sobota 22. 5. – prvenstvo (še zberi)",
     merilo: "Osvojene žoge na nasprotnikovi polovici (cilj ≥ 8); prisiljene dolge žoge nasprotnika",
-    osnova: [{ id: "predloga-visok-pritisk", oznaka: "Predloga – visok pritisk D3" }, { id: "2027-02-03", oznaka: "T4-2 Visok presing 1-4-3-3" }],
+    osnova: [{ id: "predloga-visok-pritisk", oznaka: "Predloga – visok pritisk D3" }, { id: "2027-02-02", oznaka: "T4-2 Visok presing 1-4-3-3" }],
     treningi: treningi(3, {
       tehnika: "Sprožilci pritiska v trojkah: slaba podaja, žoga na boku, obrnjen igralec (brez nasprotnika → z njim)",
       igraMala: "6v6 + V v 40 × 35 m: usmerjanje na bok, točka za osvojitev v 6 s; 5 × 3 min",
@@ -342,7 +342,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Zmanjšan volumen (−10–15 %), svežina pred zadnjima krogoma",
     tekma: "Sobota 5. 6. – prvenstvo (še zberi)",
     merilo: "Izvedba načrta za tekmo (3 ključi) – ocena po tekmi 1–5",
-    osnova: [{ id: "2027-03-10", oznaka: "T9-2 Priprava na nasprotnika" }],
+    osnova: [{ id: "2027-03-09", oznaka: "T9-2 Priprava na nasprotnika" }],
     treningi: treningi(3, {
       tehnika: "Naša gradnja proti nasprotnikovemu pritisku (rezervisti igrajo nasprotnika)",
       igraMala: "6v6 + 2 po pravilih nasprotnikove igre; 4 × 3 min",

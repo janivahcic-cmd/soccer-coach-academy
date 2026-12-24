@@ -2,7 +2,8 @@
 // Zagon: npm run build:artifact  →  artifact/index.html, nacrt.html, metodika.html, december.html, zima.html, pomlad.html
 // Vsaka podstran postane <section>, navigacija poteka prek #oznak (npr. #priprave);
 // strani so razdeljene po segmentih in obdobjih periodizacije, povezave med datotekami imajo obliko »pomlad.html#oznaka«.
-import { vstavi3D, preveriKatalog, kopirajJs } from "./vstavi-3d.mjs";
+import { vstavi3D, preveriKatalog, kopirajJs, uskladiKatalog } from "./vstavi-3d.mjs";
+import { treningi as TRENINGI_3D } from "../lib/treningi.ts";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { NOVO, DNI_NOVO } from "../lib/novo.ts";
@@ -91,6 +92,7 @@ function datoteka(id) {
   if (["trening-periodizacija", "prioritete", "priprave", "odmor", "priprave-individualizacija", "revidiran-program"].includes(id)) return "nacrt";
   if (["game-model", "moduli", "metodika", "trening-arhiv", "nov-trening", "analiziraj", "ball-mastery", "razvojna-baza", "viri", "vaje-po-periodizaciji"].includes(id)) return "metodika";
   if (/^trening-(2026-|predloga-|program-)/.test(id)) return "december";
+  if (/^trening-rezerva-2027-/.test(id)) return "zima";
   if (/^trening-2027-/.test(id)) return id < "trening-2027-03-14" ? "zima" : "pomlad";
   return "index";
 }
@@ -231,6 +233,7 @@ ${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("d
   zgrajene[dat] = vstavi3D(html, dat);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(zgrajene[dat].length / 1024).toFixed(0)} KB`);
 }
+console.log(`Vaje v 3D: usklajenih vnosov ${uskladiKatalog(zgrajene, new Map(TRENINGI_3D.map((t) => [`trening-${t.id}`, t.datum])))}.`);
 console.log(`Vaje v 3D: katalog ${preveriKatalog(zgrajene)} vaj, vse z diagramom.`);
 for (const dat of DATOTEKE) writeFileSync(join(DEST, `${dat}.html`), zgrajene[dat]);
 kopirajJs(DEST);
@@ -238,7 +241,7 @@ kopirajJs(DEST);
 const PDF_TR = new URL("../dokumenti/treningi/", import.meta.url).pathname;
 if (existsSync(PDF_TR)) {
   mkdirSync(join(DEST, "pdf/treningi"), { recursive: true });
-  const n = readdirSync(PDF_TR).filter((f) => /^\d{4}-\d{2}-\d{2}(-b)?\.pdf$/.test(f));
+  const n = readdirSync(PDF_TR).filter((f) => /^(rezerva-)?\d{4}-\d{2}-\d{2}(-b)?\.pdf$/.test(f));
   for (const f of n) copyFileSync(join(PDF_TR, f), join(DEST, "pdf/treningi", f));
   console.log(`Kopirano: artifact/pdf/treningi/ (${n.length} PDF)`);
 }

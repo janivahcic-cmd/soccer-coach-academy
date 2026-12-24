@@ -384,7 +384,7 @@ export const modulVertikalno: Modul = {
   ],
   povezaniTreningi: [
     { id: "2026-12-09", opis: "Integrirani trening Pozicijska igra in vertikalno napredovanje (moduli 1–3)" },
-    { id: "2027-01-27", opis: "Vzorec tretjega igralca in sektorska gradnja do 8-ke med linijami" },
+    { id: "2027-01-26", opis: "Vzorec tretjega igralca in sektorska gradnja do 8-ke med linijami" },
   ],
   vaje,
 };

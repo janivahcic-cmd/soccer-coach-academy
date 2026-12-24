@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { dmId } from "@/lib/revidirani-datumi";
 import ZaganjalnikSkripte from "./ZaganjalnikSkripte";
 import { treningi } from "@/lib/treningi";
 import { tedni } from "@/lib/priprave";
@@ -6,7 +7,7 @@ import { KOND_VAJE } from "@/lib/kondicija-z-zogo";
 import { NALOGE_TEDNOV, CILJI, ZACETKI_TEDNOV, STATUS_OPIS } from "@/lib/svetovalec-priprav";
 
 const T = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"];
-const kratek = (id: string) => `${Number(id.slice(8, 10))}. ${Number(id.slice(5, 7))}.`;
+const kratek = (id: string) => `${dmId(id)}`;
 const tedenOd = (id: string) => T[ZACETKI_TEDNOV.findIndex((z, i) => id >= z && id < ZACETKI_TEDNOV[i + 1])] ?? "";
 const trPrip = treningi.filter((t) => /^2027-0[1-3]-\d\d$/.test(t.id) && t.id >= "2027-01-11" && t.id <= "2027-03-13");
 const srpe = (t: string) => trPrip.filter((x) => tedenOd(x.id) === t).reduce((s, x) => s + Number((x.posebnosti ?? [])[0]?.match(/sRPE ≈ (\d+)/)?.[1] ?? 0), 0);

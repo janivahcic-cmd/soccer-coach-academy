@@ -447,7 +447,7 @@ export const modulVisokPritisk: Modul = {
     "V tednu pred tekmo proti ekipi z visokim pritiskom: vaja 3 kot jedro (MD-3), vaja 4 kot igra (MD-2, krajša).",
   ],
   povezaniTreningi: [
-    { id: "2027-02-24", opis: "Priprave T7 – igra s prvo tretjino: izhod prek notranjega proti pritisku treh (vaja 4)" },
+    { id: "2027-02-23", opis: "Priprave T7 – igra s prvo tretjino: izhod prek notranjega proti pritisku treh (vaja 4)" },
     { id: "2027-02-08", opis: "Priprave T5 – izmenjava zunaj–notri proti pokrivanju človek na človeka (vaja 4)" },
   ],
   vaje,

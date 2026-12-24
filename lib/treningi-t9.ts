@@ -265,7 +265,7 @@ const t1: Trening = {
 };
 
 const t2: Trening = {
-  id: "2027-03-10",
+  id: "2027-03-09",
   sklop: SKLOP,
   datum: "Sreda, 10. 3. 2027 (T9-2 · MD-3)",
   ura: "po urniku",

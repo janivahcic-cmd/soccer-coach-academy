@@ -57,3 +57,36 @@ export function kopirajJs(dest) {
   mkdirSync(join(dest, "js"), { recursive: true });
   for (const f of ["vaje-3d.js", "vaje-3d-izvorna.js"]) copyFileSync(join(DIR, f), join(dest, "js", f));
 }
+
+const dek = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/**
+ * Uskladi katalog z dejanskimi diagrami: vnos poišče po naslovu diagrama (ob več enakih najprej v treningu z istim datumom),
+ * mu nastavi stran, zaporedno številko in datum treninga. Tako katalog ostane pravilen, ko se treningi premaknejo.
+ * `datumi` = Map(id sekcije → datum treninga).
+ */
+export function uskladiKatalog(zgrajene, datumi) {
+  const fig = [];
+  for (const [dat, html] of Object.entries(zgrajene)) {
+    if (dat === "index") continue;
+    let sek = "";
+    const re = /<section class="pg" id="([^"]+)"|<figure id="v3d-([a-z]+)-(\d+)"[\s\S]*?<figcaption[^>]*><span>([\s\S]*?)<\/span>/g;
+    for (const m of html.matchAll(re)) {
+      if (m[1]) { sek = m[1]; continue; }
+      fig.push({ dat: m[2], n: +m[3], naslov: dek(m[4].replace(/<[^>]+>/g, "")).trim(), datum: datumi.get(sek) ?? "", rab: false });
+    }
+  }
+  const mV = /var V = (\[[\s\S]*?\]\])([,;])/.exec(zgrajene.index);
+  if (!mV) return 0;
+  const V = JSON.parse(mV[1]);
+  let pre = 0;
+  for (const v of V) {
+    const k = fig.filter((f) => !f.rab && f.naslov === v[0]);
+    const f = k.find((x) => x.datum && x.datum === v[5]) ?? k.find((x) => x.dat === v[1] && x.n === v[2]) ?? k[0];
+    if (!f) continue;
+    f.rab = true;
+    if (v[1] !== f.dat || v[2] !== f.n || (f.datum && v[5] !== f.datum)) pre++;
+    v[1] = f.dat; v[2] = f.n; if (f.datum) v[5] = f.datum;
+  }
+  zgrajene.index = zgrajene.index.replace(mV[0], `var V = ${JSON.stringify(V)}${mV[2]}`);
+  return pre;
+}

@@ -355,7 +355,7 @@ export const treningiT1: Trening[] = [
 
   // ───────────────────────────── T1-2 ─────────────────────────────
   {
-    id: "2027-01-13",
+    id: "rezerva-2027-01-13",
     sklop: "Priprave · T1",
     datum: "Sreda, 13. 1. 2027 (T1-2, predlog)",
     ura: "po urniku",
@@ -588,7 +588,7 @@ export const treningiT1: Trening[] = [
 
   // ───────────────────────────── T1-4 ─────────────────────────────
   {
-    id: "2027-01-15",
+    id: "rezerva-2027-01-15",
     sklop: "Priprave · T1",
     datum: "Petek, 15. 1. 2027 (T1-4, MD-1, predlog)",
     ura: "po urniku",

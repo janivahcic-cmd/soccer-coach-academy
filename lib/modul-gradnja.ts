@@ -508,8 +508,8 @@ export const modulGradnja: Modul = {
   ],
   povezaniTreningi: [
     { id: "2027-02-08", opis: "Priprave T5 – izmenjava zunaj–notri proti pokrivanju človek na človeka (vaja 4)" },
-    { id: "2027-02-24", opis: "Priprave T7 – igra s prvo tretjino: izhod prek notranjega proti pritisku treh (vaja 4)" },
-    { id: "2027-02-05", opis: "Priprave T4 – 2 proti 1 na boku → 3 proti 2, prekrivanje bočnega (vaja 4)" },
+    { id: "2027-02-23", opis: "Priprave T7 – igra s prvo tretjino: izhod prek notranjega proti pritisku treh (vaja 4)" },
+    { id: "2027-02-04", opis: "Priprave T4 – 2 proti 1 na boku → 3 proti 2, prekrivanje bočnega (vaja 4)" },
   ],
   vaje,
 };

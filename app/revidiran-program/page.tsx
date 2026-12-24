@@ -20,7 +20,7 @@ export default function RevidiranProgram() {
           <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · delovna različica 2.0</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Revidiran program priprav in pomladi 2027</h1>
           <p className="mt-2 max-w-3xl text-slate-300">
-            Časovni načrt po datumih in periodizaciji: najprej ritem trening – počitek, šele nato izbira vaj. Ob vsakem datumu je naš pripravljen trening, ki ga ta enota uporabi.
+            Časovni načrt po datumih in periodizaciji: najprej ritem trening – počitek, šele nato izbira vaj. Naši treningi so prestavljeni na te datume; treningi, ki niso v revidiranem tednu, so v rezervi brez termina.
             Tekme niso potrjene – sobote in MD so vezani na predpostavko sobotne tekme in se ob drugem dnevu tekme premaknejo.
           </p>
           <nav className="mt-4 flex flex-wrap gap-2 text-sm">
@@ -65,7 +65,7 @@ export default function RevidiranProgram() {
                 <p className="mt-2 text-sm"><b className="text-slate-400">Kontrola tedna:</b> {w.kontrola}</p>
                 {w.izven.length > 0 && (
                   <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer text-slate-400">Treningi tega tedna, ki niso v revidiranem koledarju ({w.izven.length}) – rezerva</summary>
+                    <summary className="cursor-pointer text-slate-400">Rezervni treningi tega tedna – brez termina ({w.izven.length})</summary>
                     <ul className="mt-1 list-disc pl-5">{w.izven.map((t) => <li key={t.id}><Link href={`/treningi/${t.id}`} className="text-cyan-300 underline">{t.tema.slice(0, 100)}</Link></li>)}</ul>
                   </details>
                 )}

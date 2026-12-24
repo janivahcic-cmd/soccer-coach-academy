@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { dmId } from "@/lib/revidirani-datumi";
 import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
@@ -304,7 +305,7 @@ export default function PripravePage() {
                     <tr key={tt} className="border-t border-slate-800 align-top">
                       <td className="whitespace-nowrap py-1.5 pr-3"><b>{tt}</b><br /><span className="text-xs text-slate-400">{dat}</span></td>
                       <td className="pr-3 text-slate-300">{p}</td>
-                      <td className="pr-3">{tr.map((x, i) => <span key={x.id}>{i ? " · " : ""}<Link href={`/treningi/${x.id}`} className="text-blue-300 hover:underline">{x.datum.split(",")[0].slice(0, 3)} {x.id.slice(8).replace(/^0/, "")}. {Number(x.id.slice(5, 7))}.</Link> <span className="text-xs text-slate-500">{x.trajanje}′</span></span>)}</td>
+                      <td className="pr-3">{tr.map((x, i) => <span key={x.id}>{i ? " · " : ""}<Link href={`/treningi/${x.id}`} className="text-blue-300 hover:underline">{x.datum.split(",")[0].slice(0, 3)} {dmId(x.id)}</Link> <span className="text-xs text-slate-500">{x.trajanje}′</span></span>)}</td>
                       <td className="pr-3">{au} AU</td>
                       <td className="text-slate-300">{konec}</td>
                     </tr>

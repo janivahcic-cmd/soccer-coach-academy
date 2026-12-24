@@ -335,7 +335,7 @@ const t1: Trening = {
 };
 
 const t2: Trening = {
-  id: "2027-02-17",
+  id: "2027-02-16",
   sklop: "Priprave · T6 · Razbremenitev",
   datum: "Sreda, 17. 2. 2027 (T6-2)",
   ura: "po urniku",
@@ -479,7 +479,7 @@ const t2: Trening = {
 };
 
 const t3: Trening = {
-  id: "2027-02-19",
+  id: "2027-02-18",
   sklop: "Priprave · T6 · Razbremenitev",
   datum: "Petek, 19. 2. 2027 (T6-3)",
   ura: "po urniku",

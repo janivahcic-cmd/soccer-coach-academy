@@ -13,10 +13,10 @@ export const T1B_POGOJI = {
 
 /** [dan, id, tema, glavni problem, ciljni RPE, sRPE] */
 export const T1B_TEDEN: [string, string, string, string, number, number][] = [
-  ["Pon 11. 1.", "2027-01-11-b", "Kontrola in skeniranje", "Igralci sprejemajo žogo, ne da bi prej pogledali okoli sebe.", 4, 360],
-  ["Tor 12. 1.", "2027-01-12-b", "Obrambna razdalja in zapiranje sredine", "Igralci pritiskajo vsak zase; za prvim branilcem ni kritja.", 5, 450],
+  ["Pon 11. 1.", "2027-01-12", "Kontrola in skeniranje", "Igralci sprejemajo žogo, ne da bi prej pogledali okoli sebe.", 4, 360],
+  ["Tor 12. 1.", "rezerva-2027-01-12-b", "Obrambna razdalja in zapiranje sredine", "Igralci pritiskajo vsak zase; za prvim branilcem ni kritja.", 5, 450],
   ["Sre 13. 1.", "", "prosto", "—", 0, 0],
-  ["Čet 14. 1.", "2027-01-14-b", "Podaje in podpora po podaji", "Po podaji igralec obstane in ne ponudi nove rešitve.", 5, 450],
+  ["Čet 14. 1.", "rezerva-2027-01-14-b", "Podaje in podpora po podaji", "Po podaji igralec obstane in ne ponudi nove rešitve.", 5, 450],
   ["Pet 15. 1.", "", "prosto (ali lahka individualna mobilnost)", "—", 0, 0],
   ["Sob 16. 1.", "2027-01-16-b", "Igra in izhodiščno opazovanje", "Ne vemo še, kako ekipa igra po odmoru (širina, podpora, reakcija po izgubi).", 5, 450],
 ];
@@ -353,7 +353,7 @@ export const treningiT1B: Trening[] = [
   // ───────────────────────────── PON 11. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-11-b",
+    id: "2027-01-12",
     datum: "Ponedeljek, 11. 1. 2027 (T1-B1, predlog – različica B)",
     prioriteta: 1,
     tema: "Kontrola in skeniranje: pogled pred sprejemom, odprta drža, prvi dotik v naslednjo akcijo",
@@ -475,7 +475,7 @@ export const treningiT1B: Trening[] = [
   // ───────────────────────────── TOR 12. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-12-b",
+    id: "rezerva-2027-01-12-b",
     datum: "Torek, 12. 1. 2027 (T1-B2, predlog – različica B)",
     prioriteta: 3,
     tema: "Obrambna razdalja in zapiranje sredine: najbližji usmerja, drugi varuje, oddaljeni zožijo",
@@ -594,7 +594,7 @@ export const treningiT1B: Trening[] = [
   // ───────────────────────────── ČET 14. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-14-b",
+    id: "rezerva-2027-01-14-b",
     datum: "Četrtek, 14. 1. 2027 (T1-B3, predlog – različica B)",
     prioriteta: 2,
     tema: "Podaje in podpora po podaji: poda in se premakne, diagonalni kot, komunikacija",

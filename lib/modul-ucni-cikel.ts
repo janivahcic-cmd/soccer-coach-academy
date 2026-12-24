@@ -742,7 +742,7 @@ export const CIKEL_6: {
   datum?: string;
 }[] = [
   {
-    datum: "2027-02-24",
+    datum: "2027-02-23",
     st: 1,
     naslov: "Izgradnja napada in izigravanje pritiska",
     problem: "Igralci pod pritiskom ne prepoznajo prostega igralca.",
@@ -755,7 +755,7 @@ export const CIKEL_6: {
     vaje: [1, 2, 3, 4, 5],
   },
   {
-    datum: "2027-02-26",
+    datum: "rezerva-2027-02-26",
     st: 2,
     naslov: "Številčna prednost v sredini",
     problem: "Vezisti ne izkoriščajo prostora med linijami nasprotnika.",
@@ -768,7 +768,7 @@ export const CIKEL_6: {
     vaje: [6],
   },
   {
-    datum: "2027-03-03",
+    datum: "2027-03-02",
     st: 3,
     naslov: "Izzivanje pritiska",
     problem: "Igralci podajajo prehitro in ne izkoristijo gibanja nasprotnika.",
@@ -781,7 +781,7 @@ export const CIKEL_6: {
     vaje: [7],
   },
   {
-    datum: "2027-03-05",
+    datum: "rezerva-2027-03-05",
     st: 4,
     naslov: "Napad proti obrambnemu bloku",
     problem: "Ekipa ima posest, a ne ustvarja nevarnih situacij.",
@@ -807,7 +807,7 @@ export const CIKEL_6: {
     vaje: [9],
   },
   {
-    datum: "2027-03-10",
+    datum: "2027-03-09",
     st: 6,
     naslov: "Prenos v tekmo – celovit model 1-4-3-3",
     problem: "Naučeno je treba prenesti v tekmovalno igro.",
@@ -921,12 +921,12 @@ export const modulUcniCikel: Modul = {
     "V pripravah pred 13. 3. je glavna vaja vsakega treninga cikla vstavljena v obstoječi trening (24. 2. – 10. 3.); ogrevanje, moč, testi, prekinitve in zmanjševanje obremenitve ostanejo. Dneva pred tekmo in generalko (26. 2., 5. 3.) imata različico z nizko intenzivnostjo.",
   ],
   povezaniTreningi: [
-    { id: "2027-02-24", opis: "Učni cikel 1/6 – 5 + vratar proti 3 (vaja 3)" },
-    { id: "2027-02-26", opis: "Učni cikel 2/6 – 3 proti 2 v sredini, nizka intenzivnost (vaja 5)" },
-    { id: "2027-03-03", opis: "Učni cikel 3/6 – privabi in izberi rešitev (vaja 4)" },
-    { id: "2027-03-05", opis: "Učni cikel 4/6 – napad proti bloku, nizka intenzivnost (vaja 5)" },
+    { id: "2027-02-23", opis: "Učni cikel 1/6 – 5 + vratar proti 3 (vaja 3)" },
+    { id: "rezerva-2027-02-26", opis: "Učni cikel 2/6 – 3 proti 2 v sredini, nizka intenzivnost (vaja 5)" },
+    { id: "2027-03-02", opis: "Učni cikel 3/6 – privabi in izberi rešitev (vaja 4)" },
+    { id: "rezerva-2027-03-05", opis: "Učni cikel 4/6 – napad proti bloku, nizka intenzivnost (vaja 5)" },
     { id: "2027-03-08", opis: "Učni cikel 5/6 – napad s strani (vaja 3)" },
-    { id: "2027-03-10", opis: "Učni cikel 6/6 – vodena igra, plan za 13. 3. (vaja 4)" },
+    { id: "2027-03-09", opis: "Učni cikel 6/6 – vodena igra, plan za 13. 3. (vaja 4)" },
   ],
   vaje: VAJE_CIKEL,
 };

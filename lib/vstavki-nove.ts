@@ -25,7 +25,7 @@ type Vstavek = {
 
 export const VSTAVKI_NOVE: Vstavek[] = [
   {
-    id: "2027-01-22",
+    id: "2027-01-21",
     tema: ["rondo vezne trojke", "rondo 5 + 2 proti 3 v peterokotniku"],
     st: 4,
     prej: "Pozicijski rondo",
@@ -39,7 +39,7 @@ export const VSTAVKI_NOVE: Vstavek[] = [
     opomba: "Vaja 4 je rondo 5 + 2 proti 3 v peterokotniku (prej pozicijski rondo vezne trojke, ki je že 13. 1.): igra skozi sredino in protipritisk 5 s.",
   },
   {
-    id: "2027-01-27",
+    id: "2027-01-26",
     tema: ["igra 7v7 s tretjim igralcem in prehodom v obrambo", "igra 6 proti 6 + 1 v štirih kvadratih s protipritiskom"],
     st: 4,
     prej: "Igra 7v7",
@@ -53,7 +53,7 @@ export const VSTAVKI_NOVE: Vstavek[] = [
     opomba: "Vaja 4 je igra 6 proti 6 + 1 v štirih kvadratih (prej igra 7v7 s tretjim igralcem, ki je že 18. 1.): zasedenost prostora, diagonalna podaja, protipritisk.",
   },
   {
-    id: "2027-02-19",
+    id: "2027-02-18",
     tema: ["zaključek, igra 7v7", "klic »SAM« ali »HRBET«, igra 7v7"],
     st: 3,
     prej: "Zaključek po kombinaciji",

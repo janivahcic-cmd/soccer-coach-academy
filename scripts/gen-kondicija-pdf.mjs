@@ -2,6 +2,7 @@
 // načela, 6 vaj z diagramom, potekom, poudarki, napakami, varnostjo, tedenska vključitev in kontrola kakovosti.
 // Z argumentom --tehnika izdela »Modul 2 – Tehnična priprava U-15« (dokumenti/tehnika-u15.pdf).
 // Zagon: npm run gen:kondicija-pdf [-- --tehnika] [-- --html]   Izhod: dokumenti/kondicija-u15.pdf. Brez imen igralcev.
+import { dmId } from "../lib/revidirani-datumi.ts";
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { KO_VAJE, KO_POGOJI, KO_TEDEN, KO_TEDEN_OPOMBA, KO_NACELA, KO_PRIPRAVE, KO_PRIPRAVE_OPOMBA, KO_ENOTA, KO_ENOTA_OPOMBA, KO_SPREMLJANJE, KO_SPREMLJANJE_OPOMBA, KO_KONTROLA_FAZE } from "../lib/kondicija-u15.ts";
@@ -44,7 +45,7 @@ const CSS = `${OSNOVNI_CSS}
 .mer { margin-top: 1mm; border: .6pt solid #000; padding: .8mm 1.6mm; }
 `;
 
-const datum = (id) => `${Number(id.slice(8))}. ${Number(id.slice(5, 7))}.`;
+const datum = (id) => dmId(id);
 const vaja = (v) => `<section class="kv">
 <header><span class="id">${esc(v.id)}</span><div><div class="pod2">${esc(v.podrocje)}</div><h3>${esc(v.naslov)}</h3></div></header>
 ${v.problem ? `<p class="mer" style="margin-top:1mm"><b>Glavni problem:</b> ${esc(v.problem)}</p>` : ""}

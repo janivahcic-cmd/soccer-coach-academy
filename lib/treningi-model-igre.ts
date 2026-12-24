@@ -476,7 +476,7 @@ export const treningiModelIgre: Trening[] = [
 
   // T7-2 · MD-3 · Organizirani napad
   {
-    id: "2027-02-24",
+    id: "2027-02-23",
     sklop: "Priprave · T7 · Model igre",
     datum: "Sreda, 24. 2. 2027 (T7-2 · MD-3)",
     ura: "po urniku",
@@ -740,7 +740,7 @@ export const treningiModelIgre: Trening[] = [
 
   // T7-4 · MD-1 · Prekinitve v napadu
   {
-    id: "2027-02-26",
+    id: "rezerva-2027-02-26",
     sklop: "Priprave · T7 · Model igre",
     datum: "Petek, 26. 2. 2027 (T7-4 · MD-1)",
     ura: "po urniku",
@@ -1014,7 +1014,7 @@ export const treningiModelIgre: Trening[] = [
 
   // T8-2 · Celoten model igre
   {
-    id: "2027-03-03",
+    id: "2027-03-02",
     sklop: "Priprave · T8 · Model igre",
     datum: "Sreda, 3. 3. 2027 (T8-2)",
     ura: "po urniku",
@@ -1261,7 +1261,7 @@ export const treningiModelIgre: Trening[] = [
 
   // T8-4 · MD-1 pred generalko
   {
-    id: "2027-03-05",
+    id: "rezerva-2027-03-05",
     sklop: "Priprave · T8 · Model igre",
     datum: "Petek, 5. 3. 2027 (T8-4 · MD-1)",
     ura: "po urniku",

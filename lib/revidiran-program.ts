@@ -49,23 +49,23 @@ type TedenRaw = { t: string; od: string; do: string; tema: string; B: string; ko
 
 const TEDNI_RAW: TedenRaw[] = [
   { t: "T1", od: "2027-01-11", do: "2027-01-17", tema: "Uvajanje, izhodiščne meritve in tehnična baza", B: "Sprejem v odprto držo, skeniranje, rondo 5v2; po testu brez dodatnih intervalov.", kontrola: "Sprejem v odprto držo, skeniranje, rondo 5v2; po testu brez dodatnih intervalov.",
-    enote: [["2027-01-11", "A", "2027-01-11", "Testni dan (30-15 IFT) je samostojna obremenitev."], ["2027-01-12", "B", "2027-01-11-b", "Vsebina različice B z 11. 1. se prestavi na 12. 1. – na 11. 1. ostane samo ena enota."], ["2027-01-14", "C", "2027-01-14", "Testi šprinta in CMJ = glavna živčno-mišična vsebina; drugi polni trening (14. 1. – B) odpade."], ["2027-01-16", "D", "2027-01-16-b"]] },
+    enote: [["2027-01-11", "A", "2027-01-11", "Testni dan (30-15 IFT) je samostojna obremenitev."], ["2027-01-12", "B", "2027-01-12", "Vsebina različice B je prestavljena z 11. 1. na 12. 1. – 11. 1. ima samo eno enoto."], ["2027-01-14", "C", "2027-01-14", "Testi šprinta in CMJ = glavna živčno-mišična vsebina; drugi polni trening 14. 1. je v rezervi."], ["2027-01-16", "D", "2027-01-16-b"]] },
   { t: "T2", od: "2027-01-18", do: "2027-01-24", tema: "Aerobna baza z žogo in osnove moči", B: "15/15 samo enkrat na teden; pozicijska posest in podpora po podaji.", kontrola: "15/15 samo enkrat na teden; pozicijska posest in podpora po podaji.",
-    enote: [["2027-01-18", "A", "2027-01-18"], ["2027-01-19", "B", "2027-01-20", "Trening s 15/15 se prestavi s srede na torek."], ["2027-01-21", "C", "2027-01-22", "Hitrostni trening se prestavi s petka na četrtek."], ["2027-01-23", "D", "2027-01-23"]] },
+    enote: [["2027-01-18", "A", "2027-01-18"], ["2027-01-19", "B", "2027-01-19", "Trening s 15/15 je prestavljen s srede 20. 1. na torek."], ["2027-01-21", "C", "2027-01-21", "Hitrostni trening je prestavljen s petka 22. 1. na četrtek."], ["2027-01-23", "D", "2027-01-23"]] },
   { t: "T3", od: "2027-01-25", do: "2027-01-31", tema: "Aerobna moč, 1v1 in izhod iz pritiska", B: "Male igre 3v3/4v4 v kratkih serijah s polnimi odmori; ne skupaj z velikim obsegom ponavljajočih šprintov.", kontrola: "Male igre 3v3/4v4 v kratkih serijah, polni odmori.",
-    enote: [["2027-01-25", "A", "2027-01-25"], ["2027-01-26", "B", "2027-01-27", "S srede na torek."], ["2027-01-28", "C", "2027-01-28"], ["2027-01-30", "D", null, "Kontrolirana igra ali tekma – potrdi termin."]] },
+    enote: [["2027-01-25", "A", "2027-01-25"], ["2027-01-26", "B", "2027-01-26", "Prestavljeno s srede."], ["2027-01-28", "C", "2027-01-28"], ["2027-01-30", "D", null, "Kontrolirana igra ali tekma – potrdi termin."]] },
   { t: "T4", od: "2027-02-01", do: "2027-02-07", tema: "Ponavljajoči napori in skupinski pritisk", B: "Ena intenzivna igra s prehodi; en ločen hitrostni dražljaj s polnim odmorom.", kontrola: "Ena intenzivna igra s prehodi; en ločen hitrostni dražljaj.",
-    enote: [["2027-02-01", "A", "2027-02-01"], ["2027-02-02", "B", "2027-02-03", "S srede na torek; ponavljajoči šprinti samo tu (največ en tak dražljaj na teden)."], ["2027-02-04", "C", "2027-02-05", "S petka na četrtek."], ["2027-02-06", "D", "2027-02-06"]] },
+    enote: [["2027-02-01", "A", "2027-02-01"], ["2027-02-02", "B", "2027-02-02", "Prestavljeno s srede; ponavljajoči šprinti samo tu (največ en tak dražljaj na teden)."], ["2027-02-04", "C", "2027-02-04", "Prestavljeno s petka."], ["2027-02-06", "D", "2027-02-06"]] },
   { t: "T5", od: "2027-02-08", do: "2027-02-14", tema: "Specifična vzdržljivost in prehodi", B: "Igra v treh conah, protinapad 3v2/4v3; manj dodatnih intervalov.", kontrola: "Igra v treh conah, protinapad 3v2/4v3.",
-    enote: [["2027-02-08", "A", "2027-02-08"], ["2027-02-09", "B", "2027-02-10", "S srede na torek."], ["2027-02-11", "C", "2027-02-11"], ["2027-02-13", "D", null, "Kontrolirana igra ali tekma – potrdi termin."]] },
+    enote: [["2027-02-08", "A", "2027-02-08"], ["2027-02-09", "B", "2027-02-09", "Prestavljeno s srede."], ["2027-02-11", "C", "2027-02-11"], ["2027-02-13", "D", null, "Kontrolirana igra ali tekma – potrdi termin."]] },
   { t: "T6", od: "2027-02-15", do: "2027-02-21", tema: "Razbremenitev in tehnična kakovost", B: "Skupni obseg nižji za 15–25 %; kratki kakovostni pospeški ostanejo.", kontrola: "Obseg −15–25 %, kakovostni pospeški ostanejo.",
-    enote: [["2027-02-15", "A", "2027-02-15"], ["2027-02-16", "B", "2027-02-17", "S srede na torek."], ["2027-02-18", "C", "2027-02-19", "S petka na četrtek."], ["2027-02-20", "D", null, "Kontrolirana igra ali tekma – potrdi termin."]] },
+    enote: [["2027-02-15", "A", "2027-02-15"], ["2027-02-16", "B", "2027-02-16", "Prestavljeno s srede."], ["2027-02-18", "C", "2027-02-18", "Prestavljeno s petka."], ["2027-02-20", "D", null, "Kontrolirana igra ali tekma – potrdi termin."]] },
   { t: "T7", od: "2027-02-22", do: "2027-02-28", tema: "Napadanje prostora in zaključevanje", B: "2v1 na boku, vtekanje, povratna podaja iz osnovne črte; male igre z nadzorovanim številom serij.", kontrola: "2v1 na boku, vtekanje, povratna podaja iz osnovne črte.",
-    enote: [["2027-02-22", "A", "2027-02-22"], ["2027-02-23", "B", "2027-02-24", "S srede na torek."], ["2027-02-25", "C", "2027-02-25"], ["2027-02-27", "D", null, "Kontrolirana igra ali tekma – potrdi termin. Prekinitve (26. 2.) vključi v igro."]] },
+    enote: [["2027-02-22", "A", "2027-02-22"], ["2027-02-23", "B", "2027-02-23", "Prestavljeno s srede."], ["2027-02-25", "C", "2027-02-25"], ["2027-02-27", "D", null, "Kontrolirana igra ali tekma – potrdi termin. Prekinitve (26. 2.) vključi v igro."]] },
   { t: "T8", od: "2027-03-01", do: "2027-03-07", tema: "Kontrolne meritve in utrjevanje", B: "Testi samo po ustreznem počitku; po testu lahka taktična igra.", kontrola: "Testi po počitku; po testu lahka taktična igra.",
-    enote: [["2027-03-01", "A", "2027-03-01", "Ponovni 30-15 IFT pod enakimi pogoji kot 11. 1.; 48 ur prej brez težkih malih iger in šprintov."], ["2027-03-02", "B", "2027-03-03", "S srede na torek."], ["2027-03-04", "C", "2027-03-04", "Ponovni testi šprinta in CMJ na spočitih nogah."], ["2027-03-06", "D", null, "Generalka – potrdi termin."]] },
+    enote: [["2027-03-01", "A", "2027-03-01", "Ponovni 30-15 IFT pod enakimi pogoji kot 11. 1.; 48 ur prej brez težkih malih iger in šprintov."], ["2027-03-02", "B", "2027-03-02", "Prestavljeno s srede."], ["2027-03-04", "C", "2027-03-04", "Ponovni testi šprinta in CMJ na spočitih nogah."], ["2027-03-06", "D", null, "Generalka – potrdi termin."]] },
   { t: "T9", od: "2027-03-08", do: "2027-03-13", tema: "Predtekmovalna svežina", B: "Manj volumna; kratki šprinti, standardne situacije, 11v11 brez izčrpavanja.", kontrola: "Manj volumna, kratki šprinti, standardne situacije.",
-    enote: [["2027-03-08", "A", "2027-03-08"], ["2027-03-09", "B", "2027-03-10", "S srede na torek."], ["2027-03-11", "C", "2027-03-11"], ["2027-03-13", "D", null, "Tekma – potrdi termin. Trening 12. 3. ostane le kot kratka aktivacija, če je tekma 13. 3."]] },
+    enote: [["2027-03-08", "A", "2027-03-08"], ["2027-03-09", "B", "2027-03-09", "Prestavljeno s srede."], ["2027-03-11", "C", "2027-03-11"], ["2027-03-13", "D", null, "Tekma – potrdi termin. Trening 12. 3. ostane le kot kratka aktivacija, če je tekma 13. 3."]] },
 ];
 
 const poId = new Map(treningi.map((t) => [t.id, t]));
@@ -77,9 +77,8 @@ export type TedenRP = { t: string; sidro: string; obdobje: string; tema: string;
 
 export function tedniPriprav(): TedenRP[] {
   return TEDNI_RAW.map((w) => {
-    const rabljeni = new Set(w.enote.map((e) => e[2]).filter(Boolean));
-    const izven = treningi.filter((t) => { const d = t.id.slice(0, 10); return /^\d{4}-\d\d-\d\d/.test(t.id) && d >= w.od && d <= w.do && !rabljeni.has(t.id); })
-      .map((t) => ({ id: t.id, tema: `${krat(t.id.slice(0, 10))}${t.id.endsWith("-b") ? " (B)" : ""} – ${t.tema}` }));
+    const izven = treningi.filter((t) => t.sklop === `Priprave · ${w.t} · rezerva` || (w.t === "T9" && t.id === "2027-03-12"))
+      .map((t) => { const d = t.id.replace(/^rezerva-/, "").slice(0, 10); return { id: t.id, tema: `${t.id === "2027-03-12" ? "pet 12. 3. (neobvezna aktivacija pred tekmo)" : `prej ${krat(d)}${t.id.endsWith("-b") ? " (B)" : ""}`} – ${t.tema}` }; });
     return {
       t: w.t, sidro: `rp-${w.t.toLowerCase()}`, obdobje: `${krat(w.od)} – ${krat(w.do)}`, tema: w.tema, kontrola: w.kontrola, izven,
       enote: w.enote.map(([datum, e, id, op]) => {

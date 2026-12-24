@@ -101,7 +101,7 @@ export const TE_VAJE: KoVaja[] = [
     kdaj: "MD-3 ali MD-2; lahko kot ogrevanje z žogo.",
     varnost: ["Izmenični starti v progi: z druge strani začne šele, ko je žoga podana."],
     prenos: "Napredovanje z žogo v prostor, izhod iz pritiska pri vezistih in krilih.",
-    vTreningih: [["2027-01-22", "Pospešek, reakcija in hitrost z žogo"]],
+    vTreningih: [["2027-01-21", "Pospešek, reakcija in hitrost z žogo"]],
     povezave: [["/ball-mastery", "Ball Mastery – 72 vaj (obrati, finte)"], ["#rb-W-8", "W-8 Pospešek po preigravanju"]],
     diagram: dg({
       n: "TE-3 – 8 prog 7,5 × 16 m v dveh nizih (65 × 30 m)", s: 65, v: 30,
@@ -166,7 +166,7 @@ export const TE_VAJE: KoVaja[] = [
     kdaj: "MD-2 (kratko, kakovostno) ali MD-3; po tehničnem in pred igro.",
     varnost: ["Streli samo proti golom na koncih; trikotniki v sredini so izven smeri strela.", "Pobiralci žog gredo ob robu, nikoli čez smer strela."],
     prenos: "Zaključek po kombinaciji ali podaji v kazenski prostor (napadalec, krila, vtek osmice).",
-    vTreningih: [["2027-01-15", "Zaključek po zidu (T1)"]],
+    vTreningih: [["rezerva-2027-01-15", "Zaključek po zidu (T1)"]],
     povezave: [["#rb-ST-3", "ST-3 Zaključek iz 1–2 dotikov"], ["#rb-W-5", "W-5 Zaključek na drugi vratnici"], ["#rb-CM-13", "CM-13 Osmica: vtek v kazenski"]],
     diagram: dg({
       n: "TE-5 – 2 zaključni postaji pri golih + trikotniki v sredini (65 × 30 m)", s: 65, v: 30,

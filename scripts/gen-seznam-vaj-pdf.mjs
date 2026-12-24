@@ -55,7 +55,8 @@ const ostalo = brez.filter((v) => !skupine.some(([k]) => v.datum === k));
 
 const pred = new Map();
 for (const v of ostalo) { const k = v.href.split("#")[0].slice(10); if (!pred.has(k)) pred.set(k, []); pred.get(k).push(v); }
-const predHtml = [...pred].map(([id, a]) => `<tr class="ted"><td colspan="4">Predloga: ${esc(TEMA.get(id) ?? id)} · termin po tedenskem urniku</td></tr>` +
+const rezIme = (id) => { const d = id.slice(8, 18); return `Rezerva (prej ${kratDat(d)}${id.endsWith("-b") ? ", B" : ""}): ${esc(TEMA.get(id) ?? id)} · brez termina`; };
+const predHtml = [...pred].sort(([a], [b]) => (a.startsWith("rezerva-") ? 0 : 1) - (b.startsWith("rezerva-") ? 0 : 1) || a.localeCompare(b)).map(([id, a]) => `<tr class="ted"><td colspan="4">${id.startsWith("rezerva-") ? rezIme(id) : `Predloga: ${esc(TEMA.get(id) ?? id)} · termin po tedenskem urniku`}</td></tr>` +
   a.map((v) => `<tr><td>${++st}. ${esc(v.naslov)}</td><td class="num">${esc(v.minute)}</td><td class="c">${DEL[v.del] ?? ""}</td><td class="c">☐</td></tr>`).join("")).join("");
 const prvi = z[0]?.iso, zadnji = z.at(-1)?.iso;
 const dni = new Set(z.map((v) => v.tr)).size;
@@ -78,13 +79,13 @@ td.c { text-align: center; } td.m { color: #444; font-size: 6.8pt; }
 const html = `<!doctype html><html lang="sl"><head><meta charset="utf-8"><style>${CSS}</style></head><body>
 <div class="naslovnica"><div class="klub">NK Ljubljana · U-15 · priprave in pomlad 2027</div>
 <h1>Seznam vseh vaj z datumi izvedbe</h1>
-<p class="pod">${z.length} vaj na ${dni} treningih od ${kratDat(prvi)} ${prvi.slice(0, 4)} do ${kratDat(zadnji)} ${zadnji.slice(0, 4)} · na koncu še ${brez.length - ostalo.length} vaj brez datuma (banka vaj, kondicija) po tednih in ${ostalo.length} vaj v ${pred.size} predlogah treningov</p></div>
-<p class="leg"><b>Del:</b> U = uvodni, G = glavni, Z = zaključni · <b>MD</b> = dan glede na tekmo · <b>Čas</b> = ura v treningu · ☐ = kljukica, ko je vaja izvedena. Program vratarjev je v vsakem treningu posebej in ni v seznamu.</p>
+<p class="pod">${z.length} vaj na ${dni} treningih od ${kratDat(prvi)} ${prvi.slice(0, 4)} do ${kratDat(zadnji)} ${zadnji.slice(0, 4)} · na koncu še ${brez.length - ostalo.length} vaj brez datuma (banka vaj, kondicija) po tednih in ${ostalo.length} vaj v ${pred.size} rezervnih treningih in predlogah (brez termina)</p></div>
+<p class="leg">Razpored po revidiranem programu 2027: v pripravah 4 enote na teden (pon, tor, čet, sob), brez dvojnih treningov. <b>Del:</b> U = uvodni, G = glavni, Z = zaključni · <b>MD</b> = dan glede na tekmo · <b>Čas</b> = ura v treningu · ☐ = kljukica, ko je vaja izvedena. Program vratarjev je v vsakem treningu posebej in ni v seznamu.</p>
 <table class="s"><thead><tr><th>Datum</th><th>MD</th><th>Čas</th><th>Del</th><th>Vaja</th><th>Vsebina</th><th>✓</th></tr></thead><tbody>${vrstice.join("")}</tbody></table>
 <div class="preskok"></div>
 <h2>Vaje brez datuma – za izbiro v predvidenih tednih</h2>
 <table class="s"><thead><tr><th>Vaja</th><th>Tedni</th><th>MD</th><th>Trajanje</th><th>✓</th></tr></thead><tbody>${brezHtml}</tbody></table>
-<h2 style="margin-top:4mm">Predloge treningov – datum po tedenskem urniku</h2>
+<h2 style="margin-top:4mm">Rezervni treningi in predloge – brez termina</h2>
 <table class="s"><thead><tr><th>Vaja</th><th>Čas</th><th>Del</th><th>✓</th></tr></thead><tbody>${predHtml}</tbody></table>
 </body></html>`;
 

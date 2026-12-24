@@ -490,7 +490,7 @@ export const treningHitrost: Trening = {
 // zato odmor nastane med teki drugih skupin.
 
 export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> = {
-  "2027-01-22": {
+  "2027-01-21": {
     2: {
       naslov: "Pospešek, reakcija in hitrost z žogo (vodenje na signal, prvi dotik v prostor)",
       intervali: "3 × 5–10 m brez žoge, 2 × 4 vodenje na signal (15 m), 2 × 4 prvi dotik v prostor z lovcem, 1 × krivuljni 20 m na stran; odmor 45–60 s (valovi po skupinah).",
@@ -521,7 +521,7 @@ export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> =
       abc: { A: "Polno, obrat na signal.", B: "Polno.", C: "Obrat 45°, 1 leteči šprint." },
     },
   },
-  "2027-02-03": {
+  "2027-02-02": {
     2: {
       intervali: "2 × 6 × 15 m, 20 s odmor, 3 min med serijama (RST – edini v tednu); vključno z 2 min prehoda.",
       potek: [
@@ -534,7 +534,7 @@ export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> =
       abc: { A: "2 × 6.", B: "2 × 6.", C: "2 × 5." },
     },
   },
-  "2027-02-05": {
+  "2027-02-04": {
     2: {
       naslov: "Pospešek, 5-10-5, krivuljni in leteči šprinti",
       intervali: "3 × 10 m, 2 × 5-10-5, 2 × krivuljni 20 m (L, D), 3 × leteči 15 + 20 m; popoln odmor (valovi po skupinah).",
@@ -548,7 +548,7 @@ export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> =
       abc: { A: "Vse, obrat na signal.", B: "Vse.", C: "5-10-5 na 80 %, 2 leteča." },
     },
   },
-  "2027-02-10": {
+  "2027-02-09": {
     2: {
       naslov: "Ponavljajoči šprinti v obliki presinga (2 × 6 × 20 m)",
       intervali: "2 × 6 × 20 m, 20 s, 3 min med serijama (RST – edini v tednu); vključno z 2 min prehoda.",

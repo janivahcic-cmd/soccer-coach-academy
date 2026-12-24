@@ -13,19 +13,19 @@ export type Dopolnitve82 = { ucniIzidi?: UcniIzidi; vaje: Record<number, Dopolni
 export const prehodi82: Record<string, Record<number, number>> = {
   "2026-12-04": { 2: 2, 3: 2 },
   "2027-01-11": { 3: 3 },
-  "2027-01-13": { 2: 3, 3: 2 },
+  "rezerva-2027-01-13": { 2: 3, 3: 2 },
   "2027-01-14": { 2: 2 },
   "2027-01-18": { 3: 2 },
-  "2027-01-20": { 2: 3, 3: 2 },
-  "2027-01-22": { 2: 2 },
+  "2027-01-19": { 2: 3, 3: 2 },
+  "2027-01-21": { 2: 2 },
   "2027-01-25": { 3: 2 },
-  "2027-01-27": { 2: 2, 3: 2 },
+  "2027-01-26": { 2: 2, 3: 2 },
   "2027-01-28": { 2: 2 },
   "2027-02-01": { 3: 2 },
-  "2027-02-03": { 2: 2, 3: 3 },
-  "2027-02-05": { 2: 2 },
+  "2027-02-02": { 2: 2, 3: 3 },
+  "2027-02-04": { 2: 2 },
   "2027-02-08": { 3: 2 },
-  "2027-02-10": { 2: 2, 3: 3 },
+  "2027-02-09": { 2: 2, 3: 3 },
   "2027-02-11": { 2: 2 },
 };
 
@@ -296,7 +296,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-01-13": {
+  "rezerva-2027-01-13": {
     ucniIzidi: {
       kaj: "Povratna podaja in tretji igralec pri preigravanju pritiska; individualno dozirana aerobna moč.",
       odlocitev: "Ko je naprej zaprto – povratna podaja in tretji igralec namesto duela.",
@@ -416,7 +416,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-01-15": {
+  "rezerva-2027-01-15": {
     ucniIzidi: {
       kaj: "Osnovna organizacija standardnih situacij in struktura gradnje 1-4-3-3.",
       odlocitev: "Kje stojim in koga/kateri prostor pokrivam ob kotu in prostem udarcu.",
@@ -488,7 +488,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-01-20": {
+  "2027-01-19": {
     ucniIzidi: {
       kaj: "Racionalna igra v posesti v večjem prostoru: tretji igralec, pravočasen vtek in menjava strani prek šestice.",
       odlocitev: "Kdaj vtek v globino (odprta žoga) in kdaj povratna podaja in menjava strani.",
@@ -555,7 +555,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-01-22": {
+  "2027-01-21": {
     ucniIzidi: {
       kaj: "Pospešek, reakcija in hitrost z žogo (vodenje na signal, prvi dotik v prostor); odločanje v prehodu v napad v številčni prednosti.",
       odlocitev: "Vezati branilca z vodenjem in podati ob pravem trenutku.",
@@ -658,7 +658,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-01-27": {
+  "2027-01-26": {
     ucniIzidi: {
       kaj: "Tretji igralec v pozicijski igri in pri gradnji proti pritisku; prehod v obrambo v 5 s.",
       odlocitev: "Ko je 6 pokrit: povratna podaja in 8 kot tretji igralec.",
@@ -766,7 +766,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-01-29": {
+  "rezerva-2027-01-29": {
     ucniIzidi: {
       kaj: "2. različica standardnih situacij in tretji igralec pri gradnji v postavi za tekmo.",
       odlocitev: "Ko je 6 pokrit: povratna podaja in 8 kot tretji igralec.",
@@ -834,7 +834,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-02-03": {
+  "2027-02-02": {
     ucniIzidi: {
       kaj: "Vloge vseh linij in vratarja v visokem presingu 1-4-3-3.",
       odlocitev: "Kdaj skupaj naprej (sprožilec) in kdaj umik in kompaktnost.",
@@ -888,7 +888,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-02-05": {
+  "2027-02-04": {
     ucniIzidi: {
       kaj: "Pospešek in reakcija; po osvojitvi hiter zaključek v 10 s.",
       odlocitev: "Prvi pogled naprej – podaja v globino ali izhod iz pritiska.",
@@ -991,7 +991,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-02-10": {
+  "2027-02-09": {
     ucniIzidi: {
       kaj: "Presing, ki prepreči tudi dolgo podajo (zaprta žoga); vloge v 11v11.",
       odlocitev: "Zaprta žoga – linija naprej; odprta žoga – linija nazaj.",
@@ -1099,7 +1099,7 @@ export const dopolnitve82: Record<string, Dopolnitve82> = {
     },
   },
 
-  "2027-02-12": {
+  "rezerva-2027-02-12": {
     ucniIzidi: {
       kaj: "Sprožilci presinga v ekipah za tekmo; prosti udarec v obrambi.",
       odlocitev: "Kdo pritiska na kateri sprožilec in kdaj »BLOK!«.",

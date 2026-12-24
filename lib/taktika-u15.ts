@@ -43,7 +43,7 @@ export const TA_VAJE: KoVaja[] = [
     kdaj: "Enota 1 v tednu (MD-4), glavni del.",
     varnost: ["Pritisk brez drsnega starta; po osvojitvi zaključek samo v gol."],
     prenos: "Gradnja na tekmi: ko nasprotnik zapre sredino, je menjava strani boljša rešitev.",
-    vTreningih: [["2027-01-13", "Izhod z vratarjem in 6 (T1)"]],
+    vTreningih: [["rezerva-2027-01-13", "Izhod z vratarjem in 6 (T1)"]],
     povezave: [["/moduli#visok-pritisk", "Modul Gradnja proti visokemu pritisku"], ["/moduli#gradnja-napada", "Modul Gradnja napada"], ["#rb-KI-1", "KI-1 Gradnja 8 + vratar proti 7"]],
     diagram: dg({
       n: "TA-1 – dve polovici: vratar + 7 proti 6, ciljna cona z devetko (65 × 30 m)", s: 65, v: 30, go: GOLA,

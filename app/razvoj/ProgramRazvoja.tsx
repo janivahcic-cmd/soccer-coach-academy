@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { dmId } from "@/lib/revidirani-datumi";
 import { NACRT_90, PASTI_OCENE, PET_VPRASANJ, PROFIL_PODROCJA, OKOLISCINE } from "@/lib/razvoj-90";
 
-const dm = (d: string) => `${Number(d.slice(8, 10))}. ${Number(d.slice(5, 7))}.`;
+const dm = (d: string) => `${dmId(d)}`;
 const vnos = "rounded border border-slate-600 bg-slate-950 px-2 py-1 text-sm";
 
 // 90-dnevni načrt, pasti pri ocenjevanju in mesečni profil šestih področij (samo številka dresa).

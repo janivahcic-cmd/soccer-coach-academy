@@ -26,14 +26,14 @@ type Vnos = {
 
 /** Nova tema treninga, kjer je glavna vaja zamenjana. */
 const TEME: Record<string, string> = {
-  "2027-01-13": "Vzdržljivost: intervalni tek po VIFT, pozicijski rondo vezne trojke, izhod z vratarjem in šestico (srednja intenzivnost – dan pred testi)",
+  "rezerva-2027-01-13": "Vzdržljivost: intervalni tek po VIFT, pozicijski rondo vezne trojke, izhod z vratarjem in šestico (srednja intenzivnost – dan pred testi)",
   "2027-01-14": "Testi CMJ in šprint 30 m, osnovni program moči, 1v1 v kanalu (pokrivanje in odvzem)",
   "2027-01-18": "Moč in napetost: aktivacija zadnje linije (drža, koraki, izbijanje z glavo), program moči (stopnja 2), prosti centralni branilec",
   "2027-01-25": "Moč in napetost: 1v1 v kanalu z drsnim startom, enonožna moč, gor – nazaj – skozi 8 proti 3 s protipritiskom",
-  "2027-01-27": "Vzdržljivost: vezna trojka v fazi branjenja, gradnja proti pritisku s protipritiskom, igra 10v10",
+  "2027-01-26": "Vzdržljivost: vezna trojka v fazi branjenja, gradnja proti pritisku s protipritiskom, igra 10v10",
   "2027-02-01": "Moč in napetost: izbijanje pred napadalcem z nogo in glavo, program moči (razvoj), 5v5 + 2 s presingom na sprožilec",
   "2027-02-08": "Moč in napetost: linija štirih (zaprta in odprta žoga), program moči (največji volumen), izmenjava zunaj–notri proti presingu",
-  "2027-02-24": "Trenutek 1 – organizirani napad: vezna trojka v strukturi 3-5 (širina, globina, koridorji), gradnja od zadaj, igra s prvo tretjino (izhod prek notranjega)"
+  "2027-02-23": "Trenutek 1 – organizirani napad: vezna trojka v strukturi 3-5 (širina, globina, koridorji), gradnja od zadaj, igra s prvo tretjino (izhod prek notranjega)"
 };
 
 const OZNAKA: Record<Poudarek, string> = {
@@ -121,7 +121,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
   ],
   // Petek 18. 12. po urniku kluba odpade – poudarki za trening20261218 odstranjeni.
   // T1
-  "2027-01-13": [
+  "rezerva-2027-01-13": [
     {
       poudarek: "vezna-trojka",
       st: 3,
@@ -162,7 +162,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 2 je aktivacija zadnje linije: obrambna drža, koraki, izbijanje z glavo (10 udarcev z glavo na igralca).",
     },
   ],
-  "2027-01-20": [
+  "2027-01-19": [
     {
       poudarek: "vezna-trojka",
       st: 4,
@@ -185,7 +185,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 2 je 1v1 v kanalu z drsnim startom na koncu (prej tretji igralec Y).",
     },
   ],
-  "2027-01-27": [
+  "2027-01-26": [
     {
       poudarek: "vezna-trojka",
       st: 2,
@@ -212,7 +212,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 2 je izbijanje pred napadalcem z nogo in glavo (predložki in prodorne podaje).",
     },
   ],
-  "2027-02-03": [
+  "2027-02-02": [
     {
       poudarek: "vezna-trojka",
       st: 4,
@@ -235,7 +235,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Vaja 2 je linija štirih: zaprta in odprta žoga, pritisk–kritje–ravnotežje (prej 3v2 v sektorju).",
     },
   ],
-  "2027-02-10": [
+  "2027-02-09": [
     {
       poudarek: "vezna-trojka",
       st: 4,
@@ -254,7 +254,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Igra 9v9: postavitev zadnje linije v fazi napadanja (3 + 1).",
     },
   ],
-  "2027-02-24": [
+  "2027-02-23": [
     {
       poudarek: "vezna-trojka",
       st: 2,
@@ -277,7 +277,7 @@ export const poudarkiPriprave: Record<string, Vnos[]> = {
       opomba: "Obrambna linija + 6: dodani klici zaprte in odprte žoge.",
     },
   ],
-  "2027-03-03": [
+  "2027-03-02": [
     {
       poudarek: "vezna-trojka",
       st: 2,

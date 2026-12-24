@@ -238,7 +238,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralci na sestanku vprašajo o ciljih priprav; vsak pove svoj osebni cilj.",
     trendi: ["zrelost", "obremenitev", "rae"],
   },
-  "2027-01-13": {
+  "rezerva-2027-01-13": {
     fokus: { PHY: 3, TAC: 2, COG: 2, TECH: 1 },
     izziv: "Enakomeren tempo: stožec dosežeš ob signalu, ne prej.",
     opazuj: ["Razporeditev tempa pri intervalih (enakomerno / šprint in padec).", "Tretji igralec v pozicijski igri (se ponudi / stoji)."],
@@ -252,7 +252,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Partner pri moči opazuje in pove eno napako izvajalcu.",
     trendi: ["moc", "preventiva", "zrelost"],
   },
-  "2027-01-15": {
+  "rezerva-2027-01-15": {
     fokus: { TAC: 2, TEAM: 2, PSY: 2, PHY: 1 },
     izziv: "Vsak ve, kje stoji – brez klica trenerja.",
     opazuj: ["Mesto pri standardni situaciji brez opozorila.", "Odnos do minut (sprejme vlogo, podpira ekipo s klopi)."],
@@ -266,14 +266,14 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralci sami izberejo, kdaj branilec preide iz pasivnega v aktivnega.",
     trendi: ["pregled", "moc", "preventiva"],
   },
-  "2027-01-20": {
+  "2027-01-19": {
     fokus: { TAC: 3, PHY: 2, COG: 2, TECH: 1, TEAM: 1 },
     izziv: "Vratar je 11. igralec – povratna podaja ni strah, je načrt.",
     opazuj: ["Odločitev za povratno podajo vratarju pod pritiskom.", "Pravočasen vtek za obrambno linijo."],
     glasIgralca: "Po sektorskem treningu branilci povedo, kdaj so izbrali vratarja in zakaj.",
     trendi: ["cla", "obremenitev", "vsestranskost"],
   },
-  "2027-01-22": {
+  "2027-01-21": {
     fokus: { PHY: 3, COG: 2, TAC: 2, TECH: 1 },
     izziv: "Prvi pogled naprej po vsaki osvojeni žogi.",
     opazuj: ["Prvi trije koraki pri pospešku (kratki in močni).", "Vodenje v branilca, preden poda (veže branilca)."],
@@ -294,7 +294,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Stena sama odloči: povratna podaja ali obrat – trener samo vpraša zakaj.",
     trendi: ["moc", "preventiva", "cla"],
   },
-  "2027-01-27": {
+  "2027-01-26": {
     fokus: { TAC: 3, COG: 2, PHY: 2, TEAM: 2 },
     izziv: "Ko je 6 pokrit, si ti tretji.",
     opazuj: ["Ponudba tretjega igralca za pritiskom.", "Zavarovanje med napadom (6 in CB nista v isti liniji)."],
@@ -308,7 +308,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Krilo samo izbere: prodor ali predložek – po akciji pove zakaj.",
     trendi: ["moc", "preventiva", "vsestranskost"],
   },
-  "2027-01-29": {
+  "rezerva-2027-01-29": {
     fokus: { TAC: 2, TEAM: 2, PSY: 1, PHY: 1 },
     izziv: "Ena naloga, popolno izvedena.",
     opazuj: ["Naloga pri standardni situaciji.", "Komunikacija v strukturi gradnje (kliče, pokaže)."],
@@ -322,14 +322,14 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralci sami kličejo »SKUPAJ!« ob sprožilcu.",
     trendi: ["moc", "preventiva", "cla"],
   },
-  "2027-02-03": {
+  "2027-02-02": {
     fokus: { TAC: 3, TEAM: 3, PHY: 2, COG: 2 },
     izziv: "Presing je skupen – nihče ne teče sam.",
     opazuj: ["Vloga v presingu (pravilna / napačna pozicija ob sprožilcu).", "Prvi pogled naprej po osvojitvi."],
     glasIgralca: "Po linijah: vsaka linija sama razloži svojo nalogo v presingu.",
     trendi: ["cla", "5c", "obremenitev"],
   },
-  "2027-02-05": {
+  "2027-02-04": {
     fokus: { PHY: 3, COG: 2, TAC: 2, TECH: 1 },
     izziv: "Osvoji in zaključi v 10 sekundah.",
     opazuj: ["Prva podaja stran od pritiska po osvojitvi.", "Tek v globino takoj (ne čaka žoge)."],
@@ -350,7 +350,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Brez vzorca: napadalci sami najdejo rešitev, trener samo spremeni pravilo.",
     trendi: ["cla", "moc", "preventiva"],
   },
-  "2027-02-10": {
+  "2027-02-09": {
     fokus: { TAC: 3, COG: 2, TEAM: 2, PHY: 2 },
     izziv: "Zaprta žoga – naprej, odprta žoga – nazaj.",
     opazuj: ["Branilec: pravilna odločitev linija naprej / nazaj.", "Vloga na poziciji v posesti in brez posesti."],
@@ -364,7 +364,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralec po protinapadu pove, zakaj je napadel ali zadržal žogo.",
     trendi: ["moc", "zrelost", "pregled"],
   },
-  "2027-02-12": {
+  "rezerva-2027-02-12": {
     fokus: { TAC: 2, TEAM: 2, PSY: 1, PHY: 1 },
     izziv: "Ko slišiš sprožilec, si že na poti.",
     opazuj: ["Reakcija na klic sprožilca (v 1 s).", "Naloga pri prostem udarcu v obrambi."],
@@ -378,14 +378,14 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralec sam izbere svojo finto in jo pokaže skupini.",
     trendi: ["obremenitev", "cla", "moc"],
   },
-  "2027-02-17": {
+  "2027-02-16": {
     fokus: { TECH: 3, PSY: 2, COG: 2, TEAM: 1 },
     izziv: "Moj cilj, moje ponovitve – štejem uspele.",
     opazuj: ["Ali igralec v igri 9v9 poišče situacijo za svoj IDP.", "Samoocena po ponovitvi (zna povedati vzrok)."],
     glasIgralca: "Igralec sam izbere postajo po svojem individualnem cilju in šteje uspele ponovitve.",
     trendi: ["obremenitev", "avtonomija", "glava"],
   },
-  "2027-02-19": {
+  "2027-02-18": {
     fokus: { PHY: 2, TECH: 2, PSY: 2, TEAM: 2 },
     izziv: "Sproščeno hitro – in po treningu spanec ≥ 9 ur.",
     opazuj: ["Sproščenost pri letečem šprintu.", "Utemeljitev pravila, ki ga izbere ekipa."],
@@ -399,7 +399,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Branilci sami vodijo klic »3 + 1!«; po seriji ekipa pove, kdaj je bil presing smiseln.",
     trendi: ["cla", "moc", "5c"],
   },
-  "2027-02-24": {
+  "2027-02-23": {
     fokus: { TAC: 3, COG: 3, TECH: 2, TEAM: 1 },
     izziv: "Prva misel naprej – preden dobiš žogo, poišči linijo, skozi katero lahko igraš.",
     opazuj: ["Pogum pri podaji skozi linijo (poskus šteje).", "Razgled pred sprejemom pri stoperjih in 6."],
@@ -413,7 +413,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Po vsakem prehodu igralec, ki je osvojil žogo, pove, zakaj je izbral hiter napad ali varovanje.",
     trendi: ["moc", "pregled", "zrelost"],
   },
-  "2027-02-26": {
+  "rezerva-2027-02-26": {
     fokus: { TAC: 2, TEAM: 2, COG: 2, PSY: 1 },
     izziv: "Poznaj svojo vlogo pri vseh treh različicah – brez vprašanja trenerju.",
     opazuj: ["Kdo pozna vloge brez lista.", "Odločitev za hitro izvajanje."],
@@ -427,7 +427,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Vodja klicev se menja po seriji; linija sama pove, kje se je razvlekla čez 35 m.",
     trendi: ["cla", "5c", "vsestranskost"],
   },
-  "2027-03-03": {
+  "2027-03-02": {
     fokus: { TAC: 3, COG: 3, PHY: 2, TEAM: 2, PSY: 1 },
     izziv: "V vsakem trenutku vedi prvo odločitev – SKOZI, ZDAJ, NAZAJ, SKUPAJ, VEN.",
     opazuj: ["Hitrost prepoznavanja trenutka po izgubi ali osvojitvi.", "Vodje: ali popravljajo s klici brez trenerja."],
@@ -441,7 +441,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Igralci v coni sami določijo, kdo izstopi ob kratki izvedbi.",
     trendi: ["zrelost", "preventiva", "glava"],
   },
-  "2027-03-05": {
+  "rezerva-2027-03-05": {
     fokus: { TAC: 2, TEAM: 2, PSY: 2, PHY: 1 },
     izziv: "Tri sporočila za generalko – povej jih s svojimi besedami.",
     opazuj: ["Reakcija na klic trenutka (v 1 s).", "Samozavest pred generalko (govorica telesa)."],
@@ -455,7 +455,7 @@ export const razvojTreningov: Record<string, RazvojTreninga> = {
     glasIgralca: "Zadnja linija se po vsaki seriji sama dogovori, kdo je kriv za prejet zaključek in kaj popravi.",
     trendi: ["obremenitev", "moc", "glava"],
   },
-  "2027-03-10": {
+  "2027-03-09": {
     fokus: { TAC: 3, COG: 2, TEAM: 2, PSY: 1 },
     izziv: "Preštej jih, preden dobiš žogo: dva – 6 dol, trije – 8 dol.",
     opazuj: ["Spust 6 ali 8 pred prvo podajo vratarja.", "Skupni klic GOR pri pritisku."],
@@ -505,7 +505,7 @@ export const pravilaAnalize: PraviloAnalize[] = [
     sprozi: "slabse",
     prilagoditev: "Vzorec tretjega igralca (Y) v ogrevanju, nato sektorska gradnja do 8-ke med linijami z dvojno točko.",
     razvoj: "Vezisti (6, 8): individualna naloga »ponudi se za pritiskom« in 2 opazovanji na trening.",
-    vzorec: "2027-01-27",
+    vzorec: "2027-01-26",
   },
   {
     kazalnik: "kanali",
@@ -520,7 +520,7 @@ export const pravilaAnalize: PraviloAnalize[] = [
     sprozi: "slabse",
     prilagoditev: "Kompaktnost: 6v6 z 2 linijama in pravilom razdalje med linijami (≤ 12 m); vezni pokrivajo prostor za seboj.",
     razvoj: "Vezisti: pogled za hrbet pred premikom (scanning tudi v obrambi).",
-    vzorec: "2027-02-03",
+    vzorec: "2027-02-02",
   },
   {
     kazalnik: "osvojene",
@@ -534,7 +534,7 @@ export const pravilaAnalize: PraviloAnalize[] = [
     sprozi: "slabse",
     prilagoditev: "Presing proti gradnji, ki igra tudi dolgo: zaprta / odprta žoga, vratar visoko za linijo.",
     razvoj: "Branilci: vodja linije se menja – vsak branilec enkrat kliče »naprej/nazaj« (odgovornost, komunikacija).",
-    vzorec: "2027-02-10",
+    vzorec: "2027-02-09",
   },
   {
     kazalnik: "protipritisk",
@@ -548,7 +548,7 @@ export const pravilaAnalize: PraviloAnalize[] = [
     sprozi: "slabse",
     prilagoditev: "Zavarovanje 3 + 1 v igri na velika gola (prekršek = prosti strel nasprotniku, če je za žogo manj kot 3 + 1) in preklop na umik, ko nosilec ni pod pritiskom ali smo v manjšini (PO1, PO3).",
     razvoj: "6, centralna branilca in bočni šibke strani: kdo kliče zavarovanje (»3 + 1!«) – odgovornost se menja po igrah (vodenje, komunikacija).",
-    vzorec: "2027-01-27",
+    vzorec: "2027-01-26",
   },
   {
     kazalnik: "podaje-pritisk",

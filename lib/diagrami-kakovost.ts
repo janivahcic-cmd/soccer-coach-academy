@@ -332,7 +332,7 @@ export const DOPOLNITVE_KAKOVOST: Record<string, Record<number, Partial<Pick<Vaj
       regresija: ["Menjave na 3 min, igrišče 52 × 34 m; brez dodatnih točk."],
     },
   },
-  "2027-01-15": {
+  "rezerva-2027-01-15": {
     2: {
       diagram: igra({ naslov: "Igra 7v7 nizke intenzivnosti – struktura gradnje (postave za tekmo)", w: 50, h: 35, a: [3, 2, 1], goli: "velika", gk: true, legenda: ["Centralna branilca široko, 6 med njima, krila na širini; nasprotnik pritiska s 50 % – cilj je struktura, ne boj.", "2 × 6 min, med njima 2 min."] }),
       progresija: ["Zadnji 2 min pritisk nasprotnika 70 %."],
@@ -340,9 +340,9 @@ export const DOPOLNITVE_KAKOVOST: Record<string, Record<number, Partial<Pick<Vaj
     },
     3: { diagram: dKotObramba, regresija: ["Samo hoja skozi pozicije, brez nasprotnika, ena različica."] },
   },
-  "2027-01-22": { 2: { regresija: ["Brez barvnega signala – vodenje skozi vnaprej določena vratca; proga 15 m namesto 20–25 m."] } },
-  "2027-01-27": { 4: { progresija: ["V srednji tretjini največ 3 dotiki; gol po osvojitvi v 5 s = 2."] } },
-  "2027-01-29": {
+  "2027-01-21": { 2: { regresija: ["Brez barvnega signala – vodenje skozi vnaprej določena vratca; proga 15 m namesto 20–25 m."] } },
+  "2027-01-26": { 4: { progresija: ["V srednji tretjini največ 3 dotiki; gol po osvojitvi v 5 s = 2."] } },
+  "rezerva-2027-01-29": {
     2: {
       diagram: igra({ naslov: "Igra 6v6 nizke intenzivnosti – tretji igralec pri gradnji (eno od 3 igrišč 40 × 30 m)", w: 40, h: 30, a: [2, 3, 1], goli: "mala2", legenda: ["Postave za tekmo; nasprotnik pritiska s 50 %. Gradnja s tretjim igralcem: 1 – podaja do vezista, 2 – tek v prostor.", "2 × 5 min, med njima 2 min."] }),
       progresija: ["Zadnja serija: pritisk 70 %, točka za gol po tretjem igralcu."],
@@ -350,9 +350,9 @@ export const DOPOLNITVE_KAKOVOST: Record<string, Record<number, Partial<Pick<Vaj
     },
     3: { diagram: dKotNapad, regresija: ["Ena različica (kratka izvedba), samo hoja skozi pozicije."] },
   },
-  "2027-02-05": { 3: { diagram: osvoji(2) } },
+  "2027-02-04": { 3: { diagram: osvoji(2) } },
   "2027-02-11": { 3: { diagram: osvoji(3) } },
-  "2027-02-12": {
+  "rezerva-2027-02-12": {
     2: {
       diagram: igra({ naslov: "Igra 6v6 nizke intenzivnosti: sprožilci presinga (eno od 2 igrišč 40 × 30 m)", w: 40, h: 30, a: [2, 3, 1], goli: "mala1", gk: true, legenda: ["Začetna postava proti rezervam; trener kliče sprožilec – kdo gre, kdo zapre, kam se pomakne linija.", "Igra na 60 %, brez duelov do konca – cilj je položaj, ne boj."] }),
       progresija: ["Sprožilec brez klica trenerja – ekipa ga prepozna sama."],
@@ -378,25 +378,25 @@ export const DOPOLNITVE_KAKOVOST: Record<string, Record<number, Partial<Pick<Vaj
     3: { diagram: rondo("Rondo 6v3, največ 2 dotika – ena od 3 mrež (18 × 18 m)", 18, 6, 3, ["Točka: 8 podaj ali tretji igralec čez linijo branilcev. Največ 2 dotika."]) },
     5: { diagram: igra({ naslov: "Prilagojena igra 8v8 (40 × 30 m); vzporedno 6v6 na 25 × 30 m", w: 40, h: 30, a: [3, 3, 1], goli: "velika", gk: true, legenda: ["Prosta igra; gol po kombinaciji tretjega igralca = 2.", "Namesto 11v11: več dotikov in odločitev na igralca."] }) },
   },
-  "2027-02-17": {
+  "2027-02-16": {
     4: {
       diagram: igra({ naslov: "Igra 9v9 + vratarja – eno od 2 igrišč (55 × 40 m), 1-3-3-2", w: 55, h: 40, a: [3, 3, 2], goli: "velika", gk: true, legenda: ["Brez točkovanja; trener samo pohvali uspel IDP (»to!«), brez popravkov med igro.", "Vratar začne igro z nogo."] }),
       progresija: ["Igralec pred serijo pove svoj IDP cilj; po seriji pove, kolikokrat mu je uspelo."],
     },
   },
-  "2027-02-19": {
+  "2027-02-18": {
     4: {
       diagram: igra({ naslov: "Igra 6v6 + vratarja s pravili igralcev – eno od 3 igrišč (40 × 30 m), 1-2-2-1", w: 40, h: 30, a: [2, 2, 1], goli: "velika", gk: true, legenda: ["Pred serijo ekipa izbere eno pravilo (gol po finti, s prvim dotikom ali po tretjem igralcu dvojno; osvojitev v 5 s = točka).", "Po seriji ekipa v 30 s pove, ali je pravilo pomagalo."] }),
       progresija: ["Ekipa izbere dve pravili hkrati."],
     },
   },
   "2027-02-22": { 4: { diagram: igra({ naslov: "Igra 9v9 na velika gola (60 × 50 m): predpogoj 3 + 1 in prehod v obrambo", w: 60, h: 50, a: [3, 3, 2], goli: "velika", gk: true, legenda: ["Gol šteje dvojno, če je imela ekipa ob morebitni izgubi 3 + 1 za žogo (2 centralna + 6 + bočni na drugi strani).", "Protinapad nasprotnika do naše tretjine: trener ustavi in vpraša »kdo je bil 3 + 1?« (največ 3 ustavitve na serijo)."] }) } },
-  "2027-02-26": { 3: { diagram: prosti(false) } },
+  "rezerva-2027-02-26": { 3: { diagram: prosti(false) } },
   "2027-03-01": {
     2: { diagram: dLinija41 },
     4: { diagram: igra({ naslov: "Igra 9v9 (60 × 50 m): blok in sprožilci v igri, 1-3-3-2", w: 60, h: 50, a: [3, 3, 2], goli: "velika", gk: true, legenda: ["Osvojitev po sprožilcu in gol v 8 s = 3 točke. Vratar začne vsako akcijo.", "Blok: razdalja med linijami kratka, sredina zaprta – stopimo skupaj ob sprožilcu."] }) },
   },
-  "2027-03-03": {
+  "2027-03-02": {
     2: { diagram: dIgra4Trenutki },
     3: {
       diagram: igra({ naslov: "Igra 11v11: model igre v strukturi tekme (celo igrišče), 1-4-3-3", w: 100, h: 64, a: [4, 3, 3], goli: "velika", gk: true, legenda: ["2 polčasa × 20 min, brez ustavitev – trener kliče samo ključne besede.", "Pomočnik šteje: podaje skozi linijo, osvojitve v 5 s, protinapade nasprotnika, podaje skozi blok, protinapade z zaključkom."] }),
@@ -404,7 +404,7 @@ export const DOPOLNITVE_KAKOVOST: Record<string, Record<number, Partial<Pick<Vaj
       regresija: ["3 × 12 min z daljšim odmorom; največ 3 kratke ustavitve za popravek."],
     },
   },
-  "2027-03-05": {
+  "rezerva-2027-03-05": {
     2: {
       diagram: igra({ naslov: "6v6 + 2: pet trenutkov v 5 minutah – eno od 3 polj (40 × 30 m)", w: 40, h: 30, a: [2, 3, 1], goli: "mala1", jokerjiStran: 2, legenda: ["Igra na 60 %; trener kliče trenutek (SKOZI, ZDAJ, NAZAJ, SKUPAJ, VEN) in ekipa pokaže prvo odločitev.", "Brez duelov do konca; 3 serije × 5 min."] }),
       progresija: ["Klic brez opozorila in igra na 75 %."],
@@ -416,7 +416,7 @@ export const DOPOLNITVE_KAKOVOST: Record<string, Record<number, Partial<Pick<Vaj
     2: { progresija: ["Igralci z dobrim odzivom in brez utrujenosti: 3. serija skokov – samo, če ostane kakovost."] },
     4: { diagram: igra({ naslov: "Igra 4v4 + 2 jokerja – eno od 4 igrišč (30 × 25 m), romb, po 2 mala gola", w: 30, h: 25, a: [1, 2, 1], goli: "mala2", jokerjiStran: 2, legenda: ["Gol = 1; gol v 6 s po osvojitvi = 2. Jokerja 2 dotika, ne zabijata.", "Ekipa v napadu ima vsaj enega igralca za žogo (3 + 1 v malem), sicer gol ne šteje."] }) },
   },
-  "2027-03-10": {
+  "2027-03-09": {
     4: {
       diagram: igra({ naslov: "Igra 11v11 v strukturi tekme – modri 1-4-3-3, rdeči sistem nasprotnika (npr. 1-4-4-2)", w: 100, h: 64, a: [4, 3, 3], b: [4, 4, 2], goli: "velika", gk: true, legenda: ["Pravila tekme, ofsajd velja; začetek od vratarja po golu.", "V odmoru največ 2 sporočili."] }),
       progresija: ["Zadnjih 10 min s scenarijem (vodimo 1:0, 10 min do konca – kako zadržimo in zaključimo)."],

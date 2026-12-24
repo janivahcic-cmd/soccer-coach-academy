@@ -2,6 +2,7 @@
 // Ena vaja modula zamenja drugo vajo srede (15 min); tema tedna, ogrevanje, velike igre in iztek ostanejo.
 // Vaje modula so za 2 polji 32 × 30 m, zato delujejo na 65 × 30 m ali na večjem igrišču.
 // Termini se potrjujejo tedensko. Brez imen igralcev.
+import { dmId } from "./revidirani-datumi.ts";
 import type { Trening, Vaja } from "./treningi.ts";
 import { VAJE_PROTI_GOLU } from "./modul-proti-golu.ts";
 
@@ -34,7 +35,7 @@ const VSTAVKI: Vstavek[] = [
   { id: "2027-05-05", vaja: 8, kazalnik: "vseh 8 kazalnikov lista »Štetje na tekmi«", sprememba: { intervali: "3 × 4 min / 1 min", prostor: "65 × 30 m ali polovica igrišča, 2 velika gola, srednja tretjina označena" } },
 ];
 
-const dm = (id: string) => `${Number(id.slice(8, 10))}. ${Number(id.slice(5, 7))}.`;
+const dm = (id: string) => `${dmId(id)}`;
 const plus = (id: string, d: number) => {
   const x = new Date(`${id}T12:00:00Z`);
   x.setUTCDate(x.getUTCDate() + d);

@@ -37,7 +37,7 @@ export const razvojniCikel: TedenCikla[] = [
       "Sreda (vzdržljivost): igra v posesti po pravilih pozicijske igre 7v7 + 3 (točka prek centralnega jokerja).",
       "Pred tekmo (petek): samo osnovni rondo 5v2.",
     ],
-    treningi: ["2027-01-11", "2027-01-13", "2027-01-14", "2027-01-15"],
+    treningi: ["2027-01-11", "rezerva-2027-01-13", "2027-01-14", "rezerva-2027-01-15"],
     merilo: "Pozicijski rondo 4v4 + 3: vsaj 2 točki prek centralnega jokerja na serijo (A), 1 (B/C).",
   },
   {
@@ -51,7 +51,7 @@ export const razvojniCikel: TedenCikla[] = [
       "Sreda: 6v4 + 2 in sektorska gradnja 1-4-3 do igralca med linijami (vaji 3–4 iz M1).",
       "Opazovalni list M1 (6 kriterijev) za 4 veziste v sredini igri.",
     ],
-    treningi: ["2027-01-18", "2027-01-20", "2027-01-22", "2027-01-23"],
+    treningi: ["2027-01-18", "2027-01-19", "2027-01-21", "2027-01-23"],
     merilo: "Opazovalni list M1: ≥ 60 % sprejemov med linijami z napredovanjem (obrat, odložitev tretjemu, podaja naprej).",
   },
   {
@@ -65,7 +65,7 @@ export const razvojniCikel: TedenCikla[] = [
       "Sreda: pozicijska igra s tretjim igralcem in pravilo 5 s protipritiska; ne uspe → umik v strukturo.",
       "Četrtek: prehodi 3v2 → 4v3 s protipritiskom (postaja A iz M3 v skrajšani obliki).",
     ],
-    treningi: ["2027-01-25", "2027-01-27", "2027-01-28", "2027-01-29"],
+    treningi: ["2027-01-25", "2027-01-26", "2027-01-28", "rezerva-2027-01-29"],
     merilo: "Osvojitve v 5 s po izgubi: ≥ 3 na 10 min igre; organiziran umik, ko prvi pritisk ne uspe.",
   },
   {
@@ -78,7 +78,7 @@ export const razvojniCikel: TedenCikla[] = [
       "Sreda: visok presing + integrirana igra (po vzoru treninga 9. 12.): rondo → med linijami → tretji igralec → igra z protipritiskom.",
       "Sobota: interna igra – ocena 7 principov (1–3) kot zaključek cikla.",
     ],
-    treningi: ["2027-02-01", "2027-02-03", "2027-02-05", "2027-02-06"],
+    treningi: ["2027-02-01", "2027-02-02", "2027-02-04", "2027-02-06"],
     merilo: "Ocena 7 principov (1 nezadostno · 2 v razvoju · 3 dobro): cilj povprečje ≥ 2, noben princip z oceno 1.",
   },
 ];

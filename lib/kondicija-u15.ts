@@ -55,7 +55,7 @@ export const KO_VAJE: KoVaja[] = [
     kdaj: "MD-1 ali MD-2, takoj po ogrevanju; pred tekmo 4 × 10 m kot priprava.",
     varnost: ["Pred startom ogrevanje z vsaj 3 stopnjevanimi pospeški.", "Vsaka ponovitev maksimalna: ko hitrost pade, končamo (ni utrujanja)."],
     prenos: "Start za globinsko podajo, prvi pritisk na nosilca, odkritje stran od branilca.",
-    vTreningih: [["2027-01-15", "Kratki šprinti z reakcijo (T1)"], ["2027-01-22", "Pospešek, reakcija in hitrost z žogo"], ["2027-02-12", "Kratki šprinti z reakcijo (T5)"], ["2027-03-12", "Kratki šprinti pred prvenstvom"]],
+    vTreningih: [["rezerva-2027-01-15", "Kratki šprinti z reakcijo (T1)"], ["2027-01-21", "Pospešek, reakcija in hitrost z žogo"], ["rezerva-2027-02-12", "Kratki šprinti z reakcijo (T5)"], ["2027-03-12", "Kratki šprinti pred prvenstvom"]],
     diagram: dg({
       n: "KO-1 – 4 proge po dolžini, start 5 m, cilj 20 m, ustavljanje do 30 m (65 × 30 m)", s: 65, v: 30,
       st: crte([5, 20]),
@@ -86,7 +86,7 @@ export const KO_VAJE: KoVaja[] = [
     kdaj: "MD-3 ali MD-4, takoj po ogrevanju, nikoli po intenzivni igri ali moči.",
     varnost: ["Na 65 m je prostor dovolj: 15 + 20 + 20 m + 7 m varnosti. Če je teren moker ali poledenel, vaje ne izvedemo na silo.", "Igralci z bolečino v zadnji loži ali v rasti: hitri del 10–15 m."],
     prenos: "Protinapad čez polovico, tek krila za hrbet bočnega branilca, vračanje v obrambo.",
-    vTreningih: [["2027-02-11", "Največja hitrost: leteči šprinti"], ["2027-02-19", "Razbremenitev: ena serija letečih"], ["2027-02-25", "Leteči šprinti + tek za hrbet"], ["2027-03-11", "Svežina: 2 leteča"]],
+    vTreningih: [["2027-02-11", "Največja hitrost: leteči šprinti"], ["2027-02-18", "Razbremenitev: ena serija letečih"], ["2027-02-25", "Leteči šprinti + tek za hrbet"], ["2027-03-11", "Svežina: 2 leteča"]],
     diagram: dg({
       n: "KO-2 – leteči šprint po dolžini igrišča (65 × 30 m)", s: 65, v: 30,
       st: crte([3, 18, 38, 58]),
@@ -117,7 +117,7 @@ export const KO_VAJE: KoVaja[] = [
     kdaj: "MD-3 po ogrevanju, pred taktičnim delom; 90° in ostrejši kot samo s spočitimi igralci.",
     varnost: ["Enako ponovitev na levo in desno.", "Ostri obrati (nad 120°) v U-15 le z majhnim številom ponovitev in dobro tehniko."],
     prenos: "Branilec pri usmerjanju nosilca, krilo pri rezu notri, vezni ob odkritju po menjavi smeri igre.",
-    vTreningih: [["2027-01-28", "Pospešek in sprememba smeri 90°"], ["2027-02-05", "Pospešek in sprememba smeri 90° (ponovitev)"], ["2027-01-18", "Ogrevanje A s pripravo na spremembo smeri"]],
+    vTreningih: [["2027-01-28", "Pospešek in sprememba smeri 90°"], ["2027-02-04", "Pospešek in sprememba smeri 90° (ponovitev)"], ["2027-01-18", "Ogrevanje A s pripravo na spremembo smeri"]],
     diagram: dg({
       n: "KO-3 – 4 proge: pospešek 12 m, zaviralna cona 3 m, rez in 5 m pospeška (65 × 30 m)", s: 65, v: 30,
       st: [...PROGE.map((y) => [5, y] as [number, number]), ...PROGE.flatMap((y) => [[17, y - 2.5], [17, y + 2.5], [20, y - 2.5], [20, y + 2.5]] as [number, number][]), ...PROGE.flatMap((y, i) => [[24, y + (i % 2 ? -3 : 3)], [29, y + (i % 2 ? -3 : 3)]] as [number, number][])],
@@ -148,7 +148,7 @@ export const KO_VAJE: KoVaja[] = [
     kdaj: "MD-2 ali v ogrevanju MD-3; kratko in živahno.",
     varnost: ["Dovolj prostora med kvadrati (vsaj 4 m), da se igralci ne zaletijo.", "Po vsaki ponovitvi popoln povratek v aktivni položaj, ne utrujanje."],
     prenos: "Reakcija na izgubo žoge, odbito žogo in nepričakovano podajo; vezni, ki se obrne na pravo stran.",
-    vTreningih: [["2027-01-15", "Kratki šprinti z reakcijo"], ["2027-03-04", "Reakcija iz kazenskega prostora v protinapad"], ["2027-03-11", "Reakcijski šprinti 5–10 m"]],
+    vTreningih: [["rezerva-2027-01-15", "Kratki šprinti z reakcijo"], ["2027-03-04", "Reakcija iz kazenskega prostora v protinapad"], ["2027-03-11", "Reakcijski šprinti 5–10 m"]],
     diagram: dg({
       n: "KO-4 – 4 kvadrati 12 × 12 m po dolžini igrišča (65 × 30 m)", s: 65, v: 30,
       c: [[2, 9, 12, 12, "skupina A"], [18, 9, 12, 12, "skupina B"], [34, 9, 12, 12, "skupina C"], [50, 9, 12, 12, "skupina D"]],
@@ -241,7 +241,7 @@ export const KO_VAJE: KoVaja[] = [
     kdaj: "MD-4 (prvi trening v tednu), sredina treninga; v pripravah predvsem T2 in T5.",
     varnost: ["Upoštevaj temperaturo in hidracijo; voda med serijami.", "Če intenzivnost pade zaradi utrujenosti, serijo skrajšaj – ne podaljšaj."],
     prenos: "Kroženje žoge v 1-4-3-3 in protipritisk 5 s po izgubi.",
-    vTreningih: [["2027-01-13", "Aerobna osnova (T1)"], ["2027-01-20", "Aerobna osnova (T2)"]],
+    vTreningih: [["rezerva-2027-01-13", "Aerobna osnova (T1)"], ["2027-01-19", "Aerobna osnova (T2)"]],
     diagram: dg({
       n: "KO-7 – 3 igrišča 20 × 28 m: 4v4 + 2, 4v4 + 2, 4v4 + 3 (65 × 30 m)", s: 65, v: 30,
       c: [[0.5, 1, 20, 28, "4v4 + 2"], [22.5, 1, 20, 28, "4v4 + 2"], [44.5, 1, 20, 28, "4v4 + 3"]],
@@ -274,7 +274,7 @@ export const KO_VAJE: KoVaja[] = [
     kdaj: "MD-3 v tednih brez tekme ali v T4–T5; nikoli kot kazen in ne kot dodatek k že polnemu treningu.",
     varnost: ["Brez drsnega starta.", "Upoštevaj skupno tedensko obremenitev in minute na tekmi."],
     prenos: "Protipritisk in hiter napad po osvojitvi – ključna trenutka modela igre.",
-    vTreningih: [["2027-02-03", "Ponavljajoči šprinti v obliki pritiska (T4)"], ["2027-02-10", "Ponavljajoči šprinti (T5)"]],
+    vTreningih: [["2027-02-02", "Ponavljajoči šprinti v obliki pritiska (T4)"], ["2027-02-09", "Ponavljajoči šprinti (T5)"]],
     diagram: dg({
       n: "KO-8 – 2 igrišči 30 × 28 m, 5v5 + vratar, menjave ob sredini (65 × 30 m)", s: 65, v: 30,
       c: [[1, 1, 30, 28, "igrišče 1: A–B"], [34, 1, 30, 28, "igrišče 2: C–D"]],
@@ -301,14 +301,14 @@ export const KO_TEDEN_OPOMBA = "Pri 3 treningih v tednu združi MD-3 in MD-2 (hi
 
 /** Kondicija po tednih priprav T1–T9: kaj od modula je v konkretnih treningih. [teden, datumi, poudarek, vaje, [id treninga, opis][]] */
 export const KO_PRIPRAVE: [string, string, string, string[], [string, string][]][] = [
-  ["T1", "11.–17. 1.", "Vrnitev, začetna ocena, osnovna moč", ["KO-5", "KO-1", "KO-7"], [["2027-01-11", "meritve"], ["2027-01-13", "aerobna osnova"], ["2027-01-14", "testi + moč"], ["2027-01-15", "kratki šprinti"]]],
-  ["T2", "18.–24. 1.", "Aerobna osnova z žogo, moč stopnja 2", ["KO-7", "KO-5", "KO-3", "KO-4"], [["2027-01-18", "moč st. 2"], ["2027-01-20", "aerobna"], ["2027-01-22", "pospešek in reakcija"]]],
-  ["T3", "25.–31. 1.", "Enonožna moč, zaviranje in sprememba smeri", ["KO-5", "KO-3", "KO-1"], [["2027-01-25", "enonožna moč"], ["2027-01-28", "sprememba smeri 90°"], ["2027-01-29", "kratki šprinti"]]],
-  ["T4", "1.–7. 2.", "Pospeševanje, ponavljajoče akcije", ["KO-5", "KO-8", "KO-3"], [["2027-02-01", "moč st. 3"], ["2027-02-03", "ponavljajoči šprinti"], ["2027-02-05", "sprememba smeri"]]],
-  ["T5", "8.–14. 2.", "Nogometno specifična vzdržljivost, največja hitrost", ["KO-5", "KO-8", "KO-2", "KO-1"], [["2027-02-08", "največji volumen moči"], ["2027-02-10", "ponavljajoči šprinti"], ["2027-02-11", "leteči šprinti"], ["2027-02-12", "kratki šprinti"]]],
-  ["T6", "15.–21. 2.", "Razbremenitev (−40 % volumna)", ["KO-5", "KO-2"], [["2027-02-15", "moč razbremenitev"], ["2027-02-19", "ena serija letečih"]]],
-  ["T7", "22.–28. 2.", "Moč-hitrost, prehodi", ["KO-6", "KO-2", "KO-1"], [["2027-02-22", "kontrastne vaje"], ["2027-02-25", "leteči + tek za hrbet"], ["2027-02-26", "kratki šprinti"]]],
-  ["T8", "1.–7. 3.", "Ponovni testi, utrjevanje modela igre", ["KO-6", "KO-1"], [["2027-03-01", "ponovni 30-15 IFT"], ["2027-03-04", "ponovni šprint in CMJ"], ["2027-03-05", "kratki šprinti"]]],
+  ["T1", "11.–17. 1.", "Vrnitev, začetna ocena, osnovna moč", ["KO-5", "KO-1", "KO-7"], [["2027-01-11", "meritve"], ["rezerva-2027-01-13", "aerobna osnova"], ["2027-01-14", "testi + moč"], ["rezerva-2027-01-15", "kratki šprinti"]]],
+  ["T2", "18.–24. 1.", "Aerobna osnova z žogo, moč stopnja 2", ["KO-7", "KO-5", "KO-3", "KO-4"], [["2027-01-18", "moč st. 2"], ["2027-01-19", "aerobna"], ["2027-01-21", "pospešek in reakcija"]]],
+  ["T3", "25.–31. 1.", "Enonožna moč, zaviranje in sprememba smeri", ["KO-5", "KO-3", "KO-1"], [["2027-01-25", "enonožna moč"], ["2027-01-28", "sprememba smeri 90°"], ["rezerva-2027-01-29", "kratki šprinti"]]],
+  ["T4", "1.–7. 2.", "Pospeševanje, ponavljajoče akcije", ["KO-5", "KO-8", "KO-3"], [["2027-02-01", "moč st. 3"], ["2027-02-02", "ponavljajoči šprinti"], ["2027-02-04", "sprememba smeri"]]],
+  ["T5", "8.–14. 2.", "Nogometno specifična vzdržljivost, največja hitrost", ["KO-5", "KO-8", "KO-2", "KO-1"], [["2027-02-08", "največji volumen moči"], ["2027-02-09", "ponavljajoči šprinti"], ["2027-02-11", "leteči šprinti"], ["rezerva-2027-02-12", "kratki šprinti"]]],
+  ["T6", "15.–21. 2.", "Razbremenitev (−40 % volumna)", ["KO-5", "KO-2"], [["2027-02-15", "moč razbremenitev"], ["2027-02-18", "ena serija letečih"]]],
+  ["T7", "22.–28. 2.", "Moč-hitrost, prehodi", ["KO-6", "KO-2", "KO-1"], [["2027-02-22", "kontrastne vaje"], ["2027-02-25", "leteči + tek za hrbet"], ["rezerva-2027-02-26", "kratki šprinti"]]],
+  ["T8", "1.–7. 3.", "Ponovni testi, utrjevanje modela igre", ["KO-6", "KO-1"], [["2027-03-01", "ponovni 30-15 IFT"], ["2027-03-04", "ponovni šprint in CMJ"], ["rezerva-2027-03-05", "kratki šprinti"]]],
   ["T9", "8.–13. 3.", "Zmanjšanje obsega, svežina", ["KO-6", "KO-4", "KO-1"], [["2027-03-08", "kontrast (pol volumna)"], ["2027-03-11", "reakcijski šprinti"], ["2027-03-12", "kratki šprinti"]]],
 ];
 export const KO_PRIPRAVE_OPOMBA = "Tekma ali turnir nadomesti enega od tedenskih treningov, ni dodatna intenzivna obremenitev. Termine tekem in priprav vnesemo, ko so potrjeni.";

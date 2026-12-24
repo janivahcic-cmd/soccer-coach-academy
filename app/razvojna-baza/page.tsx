@@ -1,3 +1,4 @@
+import { dmId } from "@/lib/revidirani-datumi";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
@@ -58,7 +59,7 @@ function KarticaModula({ v }: { v: KoVaja }) {
       <p className="mt-2 text-xs text-rose-200"><b>Varnost:</b> {v.varnost.join(" ")}</p>
       <p className="mt-1 text-xs text-slate-300"><b>Prenos v igro:</b> {v.prenos}</p>
       {v.principi.length > 0 && <p className="mt-1 text-xs text-slate-400">Principi: {v.principi.map((k) => `${k} ${principiPoKodi[k]?.naslov ?? ""}`.trim()).join(" · ")}</p>}
-      {v.vTreningih.length > 0 && <p className="mt-1 text-xs text-slate-400">V treningih priprav: {v.vTreningih.map(([id, o], i) => <span key={id + o}>{i ? " · " : ""}<Link href={`/treningi/${id}`} className="text-blue-300 hover:underline">{id.slice(8).replace(/^0/, "")}. {Number(id.slice(5, 7))}.</Link> {o}</span>)}</p>}
+      {v.vTreningih.length > 0 && <p className="mt-1 text-xs text-slate-400">V treningih priprav: {v.vTreningih.map(([id, o], i) => <span key={id + o}>{i ? " · " : ""}<Link href={`/treningi/${id}`} className="text-blue-300 hover:underline">{dmId(id)}</Link> {o}</span>)}</p>}
     {v.povezave && <p className="mt-1 text-xs text-slate-400">Povezane vaje: {v.povezave.map(([h, o], i) => <span key={h}>{i ? " · " : ""}{h.startsWith("#") ? <a href={h} className="text-blue-300 hover:underline">{o}</a> : <Link href={h} className="text-blue-300 hover:underline">{o}</Link>}</span>)}</p>}
     </article>
   );
@@ -225,7 +226,7 @@ export default function RazvojnaBazaPage() {
                   <td className="whitespace-nowrap pr-3 text-xs text-slate-400">{d}</td>
                   <td className="pr-3">{p}</td>
                   <td className="whitespace-nowrap pr-3 text-xs">{vaje.map((x, i) => <span key={x}>{i ? " · " : ""}<a href={`#rb-${x}`} className="text-blue-300 hover:underline">{x}</a></span>)}</td>
-                  <td className="text-xs text-slate-300">{tr.map(([id, o], i) => <span key={id}>{i ? " · " : ""}<Link href={`/treningi/${id}`} className="text-blue-300 hover:underline">{Number(id.slice(8))}. {Number(id.slice(5, 7))}.</Link> {o}</span>)}</td>
+                  <td className="text-xs text-slate-300">{tr.map(([id, o], i) => <span key={id}>{i ? " · " : ""}<Link href={`/treningi/${id}`} className="text-blue-300 hover:underline">{dmId(id)}</Link> {o}</span>)}</td>
                 </tr>
               ))}</tbody>
             </table>

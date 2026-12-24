@@ -62,7 +62,7 @@ const dVodena7: Diagram = {
   ],
 };
 
-const dm = (d?: string) => (d ? `${Number(d.slice(8, 10))}. ${Number(d.slice(5, 7))}.` : "");
+const dm = (d?: string) => { if (!d) return ""; const r = d.startsWith("rezerva-"), x = d.replace("rezerva-", ""); return `${Number(x.slice(8, 10))}. ${Number(x.slice(5, 7))}.${r ? " – rezerva" : ""}`; };
 
 type Vstavek = {
   id: string;
@@ -74,7 +74,7 @@ type Vstavek = {
 
 const VSTAVKI: Vstavek[] = [
   {
-    id: "2027-02-24",
+    id: "2027-02-23",
     st: 3,
     cikel: 1,
     vaja: 3,
@@ -93,7 +93,7 @@ const VSTAVKI: Vstavek[] = [
     },
   },
   {
-    id: "2027-02-26",
+    id: "rezerva-2027-02-26",
     st: 5,
     cikel: 2,
     vaja: 6,
@@ -113,7 +113,7 @@ const VSTAVKI: Vstavek[] = [
     },
   },
   {
-    id: "2027-03-03",
+    id: "2027-03-02",
     st: 4,
     cikel: 3,
     vaja: 7,
@@ -132,7 +132,7 @@ const VSTAVKI: Vstavek[] = [
     },
   },
   {
-    id: "2027-03-05",
+    id: "rezerva-2027-03-05",
     st: 5,
     cikel: 4,
     vaja: 8,
@@ -171,7 +171,7 @@ const VSTAVKI: Vstavek[] = [
     },
   },
   {
-    id: "2027-03-10",
+    id: "2027-03-09",
     st: 4,
     cikel: 6,
     vaja: 10,

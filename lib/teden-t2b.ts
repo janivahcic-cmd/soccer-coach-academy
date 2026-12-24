@@ -7,12 +7,12 @@ import { D_DVE_CONI, D_TRI_KORIDORJI, D_KORIDOR, umirjanje, st } from "./teden-t
 
 /** [dan, id, tema, glavni problem, ciljni RPE, sRPE] */
 export const T2B_TEDEN: [string, string, string, string, number, number][] = [
-  ["Pon 18. 1.", "2027-01-18-b", "Podporni koti in ohranjanje posesti", "Igralec z žogo nima dveh uporabnih rešitev; igralci brez žoge se skrivajo za nasprotnikom.", 5, 450],
-  ["Tor 19. 1.", "2027-01-19-b", "Aerobna vzdržljivost skozi posest", "Ob utrujenosti razpade oblika ekipe in pade kakovost podaj.", 6, 540],
+  ["Pon 18. 1.", "rezerva-2027-01-18-b", "Podporni koti in ohranjanje posesti", "Igralec z žogo nima dveh uporabnih rešitev; igralci brez žoge se skrivajo za nasprotnikom.", 5, 450],
+  ["Tor 19. 1.", "rezerva-2027-01-19-b", "Aerobna vzdržljivost skozi posest", "Ob utrujenosti razpade oblika ekipe in pade kakovost podaj.", 6, 540],
   ["Sre 20. 1.", "", "prosto", "—", 0, 0],
-  ["Čet 21. 1.", "2027-01-21-b", "Izgradnja napada iz prve linije (1-4-3-3)", "Prva linija igra na silo skozi zaprto sredino; vezisti stojijo v isti podajni liniji.", 6, 540],
+  ["Čet 21. 1.", "rezerva-2027-01-21-b", "Izgradnja napada iz prve linije (1-4-3-3)", "Prva linija igra na silo skozi zaprto sredino; vezisti stojijo v isti podajni liniji.", 6, 540],
   ["Pet 22. 1.", "", "prosto", "—", 0, 0],
-  ["Sob 23. 1.", "2027-01-23-b", "Prenos v igro in opazovanje", "Ali se podporni koti, posest in izgradnja prenesejo v igro brez trenerjevih posegov?", 6, 540],
+  ["Sob 23. 1.", "rezerva-2027-01-23-b", "Prenos v igro in opazovanje", "Ali se podporni koti, posest in izgradnja prenesejo v igro brez trenerjevih posegov?", 6, 540],
 ];
 
 export const T2B_OPOMBE = [
@@ -269,7 +269,7 @@ export const treningiT2B: Trening[] = [
   // ───────────────────────────── PON 18. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-18-b",
+    id: "rezerva-2027-01-18-b",
     datum: "Ponedeljek, 18. 1. 2027 (T2-B1, predlog – različica B)",
     prioriteta: 2,
     tema: "Podporni koti in ohranjanje posesti: dve uporabni rešitvi za igralca z žogo",
@@ -367,7 +367,7 @@ export const treningiT2B: Trening[] = [
   // ───────────────────────────── TOR 19. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-19-b",
+    id: "rezerva-2027-01-19-b",
     datum: "Torek, 19. 1. 2027 (T2-B2, predlog – različica B)",
     prioriteta: 2,
     tema: "Aerobna vzdržljivost skozi posest: oblika ekipe in kakovost tudi ob utrujenosti",
@@ -464,7 +464,7 @@ export const treningiT2B: Trening[] = [
   // ───────────────────────────── ČET 21. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-21-b",
+    id: "rezerva-2027-01-21-b",
     datum: "Četrtek, 21. 1. 2027 (T2-B3, predlog – različica B)",
     prioriteta: 1,
     tema: "Izgradnja napada iz prve linije (1-4-3-3): varna prva podaja in povezava z vezno linijo",
@@ -563,7 +563,7 @@ export const treningiT2B: Trening[] = [
   // ───────────────────────────── SOB 23. 1. ─────────────────────────────
   {
     ...skupno,
-    id: "2027-01-23-b",
+    id: "rezerva-2027-01-23-b",
     datum: "Sobota, 23. 1. 2027 (T2-B4, predlog – različica B; potrjena tekma nadomesti enoto)",
     prioriteta: 1,
     tema: "Prenos v igro in opazovanje: širina, napredovanje ali posest, odziv po izgubi",

@@ -34,6 +34,7 @@ import { vstaviUcniCikel } from "./cikel-priprave.ts";
 import { vstaviProtiGolu } from "./cikel-pomlad.ts";
 import { vstaviNoveVaje } from "./vstavki-nove.ts";
 import { dopolniKakovost } from "./dopolni-kakovost.ts";
+import { revidirajDatume } from "./revidirani-datumi.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -1302,7 +1303,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-01-13",
+    id: "rezerva-2027-01-13",
     sklop: "Priprave · T1",
     datum: "Sreda, 13. 1. 2027 (T1-2)",
     ura: "po urniku",
@@ -1611,7 +1612,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-01-15",
+    id: "rezerva-2027-01-15",
     sklop: "Priprave · T1",
     datum: "Petek, 15. 1. 2027 (T1-4)",
     ura: "po urniku",
@@ -1889,7 +1890,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-01-20",
+    id: "2027-01-19",
     sklop: "Priprave · T2",
     datum: "Sreda, 20. 1. 2027 (T2-2)",
     ura: "po urniku",
@@ -2044,7 +2045,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-01-22",
+    id: "2027-01-21",
     sklop: "Priprave · T2",
     datum: "Petek, 22. 1. 2027 (T2-3)",
     ura: "po urniku",
@@ -2431,7 +2432,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-01-27",
+    id: "2027-01-26",
     sklop: "Priprave · T3",
     datum: "Sreda, 27. 1. 2027 (T3-2 · MD-3)",
     ura: "po urniku",
@@ -2713,7 +2714,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-01-29",
+    id: "rezerva-2027-01-29",
     sklop: "Priprave · T3",
     datum: "Petek, 29. 1. 2027 (T3-4 · MD-1)",
     ura: "po urniku",
@@ -2983,7 +2984,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-02-03",
+    id: "2027-02-02",
     sklop: "Priprave · T4",
     datum: "Sreda, 3. 2. 2027 (T4-2)",
     ura: "po urniku",
@@ -3134,7 +3135,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-02-05",
+    id: "2027-02-04",
     sklop: "Priprave · T4",
     datum: "Petek, 5. 2. 2027 (T4-3)",
     ura: "po urniku",
@@ -3536,7 +3537,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-02-10",
+    id: "2027-02-09",
     sklop: "Priprave · T5",
     datum: "Sreda, 10. 2. 2027 (T5-2 · MD-3)",
     ura: "po urniku",
@@ -3823,7 +3824,7 @@ export const treningi: Trening[] = [
     ],
   },
   {
-    id: "2027-02-12",
+    id: "rezerva-2027-02-12",
     sklop: "Priprave · T5",
     datum: "Petek, 12. 2. 2027 (T5-4 · MD-1)",
     ura: "po urniku",
@@ -4018,9 +4019,11 @@ vstaviProtiGolu(treningi);
 vstaviNoveVaje(treningi);
 
 // Od 11. 1. 2027 ima vsaka podporna vaja (ogrevanje, moč, ohlajanje …) skico, izvedbo in napake.
-for (const t of treningi) if (/^2027-/.test(t.id)) t.vaje.forEach(dopolniStandard);
+for (const t of treningi) if (/^(rezerva-)?2027-/.test(t.id)) t.vaje.forEach(dopolniStandard);
 // Center kakovosti: dopolni le prazna polja glavnih vaj (A/B/C, napake, progresija, odmerek, rotacije, principi).
 dopolniKakovost(treningi);
+// Revidiran koledar 2027: nov zapis datuma in enote, rezervni treningi brez termina (lib/revidirani-datumi.ts).
+revidirajDatume(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);
