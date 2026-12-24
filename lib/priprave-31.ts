@@ -123,6 +123,54 @@ const D_MALA: Diagram = {
   legenda: ["Gol po finti ali preigravanju = 2", "Sedma ekipa en krog počiva (žongliranje ob igrišču)"],
 };
 
+const D_ZUNAJ: Diagram = {
+  naslov: "Izmenjava zunaj–notri: notranji gre ven, bočni noter (polovica 32 × 30)",
+  sirina: 32, visina: 30,
+  cone: [{ x: 27, y: 0, s: 5, v: 30, oznaka: "ciljna cona", poudarjena: true }],
+  goli: [{ x: 0, y: 15, navpicen: true, velikost: 5 }],
+  igralci: [{ x: 1, y: 15, ekipa: "GK" }, { x: 6, y: 9, ekipa: "A", oznaka: "4" }, { x: 6, y: 21, ekipa: "A", oznaka: "5" }, { x: 12, y: 15, ekipa: "A", oznaka: "6" },
+    { x: 14, y: 3, ekipa: "A", oznaka: "8" }, { x: 13, y: 27, ekipa: "A", oznaka: "2" }, { x: 20, y: 22, ekipa: "A", oznaka: "10" },
+    { x: 15, y: 5, ekipa: "B" }, { x: 15, y: 25, ekipa: "B" }, { x: 10, y: 12, ekipa: "B" }, { x: 17, y: 15, ekipa: "B" }, { x: 22, y: 20, ekipa: "B" }, { x: 29, y: 12, ekipa: "B" }],
+  zoge: [{ x: 6, y: 21 }],
+  puscice: [{ od: { x: 14, y: 3 }, do: { x: 22, y: 1.5 }, vrsta: "tek", oznaka: "8 ven" }, { od: { x: 13, y: 27 }, do: { x: 19, y: 18 }, vrsta: "tek", oznaka: "2 noter" }, { od: { x: 6, y: 21 }, do: { x: 19, y: 18 }, vrsta: "podaja" }],
+  legenda: ["Izmenjava na pogled, ne na klic", "Branilca, ki pokrivata človeka, sledita – odpre se prostor"],
+};
+const D_ZAVAR: Diagram = {
+  naslov: "Zavarovanje 3 + 1 med napadom → prehod v obrambo (polovica 32 × 30)",
+  sirina: 32, visina: 30,
+  cone: [{ x: 0, y: 0, s: 12, v: 30, oznaka: "zavarovanje 3 + 1", poudarjena: true }],
+  goli: [{ x: 32, y: 15, navpicen: true, velikost: 5 }, { x: 0, y: 15, navpicen: true, velikost: 2 }],
+  igralci: [{ x: 5, y: 8, ekipa: "A", oznaka: "4" }, { x: 5, y: 15, ekipa: "A", oznaka: "3" }, { x: 5, y: 22, ekipa: "A", oznaka: "5" }, { x: 10, y: 15, ekipa: "A", oznaka: "6" },
+    { x: 21, y: 6, ekipa: "A", oznaka: "8" }, { x: 23, y: 22, ekipa: "A", oznaka: "10" }, { x: 26, y: 12, ekipa: "A", oznaka: "9" },
+    { x: 9, y: 11, ekipa: "B" }, { x: 9, y: 20, ekipa: "B" }, { x: 22, y: 14, ekipa: "B" }, { x: 27, y: 20, ekipa: "B" }, { x: 31, y: 15, ekipa: "GK" }],
+  zoge: [{ x: 23, y: 22 }],
+  puscice: [{ od: { x: 23, y: 22 }, do: { x: 22, y: 15 }, vrsta: "podaja", oznaka: "izguba" }, { od: { x: 10, y: 15 }, do: { x: 14, y: 14 }, vrsta: "tek", oznaka: "6 zapre" }, { od: { x: 21, y: 6 }, do: { x: 21, y: 12 }, vrsta: "tek", oznaka: "5 s" }],
+  legenda: ["Rdeča napadalca čakata – po izgubi napadeta mali gol", "Po izgubi: najbližji pritisne v 5 s, 3 + 1 zapre sredino"],
+};
+const D_NOTRANJI: Diagram = {
+  naslov: "Izhod prek notranjega: 8 med linijama na polobratu (polovica 32 × 30)",
+  sirina: 32, visina: 30,
+  cone: [{ x: 15, y: 0, s: 6, v: 30, oznaka: "med linijama", poudarjena: true }, { x: 27, y: 0, s: 5, v: 30, oznaka: "ciljna cona" }],
+  goli: [{ x: 0, y: 15, navpicen: true, velikost: 5 }],
+  igralci: [{ x: 1, y: 15, ekipa: "GK" }, { x: 6, y: 9, ekipa: "A", oznaka: "4" }, { x: 6, y: 21, ekipa: "A", oznaka: "5" }, { x: 11, y: 15, ekipa: "A", oznaka: "6" },
+    { x: 17, y: 8, ekipa: "A", oznaka: "8" }, { x: 18, y: 22, ekipa: "A", oznaka: "10" }, { x: 12, y: 2, ekipa: "A", oznaka: "3" },
+    { x: 10, y: 10, ekipa: "B" }, { x: 10, y: 20, ekipa: "B" }, { x: 13, y: 15, ekipa: "B" }, { x: 22, y: 10, ekipa: "B" }, { x: 22, y: 20, ekipa: "B" }, { x: 29, y: 15, ekipa: "B" }],
+  zoge: [{ x: 6, y: 9 }],
+  puscice: [{ od: { x: 6, y: 9 }, do: { x: 17, y: 8 }, vrsta: "podaja", oznaka: "skozi linijo" }, { od: { x: 17, y: 8 }, do: { x: 26, y: 12 }, vrsta: "vodenje", oznaka: "polobrat" }],
+  legenda: ["Točka = sprejem 8 ali 10 med linijama in obrat naprej", "Osmica se ne pokaže v liniji z napadalcem"],
+};
+const D_PROSTI: Diagram = {
+  naslov: "Prosti strel ob strani: 2 različici + hitro izvajanje (konec igrišča, širina 30 m)",
+  sirina: 30, visina: 22,
+  cone: [{ x: 2, y: 0, s: 26, v: 16, oznaka: "kazenski prostor (s stožci)" }],
+  goli: [{ x: 15, y: 0, navpicen: false, velikost: 5 }],
+  igralci: [{ x: 27, y: 19, ekipa: "A", oznaka: "izv." }, { x: 12, y: 12, ekipa: "A" }, { x: 16, y: 13, ekipa: "A" }, { x: 20, y: 12, ekipa: "A" }, { x: 9, y: 17, ekipa: "A", oznaka: "odbita" },
+    { x: 24, y: 15, ekipa: "B", oznaka: "zid" }, { x: 13, y: 8, ekipa: "B" }, { x: 17, y: 8, ekipa: "B" }, { x: 15, y: 1, ekipa: "GK" }],
+  zoge: [{ x: 27, y: 19 }],
+  puscice: [{ od: { x: 27, y: 19 }, do: { x: 14, y: 5 }, vrsta: "podaja", oznaka: "A: v prostor" }, { od: { x: 16, y: 13 }, do: { x: 15, y: 5 }, vrsta: "tek" }, { od: { x: 27, y: 19 }, do: { x: 22, y: 21 }, vrsta: "podaja", oznaka: "hitro" }],
+  legenda: ["A: predložek v prostor med vratarja in linijo; B: kratko in predložek", "Hitro izvajanje: najbližji izvede, drugi varuje"],
+};
+
 // ─── Opisi izvedbe: tipične napake ───
 type Nap = { napaka: string; popravek: string };
 const N_RONDO: Nap[] = [
@@ -130,7 +178,7 @@ const N_RONDO: Nap[] = [
   { napaka: "Branilca pritiskata vsak zase.", popravek: "Prvi pritisne nosilca žoge, drugi zapre razcepno podajo v sredino." },
 ];
 const N_HITROST: Nap[] = [
-  { napaka: "Premalo odmora – šprinti postanejo vzdržljivostni tek.", popravek: "Nazaj vedno hoja, ≥ 60 s med ponovitvami; naslednji val začne, ko so vsi na startu." },
+  { napaka: "Premalo odmora – šprinti postanejo vzdržljivostni tek.", popravek: "Med ponovitvami 2–3 min aktivnega odmora (hoja, podaje v paru), med serijama 7–10 min; naslednji val začne, ko so vsi spočiti." },
   { napaka: "Pokončen prvi korak, »skok« iz starta.", popravek: "Nagib naprej, prvi trije koraki kratki in močni, roke aktivno." },
 ];
 const N_IGRA: Nap[] = [
@@ -223,7 +271,7 @@ function intervali(dur: number, pct: number, n: number, t: number, o: number): G
     cilj: "Aerobna moč z individualno razdaljo (vsak na svoji ravni).",
     prostor: "Celo igrišče: 3 proge 65 × 10 m, start na 5 m, obrat na individualni razdalji.", igralci: "3 skupine po VIFT ~10 + 10 + 11 = 31 (vratarji v skupini 1); v vsaki skupini 2 vala.", oprema: ["Barvni stožci po VIFT", "Piščalka"],
     potek: [s.txt, "Val 1 teče 15 s tja in nazaj, val 2 počiva 15 s, nato zamenjata."],
-    pravila: [`Obrat (VIFT km/h → m): ${raz}.`, "Kdor dvakrat ne pride na start v 15 s, gre na krajšo razdaljo."],
+    pravila: [`Obrat (VIFT km/h → m): ${raz}.`, "Kdor dvakrat ne pride na start v 15 s, gre na krajšo razdaljo.", ...(pct === 90 ? ["Prehod s T1: v T1 85 % VIFT (ponovni vstop, teden testov), v T2 90 % – razdalje so daljše za ≈ 6 %, cona ≈ 160–175 utripov/min."] : [])],
     poudarki: ["Enakomeren tempo, obrat z nizkim težiščem.", "Pasivni počitek (hoja)."], ...prazno,
     intervali: s.intervali, merila: ["≥ 80 % igralcev pride na start v 15 s pri vseh tekih"],
     povezavaSTekmo: "Ponavljanje intenzivnih tekov s kratkim odmorom (pritisk, vračanje).", diagram: D_INTERVALI, gk: "intervali v skupini 1",
@@ -240,28 +288,33 @@ const rsa = (dur: number, serije: number, pon: number, m: number): G => ({
     { napaka: "Krivulja prepozno – igralec preteče stožec in se ustavi naravnost.", popravek: "Krivulja začne 3 m pred stožcem, zadnji koraki kratki." },
     { napaka: "Igralci varčujejo moč za naslednje šprinte.", popravek: "Vsak šprint na polno; ko čas pade več kot 10 %, igralec konča serijo." },
   ],
-  naslov: `Ponavljajoči šprinti v obliki pritiska (${serije} × ${pon} × ${m} m)`,
+  naslov: `RSA – ponavljajoči šprinti v obliki pritiska (${serije} × ${pon} × ${m} m)`,
   cilj: "Sposobnost ponavljanja šprintov s kratkim odmorom, v gibu pritiska (krivulja, zaustavitev).",
   prostor: "7 prog po 4 m (28 m širine) vzdolž igrišča.", igralci: "14 parov igralcev v polju (2 para na progo izmenično) + 3 vratarji s trenerjem vratarjev = 31.", oprema: ["28 stožcev", "Štoparica"],
   potek: [`${serije} seriji × ${pon} šprintov ${m} m z zaustavitvijo in krivuljo na koncu (kot pritisk na branilca), 20 s med šprinti, 3 min med serijama.`, `Ostanek do ${dur} min: razlaga in voda.`],
-  pravila: ["Vsak šprint maksimalno; čas zadnjega ≤ 110 % najboljšega."], poudarki: ["Krivulja pred zaustavitvijo zapre notranjo podajo."], ...prazno,
-  intervali: `${serije} × ${pon} × ${m} m / 20 s, 3 min`, merila: ["Padec hitrosti ≤ 10 % v seriji (izmeri trener na eni progi)"],
+  pravila: ["Vsak šprint maksimalno; čas zadnjega ≤ 110 % najboljšega.", "RSA (ponavljajoči šprinti) je specialna vzdržljivost, ne trening največje hitrosti – zato kratek odmor 20 s.", "Ciljna cona: > 175 utripov/min v drugi polovici serije; obnova 48–72 h."], poudarki: ["Krivulja pred zaustavitvijo zapre notranjo podajo."], ...prazno,
+  intervali: `RSA ${serije} × ${pon} × ${m} m · 20 s med šprinti · 3 min med serijama · ≈ ${serije * pon * m} m`, merila: ["Padec hitrosti ≤ 10 % v seriji (izmeri trener na eni progi)"],
   povezavaSTekmo: "Ponavljajoči šprinti v fazi pritiska.", diagram: D_PROGE, gk: "odrivi in reakcija na strel od blizu s trenerjem vratarjev",
 });
-const MOC: Record<string, [string, string[], string]> = {
-  osnovni: ["Osnovni program moči (lastna teža, v paru)", ["2 kroga: počep 10 · izpadni korak 6/nogo · nordijski upogib 4 · kopenhagenska opora 2 × 15 s/stran · deska 30 s."], "T1–T2: tehnika pred obremenitvijo."],
-  st2: ["Program moči – stopnja 2 (lastna teža, v paru)", ["3 krogi: počep 12 · bočni izpad 6/stran · enonožni mrtvi dvig 6/nogo · nordijski upogib 5 · kopenhagenska opora 2 × 20 s · deska z dvigom noge 30 s."], "Več ponovitev, ista tehnika."],
-  enonoz: ["Program moči – razvoj (enonožna moč)", ["3 krogi: bolgarski počep 6/nogo · enonožni most 8/nogo · stopanje na klop 6/nogo · nordijski upogib 5 · kopenhagenska opora 2 × 20 s."], "Enonožno = bližje gibom v igri."],
-  st3: ["Program moči – razvoj (stopnja 3)", ["3 krogi: počep s skokom 6 · bolgarski počep 8/nogo · enonožni mrtvi dvig 8/nogo · nordijski upogib 6 · kopenhagenska opora 2 × 25 s · bočna deska 30 s."], "Hitrost izvedbe navzgor, kontrola navzdol."],
-  max: ["Program moči – največji volumen priprav (T5)", ["4 krogi: počep s skokom 6 · bolgarski počep 8/nogo · stopanje na klop 8/nogo · nordijski upogib 6 · kopenhagenska opora 2 × 25 s · deska 40 s."], "Najvišji volumen; naslednji teden razbremenitev."],
-  razb: ["Program moči – razbremenitev (−40 % volumna)", ["2 kroga istih vaj kot v T5, enaka tehnika in hitrost izvedbe."], "Volumen dol, kakovost ostane."],
-  vzdr: ["Program moči – vzdrževanje", ["2 kroga: počep s skokom 5 · bolgarski počep 6/nogo · nordijski upogib 4 · kopenhagenska opora 2 × 20 s."], "Ohranimo moč brez utrujenosti."],
+// Moč: lastna teža + v paru (U-15 metodološka odločitev: brez zunanjih bremen), tempo 3-1-1, 30 s med vajami, 2 min med krogi.
+// Struktura priprav: osnovna moč ≈ 50 %, repetitivna ≈ 30 %, eksplozivna ≈ 20 %. Pliometrija: T1–T2 40–60, T3–T5 80–100, T7–T9 60–80 kontaktov.
+const MOC: Record<string, [string, string[], string, number]> = {
+  osnovni: ["Osnovni program moči (lastna teža, v paru)", ["2 kroga: počep 10 · izpadni korak 6/nogo · nordijski upogib 4 · kopenhagenska opora 2 × 15 s/stran · deska 30 s.", "Pliometrija – tehnika doskoka: 2 × 8 sonožnih poskokov + 2 × 6 doskokov s stožca + 2 × 5 enonožnih doskokov/nogo = 48 kontaktov (okvir 40–60)."], "T1–T2: tehnika pred obremenitvijo.", 2],
+  st2: ["Program moči – stopnja 2 (lastna teža, v paru)", ["3 krogi: počep 12 · bočni izpad 6/stran · enonožni mrtvi dvig 6/nogo · nordijski upogib 5 · kopenhagenska opora 2 × 20 s · deska z dvigom noge 30 s.", "Pliometrija (nizka): 3 × 6 skokov iz polčepa z mehkim doskokom + 3 × 5 enonožnih doskokov/nogo = 48 kontaktov (okvir 40–60)."], "Več ponovitev, ista tehnika (repetitivna moč).", 3],
+  enonoz: ["Program moči – razvoj (enonožna moč)", ["3 krogi: bolgarski počep 6/nogo · enonožni most 8/nogo · stopanje na klop 6/nogo · nordijski upogib 5 · kopenhagenska opora 2 × 20 s.", "Pliometrija (nizka → srednja): 3 × 10 sonožnih poskokov na mestu + 3 × 6 enonožnih poskokov/nogo + 3 × 6 skokov v daljino z doskokom = 84 kontaktov (okvir 80–100)."], "Enonožno = bližje gibom v igri.", 3],
+  st3: ["Program moči – razvoj (stopnja 3: specialna in enonožna moč + srednja pliometrija)", ["3 krogi: počep s skokom 6 · bolgarski počep 8/nogo · enonožni mrtvi dvig 8/nogo · nordijski upogib 6 · kopenhagenska opora 2 × 25 s · bočna deska 30 s.", "Pliometrija (srednja), po krogih: 3 × 6 skokov čez nizke ovire (30 cm) + 3 × 6 enonožnih poskokov/nogo + 3 × 6 skokov v daljino = 72 kontaktov + 18 skokov iz počepa s skokom = 90 kontaktov (okvir 80–100)."], "Hitrost izvedbe navzgor, kontrola navzdol.", 3],
+  max: ["Program moči – največji volumen priprav (T5)", ["4 krogi: počep s skokom 6 · bolgarski počep 8/nogo · stopanje na klop 8/nogo · nordijski upogib 6 · kopenhagenska opora 2 × 25 s · deska 40 s.", "Pliometrija (srednja): 24 skokov iz počepa s skokom + 4 × 4 enonožnih poskokov/nogo + 4 × 6 skokov v daljino = 80 kontaktov (okvir 80–100)."], "Najvišji volumen; naslednji teden razbremenitev.", 4],
+  razb: ["Program moči – razbremenitev (−40 % volumna)", ["2 kroga (namesto 4) brez utrujanja: počep s skokom 4 · bolgarski počep 6/nogo · stopanje na klop 6/nogo · nordijski upogib 4 · kopenhagenska opora 2 × 20 s · deska 30 s.", "Pliometrija: le 8 skokov iz počepa s skokom + 2 × 6 sonožnih poskokov = 20 kontaktov. RPE vaje ≤ 5 – nihče ne gre do utrujenosti."], "Volumen dol, kakovost in hitrost izvedbe ostaneta.", 2],
+  vzdr: ["Program moči – vzdrževanje (T8)", ["2 kroga: počep s skokom 6 · skok v daljino 6 · enonožni poskoki 6/nogo · bolgarski počep 6/nogo · kopenhagenska opora 2 × 20 s (nordijski upogib 4 samo v 1. krogu).", "Pliometrija: 2 × (6 + 6 + 12) + 2 × 6 sonožnih poskokov čez ovire = 60 kontaktov (okvir 60–80)."], "Ohranimo moč brez utrujenosti – 48 h pred generalko.", 2],
 };
 const moc = (dur: number, k: keyof typeof MOC): G => ({
-  del: "glavni", naslov: MOC[k][0], cilj: "Moč spodnjih okončin in preventiva (zadnja loža, primikalke, trup).",
-  prostor: "Polovica igrišča 32 × 30 m, pari v 3 vrstah.", igralci: "14 parov igralcev v polju + 3 vratarji kot trojica = 31.", oprema: ["Podloge", "Klopi ali stožci za stopanje"],
-  potek: [...MOC[k][1], `Med vajami 30 s menjava v paru, med krogi 2 min (skupaj ${dur} min).`], pravila: ["Partner popravlja tehniko: koleno nad prsti, raven hrbet."],
-  poudarki: [MOC[k][2], "Nordijski upogib: 3 s navzdol, padec ujemi z rokami."], principi: [], progresija: [], regresija: ["Igralec v hitri rasti: nordijski upogib −2 ponovitvi, brez skokov ob bolečini v kolenu."],
+  del: "glavni", naslov: MOC[k][0], cilj: `Moč spodnjih okončin in preventiva (zadnja loža, primikalke, trup) – ${MOC[k][2].replace(/\.$/, "").toLowerCase()}.`,
+  prostor: "Polovica igrišča 32 × 30 m, pari v 3 vrstah.", igralci: "14 parov igralcev v polju + 3 vratarji kot trojica = 31.", oprema: ["Podloge", "Klopi ali stožci za stopanje", "Nizke ovire ali stožci"],
+  potek: [...MOC[k][1], "Tempo 3-1-1 (3 s navzdol, 1 s zadrži, 1 s navzgor); pri skokih hitro navzgor, mehek doskok.", `Med vajami 30 s menjava v paru, med krogi 2 min (skupaj ${dur} min).`],
+  pravila: ["Partner popravlja tehniko: koleno nad prsti, raven hrbet.", "Lastna teža in partner (U-15) – brez zunanjih bremen in brez dela do odpovedi."],
+  poudarki: [MOC[k][2], "Nordijski upogib: 3 s navzdol, padec ujemi z rokami.", "Struktura moči v pripravah: osnovna ≈ 50 % · repetitivna ≈ 30 % · eksplozivna ≈ 20 %."], principi: [], progresija: [],
+  regresija: ["Igralec v hitri rasti (PHV): −10 % volumna (en krog manj ali −2 ponovitvi), −10 % pliometrije, brez skokov ob bolečini v kolenu ali peti."],
+  intervali: `${MOC[k][3]} ${MOC[k][3] === 2 ? "kroga" : "krogi"} · 30 s med vajami · 2 min med krogi · tempo 3-1-1 · ${MOC[k][1][1].match(/= (\d+) kontaktov/g)?.pop()?.replace("= ", "") ?? "pliometrija po zapisu"}`,
   merila: ["Trener preveri tehniko vsakega para pri dveh vajah"], povezavaSTekmo: "Preventiva poškodb in osnova za hitrost.", gk: "program moči kot trojica",
 });
 const kontrast = (dur: number, pol: boolean): G => ({
@@ -270,7 +323,7 @@ const kontrast = (dur: number, pol: boolean): G => ({
     "Igralec naredi 5 počepov s partnerjem na hrbtu ali 5 počasnih bolgarskih počepov.",
     "Takoj 3 sonožni skoki čez ovire z mehkim doskokom.",
     "Takoj šprint 10 m – partner opazuje prvi korak.",
-    `${pol ? 2 : 4} serije, med serijami 2–3 min hoje; vloge v paru se menjajo.`,
+    `${pol ? 2 : 4} serije, med serijami 2–3 min aktivnega odmora; vloge v paru se menjajo.`,
   ], napake: [
     { napaka: "Pri skokih dolg stik s tlemi (»sedenje« v doskoku).", popravek: "Kratek, odziven stik – »tla so vroča«." },
     { napaka: "Predolg premor med močjo in šprintom.", popravek: "Prehod v 3 s – kontrast deluje le takoj." },
@@ -278,35 +331,56 @@ const kontrast = (dur: number, pol: boolean): G => ({
   naslov: `Moč-hitrost: kontrastne vaje${pol ? " (polovica volumna)" : ""}`,
   cilj: "Prenos moči v hitrost: počep → skok → šprint 10 m.",
   prostor: "7 prog po 4 m vzdolž igrišča.", igralci: "14 parov igralcev v polju + 3 vratarji (skoki in odrivi s trenerjem vratarjev) = 31.", oprema: ["Stožci", "Ovire 30 cm (neobvezno)"],
-  potek: [`${pol ? 2 : 4} serije: 5 počepov s partnerjem na hrbtu ali počasnih bolgarskih počepov → 3 sonožni skoki čez ovire → šprint 10 m.`, `Med serijami 2–3 min hoje (skupaj ${dur} min).`],
-  pravila: ["Šprint maksimalno, skoki z mehkim doskokom."], poudarki: ["Čim krajši stik s tlemi pri skokih."], principi: [], progresija: [], regresija: ["Igralec v hitri rasti: brez ovir, 2 skoka."],
+  potek: [`Pliometrija pred kontrastom: ${pol ? "2 × 6 sonožnih poskokov + 2 × 4 enonožnih/nogo = 28" : "3 × 8 sonožnih poskokov + 3 × 4 enonožnih/nogo = 48"} kontaktov.`, `${pol ? 2 : 4} serije: 5 počepov s partnerjem na hrbtu ali počasnih bolgarskih počepov → 3 sonožni skoki čez ovire → šprint 10 m (skupaj ${pol ? 34 : 60} kontaktov, okvir ${pol ? "T9: polovica, ≈ 30–40" : "T7: 60–80"}).`, `Med serijami 2–3 min aktivnega odmora (hoja, podaje v paru) – šprint vedno spočit (skupaj ${dur} min).`],
+  pravila: ["Šprint maksimalno, skoki z mehkim doskokom.", "Edini blok moči v tednu (T6–T9: moč 1 × na teden)."], poudarki: ["Čim krajši stik s tlemi pri skokih."], principi: [], progresija: [], regresija: ["Igralec v hitri rasti: brez ovir, 2 skoka, −10 % volumna."],
+  intervali: `${pol ? 2 : 4} serije · 2–3 min aktivnega odmora · ${pol ? 34 : 60} kontaktov · ≈ ${pol ? 20 : 40} m šprinta`,
   merila: ["Vsak šprint 10 m maksimalno (trener opazuje prvi korak)"], povezavaSTekmo: "Eksplozivnost v prvih korakih dvoboja.", diagram: D_PROGE, gk: "odrivi v stran in padci s trenerjem vratarjev",
 });
-const HITROST: Record<string, [string, string]> = {
-  pospesek: ["Pospešek in reakcija (5–15 m)", "6 × pospešek 10 m iz različnih položajev + 4 × lovljenje partnerja na signal 15 m"],
-  leteci: ["Največja hitrost: leteči šprinti", "Zalet 15 m + leteči 15 m (4 ×) in 20 m (2 ×), hoja nazaj; 2 krivuljna šprinta 20 m"],
-  cod: ["Pospešek in sprememba smeri 90°", "4 × 5-10-5, 4 × rez 90° po 10 m, 2 leteča 15 m"],
-  reakcija: ["Kratki šprinti z reakcijo (5–15 m)", "Lovljenje v paru na signal (roka, barva, zvok): 6–8 šprintov, ≥ 60 s med njimi"],
-  razb: ["Hitrost (razbremenitev): prvi koraki in ena serija letečih", "4 × prvi trije koraki + 3 × leteči 15 m, polni odmor"],
-  svezina: ["Hitrost (svežina): reakcijski šprinti 5–10 m in 2 leteča", "6 × reakcija 5–10 m + 2 × leteči 15 m"],
-  vodenje: ["Pospešek, reakcija in hitrost z žogo", "4 × pospešek 10 m, 4 × vodenje 15 m na signal, 2 × prvi dotik v prostor in šprint 10 m"],
-  zahrbet: ["Leteči šprinti + sprejmi – vrni – tek za hrbet", "3 × leteči 15 m, nato 6 × v paru: sprejmi, vrni, takoj tek 15 m v prostor za podajo"],
-  protinapad: ["Reakcija iz kazenskega prostora v protinapad", "6 × iz položaja pri kotu (obramba) šprint 20 m v protinapad na signal"],
+// Hitrost po ponavljalni metodi: ≥ 95 %, šprint do ~6 s (15–30 m), 2–3 min aktivnega odmora med ponovitvami,
+// 7–10 min med serijami. [naslov, vsebina serije 1, vsebina serije 2 (ali null = 1 serija), ponovitev v seriji, metri skupaj]
+const HITROST: Record<string, [string, string, string | null, number, number]> = {
+  vodenje: ["Pospešek, reakcija in hitrost z žogo", "2 × pospešek 10 m iz različnih položajev + 1 × vodenje 15 m na signal", "1 × pospešek 10 m + 1 × prvi dotik v prostor in šprint 10 m + 1 × vodenje 15 m", 3, 90],
+  cod: ["Pospešek in sprememba smeri 90°", "1 × 5-10-5 + 1 × rez 90° (10 + 10 m) + 1 × leteči 15 m (zalet 15 m)", "isto kot serija 1", 3, 140],
+  codLeteci: ["Pospešek, sprememba smeri in leteči šprinti", "1 × 5-10-5 + 1 × rez 90° (10 + 10 m) + 2 × leteči 20 m (zalet 15 m)", "isto kot serija 1", 4, 220],
+  leteci: ["Največja hitrost: leteči šprinti", "2 × zalet 15 m + leteči 20 m + 1 × krivuljni šprint 20 m", "isto kot serija 1", 3, 180],
+  reakcija: ["Kratki šprinti z reakcijo (5–15 m)", "lovljenje v paru na signal (roka, barva, zvok), ulovi partnerja v 10–15 m", null, 4, 40],
+  razb: ["Hitrost (razbremenitev): prvi koraki in ena serija letečih", "3 × prvi trije koraki (5 m) + 3 × leteči 15 m (zalet 15 m)", null, 6, 105],
+  svezina: ["Hitrost (svežina): reakcijski šprinti 5–10 m in 2 leteča", "2 × reakcija 5–10 m na signal", "2 × leteči 15 m (zalet 15 m)", 2, 80],
+  zahrbet: ["Leteči šprinti + sprejmi – vrni – tek za hrbet", "1 × leteči 15 m (zalet 15 m) + 2 × v paru: sprejmi, vrni, takoj tek 15 m v prostor za podajo", "isto kot serija 1", 3, 120],
 };
-const hitrost = (dur: number, k: keyof typeof HITROST): G => ({
-  del: "glavni", izvedba: [
-    "7 prog po 4 m vzdolž igrišča; stožci na startu, pri 5, 10, 15 (20, 30) m in na koncu izteka.",
-    "Na vsaki progi 2 para izmenično; vratarji delajo reakcijo s trenerjem vratarjev.",
-    `Vsebina: ${HITROST[k][1]}.`,
-    "Vsaka ponovitev maksimalno; nazaj hoja, med ponovitvami ≥ 60 s.",
-    "Ko igralec opazno upočasni, zanj končamo – kakovost pred številom.",
-  ], napake: N_HITROST,
-  naslov: HITROST[k][0], cilj: "Hitrost z maksimalno kakovostjo: malo ponovitev, polni odmor.",
-  prostor: "7 prog po 4 m (28 m) vzdolž igrišča, 15–30 m šprinta + iztek.", igralci: "14 parov igralcev v polju (2 para na progo) + 3 vratarji reakcija s trenerjem vratarjev = 31.", oprema: ["28 stožcev", "Žoge (pri vodenju)"],
-  potek: [HITROST[k][1] + ".", `Skupaj ${dur} min z razlago in hojo nazaj.`], pravila: ["Med ponovitvami ≥ 60 s; ko igralec upočasni, končamo."],
-  poudarki: ["Nagib naprej v prvih korakih, sproščena ramena pri največji hitrosti."], principi: [], progresija: [], regresija: ["−2 ponovitvi ob utrujenosti."],
-  merila: ["Vsaka ponovitev maksimalno (brez upočasnjevanja na koncu)"], povezavaSTekmo: "Hitrost v prehodih in dvobojih.", diagram: D_PROGE, gk: "reakcija na strele od blizu s trenerjem vratarjev (malo ponovitev)",
-});
+const PAVZA = {
+  moc: "Moč B – trup in preventiva (osnovna moč, nizka intenzivnost): deska 30 s · bočna deska 20 s/stran · dvig medenice 10 · kopenhagenska opora 15 s/stran; brez skokov in brez nordijskega upogiba",
+  tehnika: "tehnika z žogo nizke intenzivnosti: podaje in sprejem v paru na 10 m, žongliranje",
+};
+/** Hitrost; pavza = kaj igralci delajo 7 min med serijama (T1–T5 moč B, od T6 tehnika). */
+const hitrost = (dur: number, k: keyof typeof HITROST, pavza: keyof typeof PAVZA = "tehnika"): G => {
+  const [naslov, s1, s2, pon, m] = HITROST[k];
+  const dve = s2 !== null;
+  const n = k === "reakcija" ? Math.max(2, Math.min(4, Math.floor((dur - 2) / 2.5))) : pon;
+  const metri = k === "reakcija" ? n * 10 : m;
+  const serija1 = k === "reakcija" ? `${n} × ${s1}` : s1;
+  const intervali = `${dve ? "2 seriji" : "1 serija"} × ${n} šprinti (≥ 95 %) · 2–3 min aktivnega odmora med ponovitvami${dve ? " · 7 min med serijama" : ""} · ≈ ${metri} m`;
+  return {
+    del: "glavni", izvedba: [
+      "7 prog po 4 m vzdolž igrišča; stožci na startu, pri 5, 10, 15 (20, 30) m in na koncu izteka.",
+      "Na vsaki progi 2 para izmenično; vratarji delajo reakcijo s trenerjem vratarjev.",
+      `Serija 1: ${serija1}.`,
+      "Vsaka ponovitev ≥ 95 %; med ponovitvami 2–3 min aktivnega odmora (hoja nazaj, podaje v paru ob progi).",
+      dve ? `Med serijama 7 min: ${PAVZA[pavza]}. Serija 2: ${s2 === "isto kot serija 1" ? s1 : s2}.` : "Ena serija – kakovost pred številom.",
+      "Ko igralec opazno upočasni, zanj končamo.",
+    ], napake: N_HITROST,
+    naslov, cilj: `${naslov.replace(/^Hitrost \((razbremenitev|svežina)\): /, "")} po ponavljalni metodi: ≥ 95 %, malo ponovitev, 2–3 min odmora${k === "reakcija" ? " – svežina pred tekmo" : ""}.`,
+    prostor: "7 prog po 4 m (28 m) vzdolž igrišča, 15–30 m šprinta + iztek.", igralci: "14 parov igralcev v polju (2 para na progo) + 3 vratarji reakcija s trenerjem vratarjev = 31.", oprema: ["28 stožcev", ...(k === "vodenje" ? ["Žoge"] : []), ...(dve && pavza === "moc" ? ["Podloge"] : [])],
+    potek: [
+      `Serija 1: ${serija1} – med ponovitvami 2–3 min aktivnega odmora (hoja nazaj, podaje v paru).`,
+      ...(dve ? [`Med serijama 7 min: ${PAVZA[pavza]}.`, `Serija 2: ${s2 === "isto kot serija 1" ? s1 : s2}.`] : [k === "reakcija" ? "Dan pred tekmo samo 1 serija – svežina." : "Ena serija (razbremenitev)."]),
+      `Volumen šprintov: ≈ ${metri} m (šprint do ~6 s, 15–30 m). Skupaj ${dur} min z razlago.`,
+    ],
+    pravila: ["Intenzivnost ≥ 95 %; med ponovitvami 2–3 min, med serijama 7–10 min – ko igralec upočasni, končamo."],
+    poudarki: ["Nagib naprej v prvih korakih, sproščena ramena pri največji hitrosti."], principi: [], progresija: [], regresija: ["−1 ponovitev ob utrujenosti; igralec v hitri rasti −10 % razdalje."],
+    intervali, merila: ["Vsaka ponovitev maksimalno (brez upočasnjevanja na koncu)"], povezavaSTekmo: "Hitrost v prehodih in dvobojih.", diagram: D_PROGE, gk: "reakcija na strele od blizu s trenerjem vratarjev (malo ponovitev)",
+  };
+};
 const KANAL: Record<string, [string, string, string]> = {
   osnovni: ["1v1 v kanalu: usmeri in odvzemi", "Brez drsnega starta.", "Kanal 10 m → 12 m."],
   drsni: ["1v1 v kanalu: pokrivanje, usmerjanje in odvzem (drsni start na koncu)", "Drsni start samo od strani, na koncu kanala in le na mehki podlagi.", "Brez drsnega starta."],
@@ -369,10 +443,10 @@ const POLV: Record<string, { naslov: string; cilj: string; pravila: string[]; po
   izbijanje: { naslov: "Izbijanje pred napadalcem: predložki in prodorne podaje", cilj: "Branilec pride pred napadalca in izbije z nogo ali glavo v širino.", pravila: ["3 branilci + vratar proti 3 napadalcem, servis s krila in iz sredine.", "Glava: največ 8 lahkih na igralca."], poudarki: ["Pogled žoga–napadalec, prvi korak pred napadalca."], principi: ["O6", "O5"], merila: ["≥ 7 od 10 žog izbitih ali ujetih"], tekma: "Prejeti predložki na tekmi.", diagram: D_KRILO, pro: "4 napadalci.", reg: "Žoge z roko." },
   presing: { naslov: "Visok pritisk 1-4-3-3 proti gradnji", cilj: "Usklajen pritisk na sprožilec (podaja na branilca, slab sprejem, podaja nazaj).", pravila: ["Modri pritiskajo, rdeči gradijo z vratarjem (vratar + 7).", "Osvojitev v coni 14 m = 2 točki, gol v 10 s = 3."], poudarki: ["Napadalec teče v krivulji in zapre podajo na drugega branilca.", "Krilo pritisne bočnega, ko je žoga pri branilcu."], principi: ["O1", "O2"], merila: ["≥ 3 osvojitve v coni na igro"], tekma: "Osvojitve na nasprotnikovi polovici.", diagram: D_PRESING, pro: "Rdeči smejo igrati dolgo.", reg: "Rdeči 6." },
   presingDolgo: { naslov: "Visok pritisk proti gradnji, ki igra tudi dolgo", cilj: "Pritisk + varovanje globine: ko nasprotnik igra dolgo, zadnja linija zmaga drugo žogo.", pravila: ["Rdeči smejo igrati dolgo čez pritisk.", "Modri: točka za osvojitev druge žoge."], poudarki: ["Zadnja linija se ne spusti prezgodaj, šestica pobira drugo žogo."], principi: ["O1", "O2", "O5"], merila: ["Modri zmagajo ≥ 6 od 10 drugih žog"], tekma: "Druge žoge na tekmi.", diagram: D_PRESING, pro: "Rdeči imajo jokerja.", reg: "Rdeči le kratko." },
-  zunajNotri: { naslov: "Izmenjava zunaj–notri proti pokrivanju človek na človeka", cilj: "Notranji gre ven, bočni vstopi noter – ustvarimo prostega igralca.", pravila: ["Rdeči pokrivajo človek na človeka in pritiskajo na sprožilec.", "Točka: podaja v igralca, ki je vstopil v notranji prostor."], poudarki: ["Izmenjava na pogled, ne na klic."], principi: ["N4", "N5"], merila: ["≥ 3 uspešne izmenjave na igro"], tekma: "Izhod zunaj–notri na tekmi (T5, T7).", diagram: D_IZHOD, pro: "Rdeči 7 + joker.", reg: "Rdeči le zapirajo." },
+  zunajNotri: { naslov: "Izmenjava zunaj–notri proti pokrivanju človek na človeka", cilj: "Notranji gre ven, bočni vstopi noter – ustvarimo prostega igralca.", pravila: ["Rdeči pokrivajo človek na človeka in pritiskajo na sprožilec.", "Točka: podaja v igralca, ki je vstopil v notranji prostor."], poudarki: ["Izmenjava na pogled, ne na klic."], principi: ["N4", "N5"], merila: ["≥ 3 uspešne izmenjave na igro"], tekma: "Izhod zunaj–notri na tekmi (T5, T7).", diagram: D_ZUNAJ, pro: "Rdeči 7 + joker.", reg: "Rdeči le zapirajo." },
   skoziLinijo: { naslov: "Gradnja od zadaj: podaja skozi linijo", cilj: "Vratar + 7 proti 6 – podaja skozi prvo linijo pritiska v vezista ali napadalca.", pravila: ["Modri: točka za podajo skozi linijo in vodenje v cono.", "Rdeči po osvojitvi napadajo gol."], poudarki: ["Telo odprto, podaja na pravo nogo."], principi: ["N1", "N4"], merila: ["≥ 4 podaje skozi linijo na igro"], tekma: "Podaje skozi prvo linijo.", diagram: D_IZHOD, pro: "Rdeči 7.", reg: "Rdeči 5." },
-  prekNotranjega: { naslov: "Igra s prvo tretjino: izhod prek notranjega šteje", cilj: "Izhod prek notranjega vezista (8) in 5 s pritiska po izgubi.", pravila: ["Izhod prek notranjega = 2 točki, prek boka = 1.", "Po izgubi 5 s protipritiska."], poudarki: ["Osmica se pokaže med linijama, sprejme na polobratu."], principi: ["N4", "PO2"], merila: ["≥ 2 izhoda prek notranjega na igro"], tekma: "Izhodi prek notranjega na tekmi.", diagram: D_IZHOD, pro: "Rdeči 7.", reg: "Rdeči 5." },
-  zavarovanje: { naslov: "Zavarovanje 3 + 1 in prehod v obrambo", cilj: "Med napadom ostanejo 3 branilci + šestica za žogo; po izgubi takoj pritisk ali umik.", pravila: ["Modri napadajo z največ 4 igralci pred žogo.", "Rdeči po osvojitvi protinapad na mala vrata."], poudarki: ["Šestica za žogo, ne v liniji z njo."], principi: ["PO1", "PO3"], merila: ["Rdeči v protinapadu zadenejo ≤ 2-krat na igro"], tekma: "Prejeti protinapadi.", diagram: D_IZHOD, pro: "—", reg: "—" },
+  prekNotranjega: { naslov: "Igra s prvo tretjino: izhod prek notranjega šteje", cilj: "Izhod prek notranjega vezista (8) in 5 s pritiska po izgubi.", pravila: ["Izhod prek notranjega = 2 točki, prek boka = 1.", "Po izgubi 5 s protipritiska."], poudarki: ["Osmica se pokaže med linijama, sprejme na polobratu."], principi: ["N4", "PO2"], merila: ["≥ 2 izhoda prek notranjega na igro"], tekma: "Izhodi prek notranjega na tekmi.", diagram: D_NOTRANJI, pro: "Rdeči 7.", reg: "Rdeči 5." },
+  zavarovanje: { naslov: "Zavarovanje 3 + 1 in prehod v obrambo", cilj: "Med napadom ostanejo 3 branilci + šestica za žogo; po izgubi takoj pritisk ali umik.", pravila: ["Modri napadajo z največ 4 igralci pred žogo.", "Rdeči po osvojitvi protinapad na mala vrata."], poudarki: ["Šestica za žogo, ne v liniji z njo."], principi: ["PO1", "PO3"], merila: ["Rdeči v protinapadu zadenejo ≤ 2-krat na igro"], tekma: "Prejeti protinapadi.", diagram: D_ZAVAR, pro: "—", reg: "—" },
   gradnjaNasp: { naslov: "Naša gradnja proti pritisku nasprotnika (različici A/B)", cilj: "Izbrati pravo rešitev glede na pritisk nasprotnika: spust šestice ali osmice.", pravila: ["Rdeči posnemajo pritisk nasprotnika (A: 2 napadalca, B: napadalec + krilo).", "Točka v ciljni coni."], poudarki: ["Prepoznaj različico v prvih 3 s."], principi: ["N1", "N2"], merila: ["Pravilna rešitev v ≥ 7 od 10 začetkov"], tekma: "Plan za 13. 3.", diagram: D_IZHOD, pro: "—", reg: "—" },
   pritiskNasp: { naslov: "Naš pritisk proti gradnji nasprotnika (različici A/B)", cilj: "Skupni sprožilec glede na gradnjo nasprotnika.", pravila: ["Rdeči gradijo kot nasprotnik (A: s tremi, B: s štirimi).", "Osvojitev v coni = 2 točki."], poudarki: ["Napadalec določi stran, ostali sledijo."], principi: ["O1", "O2"], merila: ["≥ 3 osvojitve v coni na igro"], tekma: "Plan za 13. 3.", diagram: D_PRESING, pro: "—", reg: "—" },
 };
@@ -447,6 +521,7 @@ function valovi(dur: number, k: keyof typeof VAL, n: number, t: number, o: numbe
     naslov: v[0], cilj: "Hitra in pravilna odločitev v številčni premoči; reakcija po izgubi.", prostor: POL + " Na sredini 2 mala vrata.",
     igralci: "Na vsaki polovici vratar + 14 igralcev v 3 vrstah (napadalci, branilci, vračajoči) = 15; 2 × 15 + 1 vratar v menjavi = 31.", oprema: ["2 prenosna gola", "4 mala vrata", "12 žog", "Majice"],
     potek: [s.txt, "Nov val vsakih 20–25 s; vsak igralec v seriji 4–5 akcij."], pravila: [v[1], "Akcija največ 10 s."], poudarki: ["Z žogo napadi branilca, da se odloči; brez žoge širina in globina."], principi: v[2],
+    kognitivniCilj: "Nosilec žoge pred podajo vidi, kaj naredi drugi branilec: če pride nanj, je soigralec prost; če zapira podajo, je prostor za vodenje do strela.",
     progresija: ["Akcija največ 8 s."], regresija: ["Branilec pasiven."], intervali: s.intervali, merila: ["≥ 50 % akcij konča s strelom v 10 s"], povezavaSTekmo: "Protinapadi in vračanje na tekmi.", diagram: D_VALOVI, gk: "v golu, tretji vratar menjava po seriji",
   };
 }
@@ -512,7 +587,7 @@ const zakljucek = (dur: number, k: keyof typeof ZAK): G => ({
     { napaka: "Strel s telesom nazaj – žoga gre čez gol.", popravek: "Stojna noga ob žogi, koleno nad žogo, udarec z nartom." },
     { napaka: "Prvi dotik v napačno smer, potreben tretji dotik.", popravek: "Prvi dotik v smer strela, stran od branilca." },
   ],
-  naslov: ZAK[k][0], cilj: "Kakovost zaključka: največ 2 dotika do strela.", prostor: "2 polovici 32 × 30 m, gol na čelni črti, 2 vrsti na 26 m.",
+  naslov: ZAK[k][0], cilj: { zid: "Strel po zidu v 2 dotikih: podaja, tek v prostor, strel v kot.", kombinacija: "Prvi dotik v smer strela po steni in vtek na odbitek – največ 2 dotika do strela.", hrbet: "Napadalec s hrbtom proti golu izbere obrat, tretjega igralca ali vtek in zaključi v 2 dotikih." }[k as "zid"] ?? "", prostor: "2 polovici 32 × 30 m, gol na čelni črti, 2 vrsti na 26 m.",
   igralci: "Na vsaki polovici 14 igralcev (2 vrsti po 6 + 2 zida) + vratar; tretji vratar menjava vsake 4 min = 31.", oprema: ["2 gola", "4 stožci", "20 žog"],
   potek: [ZAK[k][1], `Vrsti izmenično levo in desno, vsakih 20 s en strel na gol (skupaj ${dur} min).`, "Zid menjaj vsake 2 min."], pravila: ["Vratar: največ ~25 strelov v vaji."],
   poudarki: ["Telo nad žogo, strel v kot."], principi: ["N8"], progresija: ["Strel z 1 dotikom."], regresija: [], merila: ["≥ 50 % strelov v okvir vrat"],
@@ -540,18 +615,18 @@ const standardne = (dur: number, k: keyof typeof STD): G => ({
     { napaka: "Igralci pridejo na mesto prezgodaj in stojijo.", popravek: "Tek na znak izvajalca (dvignjena roka) – prihod v cono ob udarcu." },
     { napaka: "V obrambi gledajo samo žogo.", popravek: "Pogled žoga–igralec, roka na nasprotniku, prvi dotik stran od gola." },
   ],
-  naslov: STD[k][0], cilj: "Vsak igralec pozna svojo nalogo pri prekinitvi in jo izvede v hitrosti tekme.",
+  naslov: STD[k][0], cilj: `${STD[k][0].split(":")[0]}: vsak igralec pozna svojo nalogo (${STD[k][1][0].replace(/\.$/, "").toLowerCase()}) in jo izvede v hitrosti tekme.`,
   prostor: "Oba konca igrišča (30 m širine): kazenski prostor označen s stožci (16 × 26 m), prenosni gol.", igralci: "Na vsakem koncu 7 napadalcev + 7 branilcev + vratar = 15; 2 × 15 + 1 vratar v menjavi = 31.",
   oprema: ["2 gola", "20 stožcev", "10 žog", "Tabla"], potek: ["Postavitev na tabli in v hoji (3–4 min).", ...STD[k][1], `Menjava napad ↔ obramba na polovici (skupaj ${dur} min).`],
   pravila: ["Glava: največ 6–8 skokov na igralca, žoge nizke in srednje.", "Vloge zapisane na listu (številke)."], poudarki: ["Obramba: pogled na žogo in igralca, prvi dotik stran od gola.", "Napad: tek iz zaostanka na znak izvajalca."],
   principi: STD[k][2], progresija: [], regresija: [], merila: ["Ob koncu vsak igralec pove svojo nalogo (100 %)"], povezavaSTekmo: "Prekinitve na tekmi (≈ 30 % golov v mladinskem nogometu pade po prekinitvah – preveri na naših tekmah).",
-  diagram: D_KOT, gk: "v golu pri prekinitvah (menjava tretjega vratarja na polovici)",
+  diagram: k === "prosti" ? D_PROSTI : D_KOT, gk: "v golu pri prekinitvah (menjava tretjega vratarja na polovici)",
 });
 const glava = (dur: number): G => ({
   del: "glavni", naslov: "Odriv in skok na žogo: tehnika igre z glavo v obrambi", cilj: "Varna tehnika: odriv z ene noge, roke za zaščito, vrat napet, žoga v širino.",
   prostor: "Polovica igrišča 32 × 30 m, pari na 10 m.", igralci: "14 parov igralcev v polju + 3 vratarji (izhodi na visoke žoge s trenerjem vratarjev) = 31.", oprema: ["Mehkejše žoge (nižji tlak)", "14 žog"],
   potek: ["Met z roko iz 6–8 m: odriv in usmerjanje v širino (2 × 4).", "Skok v duelu s pasivnim partnerjem (2 × 3).", `Skupaj ${dur} min, med serijami hoja.`], pravila: ["Največ 10 lahkih dotikov z glavo na igralca v vaji (U-15).", "Igralec z glavobolom ali po udarcu v glavo ne sodeluje."],
-  poudarki: ["Udari s čelom, oči odprte."], principi: ["O6"], progresija: [], regresija: ["Brez skoka (stoje)."], merila: ["Trener preveri tehniko vsakega para", "≤ 10 dotikov z glavo na igralca"],
+  poudarki: ["Udari s čelom, oči odprte."], principi: ["O6"], progresija: [], regresija: ["Brez skoka (stoje)."], intervali: "2 × 4 odrivi + 2 × 3 skoki v duelu · hoja med serijami · ≤ 10 dotikov z glavo na igralca", merila: ["Trener preveri tehniko vsakega para", "≤ 10 dotikov z glavo na igralca"],
   povezavaSTekmo: "Obramba predložkov in prekinitev.", gk: "izhodi na visoke žoge (malo ponovitev)",
 });
 const testi = (dur: number): G => ({
@@ -652,6 +727,46 @@ const plan = (dur: number, minute: string): G => ({
   povezavaSTekmo: "Priprava na tekmo.", gk: "plan z ekipo",
 });
 
+const D_SSG: Diagram = {
+  naslov: "SSG 3v3 + joker: 4 polja 15 × 15 m, na vsakem 2 mala vrata",
+  sirina: 65, visina: 30,
+  cone: [{ x: 0, y: 0, s: 15, v: 15, oznaka: "1" }, { x: 16.5, y: 0, s: 15, v: 15, oznaka: "2" }, { x: 33, y: 0, s: 15, v: 15, oznaka: "3" }, { x: 49.5, y: 0, s: 15, v: 15, oznaka: "4" }],
+  goli: [0, 16.5, 33, 49.5].flatMap((x) => [{ x, y: 7.5, navpicen: true, velikost: 2 }, { x: x + 15, y: 7.5, navpicen: true, velikost: 2 }]),
+  igralci: [{ x: 4, y: 4, ekipa: "A" }, { x: 5, y: 11, ekipa: "A" }, { x: 9, y: 7, ekipa: "A" }, { x: 11, y: 4, ekipa: "B" }, { x: 10, y: 11, ekipa: "B" }, { x: 7, y: 8, ekipa: "B" }, { x: 7.5, y: 14, ekipa: "N", oznaka: "J" }],
+  zoge: [{ x: 4, y: 4 }],
+  puscice: [{ od: { x: 4, y: 4 }, do: { x: 7.5, y: 13.5 }, vrsta: "podaja" }, { od: { x: 7.5, y: 14 }, do: { x: 9, y: 7 }, vrsta: "podaja" }, { od: { x: 9, y: 7 }, do: { x: 14, y: 7.5 }, vrsta: "vodenje", oznaka: "gol" }],
+  legenda: ["J = joker igra z ekipo v posesti", "Spodnja polovica igrišča: vratarji s trenerjem vratarjev"],
+};
+/** Specialna vzdržljivost prek malih iger (SSG) z merljivim delom in odmorom. */
+const ssg = (dur: number): G => ({
+  del: "glavni", izvedba: [
+    "4 polja 15 × 15 m v vrsti na zgornji polovici širine; na vsakem 2 mala vrata na čelnih črtah.",
+    "Na vsakem polju 3 proti 3 + 1 joker v barvi (7 igralcev) – 4 × 7 = 28.",
+    "Joker igra z ekipo v posesti; gol v mala vrata, največ 3 dotiki.",
+    `Serije: 3 × 2 min dela / 1,5 min aktivnega odmora (hoja, voda) – skupaj ${dur} min z razlago.`,
+    "Po vsaki seriji nov joker; trener na sredini kliče »tempo« – nihče ne stoji.",
+  ], napake: [
+    { napaka: "Igra se umiri v počasno posest – utrip pade.", popravek: "Največ 3 dotiki in 10 s za napad; žoga v igri takoj iz rok trenerja." },
+    { napaka: "Odmor postane stanje na mestu.", popravek: "Aktivni odmor: hoja okoli polja, voda – brez sedenja." },
+  ],
+  naslov: "Specialna vzdržljivost – SSG 3v3 + joker na mala vrata", cilj: "Specialna vzdržljivost z žogo pri merljivi obremenitvi (delo 2 min / odmor 1,5 min).",
+  prostor: "4 polja 15 × 15 m na zgornji polovici širine (4 × 15 + 3 × 1,5 = 64,5 m).", igralci: "4 polja × (3 v 3 + 1 joker) = 28 igralcev + 3 vratarji s trenerjem vratarjev na spodnji polovici = 31.", oprema: ["8 malih vrat", "16 stožcev", "Majice 3 barv", "12 žog"],
+  potek: ["Razlaga (1 min).", "3 serije × 2 min dela / 1,5 min aktivnega odmora (≈ 9 min).", "Ciljna cona: 160–175 utripov/min (≈ 90–95 % VIFT) – trener preveri 2 igralca na polje (utrip ali RPE ≥ 7)."],
+  pravila: ["Največ 3 dotiki; gol v mala vrata.", "Ciljna cona: 160–175 utripov/min (≈ 90–95 % VIFT); obnova po takem bloku 48–72 h."],
+  poudarki: ["Hiter prehod po izgubi – pritisk v 3 s."], principi: ["PO2", "N6"], progresija: ["T4–T5: 4 × 2,5 min / 1,5 min."], regresija: ["Polje 18 × 15 m ali 4 dotiki."],
+  intervali: "3 × 2 min / 1,5 min · cona 160–175 utripov/min", merila: ["Vsak igralec ≥ 3 dotike na napad, nihče ne stoji v odmoru"], povezavaSTekmo: "Ponavljanje intenzivnih akcij v kratkih napadih in prehodih.", diagram: D_SSG,
+  gk: "vratarsko delo na spodnji polovici s trenerjem vratarjev",
+});
+/** Standardizirano testno ogrevanje – enako kot v T1-1 (primerljivost testov T1 in T8). */
+const ogTest = (dur: number): G => ({
+  del: "uvodni", naslov: "Standardizirano ogrevanje pred testom (enako kot T1)",
+  cilj: "Popolna priprava na maksimalen test; enako ogrevanje kot 11. 1., da sta testa primerljiva.",
+  prostor: "Celo igrišče 65 × 30 m, 3 vrste po progah testa.", igralci: "Vseh 31 v 3 vrstah (11, 10, 10).", oprema: ["Stožci prog testa"],
+  potek: ["Segrevanje in mobilnost po sistemu ogrevanja (zaporedje A – preventivno ogrevanje, 7 min).", "Aktivacija: doskok, enonožna stabilnost (4 min).", `3 progresivni teki 40 m (60 %, 75 %, 85 %), med njimi hoja nazaj (${dur - 11} min).`],
+  pravila: ["Vsak trener vodi po istem zapisu kot v T1-1 (11. 1.)."], poudarki: ["Brez maksimalnih šprintov pred testom."], ...prazno,
+  povezavaSTekmo: "Primerljiv rezultat testa T1 → T8.", gk: "ogrevanje z ekipo (test tečejo kot igralci)",
+});
+
 // ─── Sestava treninga ───
 type Kos = [number, G];
 function sestavi(id: string, datum: string, rpe: number, tema: string, cilj: string, ucni: [string, string, string], kosi: Kos[], pred: string[] = [], pos: string[] = []): Trening {
@@ -690,11 +805,11 @@ export const treningiPriprave31: Trening[] = [
     "Okrepiti zadnjo linijo (drža, izbijanje) in moč, v igri pa naučiti vstop prostega branilca z vodenjem.", ["Kdaj je centralni branilec prost in kako vstopi z vodenjem.", "Vodi ali podaj, ko pride vezist.", "Vstopi z vodenjem na tekmi."],
     [[15, og(15, "A", "smer")], [12, polovici(12, "izbijanje", 2, 5, 1.5)], [18, moc(18, "st2")], [25, polovici(25, "prostiCB", 3, 6, 1.5)], [14, igra7(14, "tretji", 2, 5.5, 1.5)], [6, ohl(6, "rpe")]]),
   sestavi("2027-01-20", "Sreda, 20. 1. 2027 (T2-2, predlog)", 7, "Vzdržljivost: intervali 15/15 (90 % VIFT), igra 7v7 na končno cono z vtekom, menjava strani prek šestice",
-    "Aerobna moč in igra v posesti z menjavo strani in pravočasnim vtekom.", ["Šestica sprejme na stran, kamor bo podala.", "Kdaj menjati stran.", "Menjave strani prek šestice na tekmi."],
+    "Aerobna moč in igra v posesti z menjavo strani in pravočasnim vtekom.", ["Šestica sprejme z odprtim telesom na stran, kamor bo podala, in v 2 dotikih preigra na šibko stran; tretji igralec vteče v končno cono, ko je žoga na poti.", "Ko se nasprotnik premakne na stran žoge (3 ali več igralcev), menjaj stran prek šestice; če šestica ni prosta, prek centralnega branilca.", "Na interni igri v soboto štejemo menjave strani prek šestice, ki pripeljejo do prodora na šibki strani."],
     [[15, og(15, "B", "vzdrz")], [18, intervali(18, 90, 3, 4, 2)], [24, igra7(24, "vtek", 3, 6, 1.5)], [25, polovici(25, "menjava", 3, 7, 1.5)], [8, ohl(8, "odlocitev")]]),
   sestavi("2027-01-22", "Petek, 22. 1. 2027 (T2-3, predlog)", 6, "Hitrost: pospešek in hitrost z žogo, prehodi v valovih 3v2, rondo vezne trojke, zaključek",
-    "Hitrost v prvih korakih in odločitev v številčni premoči.", ["Napadi branilca z žogo, da se odloči.", "Podaj ali vodi v 3v2.", "Protinapadi na interni igri."],
-    [[15, og(15, "C", "pospesek")], [15, hitrost(15, "vodenje")], [25, valovi(25, "3v2", 3, 7, 1.5)], [20, trojka(20, "osnovni", 4, 3.5, 1)], [10, zakljucek(10, "zid")], [5, ohl(5, "rpe")]]),
+    "Hitrost v prvih korakih in odločitev v številčni premoči.", ["Nosilec žoge z vodenjem napade branilca naravnost, da ga prisili v odločitev; podaja pride v tek soigralca, ki je širok.", "V 3v2: če drugi branilec pride na nosilca, podaj prostemu; če zapira podajo, vodi do strela – odločitev v ≤ 3 s.", "Na interni igri v soboto štejemo protinapade v številčni premoči, ki se končajo s strelom v 10 s."],
+    [[15, og(15, "C", "pospesek")], [20, hitrost(20, "vodenje", "moc")], [20, valovi(20, "3v2", 3, 5.5, 1.5)], [20, trojka(20, "osnovni", 4, 3.5, 1)], [10, zakljucek(10, "zid")], [5, ohl(5, "rpe")]]),
   sestavi("2027-01-23", "Sobota, 23. 1. 2027 (T2-4, predlog)", 7, "Interna igra – turnir 4 ekip po 7 (nadomesti tekmo)",
     "Tekmovalna igra z merilom tedna (tretji igralec, menjava strani).", ["Uporaba tretjega igralca v igri.", "Kdaj tretji igralec, kdaj menjava strani.", "Merilo tedna v vsaki ekipi."],
     [[15, ogR(15)], [66, turnir(66, false)], [9, ohl(9, "analiza")]]),
@@ -703,13 +818,13 @@ export const treningiPriprave31: Trening[] = [
   sestavi("2027-01-25", "Ponedeljek, 25. 1. 2027 (T3-1 · MD-5, predlog)", 7, "Moč in napetost: 1v1 v kanalu z drsnim startom, enonožna moč, gor – nazaj – skozi s protipritiskom, predložek",
     "Dvoboji in moč na najtežji dan tedna, v igri tretji igralec in reakcija po izgubi.", ["Gor – nazaj – skozi.", "Po izgubi: pritisk 5 s ali umik.", "Reakcija po izgubi na tekmi."],
     [[15, og(15, "A", "smer")], [15, kanal(15, "drsni", 5, 2, 0.6)], [20, moc(20, "enonoz")], [24, trojka(24, "gns", 5, 3.5, 1)], [10, krilo(10, "predlozek")], [6, ohl(6, "odlocitev")]]),
-  sestavi("2027-01-27", "Sreda, 27. 1. 2027 (T3-2 · MD-3, predlog)", 7, "Vezna trojka v fazi branjenja, izhod proti pritisku 6, igra 7v7 s tretjim igralcem in prehodom v obrambo",
+  sestavi("2027-01-27", "Sreda, 27. 1. 2027 (T3-2 · MD-3, predlog)", 7, "Vezna trojka v fazi branjenja, izhod proti pritisku 6, igra 7v7 s tretjim igralcem in prehodom v obrambo, specialna vzdržljivost SSG 3v3 + joker",
     "Specialna vzdržljivost z igro: zapiranje sredine, izhod in tretji igralec.", ["Zapri sredino, usmeri na stran.", "Kratko ali čez prvo linijo.", "Podaje nasprotnika skozi sredino."],
-    [[15, og(15, "B", "vzdrz")], [22, polovici(22, "blokTrojka", 3, 6, 1.5)], [20, polovici(20, "izhod", 3, 5, 1.5)], [27, igra7(27, "tretji", 3, 7, 2)], [6, ohl(6, "odlocitev")]]),
+    [[15, og(15, "B", "vzdrz")], [18, polovici(18, "blokTrojka", 3, 5, 1.5)], [14, polovici(14, "izhod", 2, 5, 1.5)], [27, igra7(27, "tretji", 3, 7, 2)], [10, ssg(10)], [6, ohl(6, "odlocitev")]]),
   sestavi("2027-01-28", "Četrtek, 28. 1. 2027 (T3-3 · MD-2, predlog)", 5, "Hitrost: pospešek in sprememba smeri, prehodi 3v2 → 4v3, predložek s krila, zaključek, sproščen rondo",
     "Hitrost in prehodi pri srednji obremenitvi, zaključek v realnih slikah.", ["Zasedenost 3 con v kazenskem prostoru.", "Rez nazaj, 1. vratnica ali strel.", "Streli iz kazenskega prostora na tekmi."],
-    [[15, og(15, "C", "hitrost")], [12, hitrost(12, "cod")], [20, valovi(20, "4v3", 3, 5, 1.5)], [13, krilo(13, "predlozek")], [12, zakljucek(12, "kombinacija")], [12, rondo(12)], [6, ohl(6, "rpe")]]),
-  sestavi("2027-01-29", "Petek, 29. 1. 2027 (T3-4 · MD-1, predlog)", 3, "Dan pred tekmo: struktura gradnje, standardne situacije (2. različica), kratki šprinti, zaključek, plan minut (do 60 min)",
+    [[15, og(15, "C", "hitrost")], [20, hitrost(20, "cod", "moc")], [18, valovi(18, "4v3", 3, 5, 1.5)], [11, krilo(11, "predlozek")], [10, zakljucek(10, "kombinacija")], [10, rondo(10)], [6, ohl(6, "rpe")]]),
+  sestavi("2027-01-29", "Petek, 29. 1. 2027 (T3-4 · MD-1, predlog)", 3, "Dan pred tekmo: struktura gradnje, standardne situacije (2. različica), kratki šprinti (2–3 min odmora), zaključek, plan minut (do 60 min)",
     "Ponoviti vzorce za tekmo pri nizki intenzivnosti.", ["Svojo nalogo pri prekinitvi (2. različica).", "Kratko ali čez prvo linijo.", "Brez prejetega gola iz prekinitve."],
     [[15, ogR(15)], [20, polovici(20, "izhodNizka", 2, 8, 2)], [23, standardne(23, "druga")], [12, hitrost(12, "reakcija")], [12, zakljucek(12, "zid")], [8, plan(8, "največ 60 min na igralca")]], ["Tekma 30./31. 1. po programu priprav (potrdi)."]),
 
@@ -717,12 +832,12 @@ export const treningiPriprave31: Trening[] = [
   sestavi("2027-02-01", "Ponedeljek, 1. 2. 2027 (T4-1, predlog)", 7, "Moč in napetost: izbijanje pred napadalcem, program moči (stopnja 3), igra 7v7 s pritiskom na sprožilec",
     "Moč in obramba kazenskega prostora, v igri usklajen pritisk.", ["Kdaj sprožiti pritisk.", "Napadalec zapre podajo na drugega branilca.", "Osvojitve na nasprotnikovi polovici."],
     [[15, og(15, "A", "smer")], [13, polovici(13, "izbijanje", 2, 5, 1.5)], [20, moc(20, "st3")], [24, igra7(24, "sprozilec", 3, 6, 1.5)], [12, rondo(12)], [6, ohl(6, "rpe")]], [], ["Dan po tekmi (MD+1, če je bila tekma v nedeljo): igralci z več kot 45 min na tekmi delajo samo ogrevanje, rondo in ohlajanje (≈ 35 min, RPE ≤ 3), nato raztezanje; igralci z ≤ 45 min ves trening. Če je bila tekma v soboto (MD+2), trening za vse."]),
-  sestavi("2027-02-03", "Sreda, 3. 2. 2027 (T4-2, predlog)", 8, "Visok pritisk 1-4-3-3 proti gradnji, ponavljajoči šprinti, igra 7v7: pritisk in prehod v napad",
+  sestavi("2027-02-03", "Sreda, 3. 2. 2027 (T4-2, predlog)", 8, "Visok pritisk 1-4-3-3 proti gradnji, RSA 2 × 6 × 15 m, igra 7v7: pritisk in prehod v napad",
     "Najtežji dan tedna: usklajen visok pritisk in prehod v napad.", ["Krivulja napadalca zapre podajo.", "Pritisni ali zapri.", "Osvojitve v napadalni tretjini."],
-    [[15, og(15, "B", "vzdrz")], [12, rsa(12, 2, 5, 20)], [28, polovici(28, "presing", 3, 7, 2)], [29, igra7(29, "sprozilec", 3, 8, 2)], [6, ohl(6, "odlocitev")]]),
+    [[15, og(15, "B", "vzdrz")], [12, rsa(12, 2, 6, 15)], [28, polovici(28, "presing", 3, 7, 2)], [29, igra7(29, "sprozilec", 3, 8, 2)], [6, ohl(6, "odlocitev")]]),
   sestavi("2027-02-05", "Petek, 5. 2. 2027 (T4-3, predlog)", 6, "Hitrost in prehod v napad: 5-10-5 in leteči šprinti, osvoji in zaključi 4v4 → 4v2, hitra krila 2v1 → 3v2",
     "Hitrost in gol v 10 s po osvojitvi; hitra krila.", ["Prvi pogled naprej po osvojitvi.", "Krilo: 1v1 ali podaja v prekrivanje.", "Gol v 10 s po osvojitvi."],
-    [[15, og(15, "C", "hitrost")], [12, hitrost(12, "cod")], [22, osvoji(22, "4v2", 3, 6, 1.5)], [14, krilo(14, "2v1")], [12, zakljucek(12, "kombinacija")], [9, rondo(9)], [6, ohl(6, "rpe")]]),
+    [[15, og(15, "C", "hitrost")], [24, hitrost(24, "codLeteci", "moc")], [20, osvoji(20, "4v2", 3, 5.5, 1.5)], [12, krilo(12, "2v1")], [8, zakljucek(8, "kombinacija")], [5, rondo(5)], [6, ohl(6, "rpe")]]),
   sestavi("2027-02-06", "Sobota, 6. 2. 2027 (T4-4, predlog)", 7, "Interna igra – turnir 4 ekip z visokim pritiskom (nadomesti tekmo)",
     "Tekmovalna igra z merilom tedna (osvojitve v napadalni tretjini).", ["Usklajen pritisk v igri.", "Kdaj pritisk, kdaj blok.", "Merilo tedna v vsaki ekipi."],
     [[15, ogR(15)], [66, turnir(66, true)], [9, ohl(9, "analiza")]]),
@@ -736,7 +851,7 @@ export const treningiPriprave31: Trening[] = [
     [[15, og(15, "B", "vzdrz")], [12, rsa(12, 2, 6, 20)], [26, polovici(26, "presingDolgo", 3, 7, 1.5)], [31, igra7(31, "pozicije", 3, 8.5, 2)], [6, ohl(6, "odlocitev")]]),
   sestavi("2027-02-11", "Četrtek, 11. 2. 2027 (T5-3 · MD-2, predlog)", 5, "Hitrost: leteči šprinti (največja hitrost), osvoji in zaključi 4v3, predložek, zaključek",
     "Največja hitrost in zaključek v realnih slikah.", ["Po osvojitvi zaključi v 10 s.", "Rez nazaj ali strel.", "Streli po osvojitvi na tekmi."],
-    [[15, og(15, "C", "hitrost")], [14, hitrost(14, "leteci")], [20, osvoji(20, "4v3", 3, 5, 1.5)], [13, krilo(13, "predlozek")], [12, zakljucek(12, "zid")], [10, rondo(10)], [6, ohl(6, "rpe")]]),
+    [[15, og(15, "C", "hitrost")], [20, hitrost(20, "leteci", "moc")], [18, osvoji(18, "4v3", 3, 5, 1.5)], [12, krilo(12, "predlozek")], [10, zakljucek(10, "zid")], [9, rondo(9)], [6, ohl(6, "rpe")]]),
   sestavi("2027-02-12", "Petek, 12. 2. 2027 (T5-4 · MD-1, predlog)", 3, "Dan pred tekmo: sprožilci pritiska v ekipah za tekmo, prekinitve, kratki šprinti, zaključek, plan minut (do 70 min)",
     "Ponoviti pritisk in prekinitve pri nizki intenzivnosti.", ["Sprožilci pritiska v ekipi za tekmo.", "Vsi reagirajo hkrati.", "Osvojitve po sprožilcu na tekmi."],
     [[15, ogR(15)], [20, igra7(20, "sprozilciNizka", 2, 8, 2)], [23, standardne(23, "obramba")], [12, hitrost(12, "reakcija")], [12, zakljucek(12, "zid")], [8, plan(8, "največ 70 min na igralca")]], ["Tekma 13./14. 2. po programu priprav (potrdi)."]),
@@ -761,21 +876,21 @@ export const treningiPriprave31: Trening[] = [
     [[15, og(15, "B", "vzdrz")], [20, trojka(20, "struktura", 4, 3.5, 1)], [23, polovici(23, "skoziLinijo", 3, 6, 1.5)], [26, polovici(26, "prekNotranjega", 3, 7, 1.5)], [6, ohl(6, "odlocitev")]]),
   sestavi("2027-02-25", "Četrtek, 25. 2. 2027 (T7-3 · MD-2, predlog)", 5, "Prehod obramba → napad: leteči šprinti in tek za hrbet, prehod 4v4 → 4v3, hitra krila 2v1 → 3v2, zaključek",
     "Po osvojitvi prvi pogled naprej in 3 teki v prostor; hitra krila.", ["Prva podaja ven iz pritiska.", "Kdo teče v prostor.", "Gol v 10 s po osvojitvi."],
-    [[15, og(15, "C", "pospesek")], [10, hitrost(10, "zahrbet")], [23, osvoji(23, "teki", 3, 6, 1.5)], [14, krilo(14, "2v1")], [12, zakljucek(12, "hrbet")], [10, rondo(10)], [6, ohl(6, "rpe")]]),
-  sestavi("2027-02-26", "Petek, 26. 2. 2027 (T7-4 · MD-1, predlog)", 3, "Prekinitve v napadu: 3 različice kotov, prosti streli in hitro izvajanje, kratki šprinti, struktura gradnje",
+    [[15, og(15, "C", "pospesek")], [20, hitrost(20, "zahrbet")], [20, osvoji(20, "teki", 3, 5.5, 1.5)], [12, krilo(12, "2v1")], [10, zakljucek(10, "hrbet")], [7, rondo(7)], [6, ohl(6, "rpe")]]),
+  sestavi("2027-02-26", "Petek, 26. 2. 2027 (T7-4 · MD-1, predlog)", 3, "Prekinitve v napadu: 3 različice kotov, prosti streli in hitro izvajanje, kratki šprinti, struktura gradnje (minute do 80)",
     "Zapisane vloge pri prekinitvah v napadu.", ["Svoja vloga pri kotih A, B, C.", "Hitro izvajanje: kdo in kdaj.", "Gol iz prekinitve na tekmi."],
-    [[15, ogR(15)], [23, standardne(23, "kotiNapad")], [18, standardne(18, "prosti")], [12, hitrost(12, "reakcija")], [14, polovici(14, "izhodNizka", 2, 6, 1)], [8, plan(8, "po planu tekme")]], ["Tekma 27./28. 2. po programu priprav (potrdi)."]),
+    [[15, ogR(15)], [23, standardne(23, "kotiNapad")], [18, standardne(18, "prosti")], [12, hitrost(12, "reakcija")], [14, polovici(14, "izhodNizka", 2, 6, 1)], [8, plan(8, "največ 80 min na igralca")]], ["Tekma 27./28. 2. po programu priprav (potrdi)."]),
 
   // T8 – 1.–7. 3. (90 %): ponovno testiranje, vzdrževanje moči; generalka 6./7. 3. (potrdi)
   sestavi("2027-03-01", "Ponedeljek, 1. 3. 2027 (T8-1, predlog)", 6, "Ponovni test 30-15 IFT, obrambna linija + 6 (premik, kritje, klici), srednji blok",
     "Preveriti vzdržljivost (primerjava s T1) in organizirano obrambo.", ["Klici in premik linije.", "Pritisk ali kritje.", "Kompaktnost ≤ 35 m na tekmi."],
-    [[15, og(15, "A", "smer")], [25, ift(25)], [18, polovici(18, "linija", 3, 4.5, 1.5)], [22, polovici(22, "blok", 3, 6, 1.5)], [10, ohl(10, "odlocitev")]], ["Ogrevanje pred testom enako kot v T1 (zaporedje A + 3 progresivni teki)."], ["Test 30-15 IFT samo spočiti: če je bila tekma 28. 2. (nedelja), test izvedi v sredo 3. 3. namesto igre 7v7 v strukturi tekme, danes pa samo obrambna linija in srednji blok (RPE ≤ 5); če je bila tekma 27. 2. (sobota), test danes.", "Igralci z več kot 60 min na tekmi testa ne tečejo, če ga ni mogoče prestaviti – zanje velja vrednost iz T1 + ocena trenerja."]),
+    [[15, ogTest(15)], [25, ift(25)], [18, polovici(18, "linija", 3, 4.5, 1.5)], [22, polovici(22, "blok", 3, 6, 1.5)], [10, ohl(10, "odlocitev")]], ["Ogrevanje pred testom enako kot v T1 (zaporedje A + 3 progresivni teki)."], ["Obnova: po maksimalnem testu 30-15 IFT torek 2. 3. prost (48–72 h do naslednjega intenzivnega dne); moč šele v četrtek 4. 3. po testih hitrosti.", "Test 30-15 IFT samo spočiti: če je bila tekma 28. 2. (nedelja), test izvedi v sredo 3. 3. namesto igre 7v7 v strukturi tekme, danes pa samo obrambna linija in srednji blok (RPE ≤ 5); če je bila tekma 27. 2. (sobota), test danes.", "Igralci z več kot 60 min na tekmi testa ne tečejo, če ga ni mogoče prestaviti – zanje velja vrednost iz T1 + ocena trenerja."]),
   sestavi("2027-03-03", "Sreda, 3. 3. 2027 (T8-2, predlog)", 7, "Celoten model igre: štirje trenutki, visok pritisk, igra 7v7 v strukturi tekme",
     "Povezati vse 4 trenutke igre.", ["Vedenje v vsakem trenutku.", "Kateri trenutek je zdaj.", "Model igre na generalki."],
     [[15, og(15, "B", "vzdrz")], [20, igra7(20, "stirjeTrenutki", 2, 8, 2)], [23, polovici(23, "presing", 3, 6, 1.5)], [24, igra7(24, "tekma", 3, 6.5, 1.5)], [8, ohl(8, "odlocitev")]]),
-  sestavi("2027-03-04", "Četrtek, 4. 3. 2027 (T8-3, predlog)", 5, "Ponovni testi (šprint 30 m, vodenje, CMJ), igra z glavo v obrambi, prekinitve v obrambi, reakcija v protinapad",
+  sestavi("2027-03-04", "Četrtek, 4. 3. 2027 (T8-3, predlog)", 5, "Ponovni testi (šprint 30 m, vodenje, CMJ) na spočite noge, igra z glavo v obrambi, prekinitve v obrambi, moč – vzdrževanje",
     "Preveriti hitrost in moč (primerjava s T1) ter obrambo prekinitev.", ["Svoja naloga pri obrambi kota.", "Cona ali pokrivanje.", "Brez prejetega gola iz prekinitve."],
-    [[15, og(15, "C", "pospesek")], [26, testi(26)], [12, glava(12)], [23, standardne(23, "obrambaKomb")], [8, hitrost(8, "protinapad")], [6, ohl(6, "rpe")]]),
+    [[15, og(15, "C", "pospesek")], [26, testi(26)], [12, glava(12)], [23, standardne(23, "obrambaKomb")], [10, moc(10, "vzdr")], [4, ohl(4, "rpe")]], [], ["Obnova v T8: test 30-15 IFT (pon 1. 3.) → testi hitrosti in CMJ danes po 72 h, na spočite noge; moč (vzdrževanje) šele po testih, 48 h pred generalko. Torek 2. 3. prosto, sreda 3. 3. brez moči in brez maksimalnih šprintov."]),
   sestavi("2027-03-05", "Petek, 5. 3. 2027 (T8-4 · MD-1, predlog)", 3, "Pred generalko: pet trenutkov v igri, prekinitve A–C, kratki šprinti, zaključek, plan",
     "Generalka modela igre pri nizki intenzivnosti.", ["Pet trenutkov na klic.", "Prepoznaj trenutek v 2 s.", "Generalka 6./7. 3."],
     [[15, ogR(15)], [20, igra7(20, "petTrenutkov", 2, 8, 2)], [23, standardne(23, "ponovitev")], [12, hitrost(12, "reakcija")], [12, zakljucek(12, "zid")], [8, plan(8, "generalka – vsi igrajo")]], ["Generalka 6./7. 3.: interna ali prijateljska tekma, ko jo potrdiš."]),
@@ -789,20 +904,47 @@ export const treningiPriprave31: Trening[] = [
     [[15, og(15, "B", "vzdrz")], [18, polovici(18, "gradnjaNasp", 3, 5, 1)], [17, polovici(17, "pritiskNasp", 3, 4.5, 1)], [20, igra7(20, "plan13", 2, 8, 2)], [5, ohl(5, "odlocitev")]]),
   sestavi("2027-03-11", "Četrtek, 11. 3. 2027 (T9-3 · MD-2, predlog)", 4, "Svežina: reakcijski in leteči šprinti, protinapad 4v3 z vračanjem, zaključek",
     "Hitrost in zaključek brez utrujenosti.", ["Protinapad v 10 s.", "Podaj ali strel.", "Protinapadi 13. 3."],
-    [[12, og(12, "C", "pospesek")], [8, hitrost(8, "svezina")], [16, valovi(16, "vracanje", 3, 4, 1.5)], [16, zakljucek(16, "kombinacija")], [8, ohl(8, "odlocitev")]]),
+    [[12, og(12, "C", "pospesek")], [16, hitrost(16, "svezina")], [14, valovi(14, "vracanje", 3, 4, 1)], [10, zakljucek(10, "kombinacija")], [8, ohl(8, "odlocitev")]]),
   sestavi("2027-03-12", "Petek, 12. 3. 2027 (T9-4 · MD-1, predlog)", 3, "Dan pred prvenstvom: rondo, koti v napadu in obrambi, igra 7v7 nizke intenzivnosti, plan za tekmo",
     "Zaupanje in jasne vloge za 13. 3.", ["Svoja vloga pri prekinitvah.", "Tri sporočila za tekmo.", "PRVENSTVO 13. 3."],
-    [[12, ogR(12)], [12, standardne(12, "kotiKratko")], [10, standardne(10, "obrambaKratko")], [12, igra7(12, "sprozilciNizka", 2, 5, 1)], [6, hitrost(6, "reakcija")], [8, plan(8, "postava za 13. 3.")]], ["PRVENSTVO 13. 3."]),
+    [[12, ogR(12)], [12, standardne(12, "kotiKratko")], [10, standardne(10, "obrambaKratko")], [10, igra7(10, "sprozilciNizka", 2, 4, 1)], [8, hitrost(8, "reakcija")], [8, plan(8, "postava za 13. 3.")]], ["PRVENSTVO 13. 3."]),
 ];
+
+// Ciljne cone intenzivnosti po fazah (utrip/min in %VIFT) za kondicijske bloke.
+const CONE: Record<string, string> = {
+  T2: "Ciljna cona (osnovna faza): 155–170 utripov/min (≈ 85–90 % VIFT) – aerobna osnova z žogo.",
+  T3: "Ciljna cona (osnovna faza): 155–170 utripov/min (≈ 85–90 % VIFT) – aerobna osnova z žogo.",
+  T4: "Ciljna cona (specialna faza): 160–180 utripov/min (≈ 90–100 % VIFT) – aerobno-anaerobno, serije 2–4 min.",
+  T5: "Ciljna cona (specialna faza): 160–180 utripov/min (≈ 90–100 % VIFT) – aerobno-anaerobno, serije 2–4 min.",
+  T6: "Ciljna cona (razbremenitev): 150–170 utripov/min – krajše serije, brez utrujanja.",
+  T7: "Ciljna cona (situacijska faza): kratki napori > 175 utripov/min (≥ 100 % VIFT), daljši odmori – hitrostna vzdržljivost.",
+  T8: "Ciljna cona (situacijska faza): kratki napori > 175 utripov/min (≥ 100 % VIFT), daljši odmori – hitrostna vzdržljivost.",
+  T9: "Ciljna cona (brušenje forme): kratke serije > 175 utripov/min, volumen −40–50 %.",
+};
+const KONDICIJSKA = /^(Igra|Interna igra|Turnir|Intervali|Prehod|Osvoji|Visok pritisk|Protinapad|Specialna vzdržljivost|RSA)/;
+for (const t of treningiPriprave31) {
+  const T = (t.sklop ?? "").replace("Priprave · ", "");
+  for (const v of t.vaje) {
+    if (v.del !== "glavni" || !KONDICIJSKA.test(v.naslov) || /nizke intenzivnosti|brez točkovanja/.test(v.naslov)) continue;
+    if (![...v.pravila, ...v.potek].some((x) => x.startsWith("Ciljna cona") || x.includes("cona ≈"))) v.pravila = [...v.pravila, CONE[T]];
+  }
+}
+// Tedenski volumen šprintov (največja hitrost + RSA) – zapisan v vsaki vaji hitrosti.
+for (const T of ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]) {
+  const vaje = treningiPriprave31.filter((t) => t.sklop === `Priprave · ${T}`).flatMap((t) => t.vaje);
+  const m = (re: RegExp) => vaje.filter((v) => re.test(v.intervali ?? "")).reduce((s, v) => s + Number(v.intervali!.match(/≈ (\d+) m/)?.[1] ?? 0), 0);
+  const max = m(/≥ 95 %|šprinta$/), rsaM = m(/^RSA/);
+  for (const v of vaje) if (/≥ 95 %/.test(v.intervali ?? "")) v.potek = [...v.potek, `Teden ${T}: ≈ ${max} m šprintov največje hitrosti${rsaM ? ` + ${rsaM} m RSA` : ""} (okvir priprav 80–220 m na teden).`];
+}
 
 /** Pregled tednov T2–T9 za stran Priprave. */
 export const PRIPRAVE31_TEDNI: [string, string, string, string][] = [
-  ["T2", "18.–24. 1.", "Aerobna moč (90 % VIFT), moč stopnja 2, prosti branilec, menjava strani", "Sob: interna igra (turnir 4 ekip)"],
-  ["T3", "25.–31. 1.", "Enonožna moč, gor–nazaj–skozi, vezna trojka v obrambi, prehodi", "Tekma 30./31. 1. (do 60 min)"],
-  ["T4", "1.–7. 2.", "Visok pritisk, ponavljajoči šprinti, osvoji in zaključi, hitra krila", "Sob: interna igra s pritiskom"],
-  ["T5", "8.–14. 2.", "Največja obremenitev: moč, linija štirih, zunaj–notri, pritisk z varovanjem globine", "Tekma 13./14. 2. (do 70 min)"],
-  ["T6", "15.–21. 2.", "Razbremenitev: 3 × 75 min, individualni cilji, finta", "Prost vikend"],
-  ["T7", "22.–28. 2.", "Moč-hitrost, prehodi, izhod prek notranjega, hitra krila, koti v napadu", "Tekma 27./28. 2."],
-  ["T8", "1.–7. 3.", "Ponovni testi (IFT, šprint, CMJ), blok, model igre, obramba prekinitev", "Generalka 6./7. 3. (potrdi)"],
-  ["T9", "8.–13. 3.", "Zmanjševanje volumna (75–60 min), plan za nasprotnika, svežina", "PRVENSTVO 13. 3."],
+  ["T2", "18.–24. 1.", "Osnovna faza: aerobna moč (90 % VIFT), moč stopnja 2 + moč B, prva hitrost (2–3 min odmora), prosti branilec", "Sob: interna igra (turnir 4 ekip)"],
+  ["T3", "25.–31. 1.", "Osnovna faza: enonožna moč, SSG 3v3 + joker, gor–nazaj–skozi, vezna trojka v obrambi", "Tekma 30./31. 1. (do 60 min)"],
+  ["T4", "1.–7. 2.", "Specialna faza: visok pritisk, RSA 2 × 6 × 15 m, moč stopnja 3 + pliometrija 90 kontaktov, osvoji in zaključi", "Sob: interna igra s pritiskom"],
+  ["T5", "8.–14. 2.", "Specialna faza – vrh 1 (100 %): največji volumen moči, leteči šprinti, RSA 2 × 6 × 20 m, linija štirih", "Tekma 13./14. 2. (do 70 min)"],
+  ["T6", "15.–21. 2.", "Specialna faza – razbremenitev (70 %): 3 × 75 min, moč −40 %, individualni cilji", "Prost vikend"],
+  ["T7", "22.–28. 2.", "Situacijska faza – vrh 2: kontrast moč-hitrost, prehodi, izhod prek notranjega, koti", "Tekma 27./28. 2. (do 80 min)"],
+  ["T8", "1.–7. 3.", "Situacijska faza: ponovni testi (IFT pon, šprint/CMJ čet po 72 h), tor prosto, moč čet po testih", "Generalka 6./7. 3. (potrdi)"],
+  ["T9", "8.–13. 3.", "Brušenje forme: pon 75 · sre 75 · čet 60 · pet 60 min (−40–50 % volumna), plan za nasprotnika", "PRVENSTVO 13. 3."],
 ];

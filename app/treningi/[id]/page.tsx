@@ -175,10 +175,10 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           <h2 className="text-2xl font-semibold">Časovnica</h2>
           <ol className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-700">
             {t.vaje.map((v, i) => (
-              <li key={v.st} className="flex gap-4 px-4 py-2 text-sm">
-                <span className="w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
-                <span className="w-28 shrink-0 text-xs text-blue-300">{v.del && v.del !== t.vaje[i - 1]?.del ? DELI_TRENINGA[v.del] : ""}</span>
-                <a href={`#${sidroVaje(v.st)}`} className="hover:text-blue-300 hover:underline">{v.naslov}</a>
+              <li key={v.st} className="flex gap-2 sm:gap-4 px-3 sm:px-4 py-2 text-sm">
+                <span className="w-20 sm:w-28 shrink-0 font-mono text-slate-400">{v.zacetek}–{v.konec}</span>
+                <span className="w-16 sm:w-28 shrink-0 text-xs text-blue-300">{v.del && v.del !== t.vaje[i - 1]?.del ? DELI_TRENINGA[v.del] : ""}</span>
+                <a href={`#${sidroVaje(v.st)}`} className="min-w-0 break-words hover:text-blue-300 hover:underline">{v.naslov}</a>
               </li>
             ))}
           </ol>

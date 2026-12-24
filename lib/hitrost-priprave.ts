@@ -61,17 +61,17 @@ export type BlokHitrosti = {
 };
 
 export const hitrostBloki: BlokHitrosti[] = [
-  { blok: "Prvi koraki 5 m", izvedba: "Start naprej, bočno, nazaj (obrat) – po pozicijah", odmerek: "3–5 ponovitev × 2 seriji", odmor: "30–45 s; med serijama 2 min", tedni: "T1–T9" },
-  { blok: "Začetni pospešek 10 m", izvedba: "Start iz sede, leže, kleče", odmerek: "3–4 × 2", odmor: "45–60 s", tedni: "T1–T5" },
-  { blok: "Pospešek 15 m na signal", izvedba: "Vidni (barva stožca, roka) ali zvočni signal", odmerek: "3–4 × 2", odmor: "60–90 s", tedni: "T3–T9" },
-  { blok: "Polni pospešek 20 m", izvedba: "Start iz stoje naprej", odmerek: "2–4 × 2", odmor: "90–120 s", tedni: "T2–T8" },
-  { blok: "Sprememba smeri 45–90°", izvedba: "10–20 m z enim obratom, levo in desno", odmerek: "3–4 ponovitve", odmor: "6–8 × trajanje šprinta", tedni: "T2–T8" },
-  { blok: "5-10-5 (dva obrata 180°)", izvedba: "20 m skupaj; dotik črte z roko", odmerek: "2–3 ponovitve", odmor: "6–8 × trajanje", tedni: "T4–T5" },
-  { blok: "Krivuljni šprint 20 m", izvedba: "Lok okoli stožcev, polovica levo, polovica desno", odmerek: "2 × 2 v vsako smer", odmor: "90 s", tedni: "T2–T8" },
-  { blok: "Leteči šprint (Vmax) – osnovni", izvedba: "15 m postopen pospešek + 20 m največja hitrost", odmerek: "3–4 ponovitve × 1–2 seriji", odmor: "3 min", tedni: "T3–T8" },
+  { blok: "Prvi koraki 5 m", izvedba: "Start naprej, bočno, nazaj (obrat) – po pozicijah", odmerek: "3–5 ponovitev × 2 seriji", odmor: "2–3 min aktivnega odmora; med serijama 7–10 min", tedni: "T1–T9" },
+  { blok: "Začetni pospešek 10 m", izvedba: "Start iz sede, leže, kleče", odmerek: "3–4 × 2", odmor: "2–3 min aktivnega odmora; med serijama 7–10 min", tedni: "T1–T5" },
+  { blok: "Pospešek 15 m na signal", izvedba: "Vidni (barva stožca, roka) ali zvočni signal", odmerek: "3–4 × 2", odmor: "2–3 min aktivnega odmora; med serijama 7–10 min", tedni: "T3–T9" },
+  { blok: "Polni pospešek 20 m", izvedba: "Start iz stoje naprej", odmerek: "2–4 × 2", odmor: "2–3 min aktivnega odmora; med serijama 7–10 min", tedni: "T2–T8" },
+  { blok: "Sprememba smeri 45–90°", izvedba: "10–20 m z enim obratom, levo in desno", odmerek: "3–4 ponovitve", odmor: "2–3 min aktivnega odmora", tedni: "T2–T8" },
+  { blok: "5-10-5 (dva obrata 180°)", izvedba: "20 m skupaj; dotik črte z roko", odmerek: "2–3 ponovitve", odmor: "2–3 min aktivnega odmora", tedni: "T4–T5" },
+  { blok: "Krivuljni šprint 20 m", izvedba: "Lok okoli stožcev, polovica levo, polovica desno", odmerek: "2 × 2 v vsako smer", odmor: "2–3 min aktivnega odmora", tedni: "T2–T8" },
+  { blok: "Leteči šprint (Vmax) – osnovni", izvedba: "15 m postopen pospešek + 20 m največja hitrost", odmerek: "3–4 ponovitve × 1–2 seriji", odmor: "3 min; med serijama 7–10 min", tedni: "T3–T8" },
   { blok: "Leteči šprint – standardni", izvedba: "20 m + 25 m; le igralci po obdobju hitre rasti", odmerek: "3 ponovitve × 1 serija", odmor: "3–4 min", tedni: "T7–T8" },
   { blok: "Šprint z uporom partnerja", izvedba: "15 m, elastika/brisača okoli bokov, ~10–15 % počasneje", odmerek: "4 ponovitve", odmor: "2 min", tedni: "T3–T5" },
-  { blok: "Ponavljajoči šprinti (RST)", izvedba: "15–20 m naravnost ali 15 + 15 m z obratom", odmerek: "6 ponovitev × 2 seriji", odmor: "20 s; med serijama 4 min", tedni: "T4, T5 (1 × na teden)" },
+  { blok: "Ponavljajoči šprinti (RST)", izvedba: "15–20 m naravnost ali 15 + 15 m z obratom", odmerek: "6 ponovitev × 2 seriji", odmor: "20 s; med serijama 3 min (RSA – specialna vzdržljivost)", tedni: "T4, T5 (1 × na teden)" },
 ];
 
 // --- Razpored po tednih -------------------------------------------------------
@@ -257,7 +257,7 @@ const vaje: Vaja[] = [
     cilj: "Popolna priprava mišic in tetiv na največjo hitrost; tehnika rok, nagiba in odriva.",
     kognitivniCilj: "Igralec čuti razliko med nagibom pri pospešku in pokončno držo pri največji hitrosti.",
     prostor: "6 prog po 20 m.",
-    igralci: "36 igralcev v 6 skupinah; 3 vratarji ločeno.",
+    igralci: "28 igralcev v 4 skupinah po 7; 3 vratarji ločeno.",
     oprema: ["30 stožcev"],
     intervali: "Segrevanje 3′ · mobilnost 2′ · aktivacija 4′ · priprava 3′ (Priprave → Ogrevanje, stolpec C).",
     rotacije: "—",
@@ -293,7 +293,7 @@ const vaje: Vaja[] = [
     prostor: "6 prog po 20 m (ista kot pri ogrevanju).",
     igralci: "6 skupin po 6; vsak teče svojo ponovitev, ostali čakajo ob progi.",
     oprema: ["30 stožcev", "barvni stožci za signal"],
-    intervali: "Prvi koraki 5 m: 4 × 2 (odmor 30–45 s) · pospešek 10 m: 3 × 2 (45–60 s) · polni 20 m: 2–3 × 2 (90–120 s); med bloki 2 min.",
+    intervali: "Ponavljalna metoda (≥ 95 %, šprint do ~6 s): prvi koraki 5 m 2 × 3 · pospešek 10 m 2 × 3 · polni 20 m 2 × 2; med ponovitvami 2–3 min aktivnega odmora (podaje v paru), med serijami 7–10 min.",
     rotacije: "Po vsaki seriji skupina zamenja progo in start.",
     potek: [
       "Prvi koraki 5 m: start naprej, bočno in nazaj z obratom na signal trenerja.",
@@ -327,7 +327,7 @@ const vaje: Vaja[] = [
     prostor: "40 × 30 m, dve postaji.",
     igralci: "3 skupine na postaji po 6 igralcev.",
     oprema: ["14 stožcev"],
-    intervali: "Krivuljni: 2 × levo + 2 × desno (odmor 90 s) · sprememba smeri: 3–4 ponovitve (odmor 6–8 × trajanje šprinta).",
+    intervali: "Krivuljni: 2 × levo + 2 × desno · sprememba smeri: 3–4 ponovitve; med ponovitvami 2–3 min aktivnega odmora.",
     rotacije: "Menjava postaj po 4 min.",
     potek: [
       "Krivuljni šprint ob stožcih v loku – pol ponovitev v levo, pol v desno.",
@@ -359,7 +359,7 @@ const vaje: Vaja[] = [
     cilj: "Redna, postopna izpostavljenost največji hitrosti – razvoj hitrosti in zaščita zadnjih stegenskih mišic.",
     kognitivniCilj: "Igralec loči fazo pospeška od faze največje hitrosti.",
     prostor: "4 proge po 45 m.",
-    igralci: "4 skupine po 9; vsak teče s polnim odmorom.",
+    igralci: "4 skupine po 7; vsak teče z 2–3 min odmora.",
     oprema: ["12 stožcev", "telefon za počasni posnetek"],
     intervali: "Osnovni protokol: 2–3 ponovitve × 1 serija (T3, T6–T8) oziroma 2 seriji × 3 (T4, T5); odmor 3 min.",
     rotacije: "Med odmorom podaje v paru ob progi (nizka intenzivnost).",
@@ -394,7 +394,7 @@ const vaje: Vaja[] = [
     prostor: "2 polji 40 × 30 m (startna cona 12 m).",
     igralci: "Na polje 18 igralcev v skupinah po 4 + 3; vratarja v golih; čakajoči pobirajo žoge in se zamenjajo.",
     oprema: ["2 velika gola", "20 žog", "12 stožcev", "majice"],
-    intervali: "2 × 6 min, akcija ~8 s, med akcijami 45–60 s; med serijama 2 min.",
+    intervali: "2 × 6 min, akcija ~8 s, vsak igralec na vrsti vsake 2–3 min (4 skupine v rotaciji); med serijama 7 min.",
     rotacije: "Po vsaki akciji nova četverica; po seriji modri in rdeči zamenjajo vloge.",
     potek: [
       "Trener poda žogo modremu 8 = osvojitev; modri napadajo v 8 s.",
@@ -447,7 +447,7 @@ export const treningHitrost: Trening = {
   trajanje: 60,
   lokacija: "VU1/2, umetna trava (ob snegu ODBOJ – samo vaji 1 in 2)",
   vreme: "—",
-  igralci: "39 igralcev: 36 v polju + 3 vratarji",
+  igralci: "31 igralcev: 28 v polju + 3 vratarji",
   prioriteta: 4,
   tema: "Hitrost v nogometu: pospešek 0–20 m, krivuljni šprint, sprememba smeri, največja hitrost in prenos v protinapad",
   problem: "Hitrost na tekmi je situacijska in večsmerna; brez redne izpostavljenosti največji hitrosti igralci ne napredujejo in so bolj ogroženi za poškodbo zadnje lože.",
@@ -475,7 +475,7 @@ export const treningHitrost: Trening = {
   kontrolaKakovosti: [
     { kriterij: "Povezanost s ciljem", cilj: "Od čistega šprinta (vaje 2–4) do prenosa v igro (vaja 5)." },
     { kriterij: "Obremenitev", cilj: "60 min, MD-2; nizek volumen, največja intenzivnost; sRPE 5–6." },
-    { kriterij: "Kakovost ponovitev", cilj: "Popoln odmor; padec več kot 3 % = konec serije." },
+    { kriterij: "Kakovost ponovitev", cilj: "2–3 min aktivnega odmora med ponovitvami, 7–10 min med serijami; padec več kot 3 % = konec serije." },
     { kriterij: "Varnost", cilj: "Igralci v hitri rasti in po poškodbi z zmanjšanim odmerkom." },
     { kriterij: "Prenos v tekmo", cilj: "Zaključki v 8 s po osvojitvi in vračanja zadnje linije." },
   ],
@@ -523,9 +523,9 @@ export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> =
   },
   "2027-02-03": {
     2: {
-      intervali: "2 × 6 × 15 m, 20 s odmor, 4 min med serijama (RST – edini v tednu); vključno z 2 min prehoda.",
+      intervali: "2 × 6 × 15 m, 20 s odmor, 3 min med serijama (RST – edini v tednu); vključno z 2 min prehoda.",
       potek: [
-        "2 × 6 × 15 m, odmor 20 s med šprinti, 4 min med serijama – padec hitrosti je sprejemljiv (vzdržljivost v hitrosti).",
+        "2 × 6 × 15 m, odmor 20 s med šprinti, 3 min med serijama – padec hitrosti je sprejemljiv (vzdržljivost v hitrosti).",
         "Šprint v loku proti stožcu (zapiranje sence), zaviranje v kratkih korakih in vrnitev s hojo.",
         "Med serijama: aktiven odmor (podaje v paru).",
         "Brez RST: igralci v obdobju hitre rasti in po poškodbi zadnje lože ali primikalk – ti podajajo.",
@@ -551,9 +551,9 @@ export const uskladitevHitrosti: Record<string, Record<number, Partial<Vaja>>> =
   "2027-02-10": {
     2: {
       naslov: "Ponavljajoči šprinti v obliki presinga (2 × 6 × 20 m)",
-      intervali: "2 × 6 × 20 m, 20 s, 4 min med serijama (RST – edini v tednu); vključno z 2 min prehoda.",
+      intervali: "2 × 6 × 20 m, 20 s, 3 min med serijama (RST – edini v tednu); vključno z 2 min prehoda.",
       potek: [
-        "2 × 6 × 20 m, odmor 20 s med šprinti, 4 min med serijama.",
+        "2 × 6 × 20 m, odmor 20 s med šprinti, 3 min med serijama.",
         "Šprint v loku proti stožcu (zapiranje sence), zaviranje v kratkih korakih, vrnitev s hojo.",
         "Med serijama: aktiven odmor (podaje v paru).",
         "Brez RST: igralci v obdobju hitre rasti in po poškodbi zadnje lože ali primikalk.",

@@ -14,10 +14,10 @@ export const PRIPRAVE = {
 export const predpostavke = [
   "Tekme zimske lige vsakih 14 dni: 16./17. 1., 30./31. 1., 13./14. 2., 27./28. 2.; prva prvenstvena 13. 3. (14 dni po zadnji tekmi zimske lige).",
   "Izmenjujeta se teden s tekmo in teden brez tekme – vsak ima svoj mikrocikel.",
-  "4 treningi na teden (90, 75 in 60 min). Dnevi in igrišča so odvisni od urnika – vsebino razporedi po pravilih spodaj.",
+  "4 treningi na teden po 90 min (T1–T5, T7–T8); T6 razbremenitev 3 × 75 min; T9 brušenje forme 75 / 75 / 60 / 60 min. Dnevi in igrišča so odvisni od urnika – vsebino razporedi po pravilih spodaj.",
   "Skoraj brez rekvizitov: stožci, žoge, majice, telefon. Moč z lastno težo in v paru; testi s telefonom.",
   "Prostori: VU (veliko UT), VU1/2, MU (malo UT), ODBOJ (zelo malo UT), tekaška steza Trikotnik.",
-  "Igralcev 36 + 3 vratarji (A, B, C trenirajo skupaj). V zimski ligi igrata dve ekipi: Modri (A ekipa) in Beli (B + C) – vsak igralec dobi minute.",
+  "Kader: 28 igralcev v polju + 3 vratarji (31). V zimski ligi igrata dve ekipi – vsak igralec dobi minute.",
 ];
 
 // --- Zimski odmor -----------------------------------------------------------
@@ -205,38 +205,38 @@ export type Mezocikel = {
 export const mezocikli: Mezocikel[] = [
   {
     st: 1,
-    naslov: "Ponovni vstop",
-    tedni: "T1–T2 (11. 1. – 24. 1.)",
-    cilj: "Varno povrniti toleranco na obremenitev, aerobna osnova, tehnika gibanja (doskok, počep, šprint), veliko stikov z žogo.",
+    naslov: "Osnovna faza",
+    tedni: "T1–T3 (11. 1. – 31. 1.)",
+    cilj: "Aerobna baza (140–160 → 155–170 utripov/min, 85–90 % VIFT), osnovna moč in tehnika gibanja, osnovna koordinacija; prva hitrost od T2 z dolgimi odmori (2–3 min).",
   },
   {
     st: 2,
-    naslov: "Razvoj",
-    tedni: "T3–T6 (25. 1. – 21. 2.)",
-    cilj: "Razvoj moči, eksplozivnosti in specialne vzdržljivosti; nadgradnja modela igre (prioriteti 1 in 2). T6 je razbremenilni teden.",
+    naslov: "Specialna faza",
+    tedni: "T4–T6 (1. 2. – 21. 2.)",
+    cilj: "Aerobno-anaerobna vzdržljivost (160–180 utripov/min) prek SSG, specialna moč + pliometrija (80–100 kontaktov), RSA; vrhunec 1 v T5 (100 %), razbremenitev v T6 (70 %, 3 × 75 min).",
   },
   {
     st: 3,
-    naslov: "Prenos v tekmovanje",
+    naslov: "Situacijska faza in brušenje forme",
     tedni: "T7–T9 (22. 2. – 13. 3.)",
-    cilj: "Visoka intenzivnost ob nižjem volumnu, največja hitrost, celoten model igre in standardne situacije; vrh forme za 13. 3.",
+    cilj: "Hitrostna vzdržljivost (> 175 utripov/min), kontrast moč-hitrost v T7 (vrhunec 2), ponovni testi v T8, brušenje forme v T9 (−40–50 % volumna) pred prvo prvenstveno tekmo 13. 3.",
   },
 ];
 
 export const tedni: Teden[] = [
-  { st: 1, datumi: "11. – 17. 1.", mezocikel: 1, obremenitev: 60, fokusTelesni: "Testiranje, aerobna osnova, tehnika doskoka in počepa", fokusNogomet: "Rondo, pozicijska igra; prioriteta 1 (N3, N2)", tekma: "Zimska liga 16./17. 1.", minute: "Največ 45 min na igralca" },
-  { st: 2, datumi: "18. – 24. 1.", mezocikel: 1, obremenitev: 75, fokusTelesni: "Aerobna moč (intervali 15/15), moč – osnovni program, tehnika šprinta", fokusNogomet: "Prioriteta 1 (N5, N6), osnove kompaktnosti (O3, O4)", tekma: "Brez tekme – interna igra 11v11 (2 × 20 min)" },
-  { st: 3, datumi: "25. – 31. 1.", mezocikel: 2, obremenitev: 85, fokusTelesni: "Specialna vzdržljivost (SSG), enonožna moč, pliometrija nizka", fokusNogomet: "Prioriteta 1 – tretji igralec pod pritiskom; prehod v obrambo (PO2)", tekma: "Zimska liga 30./31. 1.", minute: "Največ 60 min na igralca" },
-  { st: 4, datumi: "1. – 7. 2.", mezocikel: 2, obremenitev: 95, fokusTelesni: "Specialna vzdržljivost, ponavljajoči šprinti, pliometrija srednja", fokusNogomet: "Prioriteta 2 – usklajen presing (O1, O2); prehod v napad (PN1–PN3)", tekma: "Brez tekme – interna igra 11v11 (2 × 25 min)" },
-  { st: 5, datumi: "8. – 14. 2.", mezocikel: 2, obremenitev: 100, fokusTelesni: "Največja tedenska obremenitev priprav; največja hitrost", fokusNogomet: "Prioriteti 1 + 2 v igri 11v11; vloge po pozicijah", tekma: "Zimska liga 13./14. 2.", minute: "Največ 70 min na igralca" },
-  { st: 6, datumi: "15. – 21. 2.", mezocikel: 2, obremenitev: 70, fokusTelesni: "Razbremenitev: volumen −30–40 %, intenzivnost ostane", fokusNogomet: "Tehnika, finta, zaključek; individualni cilji (IDP)", tekma: "Brez tekme – razbremenitev (3 treningi + prost vikend)" },
-  { st: 7, datumi: "22. – 28. 2.", mezocikel: 3, obremenitev: 100, fokusTelesni: "Moč-hitrost (kontrastne vaje), visoka intenzivnost", fokusNogomet: "Celoten model igre; standardne situacije v napadu", tekma: "Zimska liga 27./28. 2." },
-  { st: 8, datumi: "1. – 7. 3.", mezocikel: 3, obremenitev: 90, fokusTelesni: "Ponovno testiranje; vzdrževanje moči, največja hitrost", fokusNogomet: "Standardne situacije v obrambi; generalka v strukturi prvenstvene tekme", tekma: "Brez tekme – priporočena prijateljska tekma 6./7. 3. (generalka)" },
-  { st: 9, datumi: "8. – 13. 3.", mezocikel: 3, obremenitev: 60, fokusTelesni: "Zmanjševanje volumna za 40–50 %, intenzivnost ostane; svežina, brez testov", fokusNogomet: "Priprava na nasprotnika", tekma: "PRVENSTVO 13. 3." },
+  { st: 1, datumi: "11. – 17. 1.", mezocikel: 1, obremenitev: 60, fokusTelesni: "Osnovna faza: testiranje, aerobna osnova 85 % VIFT, osnovna moč (2 ×: moč + krog trupa), tehnika doskoka", fokusNogomet: "Rondo, pozicijska igra; prioriteta 1 (N3, N2)", tekma: "Zimska liga 16./17. 1.", minute: "Največ 45 min na igralca" },
+  { st: 2, datumi: "18. – 24. 1.", mezocikel: 1, obremenitev: 75, fokusTelesni: "Osnovna faza: intervali 15/15 pri 90 % VIFT, moč stopnja 2 + moč B, prva hitrost (2–3 min odmora)", fokusNogomet: "Prioriteta 1 (N5, N6), osnove kompaktnosti (O3, O4)", tekma: "Brez tekme – interna igra (turnir 4 ekip po 7)" },
+  { st: 3, datumi: "25. – 31. 1.", mezocikel: 1, obremenitev: 85, fokusTelesni: "Osnovna faza (prehod): SSG 3v3 + joker 160–175 utripov/min, enonožna moč + pliometrija 84 kontaktov", fokusNogomet: "Prioriteta 1 – tretji igralec pod pritiskom; prehod v obrambo (PO2)", tekma: "Zimska liga 30./31. 1.", minute: "Največ 60 min na igralca" },
+  { st: 4, datumi: "1. – 7. 2.", mezocikel: 2, obremenitev: 95, fokusTelesni: "Specialna faza: SSG 160–180, RSA 2 × 6 × 15 m, moč stopnja 3 + pliometrija 90 kontaktov", fokusNogomet: "Prioriteta 2 – usklajen presing (O1, O2); prehod v napad (PN1–PN3)", tekma: "Brez tekme – interna igra (turnir 4 ekip z visokim pritiskom)" },
+  { st: 5, datumi: "8. – 14. 2.", mezocikel: 2, obremenitev: 100, fokusTelesni: "Specialna faza – vrhunec 1: največji volumen moči (80 kontaktov), RSA 2 × 6 × 20 m, leteči šprinti", fokusNogomet: "Prioriteti 1 + 2 v igri 11v11; vloge po pozicijah", tekma: "Zimska liga 13./14. 2.", minute: "Največ 70 min na igralca" },
+  { st: 6, datumi: "15. – 21. 2.", mezocikel: 2, obremenitev: 70, fokusTelesni: "Razbremenitev: 3 × 75 min, moč −40 % (2 kroga), hitrost 1 serija; intenzivnost ostane", fokusNogomet: "Tehnika, finta, zaključek; individualni cilji (IDP)", tekma: "Brez tekme – razbremenitev (3 treningi + prost vikend)" },
+  { st: 7, datumi: "22. – 28. 2.", mezocikel: 3, obremenitev: 100, fokusTelesni: "Situacijska faza – vrhunec 2: kontrast moč-hitrost (60 kontaktov), hitrostna vzdržljivost > 175 utripov/min", fokusNogomet: "Celoten model igre; standardne situacije v napadu", tekma: "Zimska liga 27./28. 2.", minute: "Največ 80 min na igralca" },
+  { st: 8, datumi: "1. – 7. 3.", mezocikel: 3, obremenitev: 90, fokusTelesni: "Ponovni testi: pon 30-15 IFT · tor prosto · čet šprint/CMJ po 72 h, nato moč (vzdrževanje)", fokusNogomet: "Standardne situacije v obrambi; generalka v strukturi prvenstvene tekme", tekma: "Brez tekme – priporočena prijateljska tekma 6./7. 3. (generalka, potrdi termin)" },
+  { st: 9, datumi: "8. – 13. 3.", mezocikel: 3, obremenitev: 60, fokusTelesni: "Brušenje forme: pon 75 · sre 75 · čet 60 · pet 60 min; volumen −40–50 %, intenzivnost ostane, brez testov", fokusNogomet: "Priprava na nasprotnika", tekma: "PRVENSTVO 13. 3." },
 ];
 
 // --- Tedenski mikrocikel (taktična periodizacija) ---------------------------
-// Teden S TEKMO (T1, T3, T5, T7, T9): MD-4 … MD-1 (spodaj: mikrocikel).
+// Teden S TEKMO (T1, T3, T5, T7, T9): MD-5 … MD-1 (spodaj: mikrocikel).
 // Teden BREZ TEKME (T2, T4, T6, T8): mikrocikelBrezTekme.
 
 export type DanMikrocikla = {
@@ -258,15 +258,15 @@ export const mikrocikel: DanMikrocikla[] = [
     primer: "—",
   },
   {
-    dan: "MD-4 · moč in napetost",
-    trajanje: 75,
+    dan: "MD-5 / MD-4 · moč in napetost",
+    trajanje: 90,
     prostor: "MU ali VU1/2",
-    telesno: "Majhni prostori, veliko pospeševanj, zaviranj in duelov + 20 min program moči (lastna teža, v paru) in pliometrije.",
+    telesno: "Majhni prostori, veliko pospeševanj, zaviranj in duelov + 20 min program moči A (lastna teža, v paru, tempo 3-1-1) in pliometrije (kontakti po fazi: 40–60 / 80–100 / 60–80).",
     nogomet: [
       "Individualno: tehnika pod pritiskom v ogrevanju (sprejem, prvi dotik – N3).",
       "Skupinsko: igre 3v3–5v5 z jokerji, 1v1/2v1.",
     ],
-    primer: "Preventivno ogrevanje (15') · tehnika (10') · moč (20') · SSG 4v4 + 2 jokerja, 4 × 3' / 2' (20') · ohlajanje (10')",
+    primer: "Preventivno ogrevanje (15') · obrambna/taktična vaja (12–15') · moč A (20') · igra po pozicijah (24') · 1v1 ali predložek (10–12') · ohlajanje (6')",
   },
   {
     dan: "MD-3 · vzdržljivost in trajanje",
@@ -281,25 +281,25 @@ export const mikrocikel: DanMikrocikla[] = [
   },
   {
     dan: "MD-2 · hitrost in eksplozivnost",
-    trajanje: 60,
+    trajanje: 90,
     prostor: "VU1/2",
-    telesno: "Šprinti 10–30 m s popolnim odmorom, spremembe smeri, reakcija; kratke igre visoke kakovosti.",
+    telesno: "Šprinti 15–30 m (≥ 95 %, do ~6 s): 2 seriji × 3–4, med ponovitvami 2–3 min aktivnega odmora, med serijama 7 min (T1–T5: moč B – trup in preventiva); kratke igre visoke kakovosti.",
     nogomet: [
       "Individualno/pozicijsko: zaključek, 1v1 na krilu (N7), igra centralnih branilcev pri gradnji.",
       "Skupinsko: hitri prehodi 3v2, 4v3.",
     ],
-    primer: "Ogrevanje + tehnika šprinta (15') · šprinti in reakcija (10') · prehodi 4v3 z zaključkom (20') · zaključek (10') · ohlajanje (5')",
+    primer: "Ogrevanje C (15') · hitrost 2 seriji + moč B v odmoru (20') · prehodi 4v3 z zaključkom (18–20') · predložek (12') · zaključek (10') · rondo (9') · ohlajanje (6')",
   },
   {
     dan: "MD-1 · aktivacija",
-    trajanje: 60,
+    trajanje: 90,
     prostor: "MU ali ODBOJ",
-    telesno: "Nizek volumen, kratke hitre akcije, svežina.",
+    telesno: "Nizek volumen (RPE ≈ 3), kratke hitre akcije: 1 serija × 4 reakcijski šprinti z 2–3 min odmora, svežina. V T9 60 min.",
     nogomet: [
       "Rondo, reakcijske igre.",
       "Standardne situacije, kratka taktična priprava na tekmo.",
     ],
-    primer: "Rondo 5v2 (15') · reakcijski šprinti 5 m (5') · igra 6v6 nizke intenzivnosti (15') · standardne situacije (20') · zaključek (5')",
+    primer: "Ogrevanje B + rondo 5v2 (15') · struktura gradnje nizke intenzivnosti (20') · standardne situacije (23') · reakcijski šprinti 1 serija (12') · zaključek (12') · plan za tekmo (8')",
   },
 ];
 
@@ -316,11 +316,11 @@ export type TreningTedna = {
 export const mikrocikelBrezTekme: TreningTedna[] = [
   {
     trening: "Trening 1 · moč in napetost",
-    trajanje: "75 min",
+    trajanje: "90 min (T6: 75)",
     prostor: "MU ali VU1/2",
     telesno: "Kot MD-4: majhni prostori, dueli, pospeševanja + 20 min moč in pliometrija. Igralci z malo minutami na zadnji tekmi dodatno 2 × 4 min SSG.",
     nogomet: ["Tehnika pod pritiskom (N3).", "SSG 3v3–5v5, 1v1/2v1."],
-    primer: "Preventivno ogrevanje (15') · tehnika (10') · moč (20') · SSG 4v4 + 2, 5 × 3' / 2' (25') · ohlajanje (5')",
+    primer: "Preventivno ogrevanje (15') · obrambna vaja (12') · moč A (18–20') · taktična vaja (25') · igra 7v7 (14') · ohlajanje (6')",
   },
   {
     trening: "Trening 2 · vzdržljivost (največji volumen tedna)",
@@ -332,19 +332,19 @@ export const mikrocikelBrezTekme: TreningTedna[] = [
   },
   {
     trening: "Trening 3 · hitrost in eksplozivnost",
-    trajanje: "60 min",
+    trajanje: "90 min (T6: 75)",
     prostor: "VU1/2",
-    telesno: "Šprinti 10–30 m s popolnim odmorom, spremembe smeri, šprinti z uporom partnerja; vedno spočiti.",
+    telesno: "Šprinti 15–30 m po ponavljalni metodi (≥ 95 %, 2–3 min med ponovitvami, 7 min med serijama – v T2/T4 moč B v odmoru); vedno spočiti.",
     nogomet: ["Prehodi 3v2, 4v3 z zaključkom.", "Pozicijski bloki: krila 1v1 (N7), zaključek (N8), centralni branilci pri gradnji."],
-    primer: "Ogrevanje + tehnika šprinta (15') · šprinti (10') · prehodi 4v3 (20') · zaključek (15')",
+    primer: "Ogrevanje C (15') · hitrost 2 seriji + moč B (20–24') · prehodi ali osvoji in zaključi (20') · krila (12') · zaključek (8–10') · rondo (5') · ohlajanje (6')",
   },
   {
     trening: "Trening 4 · interna igra 11v11",
-    trajanje: "75–90 min",
+    trajanje: "90 min",
     prostor: "VU",
-    telesno: "Nadomesti tekmo: obremenitev v strukturi tekme. 2 × 20 min (T2) → 2 × 25 min (T4); v T8 raje prijateljska tekma.",
+    telesno: "Nadomesti tekmo: turnir 4 ekip po 7, 3 krogi × 18 min (≈ 54 min igre na igralca) v T2 in T4; v T8 raje prijateljska tekma (generalka).",
     nogomet: ["Dve ekipi v 1-4-3-3, tretja skupina igra drugo polovico ali igro 7v7 ob strani.", "Opazovanje prioritet po kodah principov (kot pri analizi tekme)."],
-    primer: "Ogrevanje (20') · igra 2 × 25' z odmorom 5' (55') · ohlajanje in kratka analiza (10')",
+    primer: "Ogrevanje B + rondo (15') · turnir 3 × 18' / 4' (66') · ohlajanje in kratka analiza (9')",
   },
 ];
 
@@ -354,7 +354,9 @@ export const pravilaRazporeda = [
   "Moč in SSG lahko na manjšem igrišču (MU, VU1/2); aktivacija pred tekmo tudi na ODBOJU.",
   "Hitrost vedno na spočite noge: ne dan po tekmi, vzdržljivosti ali moči brez vmesnega prostega dne.",
   "Med dvema napornima dnevoma (tekma, moč, vzdržljivost, interna igra) vsaj 48 ur ali vmes lažji trening.",
-  "Dan pred tekmo vedno aktivacija (60 min, nizek volumen).",
+  "Dan pred tekmo vedno aktivacija (nizek volumen, RPE ≈ 3; v T9 60 min).",
+  "Obnova (regeneracija): aerobno 12–24 h · anaerobno (RSA, SSG) 48–72 h · moč in hitrost 72–84 h. Zato je moč A na prvem treningu tedna, hitrost 72–96 h pozneje, maksimalni testi pa nikoli dan po moči.",
+  "Moč: 2 × na teden v T1–T5 (moč A + moč B – trup in preventiva v odmoru med serijama šprintov), 1 × na teden v T6–T9.",
   "Če je trening krajši od načrtovanega, skrajšaj igralni del – ogrevanja s preventivo ne izpusti.",
 ];
 
@@ -372,7 +374,7 @@ export const progresijaMoci: Progresija[] = [
       "Kopenhagenska opora (kratka ročica) 2 × 15 s.",
       "Tehnika doskoka obenožno in enonožno.",
     ],
-    volumen: "2 × 8–10, kontroliran tempo · pliometrija 40–60 doskokov na trening",
+    volumen: "2 × 8–10, tempo 3-1-1 · pliometrija 40–60 kontaktov (T1 48, T2 48) · moč 2 × na teden (A + B)",
   },
   {
     faza: "Razvoj",
@@ -383,13 +385,13 @@ export const progresijaMoci: Progresija[] = [
       "Zgornji del telesa: sklece v različnih variantah, vlečenje v paru (partner drži brisačo/majico).",
       "Pliometrija: skoki v višino in daljino, enonožni poskoki, nizke ovire.",
     ],
-    volumen: "3 × 6–8 · pliometrija 80–100 dotikov na trening",
+    volumen: "3–4 krogi × 6–8 · pliometrija 80–100 kontaktov (T3 84, T4 90, T5 80) · moč 2 × na teden (A + B)",
   },
   {
     faza: "Razbremenitev",
     tedni: "T6",
-    vsebina: ["Iste vaje kot v razvoju."],
-    volumen: "Volumen −40 %",
+    vsebina: ["Iste vaje kot v T5: 2 kroga namesto 4, brez utrujanja (RPE vaje ≤ 5)."],
+    volumen: "Volumen −40 % · pliometrija ≈ 20 kontaktov · moč 1 × na teden",
   },
   {
     faza: "Moč-hitrost",
@@ -398,24 +400,25 @@ export const progresijaMoci: Progresija[] = [
       "Eksplozivna izvedba: skok iz polčepa, skok v daljino, enonožni odrivi.",
       "Kontrastne vaje: skok + šprint 10 m; šprint z uporom partnerja (drži za boke) 2 × 4 × 10 m.",
       "Nordijski upogib 1–2 × 5 (vzdrževanje).",
+      "T8: moč šele v četrtek po testih hitrosti (≥ 72 h po testu 30-15 IFT).",
     ],
-    volumen: "2–3 × 4–5 · pliometrija 60–80 kakovostnih dotikov; v T9 polovica",
+    volumen: "2–4 serije × 4–5 · pliometrija 60–80 kontaktov (T7 60, T8 60); v T9 polovica (34) · moč 1 × na teden",
   },
 ];
 
 export const progresijaHitrosti: Progresija[] = [
-  { faza: "Tehnika in prvi koraki", tedni: "T1–T2", vsebina: ["Šprinterska abeceda, prvi koraki 5 m (naprej, bočno, nazaj), pospešek 10–20 m, uvod v zaviranje in krivuljni šprint."], volumen: "~80–120 m" },
-  { faza: "Pospešek, smer, prvi leteči", tedni: "T3–T5", vsebina: ["Pospešek 15 m na signal, sprememba smeri 90° in 5-10-5, krivuljni šprint v obe smeri, upor partnerja, leteči 15 + 20 m; RST 1 × na teden (T4, T5)."], volumen: "~180–220 m + RST" },
-  { faza: "Razbremenitev", tedni: "T6", vsebina: ["Prvi koraki + 1 serija letečih; brez RST in upora."], volumen: "~100 m" },
-  { faza: "Največja hitrost in prenos", tedni: "T7–T8", vsebina: ["Kontrast skok + šprint, leteči (standardni za igralce po hitri rasti), šprinti v prostor na znak; ponovni test 30 m v T8."], volumen: "~120–150 m" },
-  { faza: "Svežina", tedni: "T9", vsebina: ["Prvi koraki, reakcijski šprinti 5–10 m, 2 leteča."], volumen: "~60–80 m" },
+  { faza: "Tehnika in prvi koraki", tedni: "T1–T2", vsebina: ["Ponavljalna metoda: ≥ 95 %, šprint do ~6 s (15–30 m), 2–3 min aktivnega odmora med ponovitvami, 7–10 min med serijama.", "T1: reakcijski šprinti 1 serija × 4 (MD-1) + testi; T2: 2 seriji × 3 (pospešek, vodenje)."], volumen: "~40 m + testi (T1) · ~90 m (T2)" },
+  { faza: "Pospešek, smer, prvi leteči", tedni: "T3–T5", vsebina: ["2 seriji × 3–4: 5-10-5, rez 90°, leteči 15–20 m; MD-1 1 serija × 4 reakcijskih.", "RSA 1 × na teden (T4 2 × 6 × 15 m, T5 2 × 6 × 20 m; 20 s / 3 min) – šteje kot specialna vzdržljivost."], volumen: "~180–220 m največje hitrosti (+ RSA 180–240 m)" },
+  { faza: "Razbremenitev", tedni: "T6", vsebina: ["1 serija: prvi koraki + 3 leteči, 2–3 min odmora; brez RSA in upora."], volumen: "~100 m" },
+  { faza: "Največja hitrost in prenos", tedni: "T7–T8", vsebina: ["Kontrast skok + šprint 10 m, leteči in tek za hrbet (2 seriji × 3), MD-1 reakcija 1 serija; ponovni test 30 m v T8 (čet, 72 h po testu 30-15)."], volumen: "~120–200 m" },
+  { faza: "Svežina", tedni: "T9", vsebina: ["Čet 11. 3.: 2 × reakcija 5–10 m + 2 leteča (7 min med serijama); pet 12. 3.: 2 reakcijska šprinta."], volumen: "~60–100 m" },
 ];
 
 export const progresijaVzdrzljivosti: Progresija[] = [
-  { faza: "Aerobna osnova", tedni: "T1–T2", vsebina: ["Intervalni tek 15 s / 15 s pri 90 % VIFT (2 × 6–8 min).", "Pozicijske igre na večjem prostoru, daljše serije.", "Možnost: neprekinjen tek na Trikotniku (15–20 min) v T1."], volumen: "2 × na teden (MD-4 in MD-3)" },
-  { faza: "Specialna vzdržljivost", tedni: "T3–T5", vsebina: ["SSG 3v3/4v4: 4–6 × 2–3 min / 1,5–2 min (visoka intenzivnost).", "Ponavljajoči šprinti (RST) 1 × na teden na treningu vzdržljivosti: T4 2 × 6 × 15 m, T5 2 × 6 × 20 m; odmor 20 s, med serijama 4 min.", "Igre 8v8–10v10, 3–4 × 8 min."], volumen: "MD-4 (SSG) + MD-3 (večje igre)" },
+  { faza: "Aerobna osnova", tedni: "T1–T2", vsebina: ["Intervalni tek 15 s / 15 s: T1 85 % VIFT (3 × 5 min, ponovni vstop), T2 90 % VIFT (3 × 4 min) – cona 155–170 utripov/min.", "Pozicijske igre na večjem prostoru, daljše serije.", "Možnost: neprekinjen tek na Trikotniku (15–20 min) v T1."], volumen: "2 × na teden (MD-4 in MD-3)" },
+  { faza: "Specialna vzdržljivost", tedni: "T3–T5", vsebina: ["SSG: T3-2 3v3 + joker 3 × 2 min / 1,5 min (160–175 utripov/min); T4–T5 igre 7v7 in 4v4 v serijah 2–4 min (160–180 utripov/min, 90–100 % VIFT).", "RSA 1 × na teden na treningu MD-3: T4 2 × 6 × 15 m, T5 2 × 6 × 20 m; 20 s med šprinti, 3 min med serijama (> 175 utripov/min).", "Igre 8v8–10v10, 3–4 × 8 min."], volumen: "MD-4 (SSG) + MD-3 (večje igre)" },
   { faza: "Razbremenitev", tedni: "T6", vsebina: ["Le igralne oblike, krajše serije."], volumen: "−30–40 %" },
-  { faza: "Tekmovalna", tedni: "T7–T9", vsebina: ["Vzdržljivost prek iger v strukturi tekme (11v11, 10v10); od T6 brez RST.", "Kratke SSG serije visoke intenzivnosti."], volumen: "Vzdrževanje; v T9 zmanjšanje" },
+  { faza: "Situacijska", tedni: "T7–T9", vsebina: ["Hitrostna vzdržljivost prek iger 7v7 v strukturi tekme: kratki napori > 175 utripov/min (≥ 100 % VIFT), daljši odmori; od T6 brez RSA.", "T9: kratke serije, volumen −40–50 %."], volumen: "Vzdrževanje; v T9 zmanjšanje" },
 ];
 
 // --- Spremljanje obremenitve -------------------------------------------------
@@ -425,7 +428,7 @@ export const spremljanje = [
   "Tedenski porast skupne obremenitve največ ~10–15 %; izjema je prehod iz odmora (T1 je namenoma nizek). Teden brez tekme mora vsebovati interno igro, da obremenitev ne pade.",
   "Kratek vprašalnik pred treningom (1–5): spanje, utrujenost, bolečine v mišicah, počutje.",
   "Mesečno merjenje višine: igralci v obdobju hitre rasti → manj skokov in šprintov, pozornost na bolečine v kolenu in peti.",
-  "Minute na tekmah zimske lige: v T1 največ 45 min, v T3 največ 60 min na igralca.",
+  "Minute na tekmah zimske lige: T1 največ 45, T3 največ 60, T5 največ 70, T7 največ 80 min na igralca.",
 ];
 
 export const nogometneVsebine = [
@@ -475,4 +478,14 @@ export const rezervniPlan: RezervnaMoznost[] = [
       "Naslednji trening ne podvoji obremenitve – nadaljuj po načrtu.",
     ],
   },
+];
+
+// --- Struktura moči in pravila obnove (priprave) -------------------------------
+
+export const STRUKTURA_MOCI: { naslov: string; besedilo: string }[] = [
+  { naslov: "Struktura moči v pripravah", besedilo: "Osnovna moč ≈ 50 % (celo telo, trup, počasno in statično) · repetitivna ≈ 30 % (več ponovitev, ista tehnika) · eksplozivna ≈ 20 % (skoki, kontrast moč-hitrost)." },
+  { naslov: "Pogostost", besedilo: "T1–T5: 2 × na teden – moč A na prvem treningu tedna (20 min) + moč B (trup in preventiva) v 7-min odmoru med serijama šprintov. T6–T9: 1 × na teden (T6 razbremenitev, T7 kontrast, T8 vzdrževanje po testih, T9 kontrast pol volumna)." },
+  { naslov: "Protokol", besedilo: "Lastna teža in partner, tempo 3-1-1, 30 s med vajami, 2 min med krogi; pliometrija T1–T2 40–60, T3–T5 80–100, T7–T9 60–80 kontaktov (T9 polovica). Vsak trening ima vaje, kroge in kontakte zapisane v vaji moči." },
+  { naslov: "U-15 odločitev", besedilo: "Brez zunanjih bremen in brez dela do odpovedi – kakovost gibanja pred obremenitvijo. Igralci v hitri rasti (PHV): −10 % volumna in razdalj (en krog manj, −10 % pliometrije, krajši šprinti), brez skokov ob bolečini v kolenu ali peti." },
+  { naslov: "Obnova", besedilo: "Aerobno 12–24 h · anaerobno (SSG, RSA, test 30-15) 48–72 h · moč in hitrost 72–84 h. T8: test 30-15 v ponedeljek → torek prosto → testi hitrosti in CMJ v četrtek (72 h) → moč šele po testih." },
 ];

@@ -67,6 +67,7 @@ import {
   predpostavke,
   progresijaHitrosti,
   progresijaMoci,
+  STRUKTURA_MOCI,
   progresijaVzdrzljivosti,
   rezervniPlan,
   spremljanje,
@@ -180,7 +181,7 @@ export default function PripravePage() {
         </div>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Periodizacija – 3 mezocikli</h2>
+          <h2 className="text-2xl font-semibold">Periodizacija – 3 faze: osnovna, specialna, situacijska</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {mezocikli.map((m) => (
               <article key={m.st} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
@@ -613,9 +614,21 @@ export default function PripravePage() {
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Telesna priprava – progresije</h2>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
-            <TabelaProgresije naslov="Moč in pliometrija (MD-4)" data={progresijaMoci} />
-            <TabelaProgresije naslov="Hitrost in eksplozivnost (MD-2)" data={progresijaHitrosti} />
+            <TabelaProgresije naslov="Moč in pliometrija (moč A + moč B)" data={progresijaMoci} />
+            <TabelaProgresije naslov="Hitrost (ponavljalna metoda, 2–3 min odmora)" data={progresijaHitrosti} />
             <TabelaProgresije naslov="Vzdržljivost in specialna vzdržljivost" data={progresijaVzdrzljivosti} />
+          </div>
+          <div id="priprave-moc-obnova" className="mt-6 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/20 p-5">
+            <h3 className="text-lg font-semibold text-emerald-200">Moč, pliometrija in obnova v pripravah</h3>
+            <dl className="mt-3 grid gap-3 md:grid-cols-2">
+              {STRUKTURA_MOCI.map((x) => (
+                <div key={x.naslov} className="rounded-lg border border-slate-700 bg-slate-900/60 p-3 text-sm">
+                  <dt className="font-semibold text-slate-100">{x.naslov}</dt>
+                  <dd className="mt-1 text-slate-300">{x.besedilo}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/treningi/periodizacija#pravila-obnove" className="mt-3 inline-block text-sm text-emerald-300 hover:underline">Pravila obnove in tedenski razpored →</Link>
           </div>
         </section>
 

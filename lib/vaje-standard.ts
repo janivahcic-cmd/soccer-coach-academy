@@ -161,7 +161,7 @@ const D_OGR_C = proge({
 });
 const D_REAKCIJA7 = proge({
   naslov: "Reakcijski šprint v paru – 7 prog po 4 m, 15 m (65 × 30)", n: 7, dolzina: 18, oznaka: "15 m + iztek", par: true,
-  legenda: ["L = lovilec, B = bežeči (2 m pred njim)", "Signal: roka, barva ali zvok – bežeči starta, lovilec lovi", "Po vsakem šprintu menjava vlog, ≥ 60 s hoje"],
+  legenda: ["L = lovilec, B = bežeči (2 m pred njim)", "Signal: roka, barva ali zvok – bežeči starta, lovilec lovi", "Po vsakem šprintu menjava vlog, 2–3 min aktivnega odmora"],
 });
 const D_REAKCIJA4 = proge({
   naslov: "Aktivacija B + reakcijski šprinti – 4 proge po 10 m (65 × 30)", n: 4, dolzina: 14, oznaka: "5–10 m", par: true,
@@ -311,7 +311,7 @@ const N_MOC: Napaka[] = [
   { napaka: "Hitenje – ponovitve brez nadzora spusta.", popravek: "Tempo 3 s dol, 1 s gor; partner glasno šteje in ustavi slabo ponovitev." },
 ];
 const N_SPRINT: Napaka[] = [
-  { napaka: "Šprinti brez dovolj odmora – postanejo vzdržljivostni tek.", popravek: "Nazaj vedno hoja, ≥ 60 s med šprinti; trener začne naslednji val šele, ko so vsi na startu." },
+  { napaka: "Šprinti brez dovolj odmora – postanejo vzdržljivostni tek.", popravek: "Nazaj vedno hoja, 2–3 min aktivnega odmora med šprinti; trener začne naslednji val šele, ko so vsi na startu." },
   { napaka: "Pokončen prvi korak in »skok« iz starta.", popravek: "Nagib naprej, prvi trije koraki kratki in močni, roke aktivno." },
 ];
 

@@ -296,7 +296,7 @@ const VAJA_HZ_ENA: Vaja = {
   prostor: "30 × 20 m, velik gol z vratarjem.",
   igralci: "2 vrsti + vratar; 28 igralcev = 2 polji po 14 (vsako z vratarjem).",
   oprema: ["2 velika gola", "Stožci", "Žoge pri napadalcih", "Majice"],
-  intervali: "3 serije × 3 ponovitve na igralca, odmor ≥ 60 s, 2 min med serijami.",
+  intervali: "3 serije × 3 ponovitve na igralca, 2–3 min aktivnega odmora (podaje v paru), 7 min med serijami.",
   rotacije: "Napadalec → branilec → napadalec; strani branilcev menjaj po vsaki seriji.",
   potek: [
     "Na znak oba štartata.",
