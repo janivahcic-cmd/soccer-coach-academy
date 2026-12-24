@@ -221,6 +221,13 @@ if (existsSync(PDF_MODULI)) {
     console.log(`Kopirano: artifact/pdf/moduli/${f}`);
   }
 }
+// Videi animacij vaj (samo številke položajev, brez imen) → artifact/video/.
+const VIDEO = new URL("../dokumenti/video/", import.meta.url).pathname;
+if (existsSync(VIDEO)) {
+  mkdirSync(join(DEST, "video"), { recursive: true });
+  for (const f of readdirSync(VIDEO).filter((x) => /\.(mp4|webm)$/.test(x))) copyFileSync(join(VIDEO, f), join(DEST, "video", f));
+  console.log("Kopirano: artifact/video/");
+}
 // PDF igre proti sistemom → artifact/pdf/proti-sistemi.pdf.
 const PDF_PS = new URL("../dokumenti/proti-sistemi.pdf", import.meta.url).pathname;
 if (existsSync(PDF_PS)) {

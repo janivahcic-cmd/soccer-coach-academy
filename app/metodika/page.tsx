@@ -441,6 +441,10 @@ export default function MetodikaPage() {
             <details id={`${p.id}-vaja`} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
               <summary className="cursor-pointer font-semibold text-slate-100">{p.vaja.naslov}</summary>
               <VajaKartica v={p.vaja} predpona={p.id} />
+              <figure id={`${p.id}-video`} className="mt-4">
+                <figcaption className="mb-2 text-xs font-bold uppercase tracking-wide text-sky-300">Video animacija vaje</figcaption>
+                <video controls playsInline preload="metadata" className="w-full max-w-3xl rounded-xl border border-slate-700 bg-black"><source src={`video/${p.id}.mp4`} type="video/mp4" /><source src={`video/${p.id}.webm`} type="video/webm" /></video>
+              </figure>
             </details>
             <div className="mt-4 rounded-xl border border-emerald-800 bg-emerald-950/20 p-3 text-sm">
               <h3 className="font-bold text-emerald-300">U-15</h3>

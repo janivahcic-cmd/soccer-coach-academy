@@ -2,6 +2,7 @@
 export const POSODOBLJENO = "22. 12. 2026";
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/metodika#proti-532", naslov: "Video animacije pod vsako od treh vaj proti sistemom (1-5-3-2, romb, 1-3-4-2-1) – upočasnjeno, za ogled z igralci", kje: "Metodika → proti sistemom" },
   { href: "/metodika#proti-532", naslov: "Trije novi nasprotnikovi sistemi z vajo za zimsko igrišče 65 × 30 m: proti 1-5-3-2 v nizkem bloku (krili pribijeta bočna, osmica v polprostor), proti rombu (menjava strani, 2 proti 1 na šibki strani), proti 1-3-4-2-1 (predaja desetke v polprostoru, izhod za bočnega)", kje: "Metodika → proti sistemom" },
   { href: "/treningi/2027-01-22", naslov: "Nove vaje v programu priprav: 22. 1. rondo 5 + 2 proti 3 v peterokotniku, 27. 1. igra 6 proti 6 + 1 v štirih kvadratih, 19. 2. klic »SAM« ali »HRBET«, 22. 2. obramba v rombu proti jokerju (minute treningov ostanejo, PDF-ji posodobljeni)", kje: "Treningi → Priprave T2, T3, T6, T7" },
   { href: "/moduli#m-skeniranje-vaja-6", naslov: "Modul 18, vaja 6 – klic »SAM« ali »HRBET«: sprejem z obratom ali povratna podaja in igra na tretjega; lutka → pasiven → aktiven branilec (animacija, PDF)", kje: "Znanje → Moduli" },
