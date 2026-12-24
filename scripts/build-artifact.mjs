@@ -257,6 +257,13 @@ if (existsSync(VIDEO)) {
   for (const f of readdirSync(VIDEO).filter((x) => /\.(mp4|webm)$/.test(x))) copyFileSync(join(VIDEO, f), join(DEST, "video", f));
   console.log("Kopirano: artifact/video/");
 }
+// PDF programa priprav po dnevih → artifact/pdf/program-po-dnevih.pdf.
+const PDF_PD = new URL("../dokumenti/program-po-dnevih.pdf", import.meta.url).pathname;
+if (existsSync(PDF_PD)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_PD, join(DEST, "pdf/program-po-dnevih.pdf"));
+  console.log("Kopirano: artifact/pdf/program-po-dnevih.pdf");
+}
 // PDF igre proti sistemom → artifact/pdf/proti-sistemi.pdf.
 const PDF_PS = new URL("../dokumenti/proti-sistemi.pdf", import.meta.url).pathname;
 if (existsSync(PDF_PS)) {

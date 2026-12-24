@@ -23,7 +23,10 @@ export default function ProgramPoDnevih() {
   const tekme = vseTekme.filter((k) => k.datum >= "2027-01-11" && k.datum <= "2027-03-13");
   return (
     <section id="priprave-po-dnevih" className="mt-8 scroll-mt-20 rounded-xl border border-blue-700 bg-slate-900/60 p-4 sm:p-5">
-      <h2 className="text-2xl font-semibold">Program po dnevih – 11. 1. do 13. 3. 2027</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-2xl font-semibold">Program po dnevih – 11. 1. do 13. 3. 2027</h2>
+        <a href="/pdf/program-po-dnevih.pdf" target="_blank" rel="noreferrer" className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500">PDF za tisk (5 strani) ↗</a>
+      </div>
       <p className="mt-1 max-w-3xl text-sm text-slate-300">
         Vsak dan s treningom ali tekmo. Klik na dan odpre celoten trening (vaje, diagrami, časi); PDF za tisk. Dnevi so predlog – ko pošlješ tedenski urnik, jih razporedim po njem. Dnevi brez vpisa so prosti.
       </p>
