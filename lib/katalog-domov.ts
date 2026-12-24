@@ -14,6 +14,7 @@ export const KATALOG: PodrocjeKataloga[] = [
       { naslov: "Vaje po periodizaciji", opis: "Vse vaje po stebrih, obdobjih in tednih", href: "/vaje-po-periodizaciji", kljucne: "vaje po periodizaciji kazalo stebri kondicija tehnika taktika vratarji md teden" },
       { naslov: "Svetovalec priprav", opis: "Teden + cilj → kaj narediti in najboljše vaje", href: "/priprave#svetovalec", kljucne: "svetovalec priporocilo cilj teden periodizacija forma 13.3" },
       { naslov: "Kondicija z žogo", opis: "15 vaj z diagrami in tedenski načrt T1–T9", href: "/priprave#priprave-kondicija-zoga", kljucne: "kondicija z zogo vzdrzljivost ssg rsa intervali vaje" },
+      { naslov: "Kondicija brez žoge", opis: "Hitrost, moč, šprinti, preventiva – odmerki T1–T9", href: "/priprave#priprave-kondicija-brez-zoge", kljucne: "kondicija brez zoge hitrost pospesek moc pliometrija nordijski kopenhagenska preventiva sprinti test 5-10-5" },
       { naslov: "Kalkulator 30-15 IFT · sRPE · PHV", opis: "Razdalje 15/15, cone utripa, obremenitev tedna", href: "/priprave#priprave-kalkulator", kljucne: "kalkulator vift 30-15 ift cone utrip srpe phv razdalje" },
       { naslov: "Vsi treningi", opis: "Seznam vseh terminov in načrtov", href: "/treningi", kljucne: "treningi sezona termin seznam" },
       { naslov: "Treningi priprav T1–T9", opis: "Posamezni treningi od 11. 1. do 12. 3. 2027", href: "/treningi/2027-01-11", kljucne: "zima priprave t1 t2 t3 t4 t5 t6 t7 t8 t9" },

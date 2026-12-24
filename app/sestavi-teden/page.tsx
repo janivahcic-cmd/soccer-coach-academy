@@ -4,7 +4,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaSestaviTeden } from "../components/sestavi-teden-skripta";
-import { vajeST, tedniPriprav, tedniPomladi, pripravljeni, DNEVI_TESTOV, IMENA_POD } from "@/lib/sestavi-teden";
+import { vajeST, tedniPriprav, tedniPomladi, pripravljeni, blokiST, DNEVI_TESTOV, IMENA_POD } from "@/lib/sestavi-teden";
 
 export const metadata: Metadata = { title: `Sestavi teden – ${IME_STRANI}` };
 
@@ -16,9 +16,10 @@ export default function SestaviTeden() {
   for (const d of Object.keys(pr)) { povTr[d] = hrefi.length; hrefi.push(`/treningi/${d}`); }
   const povTest = hrefi.length; hrefi.push("/priprave#testiranje");
   const P = tedniPriprav(), PO = tedniPomladi();
+  const kbz = blokiST((h) => { let i = hrefi.indexOf(h); if (i < 0) { i = hrefi.length; hrefi.push(h); } return i; });
   const podatki = {
     vaje: vaje.map((v, i) => ({ i, n: v.n, o: v.o, t: v.t, md: v.md, d: v.d, m: v.m, p: v.p })),
-    priprave: P, pomlad: PO, pripravljeni: pr, povTr, povTest, testi: DNEVI_TESTOV, imena: IMENA_POD,
+    priprave: P, pomlad: PO, pripravljeni: pr, povTr, povTest, kbz, testi: DNEVI_TESTOV, imena: IMENA_POD,
   };
   return (
     <>
@@ -69,6 +70,7 @@ export default function SestaviTeden() {
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li><b>MD-oznaka</b> se izračuna iz dneva tekme: MD-4 visoka (male igre, moč, dvoboji), MD-3 srednje visoka (veliki prostori), MD-2 srednja, MD-1 nizka (hitrost, standardne situacije), MD+1 regeneracija. Brez tekme: prvi trening visoka, drugi srednje visoka …</li>
               <li><b>Cilj tedna</b>: v pripravah glavni cilji T1–T9 (npr. T4 male igre in ponavljajoči šprinti), v pomladi tema P1–P13. Vsebine, ki v tem tednu niso primerne, so izločene.</li>
+              <li><b>Kondicija brez žoge</b> (samo T1–T9): hitrost ali ponavljajoči šprinti takoj po ogrevanju (največ 2 × hitrost in 1 × šprinti na teden), moč na koncu (največ 2 × na teden, 72 h narazen), preventiva v ogrevanju vsak dan.</li>
               <li><b>Dnevi testov</b> (11. 1., 14. 1., 1. 3., 4. 3.) dobijo test po protokolu, dan pred testi RPE ≤ 5.</li>
               <li>Prednost imajo vaje, narejene za isti teden in isti MD; vaja se v tednu ne ponovi. Minute se prilagodijo terminu – serije skrajšaj po opombi »izvirno N min«.</li>
               <li>Če za dan že obstaja izdelan trening, ga orodje ponudi prvega. Predlog je izhodišče – trener odloči.</li>

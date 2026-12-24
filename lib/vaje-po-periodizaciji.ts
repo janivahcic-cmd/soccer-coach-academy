@@ -2,6 +2,7 @@
 // Vir so naši treningi (lib/treningi) in vaje kondicije z žogo; razvrstitev je po naslovu in delu treninga.
 import { treningi } from "./treningi.ts";
 import { KOND_VAJE } from "./kondicija-z-zogo.ts";
+import { KBZ_VAJE, tedniOznaka } from "./kondicija-brez-zoge.ts";
 
 export type Podsegment = { id: string; naslov: string; vzorec: RegExp };
 export type Steber = { id: string; naslov: string; ikona: string; opis: string; pod: Podsegment[] };
@@ -71,6 +72,13 @@ export function kazaloVaj(): VnosVaje[] {
     out.push({ naslov: k.naslov, href: `/priprave#kond-${k.id}`, obdobje: "priprave", teden: k.tedni, md: "", datum: "Kondicija z žogo",
       minute: k.odmerek, del: "glavni del", prostor: k.prostor, igralci: k.igralci, opis: kratko(k.namen), stebri: [...st], pod: [...pod],
       kljuc: `${k.naslov} ${k.namen} ${k.kategorija}`.toLowerCase() });
+  }
+  const POD_KBZ: Record<string, string[]> = { hitrost: ["hitrost"], moc: ["moc"], rsa: ["rsa"], preventiva: ["moc"], test: ["hitrost"], zaznavanje: ["podaja", "ogrevanje"] };
+  for (const k of KBZ_VAJE) {
+    const pod = k.id === "kbz-blok-hitrost-moc" ? ["hitrost", "moc"] : POD_KBZ[k.blok];
+    out.push({ naslov: k.naslov, href: `/priprave#${k.id}`, obdobje: "priprave", teden: tedniOznaka(k.tedni),
+      md: "", datum: "Kondicija brez žoge", minute: `≈ ${k.minute} min`, del: "kondicijski blok", prostor: kratko(k.prostor, 70), igralci: "28 + 3",
+      opis: kratko(k.namen), stebri: k.blok === "zaznavanje" ? ["tehnika"] : ["kondicija"], pod, kljuc: `${k.naslov} ${k.namen} ${k.kategorija}`.toLowerCase() });
   }
   for (const t of treningi) {
     const ob = obdobjeOd(t.id);

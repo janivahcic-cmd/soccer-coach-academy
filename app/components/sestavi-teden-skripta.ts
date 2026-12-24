@@ -82,19 +82,49 @@ export const skriptaSestaviTeden = String.raw`(function () {
     return { v: r[k].v, n: r.length, k: k };
   }
 
+  // Kondicijski bloki brez žoge (samo priprave T1–T9): hitrost ali ponavljajoči šprinti na začetku, moč na koncu, preventiva v ogrevanju.
+  function kondicija(W, md, i, datum, s, prostor) {
+    var o = { min: 0, prev: [] };
+    if (!W.t || W.t[0] !== "T") return o;
+    var K = D.kbz.filter(function (k) { return k.tedni.indexOf(W.t) >= 0 && k.md.indexOf(md) >= 0; });
+    function z(b, id) { return K.filter(function (k) { return k.b === b && (!id || k.n.indexOf(id) >= 0); }); }
+    var pr = z("preventiva"); if (pr.length) { var a = i % pr.length; o.prev = [pr[a]]; if (pr.length > 1) o.prev.push(pr[(a + 1) % pr.length]); }
+    if (md === "TEST") { if (/šprint/.test(D.testi[datum] || "")) o.test2 = z("test")[0]; return o; }
+    var najmanj = prostor <= 50 ? 25 : 30, ost = prostor - najmanj, poMoci = s.zadnjaMoc === i - 1;
+    var mocDan = md === "MD-4" || (md === "MD-5" && !s.imaMD4), moc = mocDan && s.moc < 2 && i - s.zadnjaMoc >= 3 ? z("moc") : [];
+    var mocMin = moc.length ? 10 : 0;
+    var rsa = z("rsa")[0], hit = z("hitrost").sort(function (a, b) { return b.m - a.m; });
+    if (!poMoci) {
+      if (rsa && s.rsa < 1 && ost - rsa.m - mocMin >= 0) { o.prej = rsa; s.rsa++; }
+      else if (hit.length && s.hitrost < 2) {
+        var h = hit.filter(function (k) { return ost - k.m - mocMin >= 0; })[0] || (ost - hit[hit.length - 1].m >= 0 ? hit[hit.length - 1] : null);
+        if (h) { o.prej = h; s.hitrost++; }
+      }
+    }
+    if (moc.length) {
+      var ostM = ost - (o.prej ? o.prej.m : 0), m = moc.sort(function (a, b) { return b.m - a.m; }).filter(function (k) { return k.m <= ostM; })[0];
+      if (!m && ostM >= 10) { var kr = moc.filter(function (k) { return k.m > ostM; }).pop(); if (kr) m = Object.assign({}, kr, { m: ostM, skr: 1 }); }
+      if (m) { o.po = m; s.moc++; s.zadnjaMoc = i; }
+    }
+    o.min = (o.prej ? o.prej.m : 0) + (o.po ? o.po.m : 0);
+    return o;
+  }
+
   function sestavi() {
-    var ob = obdobje(st.zac), W = ob.w, MD = oznakeMD(), rabljene = {}, dnevi = [];
+    var ob = obdobje(st.zac), W = ob.w, MD = oznakeMD(), rabljene = {}, dnevi = [], stK = { hitrost: 0, moc: 0, rsa: 0, zadnjaMoc: -9, imaMD4: MD.indexOf("MD-4") >= 0 };
     st.dnevi.forEach(function (d, i) {
       var datum = plus(st.zac, i), md = MD[i];
       if (d.v !== "trening") { dnevi.push({ i: i, datum: datum, d: d, md: md }); return; }
       var P = profil(md), a = min(d.od), b = min(d.do), T = a != null && b != null && b > a ? b - a : 75;
       var dan = {}, bloki = [];
-      var uv = T <= 60 ? 12 : 15, za = T <= 60 ? 5 : 8, gl = T - uv - za;
+      var uv = T <= 60 ? 12 : 15, za = T <= 60 ? 5 : 8;
+      var K = kondicija(W, md.replace(/^B/, ""), i, datum, stK, T - uv - za), gl = T - uv - za - K.min;
       function dodaj(kand, kljuc, dol, oznaka) {
         var x = izberi(kand, P, W, ob.o, md, rabljene, dan, kljuc, dol); if (!x) return;
         dan[x.v.i] = 1; rabljene[x.v.i] = 1; bloki.push({ v: x.v, min: dol, kljuc: kljuc, n: x.n, k: x.k, del: oznaka });
       }
       dodaj(V.filter(function (v) { return v.d === "u"; }), datum + "-u", uv, "Uvodni del");
+      if (K.prej) bloki.push({ kb: K.prej, min: K.prej.m, del: "Kondicija – na sveže noge" });
       if (md === "TEST") {
         var tm = Math.min(40, Math.max(20, gl - 15));
         bloki.push({ test: D.testi[datum], min: tm, del: "Test" });
@@ -109,13 +139,14 @@ export const skriptaSestaviTeden = String.raw`(function () {
           dodaj(kand, datum + "-g" + j, dol, "Glavni del");
         }
       }
+      if (K.po) bloki.push({ kb: K.po, min: K.po.m, del: "Kondicija – moč na koncu" });
       var Pz = P; P = { pod: ["obnova"], ne: ["male-igre", "rsa", "pritisk", "moc", "hitrost"], rpe: P.rpe };
       dodaj(V.filter(function (v) { return v.d === "z" && v.p.indexOf("obnova") >= 0; }), datum + "-z", za, "Zaključni del");
       P = Pz;
       var vr = izberi(V.filter(function (v) { return v.d === "v"; }), { pod: [], ne: [] }, W, ob.o, md, {}, {}, datum + "-v", 0);
       var t0 = a != null ? a : 0;
       bloki.forEach(function (x) { x.od = t0; t0 += x.min; });
-      dnevi.push({ i: i, datum: datum, d: d, md: md, P: P, T: T, bloki: bloki, vr: vr && vr.v, a: a });
+      dnevi.push({ i: i, datum: datum, d: d, md: md, P: P, T: T, bloki: bloki, vr: vr && vr.v, a: a, prev: K.prev, t: W.t, test2: K.test2 });
     });
     return { ob: ob, dnevi: dnevi };
   }
@@ -145,10 +176,12 @@ export const skriptaSestaviTeden = String.raw`(function () {
       h += '<ol class="mt-3 space-y-2">';
       d.bloki.forEach(function (b) {
         var cas = d.a != null ? ura(b.od) + "–" + ura(b.od + b.min) : b.min + " min";
-        if (b.test) { h += '<li class="rounded-lg border border-amber-700 bg-amber-950/30 px-3 py-2 text-sm"><span class="text-xs text-slate-400">' + cas + " · " + b.min + ' min · Test</span><br><b>' + esc(b.test) + '</b> – po protokolu, vratarji izvajajo test kot igralci. <a class="text-blue-300 underline" href="' + esc(POV[D.povTest]) + '">Protokol →</a></li>'; return; }
+        if (b.kb) { h += '<li class="rounded-lg border border-sky-700 bg-sky-950/30 px-3 py-2 text-sm"><span class="text-xs text-slate-400">' + cas + " · " + b.min + " min · " + b.del + '</span><br><a class="font-semibold text-sky-200 hover:underline" href="' + esc(POV[b.kb.i]) + '">' + esc(b.kb.n) + "</a>" + (b.kb.odm[d.t] ? '<br><span class="text-slate-300">' + d.t + ": " + esc(b.kb.odm[d.t]) + "</span>" : "") + (b.kb.skr ? '<br><span class="text-xs text-amber-300">Skrajšano na ' + b.min + " min: 3 postaje, 1 serija manj.</span>" : "") + (b.kb.nikoli ? '<br><span class="text-xs text-red-300">⛔ ' + esc(b.kb.nikoli) + "</span>" : "") + "</li>"; return; }
+        if (b.test) { h += '<li class="rounded-lg border border-amber-700 bg-amber-950/30 px-3 py-2 text-sm"><span class="text-xs text-slate-400">' + cas + " · " + b.min + ' min · Test</span><br><b>' + esc(b.test) + '</b> – po protokolu, vratarji izvajajo test kot igralci. <a class="text-blue-300 underline" href="' + esc(POV[D.povTest]) + '">Protokol →</a>' + (d.test2 ? '<br>Po želji še <a class="text-sky-200 underline" href="' + esc(POV[d.test2.i]) + '">' + esc(d.test2.n) + "</a> (" + esc(d.test2.odm[d.t] || "") + ")" : "") + "</li>"; return; }
         h += '<li class="rounded-lg border border-slate-700 px-3 py-2 text-sm"><div class="flex items-start justify-between gap-2"><span><span class="text-xs text-slate-400">' + cas + " · " + b.min + " min · " + b.del + (b.v.m && Math.abs(b.v.m - b.min) >= 4 ? " · izvirno " + b.v.m + " min – prilagodi serije" : "") + '</span><br><a class="font-semibold text-blue-200 underline-offset-2 hover:underline" href="' + esc(POV[b.v.i]) + '">' + esc(b.v.n) + "</a>" + (b.v.p.length ? '<br><span class="text-xs text-slate-500">' + b.v.p.map(function (p) { return esc(D.imena[p] || p); }).join(" · ") + "</span>" : "") + "</span>" + (b.n > 1 ? '<button type="button" data-st-zamenjaj="' + b.kljuc + '" class="shrink-0 rounded-lg border border-slate-600 px-2 py-1 text-xs hover:border-cyan-400" title="Zamenjaj z drugo primerno vajo">↻ ' + (b.k + 1) + "/" + b.n + "</button>" : "") + "</div></li>";
       });
       h += "</ol>";
+      if (d.prev && d.prev.length) h += '<p class="mt-2 text-sm text-emerald-200">🛡 Preventiva v ogrevanju: ' + d.prev.map(function (k) { return '<a class="underline" href="' + esc(POV[k.i]) + '">' + esc(k.n) + "</a>" + (k.odm[d.t] ? " (" + esc(k.odm[d.t]) + ")" : ""); }).join(" · ") + "</p>";
       if (d.vr) h += '<p class="mt-2 text-sm text-slate-400">🧤 Vratarji: <a class="text-blue-300 underline" href="' + esc(POV[d.vr.i]) + '">vzorec programa vratarjev</a> (ogrevanje z ekipo, nato v golu pri glavnih vajah).</p>';
       h += "</article>";
     });
@@ -210,7 +243,8 @@ export const skriptaSestaviTeden = String.raw`(function () {
       x.dnevi.forEach(function (d) {
         if (d.d.v !== "trening") { if (d.d.v === "tekma") t += "\n" + DNI[d.i] + " " + kratko(d.datum) + ": TEKMA " + (d.d.od || "") + "\n"; return; }
         t += "\n" + DNI[d.i] + " " + kratko(d.datum) + " " + (d.d.od || "") + "–" + (d.d.do || "") + " · " + d.md.replace(/^B/, "") + " · " + d.P.obr + " · RPE " + d.P.rpeT + "\n";
-        d.bloki.forEach(function (bl) { t += "  " + (d.a != null ? ura(bl.od) + " " : "") + bl.min + " min – " + (bl.test ? "Test: " + bl.test : bl.v.n) + "\n"; });
+        d.bloki.forEach(function (bl) { t += "  " + (d.a != null ? ura(bl.od) + " " : "") + bl.min + " min – " + (bl.test ? "Test: " + bl.test : bl.kb ? "Kondicija: " + bl.kb.n + (bl.kb.odm[d.t] ? " (" + bl.kb.odm[d.t] + ")" : "") : bl.v.n) + "\n"; });
+        if (d.prev && d.prev.length) t += "  Preventiva: " + d.prev.map(function (k) { return k.n; }).join(", ") + "\n";
       });
       var s = R.querySelector("#st-sporocilo");
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { s.textContent = "Teden kopiran – prilepi ga v sporočilo ali dnevnik."; }, function () { s.textContent = "Kopiranje ni uspelo – označi besedilo ročno."; });

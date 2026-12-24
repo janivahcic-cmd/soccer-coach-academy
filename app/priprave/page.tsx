@@ -17,6 +17,7 @@ import { T2B_TEDEN, T2B_OPOMBE, T2B_POUDARKI, T2B_KONTROLNI, T2B_EVIDENCA, T2B_E
 import PdfGumb from "../components/PdfGumb";
 import ProgramPoDnevih from "../components/ProgramPoDnevih";
 import KondicijaZZogo, { KalkulatorKondicije } from "../components/KondicijaZZogo";
+import KondicijaBrezZoge from "../components/KondicijaBrezZoge";
 import SvetovalecPriprav from "../components/SvetovalecPriprav";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaPdfPrenos } from "../components/pdf-prenos";
@@ -433,6 +434,7 @@ export default function PripravePage() {
         <div data-pp-panel="kondicija" hidden className="pt-6">
           <span id="pp-kondicija" className="block scroll-mt-28" />
         <KondicijaZZogo />
+        <KondicijaBrezZoge />
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Telesna priprava – progresije</h2>
           <p className="mt-1 max-w-3xl text-sm text-slate-400">Vsaka stopnja ima vsebino, odmerek in merilo napredka. V naslednjo stopnjo greš, ko je merilo doseženo – ne samo zato, ker je minil teden.</p>
