@@ -10,6 +10,7 @@ export const KATALOG: PodrocjeKataloga[] = [
     postavke: [
       { naslov: "Program priprav T1–T9", opis: "9 tednov do 13. 3.: faze, obremenitev, moč, hitrost, testi", href: "/priprave", kljucne: "program priprav priprave nacrt zimske faze osnovna specialna situacijska 30-15 testi tedni t1 t9" },
       { naslov: "Program priprav po dnevih", opis: "Vsak trening in tekma od 11. 1. do 13. 3.", href: "/priprave#priprave-po-dnevih", kljucne: "program po dnevih koledar dnevi razpored priprave datum" },
+      { naslov: "Vaje po periodizaciji", opis: "Vse vaje po stebrih, obdobjih in tednih", href: "/vaje-po-periodizaciji", kljucne: "vaje po periodizaciji kazalo stebri kondicija tehnika taktika vratarji md teden" },
       { naslov: "Svetovalec priprav", opis: "Teden + cilj → kaj narediti in najboljše vaje", href: "/priprave#svetovalec", kljucne: "svetovalec priporocilo cilj teden periodizacija forma 13.3" },
       { naslov: "Kondicija z žogo", opis: "15 vaj z diagrami in tedenski načrt T1–T9", href: "/priprave#priprave-kondicija-zoga", kljucne: "kondicija z zogo vzdrzljivost ssg rsa intervali vaje" },
       { naslov: "Kalkulator 30-15 IFT · sRPE · PHV", opis: "Razdalje 15/15, cone utripa, obremenitev tedna", href: "/priprave#priprave-kalkulator", kljucne: "kalkulator vift 30-15 ift cone utrip srpe phv razdalje" },

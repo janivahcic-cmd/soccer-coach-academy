@@ -16,6 +16,7 @@ export const RAZDELKI = [
       { href: "/urnik", naslov: "Urnik tedna" },
       { href: "/priprave", naslov: "Priprave" },
       { href: "/treningi/periodizacija", naslov: "Periodizacija" },
+      { href: "/vaje-po-periodizaciji", naslov: "Vaje po periodizaciji" },
       { href: "/treningi/arhiv", naslov: "Arhiv vaj" },
       { href: "/nov-trening", naslov: "Nov trening" },
     ],
