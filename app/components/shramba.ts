@@ -165,7 +165,7 @@ window.U15Shramba = window.U15Shramba || (function () {
   }
 
   // Varnostna kopija vseh podatkov (ekipe, prisotnost in RPE, tekme, hitre in polne analize, razvoj/IDP, kakovost …).
-  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi", "vzroki", "kakovost", "video", "razvojni-kartoni", "analize-tekem", "enajstmetrovke", "hitri-zapisi", "prisotnost-treningov", "rast", "ocene-treningov", "ocene-cikel", "profil-mesec", "tekma-proti-golu"];
+  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi", "vzroki", "kakovost", "video", "razvojni-kartoni", "analize-tekem", "enajstmetrovke", "hitri-zapisi", "prisotnost-treningov", "rast", "ocene-treningov", "ocene-cikel", "profil-mesec", "tekma-proti-golu", "sestavi-teden"];
   // Samo v tej napravi (brez oblaka): shranjeni vnosi orodij, ki ne uporabljajo shrambe.
   var LOKALNI = ["u15-individualizacija-v1"];
   function izvozi() {

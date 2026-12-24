@@ -698,7 +698,7 @@ export default function PripravePage() {
         <div data-pp-panel="orodja" hidden className="pt-6">
           <span id="pp-orodja" className="block scroll-mt-28" />
         <KalkulatorKondicije />
-        <section className="mt-12">
+        <section id="testiranje" className="mt-12 scroll-mt-28">
           <h2 className="text-2xl font-semibold">Testiranje</h2>
           <p className="mt-1 max-w-3xl text-sm text-slate-400">Izhodišče v T1 določa osebne cone in skupine; ponovitev v T8 pokaže napredek in odloči o odmerku v T9. Vedno enak protokol, ogrevanje, ura in podlaga.</p>
           <div className="mt-4 overflow-x-auto">

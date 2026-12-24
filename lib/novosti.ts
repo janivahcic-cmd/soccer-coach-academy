@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/sestavi-teden#sestavi-teden-orodje", naslov: "Sestavi teden: vneseš urnik, orodje prepozna obdobje (T1–T9, P1–P13), določi MD-oznake in obremenitev ter za vsak dan sestavi trening iz naših vaj", kje: "Treningi → Sestavi teden" },
   { href: "/vaje-po-periodizaciji#vaje-po-periodizaciji-iskalnik", naslov: "Vaje po periodizaciji: vseh 676 vaj po stebrih (kondicija, tehnika, taktika, vratarji), podsegmentih, obdobju, tednu in MD – vaja v dveh klikih", kje: "Treningi → Vaje po periodizaciji" },
   { href: "/priprave#svetovalec", naslov: "Priprave na novo: 6 zavihkov in svetovalec – izberi teden in cilj, dobiš obvezne vsebine tedna, merljive cilje, odmerek za fazo in najboljše vaje", kje: "Načrt sezone → Priprave" },
   { href: "/priprave#priprave-kondicija-zoga", naslov: "3D video za vseh 15 vaj kondicije z žogo: igralci in žoga se premikajo po korakih (podaja, tek, vodenje, zaključek)", kje: "Načrt sezone → Priprave" },

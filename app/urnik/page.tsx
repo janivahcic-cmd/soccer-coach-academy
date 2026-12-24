@@ -81,6 +81,11 @@ export default function UrnikPage() {
           ))}
         </section>
 
+        <Link href="/sestavi-teden" className="mt-4 block rounded-2xl border border-cyan-700 bg-cyan-950/30 p-4 hover:border-cyan-400">
+          <span className="font-bold text-cyan-200">🗓 Sestavi teden sam →</span>
+          <span className="block text-sm text-slate-300">Vnesi urnik – orodje prepozna obdobje, določi MD-oznake in za vsak termin sestavi trening iz naših vaj.</span>
+        </Link>
+
         <p className="mt-4 text-xs text-slate-400">
           MD = dan tekme · obremenitev: prosto · nizka · srednja · visoka · tekma ·{" "}
           <span className="text-amber-300">NAČRT ŠE NI PRIPRAVLJEN</span> = termin je v urniku, trening še oblikujemo.

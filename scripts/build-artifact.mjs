@@ -42,6 +42,7 @@ function prepisiPovezave(html) {
   return html.replace(/href="(\/[^"#]*)?(#[^"]*)?"/g, (m, pot, sidro) => {
     if (sidro && (!pot || pot === "/game-model" || pot === "/moduli" || pot === "/central-overload" || pot === "/prioritete" || pot === "/sistem" || pot === "/priprave" || pot === "/treningi/arhiv" || pot === "/treningi/periodizacija" || pot === "/treningi" || pot === "/razvoj" || pot === "/obremenitev" || pot === "/metodika" || pot === "/gradivo" || pot === "/video" || pot === "/analiziraj" || pot === "/ball-mastery" || pot === "/razvojna-baza" || pot === "/viri" || sidro === "#kopija")) return `href="${sidro}"`;
     if (pot === undefined) return m;
+    if (sidro && pot.startsWith("/treningi/") && sidro.startsWith("#" + pot.slice("/treningi/".length) + "-vaja-")) return `href="${sidro}"`; // točno vaja v treningu
     if (pot.startsWith("/pdf/")) return `href="${pot.slice(1)}"`; // PDF v artifaktu (pdf/…)
     return `href="#${oznaka(pot)}"`;
   });
