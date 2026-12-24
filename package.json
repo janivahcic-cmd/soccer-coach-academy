@@ -9,6 +9,7 @@
     "lint": "eslint",
     "gen:game-model": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-game-model.mjs",
     "gen:odmor-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-odmor-pdf.mjs",
+    "gen:kondicija-zoga-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-kondicija-zoga-pdf.mjs",
     "gen:program-dnevi-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-program-dnevi-pdf.mjs",
     "build:artifact": "node scripts/varno-artifact.mjs",
     "gen:treningi-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-treningi-pdf.mjs",

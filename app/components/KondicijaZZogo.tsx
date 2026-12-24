@@ -22,6 +22,7 @@ export default function KondicijaZZogo() {
         <p className="mt-1 max-w-3xl text-sm text-slate-300">
           Vsaka vaja ima merljivo delo in odmor, ciljno cono (% VIFT in utrip), RPE, prilagoditev za hitro rast (PHV) in diagram na 65 × 30 m za 28 + 3. Vaje so različice kondicijskih blokov v treningih – uporabiš jih kot zamenjavo ali dodatek; trening dneva ima že zapisan svoj blok.
         </p>
+        <a href="/pdf/kondicija-z-zogo.pdf" target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500">PDF za tisk – 15 vaj (8 strani) ↗</a>
         <ul className="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-5">
           {KATEGORIJE_KOND.map((k) => (
             <li key={k.k} className={`rounded-lg border bg-slate-950/50 px-3 py-2 ${BARVA[k.barva]}`}><b className="block text-sm">{k.k}</b><span className="text-slate-300">{k.opis}</span></li>

@@ -264,6 +264,13 @@ if (existsSync(PDF_PD)) {
   copyFileSync(PDF_PD, join(DEST, "pdf/program-po-dnevih.pdf"));
   console.log("Kopirano: artifact/pdf/program-po-dnevih.pdf");
 }
+// PDF kondicije z žogo → artifact/pdf/kondicija-z-zogo.pdf.
+const PDF_KZ = new URL("../dokumenti/kondicija-z-zogo.pdf", import.meta.url).pathname;
+if (existsSync(PDF_KZ)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_KZ, join(DEST, "pdf/kondicija-z-zogo.pdf"));
+  console.log("Kopirano: artifact/pdf/kondicija-z-zogo.pdf");
+}
 // PDF igre proti sistemom → artifact/pdf/proti-sistemi.pdf.
 const PDF_PS = new URL("../dokumenti/proti-sistemi.pdf", import.meta.url).pathname;
 if (existsSync(PDF_PS)) {
