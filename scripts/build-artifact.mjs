@@ -221,6 +221,13 @@ if (existsSync(PDF_MODULI)) {
     console.log(`Kopirano: artifact/pdf/moduli/${f}`);
   }
 }
+// PDF igre proti sistemom → artifact/pdf/proti-sistemi.pdf.
+const PDF_PS = new URL("../dokumenti/proti-sistemi.pdf", import.meta.url).pathname;
+if (existsSync(PDF_PS)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_PS, join(DEST, "pdf/proti-sistemi.pdf"));
+  console.log("Kopirano: artifact/pdf/proti-sistemi.pdf");
+}
 // PDF priročnika Baza vaj po pozicijah → artifact/pdf/razvojna-baza.pdf.
 const PDF_RB = new URL("../dokumenti/razvojna-baza.pdf", import.meta.url).pathname;
 if (existsSync(PDF_RB)) {

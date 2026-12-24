@@ -4,6 +4,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import VajaKartica from "../components/VajaKartica";
+import PdfGumb from "../components/PdfGumb";
 import TakticniDiagram from "../components/TakticniDiagram";
 import * as OB from "@/lib/obramba-metodika";
 import * as BB from "@/lib/bocni-branilci";
@@ -422,6 +423,7 @@ export default function MetodikaPage() {
           </div>
           <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a> · <a href="#tv-3" className="text-sky-300 underline">Hiter izhod po osvojitvi</a> · <a href="#tv-6" className="text-sky-300 underline">Protinapad prek devetke</a> · <a href="#tv-2" className="text-sky-300 underline">Gor–nazaj–skozi</a></p>
         </details>
+        <div id="pdf-proti-sistemi" className="mt-4"><PdfGumb href="/pdf/proti-sistemi.pdf" oznaka="PDF s skicami: naš 1-4-3-3 proti 1-5-3-2, rombu in 1-3-4-2-1" ime="proti-sistemom.pdf" /></div>
         {PROTI_SISTEMI.map((p) => (
           <details key={p.id} id={p.id} className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
             <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
