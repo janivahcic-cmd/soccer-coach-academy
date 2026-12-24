@@ -2,6 +2,7 @@
 // Zagon: npm run build:artifact  →  artifact/index.html, nacrt.html, metodika.html, december.html, zima.html, pomlad.html
 // Vsaka podstran postane <section>, navigacija poteka prek #oznak (npr. #priprave);
 // strani so razdeljene po segmentih in obdobjih periodizacije, povezave med datotekami imajo obliko »pomlad.html#oznaka«.
+import { vstavi3D, preveriKatalog, kopirajJs } from "./vstavi-3d.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { NOVO, DNI_NOVO } from "../lib/novo.ts";
@@ -192,6 +193,7 @@ body{overflow-x:clip}
 </head><body>`;
 
 mkdirSync(DEST, { recursive: true });
+const zgrajene = {};
 for (const dat of DATOTEKE) {
   const moje = sekcije.filter((s) => datoteka(s.id) === dat);
   const lokalne = new Set();
@@ -201,9 +203,12 @@ for (const dat of DATOTEKE) {
     .join("\n");
   const html = `${glava}\n<script>${skriptaShramba}</script>\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
 ${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("data-igrisce") ? `\n<script>${skriptaNaIgriscu}</script>` : ""}\n</body></html>`;
-  writeFileSync(join(DEST, `${dat}.html`), html);
-  console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(html.length / 1024).toFixed(0)} KB`);
+  zgrajene[dat] = vstavi3D(html, dat);
+  console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(zgrajene[dat].length / 1024).toFixed(0)} KB`);
 }
+console.log(`Vaje v 3D: katalog ${preveriKatalog(zgrajene)} vaj, vse z diagramom.`);
+for (const dat of DATOTEKE) writeFileSync(join(DEST, `${dat}.html`), zgrajene[dat]);
+kopirajJs(DEST);
 // PDF treningov (brez imen igralcev) → artifact/pdf/treningi/ (samo datumski, ki jih aplikacija povezuje).
 const PDF_TR = new URL("../dokumenti/treningi/", import.meta.url).pathname;
 if (existsSync(PDF_TR)) {
