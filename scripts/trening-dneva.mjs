@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { treningi } from "../lib/treningi.ts";
 import { PDF_TRENINGI, DRIVE_MAPA } from "../lib/dokumenti.ts";
-import { verigaTreninga, VPRASANJA_PROTI_GOLU, OPOMBA_NEPOSREDNO } from "../lib/veriga-treninga.ts";
+import { verigaTreninga, vprasanjaTreninga, OPOMBA_NEPOSREDNO } from "../lib/veriga-treninga.ts";
 
 const STRAN = "https://claude.ai/artifact/TcXJkwNydtq4HWeAMTsmT5";
 const danes = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Ljubljana" }).format(new Date());
@@ -78,7 +78,7 @@ for (const x of t.vaje) {
 }
 if (t.vratarji?.length) v.push("", crta, "VRATARJI", ...t.vratarji.map((s) => `• ${s}`));
 if (t.kontrolaKakovosti?.length) v.push("", "KONTROLA KAKOVOSTI", ...t.kontrolaKakovosti.map((k) => `☐ ${k.kriterij}: ${k.cilj}`));
-v.push("", "6 VPRAŠANJ PROTI GOLU", ...VPRASANJA_PROTI_GOLU.map((q, i) => `☐ ${i + 1}. ${q}`), OPOMBA_NEPOSREDNO);
+v.push("", "6 VPRAŠANJ PROTI GOLU", ...vprasanjaTreninga(t).map((q, i) => `☐ ${i + 1}. ${q}`), OPOMBA_NEPOSREDNO);
 v.push("", priponka ? "Skice vseh vaj so v priloženem PDF." : `PDF: ${pdf ?? DRIVE_MAPA}`);
 v.push(`Trening z animiranimi diagrami: ${povezava}`);
 v.push("", "Po treningu: prisotnost in RPE vpiši na strani Obremenitev.", "", "To sporočilo je poslano samodejno.");
@@ -131,7 +131,7 @@ ${priponka ? `<p style="margin:12px 0 0"><b>📎 Skice vseh vaj so v priloženem
 ${vaje}
 ${sez("Vratarji", (t.vratarji ?? []).map(esc))}
 ${sez("Kontrola kakovosti", (t.kontrolaKakovosti ?? []).map((k) => `☐ <b>${esc(k.kriterij)}:</b> ${esc(k.cilj)}`))}
-${sez("6 vprašanj proti golu", VPRASANJA_PROTI_GOLU.map((q) => `☐ ${esc(q)}`), "#0f172a", "ol")}
+${sez("6 vprašanj proti golu", vprasanjaTreninga(t).map((q) => `☐ ${esc(q)}`), "#0f172a", "ol")}
 <p style="margin:4px 0 0;font-size:13px;color:#475569">${esc(OPOMBA_NEPOSREDNO)}</p>
 <p style="margin-top:12px">${gumb(povezava, "Trening z animiranimi diagrami", "#2563eb")}${!priponka && pdf ? gumb(pdf, "PDF", "#334155") : ""}</p>
 <p style="margin-top:14px;color:#475569">Po treningu: prisotnost in RPE vpiši na strani Obremenitev.</p>

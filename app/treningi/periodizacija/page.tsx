@@ -9,6 +9,7 @@ import { PRO_STANDARD } from "@/lib/pro-pomlad";
 import { PRO_TEDNI } from "@/lib/treningi-pomlad";
 import { SKLOPI, treningiSklopa, type Sklop } from "@/lib/sklopi-periodizacije";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
+import { OBNOVA, OBNOVA_TEDEN } from "@/lib/obnova";
 import { TEKMOVALNI_TEDEN, PRILAGODITEV_TEDNA, POPRAVKI_TEDNA } from "@/lib/tekmovalni-teden";
 
 const skriptaSidra = String.raw`
@@ -45,6 +46,28 @@ export default function PeriodizacijaPage() {
         <p className="mt-1 text-sm text-slate-400">
           {SKUPAJ} datiranih treningov + načrt tekmovalnega dela. Dva pogleda: po <b>sklopih</b> (kondicija, tehnika, uigranost, sezona) ali <b>po času</b> (obdobja → tedni). Klikni naslov, da se odpre. <Link href="/razvoj#rz-temelj" className="text-emerald-300 hover:underline">Temelj: teorija treniranja →</Link> <Link href="/metodika#obramba-metodika" className="text-orange-300 hover:underline">Metodika obrambe →</Link> <Link href="/metodika#bocni-branilci" className="text-cyan-300 hover:underline">Bočni branilec →</Link>
         </p>
+
+        <section id="pravila-obnove" className="mt-6 scroll-mt-20 rounded-2xl border border-emerald-700/60 bg-emerald-950/20 p-5">
+          <h2 className="text-xl font-bold text-emerald-200">Pravila obnove – koliko časa telo potrebuje</h2>
+          <p className="mt-1 text-sm text-slate-300">Vrsta obremenitve določa, kdaj je igralec spet svež. Zato so dnevi tekmovalnega tedna postavljeni tako, da je vsaka obremenitev do sobote obnovljena.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {OBNOVA.map((o) => (
+              <div key={o.vrsta} className={`rounded-xl border ${BARVE[o.barva].rob} bg-slate-900/70 p-3`}>
+                <p className={`text-2xl font-extrabold ${BARVE[o.barva].tekst}`}>{o.cas}</p>
+                <p className="text-sm font-semibold text-slate-100">{o.vrsta}</p>
+                <p className="mt-1 text-xs text-slate-400">{o.primer}</p>
+              </div>
+            ))}
+          </div>
+          <ul className="mt-3 grid gap-2 md:grid-cols-2 lg:grid-cols-5">
+            {OBNOVA_TEDEN.map((d) => (
+              <li key={d.dan} className="rounded-xl border border-slate-700 bg-slate-950/50 p-3 text-sm">
+                <p className="font-bold text-slate-100">{d.dan} <span className="font-normal text-emerald-200">· {d.ure}</span></p>
+                <p className="mt-1 text-slate-300">{d.zakaj}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section id="sklopi" className="mt-6 scroll-mt-20 rounded-2xl border border-slate-700 bg-slate-900/40 p-5">
           <h2 className="text-xl font-bold text-slate-100">1. pogled – sklopi</h2>

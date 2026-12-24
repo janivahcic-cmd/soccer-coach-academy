@@ -45,8 +45,8 @@ export const MEZOCIKLI_POMLAD = [
 
 const MOC: Record<1 | 2 | 3, string> = {
   1: "Moč – vzdrževanje (12 min): bolgarski počep 2 × 6, enonožni mrtvi dvig 2 × 6, nordijski upogib 2 × 4, kopenhagenska opora 2 × 20 s",
-  2: "Moč-hitrost – kontrast (12 min): skok iz polčepa 3 × 4 + šprint 10 m, šprint z uporom partnerja 2 × 3 × 10 m, nordijski 1 × 5",
-  3: "Moč – vzdrževanje, nizek volumen (10 min): skok v daljino 2 × 4, enonožni odrivi 2 × 5/nogo, nordijski 1 × 5",
+  2: "Moč-hitrost – kontrast (12 min): skok iz polčepa 3 × 4 + šprint 10 m, šprint z uporom partnerja 2 × 3 × 10 m; nordijski 2 × 4 šele na koncu, po vseh šprintih",
+  3: "Moč – vzdrževanje, nizek volumen (10 min): skok v daljino 2 × 4, enonožni odrivi 2 × 5/nogo, nordijski 2 × 4 (na koncu)",
 };
 
 type Vsebina = {
@@ -68,7 +68,7 @@ function treningi(mez: 1 | 2 | 3, v: Vsebina, lahek = false): NacrtTreninga[] {
     namen: "Napetost: majhen prostor, veliko dvobojev in pospeškov",
     srpe: "6–7",
     deli: [
-      ["Standardno ogrevanje + preventivni program (doskok, nordijski, kopenhagenska opora)", 10],
+      ["Standardno ogrevanje A + priprava (doskok, sprememba smeri) – brez nordijskega; ta je samo v bloku moči", 10],
       [MOC[mez], mez === 3 ? 10 : 12],
       [v.tehnika, 14],
       [v.igraMala, 20],
@@ -97,10 +97,11 @@ function treningi(mez: 1 | 2 | 3, v: Vsebina, lahek = false): NacrtTreninga[] {
     namen: "Aktivacija: hitrost, standardne situacije, priprava na nasprotnika",
     srpe: "3–4",
     deli: [
-      ["Aktivacija + reakcijski šprinti 5–10 m (6–8 ponovitev, popoln odmor)", 12],
-      ["Rondo 5v2 / 6v3 na 2 dotika – hitrost igre", 10],
-      [v.standardi, 15],
-      [v.petekIgra, 15],
+      ["Aktivacija + reakcijski šprinti 5–10 m – 1. serija (3 ponovitve, 2–3 min aktivnega odmora)", 12],
+      ["Rondo 5v2 / 6v3 na 2 dotika, nizka intenzivnost (= 7–10 min odmora med serijama)", 8],
+      ["Reakcijski šprinti – 2. serija (3 ponovitve, 2–3 min aktivnega odmora)", 5],
+      [v.standardi, 13],
+      [v.petekIgra, 14],
       ["Postava, naloge za tekmo, ekipni dogovor (3 ključi)", 8],
     ],
   };
@@ -114,8 +115,8 @@ function treningi(mez: 1 | 2 | 3, v: Vsebina, lahek = false): NacrtTreninga[] {
       ["Iztek, pogovor o drugem delu sezone", 3],
     ] },
     { ...pet, namen: "Mini turnir in svežina", deli: [
-      ["Aktivacija + 4 leteči šprinti 20 m", 12],
-      ["Mini turnir 3 ekip 6v6, tekme po 6 min", 36],
+      ["Aktivacija + 1 serija × 4 reakcijski šprinti (2–3 min aktivnega odmora)", 12],
+      ["Mini turnir 4 ekip po 7 (6v6 + 1 menjava), tekme po 6 min", 36],
       ["Standardne situacije: 1 različica kota in prostega strela", 8],
       ["Iztek", 4],
     ] },
@@ -245,7 +246,7 @@ export const tedniPomlad: TedenSezone[] = [
     telesno: "Razbremenitev: volumen −35 %, intenzivnost kratko ohranimo (leteči šprinti)",
     tekma: "Prvomajske počitnice – preveri razpored (27. 4. praznik, 1. in 2. 5. praznika); verjetno prost krog",
     merilo: "Prisotnost in počutje (Počutje) – priprava na zadnjo tretjino sezone",
-    posebnost: "Torek 27. 4. je praznik – samo sreda in petek. Če je v soboto 1. 5. tekma, petek izvedemo kot MD-1.",
+    posebnost: "Torek 27. 4. (MD-4) je praznik in prost dan razbremenitve – v P7 sta samo 2 treninga (sreda MD-3, petek MD-1), zato ima pomlad skupaj 38 treningov (12 tednov × 3 + 2). Če je v soboto 1. 5. tekma, petek izvedemo kot MD-1.",
     osnova: [{ id: "2027-02-17", oznaka: "T6-2 Tehnične postaje po IDP" }],
     treningi: treningi(2, {
       tehnika: "",
@@ -358,9 +359,9 @@ export const tedniPomlad: TedenSezone[] = [
     tema: "Zaključek sezone: igra in užitek, končni testi",
     protitema: "Evalvacija sezone in individualni pogovori (IDP)",
     telesno: "Končni testi v torek (CMJ, šprint 30 m, višina in masa); nato nizek volumen",
-    tekma: "Sobota 12. 6. – zadnji krog (predvideno, preveri razpored)",
+    tekma: "Sobota 12. 6. – zadnji krog še ni potrjen (preveri razpored); teden je zato zgrajen kot testi + zaključna igra + zaključni turnir",
     merilo: "Napredek testov od januarja; ocena principov modela igre (1–5) za sezono",
-    posebnost: "Po zadnji tekmi: individualni pogovori in poletni program (prehodno obdobje od 13. 6.).",
+    posebnost: "Oznake dni v P13: torek 8. 6. = končni testi + turnir 4v4, sreda 9. 6. = zaključna igra, petek 11. 6. = zaključni turnir sezone (če se tekma 12. 6. potrdi, petek izvedemo kot MD-1 brez turnirskega finala). Po zadnji tekmi: individualni pogovori in poletni program (prehodno obdobje od 13. 6.).",
     osnova: [{ id: "2027-03-12", oznaka: "T9-4 Aktivacija pred tekmo" }],
     treningi: treningi(3, {
       tehnika: "Končni testi: CMJ in šprint 30 m (z vmesnim 10 m), višina in masa",
@@ -369,8 +370,8 @@ export const tedniPomlad: TedenSezone[] = [
       pozicijska: "Rondo turnir 5v2",
       igraVelika: "8v8 s prostimi dotiki – igralci izberejo pravilo",
       igra11: "11v11 brez prekinitev 2 × 8 min",
-      standardi: "Najboljše različice sezone (igralci izberejo)",
-      petekIgra: "7v7, 2 × 5 min",
+      standardi: "Zaključna igra: skupinski del turnirja 7v7 (1-3-2-1), 4 ekipe po 7",
+      petekIgra: "Finale in tekma za 3. mesto 7v7 (1-3-2-1) – razpored 28 + 3",
     }),
   },
 ];

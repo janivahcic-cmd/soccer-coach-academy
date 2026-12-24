@@ -44,7 +44,7 @@ const skriptaOcena = `document.querySelectorAll("[data-ocena-pr]").forEach(funct
   osvezi();
 });`;
 import { organizacijaSkupaj } from "@/lib/ekipe";
-import { verigaTreninga, VPRASANJA_PROTI_GOLU, OPOMBA_NEPOSREDNO } from "@/lib/veriga-treninga";
+import { verigaTreninga, vprasanjaTreninga, OPOMBA_NEPOSREDNO } from "@/lib/veriga-treninga";
 import { PODROCJA, razvojTreningov, trendi } from "@/lib/razvoj";
 import { kontekstPreveri, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "@/lib/protokol83";
 
@@ -147,9 +147,9 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
               ))}
             </ol>
             <details id={`proti-golu-${t.id}`} className="mt-3 text-sm">
-              <summary className="cursor-pointer font-semibold text-slate-200">Usmerjenost proti golu – 6 vprašanj za ta trening</summary>
+              <summary className="cursor-pointer font-semibold text-slate-200">Usmerjena igra – 6 vprašanj za ta trening (po temi tedna)</summary>
               <ul className="mt-2 grid gap-1 md:grid-cols-2">
-                {VPRASANJA_PROTI_GOLU.map((q) => (
+                {vprasanjaTreninga(t).map((q) => (
                   <li key={q}><label className="flex cursor-pointer items-start gap-2"><input type="checkbox" className="mt-1 accent-green-400" />{q}</label></li>
                 ))}
               </ul>
