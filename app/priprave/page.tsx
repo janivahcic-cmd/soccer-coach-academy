@@ -106,6 +106,7 @@ function TabelaProgresije({ naslov, data }: { naslov: string; data: Progresija[]
               ))}
             </ul>
             <p className="mt-1 text-xs text-slate-400">{p.volumen}</p>
+            {p.merilo && <p className="mt-0.5 text-xs font-medium text-emerald-200">◎ Merilo: {p.merilo}</p>}
           </div>
         ))}
       </div>
@@ -173,6 +174,7 @@ export default function PripravePage() {
                 <h3 className="mt-2 font-semibold">M{m.st} · {m.naslov}</h3>
                 <p className="text-xs text-slate-400">{m.tedni}</p>
                 <p className="mt-2 text-sm text-slate-300">{m.cilj}</p>
+                {m.merila && <ul className="mt-2 space-y-0.5 text-xs text-emerald-200">{m.merila.map((x) => <li key={x}>◎ {x}</li>)}</ul>}
               </article>
             ))}
           </div>
@@ -348,8 +350,8 @@ export default function PripravePage() {
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Tedenski mikrocikel</h2>
           <p className="mt-1 text-sm text-slate-400">
-            Taktična periodizacija: vsak dan ima en prevladujoč telesni poudarek, ki ga dosežemo z nogometnimi vsebinami.
-            Tekma je vsakih 14 dni, zato se izmenjujeta dva tipa tedna.
+            Vsak dan ima en prevladujoč telesni poudarek (napetost, trajanje, hitrost, aktivacija), ki ga dosežemo z nogometnimi vsebinami – velikost prostora, število igralcev in trajanje serij določajo obremenitev.
+            Tekma je vsakih 14 dni, zato se izmenjujeta teden s tekmo in teden z interno igro.
           </p>
 
           <div className="mt-4 rounded-xl border border-amber-700 bg-amber-950/30 p-5">
@@ -433,6 +435,7 @@ export default function PripravePage() {
         <KondicijaZZogo />
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Telesna priprava – progresije</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">Vsaka stopnja ima vsebino, odmerek in merilo napredka. V naslednjo stopnjo greš, ko je merilo doseženo – ne samo zato, ker je minil teden.</p>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             <TabelaProgresije naslov="Moč in pliometrija (moč A + moč B)" data={progresijaMoci} />
             <TabelaProgresije naslov="Hitrost (ponavljalna metoda, 2–3 min odmora)" data={progresijaHitrosti} />
@@ -649,6 +652,7 @@ export default function PripravePage() {
         </section>
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Nogometne vsebine</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">Tri ravni vsakega treninga – posameznik, skupina, ekipa – vse izhajajo iz modela igre 1-4-3-3 in prioritet tedna.</p>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {nogometneVsebine.map((n) => (
               <article key={n.tip} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
@@ -696,6 +700,7 @@ export default function PripravePage() {
         <KalkulatorKondicije />
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Testiranje</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">Izhodišče v T1 določa osebne cone in skupine; ponovitev v T8 pokaže napredek in odloči o odmerku v T9. Vedno enak protokol, ogrevanje, ura in podlaga.</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[700px] text-left text-sm">
               <thead className="text-slate-400">
@@ -703,6 +708,7 @@ export default function PripravePage() {
                   <th className="py-2 pr-3">Test</th>
                   <th className="py-2 pr-3">Kaj meri</th>
                   <th className="py-2 pr-3">Kdaj</th>
+                  <th className="py-2 pr-3">Cilj v T8</th>
                   <th className="py-2">Opomba</th>
                 </tr>
               </thead>
@@ -712,6 +718,7 @@ export default function PripravePage() {
                     <td className="py-2 pr-3 font-medium">{t.test}</td>
                     <td className="py-2 pr-3 text-slate-300">{t.kaj}</td>
                     <td className="py-2 pr-3 text-slate-300">{t.kdaj}</td>
+                    <td className="py-2 pr-3 font-medium text-emerald-200">{t.cilj ?? "—"}</td>
                     <td className="py-2 text-slate-400">{t.opomba}</td>
                   </tr>
                 ))}
@@ -721,6 +728,7 @@ export default function PripravePage() {
         </section>
         <section className="mt-12 rounded-xl border border-slate-700 bg-slate-900 p-5">
           <h2 className="text-2xl font-semibold">Spremljanje obremenitve in zdravja</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">Namen: obremenitev, ki jo igralec dejansko prejme, primerjati z načrtovano in pravočasno ukrepati. Ukrepa trener, ne podatek – številke so opozorilo za pogovor z igralcem.</p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">
             {spremljanje.map((s) => (
               <li key={s}>{s}</li>
@@ -729,6 +737,7 @@ export default function PripravePage() {
         </section>
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Rezervni plan – vreme in igrišča</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">Načelo: ohrani prevladujoči poudarek dneva (moč, vzdržljivost, hitrost) in zamenjaj samo obliko.</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {rezervniPlan.map((r) => (
               <article key={r.situacija} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
@@ -749,7 +758,7 @@ export default function PripravePage() {
           <p className="max-w-3xl text-sm text-slate-400">Predpostavke, različice B prvih dveh tednov in primerjave z drugimi okviri. Glavni program jih ne potrebuje; ostanejo za preverjanje odločitev.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-300">Predpostavke (preveri)</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-300">Predpostavke načrta</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
               {predpostavke.map((p) => (
                 <li key={p}>{p}</li>

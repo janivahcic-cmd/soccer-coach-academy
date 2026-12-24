@@ -180,7 +180,7 @@ export const KOND_VAJE: KondVaja[] = [
     },
   },
   {
-    st: 6, id: "k-ssg-33j", naslov: "SSG 3v3 + joker na 4 mala vrata", kategorija: "Aerobno-anaerobna", tedni: "T3–T5",
+    st: 6, id: "k-ssg-33j", naslov: "Male igre 3v3 + joker na 4 mala vrata", kategorija: "Aerobno-anaerobna", tedni: "T3–T5",
     namen: "Specialna vzdržljivost: veliko pospeškov, zaviranj in duelov v kratkih serijah.",
     prostor: "4 polja 15 × 15 m.", igralci: "4 × 7 = 28 (3v3 + joker); vratarji s trenerjem vratarjev.",
     odmerek: "3 × 2 min / 1,5 min (T3) → 4 × 2 min / 1,5 min (T5)", cona: "160–175 utripov/min · ≥ 90 % VIFT", rpe: "7–8",
@@ -198,7 +198,7 @@ export const KOND_VAJE: KondVaja[] = [
     progresija: "Brez jokerja (3v3).", regresija: "Polje 18 × 15 m, 2 jokerja.", phv: "Serija 90 s, 1 serija manj; brez skokov v duelu.",
     koraki3d: [{ od: { x: 4, y: 4 }, do: { x: 7.5, y: 13.5 }, vrsta: "podaja", oznaka: "podaja jokerju" }, { od: { x: 7, y: 8 }, do: { x: 8.5, y: 12 }, vrsta: "tek", oznaka: "pritisk na jokerja" }, { od: { x: 7.5, y: 14 }, do: { x: 9, y: 7 }, vrsta: "podaja", oznaka: "joker – povratna" }, { od: { x: 9, y: 7 }, do: { x: 13.5, y: 7.5 }, vrsta: "vodenje", oznaka: "vodenje na gol" }, { od: { x: 11, y: 4 }, do: { x: 13, y: 6 }, vrsta: "tek", oznaka: "povratek branilca" }],
     diagram: {
-      naslov: "SSG 3v3 + joker: 4 polja 15 × 15 m, na vsakem 2 mala vrata", sirina: 65, visina: 30,
+      naslov: "Male igre 3v3 + joker: 4 polja 15 × 15 m, na vsakem 2 mala vrata", sirina: 65, visina: 30,
       cone: [0, 16.5, 33, 49.5].map((x, i) => ({ x, y: 0, s: 15, v: 15, oznaka: String(i + 1) })),
       goli: [0, 16.5, 33, 49.5].flatMap((x) => [{ x, y: 7.5, navpicen: true, velikost: 2 }, { x: x + 15, y: 7.5, navpicen: true, velikost: 2 }]),
       igralci: [{ x: 4, y: 4, ekipa: A }, { x: 5, y: 11, ekipa: A }, { x: 9, y: 7, ekipa: A }, { x: 11, y: 4, ekipa: B }, { x: 10, y: 11, ekipa: B }, { x: 7, y: 8, ekipa: B }, { x: 7.5, y: 14, ekipa: N, oznaka: "J" }],

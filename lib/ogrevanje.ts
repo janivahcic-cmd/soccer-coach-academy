@@ -85,7 +85,7 @@ export const ogrevanjePriprava: PripravaDneva[] = [
   },
   {
     tip: "Sprememba smeri",
-    kdaj: "Moč in napetost (MD-4 / trening 1), dueli, SSG",
+    kdaj: "Moč in napetost (MD-4 / trening 1), dvoboji, male igre",
     vsebina: [
       "Odriv iz bočnega koraka (posamično), L in D.",
       "Skok-rez (doskok na zunanjo nogo in odriv v novo smer), L in D.",
