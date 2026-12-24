@@ -15,6 +15,7 @@ import { T1_POGOJI, T1_TEDEN, T1_OPOMBE, T1_KONTROLA, treningiT1 } from "@/lib/t
 import { T1B_POGOJI, T1B_TEDEN, T1B_OPOMBE, T1_AB, treningiT1B } from "@/lib/teden-t1b";
 import { T2B_TEDEN, T2B_OPOMBE, T2B_POUDARKI, T2B_KONTROLNI, T2B_EVIDENCA, T2B_EVIDENCA_OPOMBA, treningiT2B } from "@/lib/teden-t2b";
 import PdfGumb from "../components/PdfGumb";
+import ProgramPoDnevih from "../components/ProgramPoDnevih";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaPdfPrenos } from "../components/pdf-prenos";
 
@@ -119,6 +120,7 @@ export default function PripravePage() {
         <h1 className="mt-2 text-4xl font-bold">Program zimskih priprav T1–T9</h1>
 
         <nav aria-label="Kazalo priprav" className="mt-4 flex flex-wrap gap-2 text-sm">
+          <a href="#priprave-po-dnevih" className="rounded-lg bg-cyan-600 px-3 py-1.5 font-semibold text-white hover:bg-cyan-500">📅 Program po dnevih</a>
           <a href="#ogrevanje" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">↻ Ogrevanje A/B/C</a>
           <a href="#hitrost" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">➚ Hitrost</a>
           <Link href="/treningi/2027-01-18" className="rounded-lg border border-slate-600 px-3 py-1.5 hover:border-blue-500">Primer v treningu: 18. 1. (vaja 1) →</Link>
@@ -136,6 +138,8 @@ export default function PripravePage() {
             </div>
           ))}
         </dl>
+
+        <ProgramPoDnevih />
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
