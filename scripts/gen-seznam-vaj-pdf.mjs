@@ -16,6 +16,7 @@ const z = [], brez = [];
 for (const v of vse) {
   if (v.del === "vratarji") continue;
   const m = v.href.match(/^\/treningi\/(\d{4}-\d{2}-\d{2})/);
+  if (m && m[1] < "2027-01-01") continue;
   if (m) z.push({ ...v, iso: m[1], tr: v.href.split("#")[0].slice(10) }); else brez.push(v);
 }
 const cas = (s) => (s.match(/^\d{1,2}:\d{2}/)?.[0] ?? "").padStart(5, "0");
@@ -75,7 +76,7 @@ td.c { text-align: center; } td.m { color: #444; font-size: 6.8pt; }
 .preskok { break-before: page; }
 `;
 const html = `<!doctype html><html lang="sl"><head><meta charset="utf-8"><style>${CSS}</style></head><body>
-<div class="naslovnica"><div class="klub">NK Ljubljana · U-15 · sezona 2026/27</div>
+<div class="naslovnica"><div class="klub">NK Ljubljana · U-15 · priprave in pomlad 2027</div>
 <h1>Seznam vseh vaj z datumi izvedbe</h1>
 <p class="pod">${z.length} vaj na ${dni} treningih od ${kratDat(prvi)} ${prvi.slice(0, 4)} do ${kratDat(zadnji)} ${zadnji.slice(0, 4)} · na koncu še ${brez.length - ostalo.length} vaj brez datuma (banka vaj, kondicija) po tednih in ${ostalo.length} vaj v ${pred.size} predlogah treningov</p></div>
 <p class="leg"><b>Del:</b> U = uvodni, G = glavni, Z = zaključni · <b>MD</b> = dan glede na tekmo · <b>Čas</b> = ura v treningu · ☐ = kljukica, ko je vaja izvedena. Program vratarjev je v vsakem treningu posebej in ni v seznamu.</p>
