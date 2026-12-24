@@ -5,6 +5,7 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "banka-vaj", datum: "2026-12-24", opis: "Banka vaj: 26 vaj z diagrami (rondi, gradnja, pritisk, prehodi, zaključek, male igre, 1v1)" },
   { id: "priprave-kondicija-brez-zoge", datum: "2026-12-24", opis: "Kondicija brez žoge: 13 vaj hitrosti, moči, šprintov in preventive z odmerki T1–T9" },
   { id: "sestavi-teden-orodje", datum: "2026-12-24", opis: "Sestavi teden: urnik → MD-oznake → treningi po periodizaciji" },
   { id: "vaje-po-periodizaciji-iskalnik", datum: "2026-12-24", opis: "Vaje po periodizaciji: vse vaje po stebrih, obdobjih in tednih" },

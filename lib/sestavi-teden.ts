@@ -14,7 +14,7 @@ export function vajeST(): VajaST[] {
   return kazaloVaj().map((k) => ({
     n: k.naslov, h: k.href, o: k.obdobje, t: k.teden, md: k.md,
     d: k.del === "uvodni del" ? "u" : k.del === "zaključni del" ? "z" : k.del === "vratarji" ? "v" : k.del === "kondicijski blok" ? "k" : "g",
-    m: k.del === "vratarji" ? 0 : minute(k.minute) || 18, p: k.pod,
+    m: k.del === "vratarji" ? 0 : minute(k.minute) || +(k.minute.match(/≈\s*(\d+)/)?.[1] ?? 18), p: k.pod,
   }));
 }
 

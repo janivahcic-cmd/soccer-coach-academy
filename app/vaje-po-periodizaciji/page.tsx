@@ -4,6 +4,7 @@ import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { STEBRI, kazaloVaj } from "@/lib/vaje-po-periodizaciji";
+import BankaVaj from "../components/BankaVaj";
 
 export const metadata: Metadata = { title: `Vaje po periodizaciji – ${IME_STRANI}` };
 
@@ -13,8 +14,8 @@ const OBDOBJA = [
   { id: "priprave", naslov: "Priprave T1–T9" },
   { id: "pomlad", naslov: "Pomlad P1–P13" },
 ];
-const BARVA_OB: Record<string, string> = { december: "bg-slate-700 text-slate-100", priprave: "bg-sky-800 text-sky-100", pomlad: "bg-emerald-800 text-emerald-100" };
-const OB_IME: Record<string, string> = { december: "December", priprave: "Priprave", pomlad: "Pomlad" };
+const BARVA_OB: Record<string, string> = { vse: "bg-cyan-800 text-cyan-100", december: "bg-slate-700 text-slate-100", priprave: "bg-sky-800 text-sky-100", pomlad: "bg-emerald-800 text-emerald-100" };
+const OB_IME: Record<string, string> = { vse: "Banka vaj", december: "December", priprave: "Priprave", pomlad: "Pomlad" };
 
 const skripta = `(function () {
   var r = document.getElementById("vaje-po-periodizaciji-iskalnik"); if (!r || r.dataset.ok) return; r.dataset.ok = "1";
@@ -25,7 +26,7 @@ const skripta = `(function () {
   function ustreza(k) {
     if (st.s !== "vse" && (" " + k.dataset.s + " ").indexOf(" " + st.s + " ") < 0) return false;
     if (st.p !== "vse" && (" " + k.dataset.p + " ").indexOf(" " + st.p + " ") < 0) return false;
-    if (st.o !== "vse" && k.dataset.o !== st.o) return false;
+    if (st.o !== "vse" && k.dataset.o !== st.o && k.dataset.o !== "vse") return false;
     if (st.t !== "vse" && k.dataset.t.split(/[^TP0-9]+/).filter(Boolean).concat(rang(k.dataset.t)).indexOf(st.t) < 0) return false;
     if (st.md !== "vse" && k.dataset.md !== st.md) return false;
     if (st.q && k.dataset.k.indexOf(st.q) < 0) return false;
@@ -119,6 +120,7 @@ export default function VajePoPeriodizaciji() {
           <p id="vp-prazno" hidden className="mt-4 rounded-lg border border-slate-700 p-4 text-sm text-slate-300">Za izbrani filter ni vaj. Počisti filter ali izberi »Celo sezono«.</p>
           <button id="vp-vec" type="button" className="mt-4 w-full rounded-lg border border-slate-600 py-2 font-semibold hover:border-blue-400">Prikaži več</button>
         </div>
+        <BankaVaj />
         <style>{`.vp-akt{border-color:#14b8a6!important;background:#0f766e33!important;color:#fff}`}</style>
         <ZaganjalnikSkripte koda={`var STEBRI_ID = ${JSON.stringify(STEBRI.map((s) => s.id))};` + skripta} />
       </main>
