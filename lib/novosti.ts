@@ -8,6 +8,11 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/#domov-opravila", naslov: "Domov na telefonu: na vrhu samo 3 kartice – naslednji trening (s fokusom iz tekme), naslednja tekma in odprta opravila tedna (manjkajoče analize, nevnesena prisotnost, opozorila obremenitve); stari zapisi sprememb so v »Arhiv različic«", kje: "Domov" },
+  { href: "/tekme#hitri-zapis", naslov: "⚡ Hitri zapis po tekmi (60 s): goli, 1 stvar, ki je delovala, 1 fokus za naslednji trening – takoj v zasebno shrambo, fokus se pokaže na Domov in na vrhu naslednjega treninga", kje: "Tekme" },
+  { href: "/treningi/2027-01-11#hitro-2027-01-11", naslov: "Vsak trening: vnos prisotnih (privzeto 28 + 3) samodejno prilagodi igralne oblike, jokerje in skupine A/B/C; gumb »📱 5 min pred treningom« odpre celozaslonsko kartico z odštevalnikom", kje: "Treningi → vrh treninga" },
+  { href: "/obremenitev#semafor", naslov: "Semafor obremenitve U-15 (rast × RPE × minute) z meritvami višine; rdeča in rumena opozorila s predlogom prilagoditve so na Domov", kje: "Igralci → Obremenitev" },
+  { href: "/#novo", naslov: "💾 Varnostna kopija v glavi (na telefonu ikona desno zgoraj): ena datoteka .json z vsemi podatki, pri uvozu jasno opozorilo pred prepisom", kje: "Glava, vse strani" },
   { href: "/metodika#matchpack", naslov: "Matchpack proti nasprotniku: izberi formacijo (8 sistemov) → 3 sprožilci pritiska, 2 ključna prostora za napad in 2 vaji iz naše baze; sklop 12 taktičnih in situacijskih tem s povezavami na vaje", kje: "Znanje → Metodika" },
   { href: "/metodika#enajstmetrovke", naslov: "Enajstmetrovke in cone zaključka: rutina strelca, vaja pod utripom, beleženje strelov po 9 conah in po številki igralca (zasebna shramba)", kje: "Znanje → Metodika" },
   { href: "/agenti#ag-prompt", naslov: "AI agenti: gumb »Kopiraj prompt za AI« pri vseh 6 pomočnikih – prompt iz naslednjih treningov, tekem in tvoje analize, brez imen", kje: "AI Trener Jani → AI agenti" },

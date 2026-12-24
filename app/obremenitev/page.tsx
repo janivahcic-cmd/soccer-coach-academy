@@ -16,6 +16,8 @@ import {
   navodilaObremenitve,
 } from "@/lib/obremenitev";
 import { skriptaObremenitve } from "./skripta";
+import { skriptaSemafor } from "../components/semafor";
+import { skriptaSemaforStran } from "./semafor-stran";
 import Kalkulator, { skriptaKalkulator } from "./kalkulator";
 import { TEKMA_UVOD, DIMENZIJE_TEKME, PET_PODATKOV, PO_TEKMI, OPOZORILO_TEKMA_TRENING, GOSTOTA_UVOD, GOSTOTA_MERILO, MINUTE_GOSTOTA, GOSTOTA_OPOMBE } from "@/lib/obremenitev-tekme";
 
@@ -110,6 +112,16 @@ export default function ObremenitevPage() {
             <div id="ob-povzetek" className="mt-3" />
             <div id="ob-opozorila" className="mt-3" />
             <div id="ob-tabela" className="mt-4" />
+          </section>
+
+          <section id="semafor" className="mt-12 scroll-mt-20 rounded-xl border border-red-900/70 bg-slate-900 p-5">
+            <h2 className="text-2xl font-semibold">Semafor obremenitve U-15 (rast × RPE × minute)</h2>
+            <p className="mt-1 text-sm text-slate-400">
+              Združi prisotnost in RPE s treningov, minute in RPE s tekem ter meritve rasti. 🔴 faza hitre rasti z vsaj enim dejavnikom ali dva dejavnika hkrati ·
+              🟡 en dejavnik · 🟢 brez opozorila. Dejavniki: 2 zaporedni aktivnosti z RPE ≥ 7, polna minutaža (≥ 65 min) pred MD+1, teden &gt; 1,5 × povprečja zadnjih 3 tednov.
+              Hitra rast: ≥ 7 cm na leto (meritve vsaj 60 dni narazen) ali ročna oznaka. Višino vpiši enkrat na mesec, isti dan v tednu, brez čevljev.
+            </p>
+            <div id="ob-semafor" className="mt-3 text-sm text-slate-400">Nalagam …</div>
           </section>
         </div>
 
@@ -212,7 +224,7 @@ export default function ObremenitevPage() {
             </ul>
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaObremenitve + skriptaKalkulator} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaObremenitve + skriptaKalkulator + skriptaSemafor + skriptaSemaforStran} />
       </main>
     </>
   );

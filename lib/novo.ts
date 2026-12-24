@@ -5,6 +5,12 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "domov-opravila", datum: "2026-12-24", opis: "Domov: odprta opravila tedna (analize, prisotnost, semafor)" },
+  { id: "arhiv-razlicic", datum: "2026-12-24", opis: "Domov: arhiv različic (stari zapisi sprememb)" },
+  { id: "hitri-zapis", datum: "2026-12-24", opis: "Tekme: hitri zapis po tekmi (60 s)" },
+  { id: "semafor", datum: "2026-12-24", opis: "Obremenitev: semafor U-15 (rast × RPE × minute)" },
+  { id: "hitro-2027-01-11", datum: "2026-12-24", opis: "Trening: prisotnost, prilagoditev oblik in 5 min pred treningom" },
+  { id: "hitro-2027-01-13", datum: "2026-12-24", opis: "Trening: prisotnost, prilagoditev oblik in 5 min pred treningom" },
   { id: "matchpack", datum: "2026-12-24", opis: "Matchpack proti nasprotniku: formacija → 3 sprožilci, 2 prostora, 2 vaji" },
   { id: "sklop-12", datum: "2026-12-24", opis: "Sklop 12 taktičnih in situacijskih tem s povezavami na vaje" },
   { id: "enajstmetrovke", datum: "2026-12-24", opis: "Enajstmetrovke in cone zaključka z beleženjem po conah" },

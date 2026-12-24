@@ -10,6 +10,8 @@ import ZaganjalnikSkripte from "./components/ZaganjalnikSkripte";
 import { skriptaShramba } from "./components/shramba";
 import { aktualniTeden } from "@/lib/tedni";
 import PregledTedna from "./components/PregledTedna";
+import { skriptaSemafor } from "./components/semafor";
+import { skriptaOpravila } from "./domov-opravila";
 // Statični izvoz: izbiro »naslednji / zadnji« ob odprtju popravi skripta glede na današnji datum.
 const skriptaDanes = `(function () {
   var d = new Date();
@@ -67,6 +69,8 @@ export default function Home() {
   const nasl = datirani.find((t) => t.id >= danes)?.id;
   const prihodnje = koledarTekem.filter((k) => !k.rezultat);
   const naslTekma = prihodnje.find((k) => k.datum >= danes)?.datum;
+  // Opravila: vse odigrane tekme do konca leta gradnje; skripta sama filtrira zadnje 3 tedne po današnjem datumu naprave.
+  const danesOpravila = "9999-12-31";
   return (
     <>
       <Navbar />
@@ -77,19 +81,19 @@ export default function Home() {
         </div>
         <h1 className="sr-only max-lg:hidden">Ta teden</h1>
 
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <Okvir naslov="Naslednji trening" povezava={{ href: "/treningi", naslov: "Vsi treningi" }}>
             <div data-izbira="naslednji" className="flex-1">
               {datirani.map((t) => (
-                <article key={t.id} data-datum={t.id} hidden={t.id !== nasl} className="flex h-full flex-col rounded-2xl border border-blue-700/70 bg-blue-950/30 p-5">
+                <article key={t.id} data-datum={t.id} hidden={t.id !== nasl} className="flex h-full flex-col rounded-2xl border border-blue-700/70 bg-blue-950/30 p-4">
                   <p className="text-xs font-semibold text-slate-300">
                     {t.datum} · {t.ura} · {t.trajanje} min
                   </p>
-                  <h3 className="mt-2 text-lg font-bold leading-snug">{t.tema}</h3>
-                  <p className="mt-2 flex-1 text-sm text-slate-400">{t.vaje.map((v) => v.naslov.split(" – ")[0].split(":")[0]).join(" · ")}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <h3 className="mt-1 text-lg font-bold leading-snug">{t.tema}</h3>
+                  <p data-fokus-domov="" hidden className="mt-2 rounded-lg border border-amber-600/70 bg-amber-950/30 px-2 py-1 text-sm text-amber-100" />
+                  <div className="mt-auto flex flex-wrap gap-2 pt-3">
                     <Link href={`/treningi/${t.id}`} className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">
-                      Odpri načrt
+                      Odpri · prisotnost · 5 min
                     </Link>
                     {PDF_TRENINGI[t.id] && (
                       <a href={PDF_TRENINGI[t.id]} target="_blank" rel="noreferrer" className="rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">
@@ -118,6 +122,24 @@ export default function Home() {
             </div>
           </Okvir>
 
+          <Okvir naslov="Odprta opravila tedna" povezava={{ href: "/obremenitev#semafor", naslov: "Semafor" }}>
+            <div
+              id="domov-opravila"
+              data-podatki={JSON.stringify({
+                tekme: koledarTekem.filter((k) => !k.potrdi && k.datum <= danesOpravila).map((k) => ({ id: `${k.datum}-${k.ekipa}`, datum: k.datum, opis: `${k.domaci} ${k.rezultat ?? ""} ${k.gostje}`, analiza: !!k.analiza })),
+                treningi: datirani.filter((t) => t.id.length === 10).map((t) => ({ datum: t.id })),
+              })}
+              className="flex h-full flex-col rounded-2xl border border-slate-600 bg-slate-900/70 p-4"
+            >
+              <p className="text-xs font-semibold text-slate-300">Odprto: <span data-stevilo="" className="text-base font-extrabold text-white">…</span></p>
+              <a data-lnk="zapis" href="/tekme#hitri-zapis" hidden>hitri zapis</a>
+              <a data-lnk="obremenitev" href="/obremenitev" hidden>obremenitev</a>
+              <a data-lnk="semafor" href="/obremenitev#semafor" hidden>semafor</a>
+              <ul data-seznam="" className="mt-2 space-y-2 text-sm">
+                <li className="text-slate-400">Nalagam …</li>
+              </ul>
+            </div>
+          </Okvir>
         </div>
 
         <nav aria-label="Hitri dostop" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -161,8 +183,8 @@ export default function Home() {
             ))}
           </ul>
           {NOVOSTI.length > 6 && (
-            <details className="mt-3">
-              <summary className="cursor-pointer text-sm text-amber-200">Starejše novosti ({NOVOSTI.length - 6})</summary>
+            <details id="arhiv-razlicic" className="mt-3">
+              <summary className="cursor-pointer text-sm font-semibold text-amber-200">Arhiv različic ({NOVOSTI.length - 6} zapisov)</summary>
               <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
                 {NOVOSTI.slice(6).map((n) => (
                   <li key={n.href + n.naslov}>
@@ -194,7 +216,7 @@ export default function Home() {
             ))}
           </div>
         </details>
-        <ZaganjalnikSkripte koda={skriptaDanes + skriptaShramba + skriptaRocneTekme} />
+        <ZaganjalnikSkripte koda={skriptaDanes + skriptaShramba + skriptaRocneTekme + skriptaSemafor + skriptaOpravila} />
       </main>
     </>
   );

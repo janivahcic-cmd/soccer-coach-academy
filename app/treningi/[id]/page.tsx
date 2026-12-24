@@ -11,6 +11,8 @@ import { tedenCiklaZaTrening } from "@/lib/razvojni-cikel";
 import { moduli } from "@/lib/moduli";
 import PdfGumb from "../../components/PdfGumb";
 import NaIgriscu from "../../components/NaIgriscu";
+import HitriTrening from "./HitriTrening";
+import { skriptaHitriTrening } from "../../components/hitri-trening-skripta";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
 import { skriptaPdfPrenos } from "../../components/pdf-prenos";
 
@@ -82,6 +84,8 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         </p>
         <h1 className="mt-2 text-4xl font-bold">Trening – {t.datum}</h1>
         <p className="mt-2 text-lg text-slate-300">{t.tema}</p>
+        <HitriTrening t={t} prej={/^\d{4}-\d{2}-\d{2}/.test(t.id) ? treningi.map((x) => x.id.slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < t.id.slice(0, 10)).sort().pop() : undefined} />
+        <ZaganjalnikSkripte koda={skriptaHitriTrening} />
         {cikel && (
           <a
             href={`/moduli#${cikel.modul ?? "razvojni-cikel"}`}

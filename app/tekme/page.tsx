@@ -14,6 +14,7 @@ import { OMEJITVE_MINUT } from "@/lib/obremenitev";
 import { skriptaTekme } from "./skripta";
 import { vseTekme } from "@/lib/tekme";
 import AnalizaTekme from "./AnalizaTekme";
+import HitriZapis, { skriptaHitriZapis } from "./HitriZapis";
 import { skriptaAnalizaTekme } from "./analiza";
 import TekmaKartica from "../components/TekmaKartica";
 
@@ -86,6 +87,7 @@ export default function TekmePage() {
       <main className="mx-auto max-w-6xl px-6 py-12">
         <p className="text-sm text-slate-400">Razvojni cikel: EVALUATE → ADAPT</p>
         <h1 className="mt-2 text-4xl font-bold">Tekme</h1>
+        <HitriZapis />
         <section className="mt-6">
           <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Tekme v koledarju in programu priprav · rezultat in analiza</h2>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
@@ -280,7 +282,7 @@ export default function TekmePage() {
             ))}
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaTekme + skriptaAnalizaTekme} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaTekme + skriptaAnalizaTekme + skriptaHitriZapis} />
       </main>
     </>
   );

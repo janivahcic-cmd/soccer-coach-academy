@@ -33,8 +33,9 @@ function zamenjajEnkrat(html, kaj, s, opis) {
 export function vstavi3D(html, dat) {
   if (dat === "index") {
     html = zamenjajEnkrat(html, '<a href="#treningi">Vsi treningi</a>', '<a href="#treningi">Vsi treningi</a><a href="#vaje-3d">Vaje v 3D</a>', "meni");
-    const h1 = '<h1 class="sr-only max-lg:hidden">Ta teden</h1>';
-    html = zamenjajEnkrat(html, h1, h1 + GUMB, "gumb na Domov");
+    // Gumb »Vaje v 3D« pod tremi karticami Domov (vrh ostane: trening, tekma, opravila).
+    const hitri = '<nav aria-label="Hitri dostop"';
+    html = zamenjajEnkrat(html, hitri, GUMB.replace('style="margin-bottom:20px"', 'style="margin-top:20px"') + hitri, "gumb na Domov");
     const video = '<section class="pg" id="video"';
     html = zamenjajEnkrat(html, video, KATALOG + "\n" + video, "katalog");
     return html;

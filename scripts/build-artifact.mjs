@@ -6,8 +6,10 @@ import { vstavi3D, preveriKatalog, kopirajJs } from "./vstavi-3d.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { NOVO, DNI_NOVO } from "../lib/novo.ts";
-import { skriptaShramba } from "../app/components/shramba.ts";
+import { skriptaShramba, skriptaKopija } from "../app/components/shramba.ts";
+import { skriptaSemafor } from "../app/components/semafor.ts";
 import { skriptaNaIgriscu } from "../app/components/na-igriscu-skripta.ts";
+import { skriptaHitriTrening } from "../app/components/hitri-trening-skripta.ts";
 import { skriptaAnimacijaDiagrama } from "../app/components/animacija-diagrama.ts";
 
 const OUT = new URL("../out/", import.meta.url).pathname;
@@ -68,6 +70,9 @@ for (const f of datoteke) {
     .replace(/<script type="text\/plain" data-artifact-skripta="">/g, "<script>")
     // Skupni modul shrambe je v vsaki datoteki samo enkrat (na začetku telesa) – iz skript strani ga odstranimo.
     .split(skriptaShramba).join("")
+    .split(skriptaSemafor).join("")
+    // Vrh treninga (prisotnost, 5 min): skripta enkrat na datoteko.
+    .replace(/<script>\/\*u15-ht\*\/[\s\S]*?<\/script>/g, "")
     // Način »Na igrišču« je pri vsakem treningu – skripto vstavimo enkrat na datoteko (na koncu telesa).
     .split(`<script>${skriptaNaIgriscu}</script>`).join("")
     .replace(/id="(d\d+-[pt])"/g, `id="${id}-$1"`)
@@ -201,8 +206,8 @@ for (const dat of DATOTEKE) {
   const strani = moje
     .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${povezaveMedDatotekami(s.main, dat, lokalne)}</section>`)
     .join("\n");
-  const html = `${glava}\n<script>${skriptaShramba}</script>\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
-${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("data-igrisce") ? `\n<script>${skriptaNaIgriscu}</script>` : ""}\n</body></html>`;
+  const html = `${glava}\n<script>${skriptaShramba}${skriptaSemafor}${skriptaKopija}</script>\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
+${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("data-igrisce") ? `\n<script>${skriptaNaIgriscu}</script>` : ""}${strani.includes("data-ht=") ? `\n<script>${skriptaHitriTrening}</script>` : ""}\n</body></html>`;
   zgrajene[dat] = vstavi3D(html, dat);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(zgrajene[dat].length / 1024).toFixed(0)} KB`);
 }

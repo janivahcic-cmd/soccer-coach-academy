@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ZaganjalnikSkripte from "./ZaganjalnikSkripte";
+import { skriptaShramba, skriptaKopija } from "./shramba";
 
 // AI Trener Jani: 5 preprostih razdelkov. Vsak ima glavno stran in podstrani (vse strani ostanejo dosegljive).
 export const RAZDELKI = [
@@ -95,11 +97,13 @@ export default function Navbar() {
           );
         })}
       </div>
+      <button type="button" data-kopija-odpri="" className="kopija-mobilno" aria-label="Varnostna kopija (izvoz in uvoz .json)" title="Varnostna kopija">💾</button>
       <div className="zgornja">
         <div>
           <p className="obrv">Delovno okolje <span aria-hidden="true">/</span> <span className="stran" data-naslov-strani="">{naslovStrani}</span></p>
         </div>
         <div className="dejanja">
+          <button type="button" data-kopija-odpri="" className="gumb" title="Izvozi ali uvozi celotno varnostno kopijo (.json)">💾 Varnostna kopija</button>
           <span className="cip" title="Delovno okolje NK Ljubljana U-15. Kje so shranjeni tvoji zapisi, pove stanje shrambe v posameznem orodju (oblak ali ta naprava).">
             NK LJUBLJANA · U-15
           </span>
@@ -108,4 +112,9 @@ export default function Navbar() {
       </div>
     </nav>
   );
+}
+
+/** V Next.js (zunaj artifakta) zažene shrambo in gumb za kopijo; v artifaktu ju vstavi build-artifact enkrat na datoteko. */
+export function NavbarSkripte() {
+  return <ZaganjalnikSkripte koda={skriptaShramba + skriptaKopija} />;
 }

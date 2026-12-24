@@ -164,15 +164,88 @@ window.U15Shramba = window.U15Shramba || (function () {
     return Promise.resolve("Preneseno.");
   }
 
-  // Varnostna kopija vseh podatkov.
-  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi", "vzroki", "kakovost", "video", "razvojni-kartoni", "analize-tekem", "enajstmetrovke"];
+  // Varnostna kopija vseh podatkov (ekipe, prisotnost in RPE, tekme, hitre in polne analize, razvoj/IDP, kakovost …).
+  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi", "vzroki", "kakovost", "video", "razvojni-kartoni", "analize-tekem", "enajstmetrovke", "hitri-zapisi", "prisotnost-treningov", "rast", "ocene-treningov", "ocene-cikel", "profil-mesec", "tekma-proti-golu"];
+  // Samo v tej napravi (brez oblaka): shranjeni vnosi orodij, ki ne uporabljajo shrambe.
+  var LOKALNI = ["u15-individualizacija-v1"];
   function izvozi() {
-    return Promise.all(KLJUCI.map(nalozi)).then(function (r) { var o = { verzija: 2 }; KLJUCI.forEach(function (k, i) { o[k] = r[i]; }); return o; });
+    return Promise.all(KLJUCI.map(nalozi)).then(function (r) {
+      var o = { verzija: 3, ustvarjeno: new Date().toISOString() };
+      KLJUCI.forEach(function (k, i) { o[k] = r[i]; });
+      var l = {}; LOKALNI.forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) l[k] = v; } catch (e) {} });
+      o._lokalno = l;
+      return o;
+    });
   }
   function uvozi(o) {
     if (o && Array.isArray(o.igralci)) o = { ekipe: o }; // kopija iz prve različice
     KLJUCI.forEach(function (k) { if (o[k] !== undefined) nastavi(k, o[k]); });
+    if (o._lokalno) Object.keys(o._lokalno).forEach(function (k) { if (LOKALNI.indexOf(k) >= 0) try { localStorage.setItem(k, o._lokalno[k]); } catch (e) {} });
   }
-  return { nalozi: nalozi, dobi: dobi, nastavi: nastavi, shrani: shrani, naSpremembo: naSpremembo, ekipe: ekipe, izvozi: izvozi, uvozi: uvozi, prenesi: prenesi, nid: nid, osvezi: function () { obvesti(stanje); } };
+  return { nalozi: nalozi, dobi: dobi, nastavi: nastavi, shrani: shrani, naSpremembo: naSpremembo, ekipe: ekipe, izvozi: izvozi, uvozi: uvozi, kljuci: KLJUCI, prenesi: prenesi, nid: nid, osvezi: function () { obvesti(stanje); } };
+})();
+`;
+
+// Gumb »Varnostna kopija« v glavi: izvoz in uvoz celotne kopije (.json) z opozorilom pred prepisom.
+export const skriptaKopija = String.raw`
+(function () {
+  if (window.__u15Kopija) return; window.__u15Kopija = 1;
+  var IMENA = { ekipe: "ekipe in igralci", tekme: "tekme (minute, RPE, ocene)", dnevnik: "prisotnost in RPE treningov", "lastni-treningi": "lastni treningi", "razvoj-zapisi": "razvojni zapisi (IDP)", vzroki: "diagnostika", kakovost: "kljukice Centra kakovosti", video: "video studio", "razvojni-kartoni": "razvojni kartoni (IDP)", "analize-tekem": "analize tekem", enajstmetrovke: "enajstmetrovke", "hitri-zapisi": "hitri zapisi po tekmi", "prisotnost-treningov": "prisotnost na treningih (število)", rast: "meritve rasti", "ocene-treningov": "ocene treningov", "ocene-cikel": "ocene učnega cikla", "profil-mesec": "mesečni profili", "tekma-proti-golu": "štetje na tekmi (modul)" };
+  function koliko(v) {
+    if (v == null) return 0;
+    if (Array.isArray(v)) return v.length;
+    if (typeof v === "object") { if (Array.isArray(v.seznam)) return v.seznam.length; if (Array.isArray(v.igralci)) return v.igralci.length; return Object.keys(v).length; }
+    return 1;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function odpri() {
+    var S = window.U15Shramba; if (!S) return;
+    var o = document.createElement("div");
+    o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Varnostna kopija");
+    o.style.cssText = "position:fixed;inset:0;z-index:80;background:#020617e6;overflow:auto;padding:16px";
+    o.innerHTML = '<div class="mx-auto max-w-lg rounded-2xl border border-slate-600 bg-slate-900 p-5 text-slate-100">' +
+      '<div class="flex items-start justify-between gap-3"><h2 class="text-xl font-bold">💾 Varnostna kopija vseh podatkov</h2><button type="button" data-k-zapri class="rounded-lg border border-slate-600 px-3 py-1 text-lg" aria-label="Zapri">✕</button></div>' +
+      '<p class="mt-2 text-sm text-slate-300">Ena datoteka .json z vsemi tvojimi vnosi: ekipe, prisotnost in RPE, tekme, hitre in polne analize, IDP in razvojni kartoni, meritve rasti, kljukice Centra kakovosti. Datoteka vsebuje imena igralcev – hrani jo samo zase.</p>' +
+      '<button type="button" data-k-izvozi class="mt-4 w-full rounded-xl bg-blue-600 px-4 py-3 text-base font-bold text-white">⬇ Izvozi celotno kopijo (.json)</button>' +
+      '<label class="mt-3 block w-full cursor-pointer rounded-xl border border-slate-500 px-4 py-3 text-center text-base font-bold">⬆ Uvozi kopijo (.json)<input data-k-datoteka type="file" accept=".json,application/json" class="sr-only"></label>' +
+      '<div data-k-sporocilo class="mt-3 text-sm text-slate-300" aria-live="polite"></div></div>';
+    document.body.appendChild(o);
+    var sp = o.querySelector("[data-k-sporocilo]");
+    function zapri() { o.remove(); document.removeEventListener("keydown", tipka); }
+    function tipka(e) { if (e.key === "Escape") zapri(); }
+    document.addEventListener("keydown", tipka);
+    o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-k-zapri]")) zapri(); });
+    o.querySelector("[data-k-izvozi]").addEventListener("click", function () {
+      sp.textContent = "Pripravljam …";
+      S.izvozi().then(function (k) {
+        var n = S.kljuci.filter(function (x) { return koliko(k[x]); }).length;
+        return S.prenesi("u15-kopija-" + k.ustvarjeno.slice(0, 10) + ".json", JSON.stringify(k, null, 1)).then(function (m) { sp.textContent = m + " Zajetih področij s podatki: " + n + " od " + S.kljuci.length + "."; });
+      });
+    });
+    o.querySelector("[data-k-datoteka]").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      f.text().then(function (t) {
+        var n; try { n = JSON.parse(t); } catch (x) { sp.innerHTML = '<span class="text-red-300">Datoteka ni veljaven JSON.</span>'; return; }
+        if (n && Array.isArray(n.igralci)) n = { ekipe: n };
+        var vNovi = S.kljuci.filter(function (k) { return n && n[k] !== undefined; });
+        if (!vNovi.length) { sp.innerHTML = '<span class="text-red-300">To ni varnostna kopija te aplikacije.</span>'; return; }
+        return S.izvozi().then(function (zdaj) {
+          var prepis = vNovi.filter(function (k) { return koliko(zdaj[k]); });
+          sp.innerHTML = '<div class="rounded-xl border-2 border-red-600 bg-red-950/40 p-3"><p class="font-bold text-red-200">⚠️ Pozor: uvoz PREPIŠE trenutne podatke</p>' +
+            '<p class="mt-1 text-red-100">Kopija' + (n.ustvarjeno ? " z dne " + esc(n.ustvarjeno.slice(0, 10)) : "") + ' vsebuje ' + vNovi.length + ' področij. ' + (prepis.length ? "Zamenjala bo tvoje trenutne vnose v " + prepis.length + " področjih:" : "Trenutno v teh področjih nimaš vnosov.") + '</p>' +
+            '<ul class="mt-1 list-disc pl-5 text-xs text-red-100">' + vNovi.map(function (k) { return "<li>" + esc(IMENA[k] || k) + ": zdaj " + koliko(zdaj[k]) + " → iz kopije " + koliko(n[k]) + "</li>"; }).join("") + '</ul>' +
+            '<p class="mt-2 text-xs text-red-100">Tega ni mogoče razveljaviti. Najprej izvozi trenutno kopijo (gumb zgoraj).</p>' +
+            '<label class="mt-2 flex items-center gap-2"><input type="checkbox" data-k-razumem> Razumem, prepiši trenutne podatke</label>' +
+            '<button type="button" data-k-uvozi disabled class="mt-2 w-full rounded-xl bg-red-700 px-4 py-3 font-bold text-white disabled:opacity-40">Prepiši in uvozi</button></div>';
+          sp.querySelector("[data-k-razumem]").addEventListener("change", function (ev) { sp.querySelector("[data-k-uvozi]").disabled = !ev.target.checked; });
+          sp.querySelector("[data-k-uvozi]").addEventListener("click", function () {
+            S.uvozi(n);
+            sp.innerHTML = '<p class="font-bold text-green-300">✔ Uvoženo (' + vNovi.length + ' področij). Osveži stran, da se prikažejo vsi podatki.</p>';
+          });
+        });
+      });
+    });
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-kopija-odpri]")) { e.preventDefault(); odpri(); } });
 })();
 `;
