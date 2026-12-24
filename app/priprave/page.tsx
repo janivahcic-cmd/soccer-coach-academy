@@ -116,7 +116,7 @@ export default function PripravePage() {
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-12">
         <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · spomladanski del 2027</p>
-        <h1 className="mt-2 text-4xl font-bold">Zimske priprave</h1>
+        <h1 className="mt-2 text-4xl font-bold">Program zimskih priprav T1–T9</h1>
 
         <nav aria-label="Kazalo priprav" className="mt-4 flex flex-wrap gap-2 text-sm">
           <a href="#ogrevanje" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">↻ Ogrevanje A/B/C</a>

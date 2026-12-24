@@ -84,7 +84,8 @@ export default function Home() {
               <p className="u15-hero-sub">Hiter dostop do treningov, 3D vaj, analiz in obremenitve ekipe.</p>
             </div>
             <div className="u15-hero-pills">
-              <Link className="u15-pill is-primary" href="/treningi/2027-01-11">Priprave T1–T9 →</Link>
+              <Link className="u15-pill is-primary" href="/priprave">Program priprav T1–T9 →</Link>
+              <Link className="u15-pill" href="/treningi/2027-01-11">1. trening 11. 1.</Link>
               <Link className="u15-pill" href="/treningi/2027-03-16">Pomlad P1–P13</Link>
               <a className="u15-pill" href="#vaje-3d">▶ Vaje v 3D</a>
               <Link className="u15-pill" href="/viri">★ Viri U-15</Link>

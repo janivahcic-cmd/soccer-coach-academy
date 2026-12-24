@@ -6,14 +6,14 @@ export type PodrocjeKataloga = { id: string; naslov: string; ikona: string; opis
 export const KATALOG: PodrocjeKataloga[] = [
   {
     id: "treningi", naslov: "Treningi in sezona", ikona: "▦", opis: "Priprave T1–T9, pomlad P1–P13, december in urnik", href: "/treningi",
-    cipi: [{ naslov: "Vsi treningi", href: "/treningi" }, { naslov: "Zima T1–T9", href: "/treningi/2027-01-11" }, { naslov: "Pomlad P1–P13", href: "/treningi/2027-03-16" }, { naslov: "December", href: "/treningi/2026-12-04" }, { naslov: "Urnik", href: "/urnik" }],
+    cipi: [{ naslov: "Program priprav", href: "/priprave" }, { naslov: "Vsi treningi", href: "/treningi" }, { naslov: "Treningi T1–T9", href: "/treningi/2027-01-11" }, { naslov: "Pomlad P1–P13", href: "/treningi/2027-03-16" }, { naslov: "December", href: "/treningi/2026-12-04" }, { naslov: "Urnik", href: "/urnik" }],
     postavke: [
+      { naslov: "Program priprav T1–T9", opis: "9 tednov do 13. 3.: faze, obremenitev, moč, hitrost, testi", href: "/priprave", kljucne: "program priprav priprave nacrt zimske faze osnovna specialna situacijska 30-15 testi tedni t1 t9" },
       { naslov: "Vsi treningi", opis: "Seznam vseh terminov in načrtov", href: "/treningi", kljucne: "treningi sezona termin seznam" },
-      { naslov: "Zimske priprave T1–T9", opis: "Treningi od 11. 1. do 13. 3. 2027", href: "/treningi/2027-01-11", kljucne: "zima priprave t1 t2 t3 t4 t5 t6 t7 t8 t9" },
+      { naslov: "Treningi priprav T1–T9", opis: "Posamezni treningi od 11. 1. do 12. 3. 2027", href: "/treningi/2027-01-11", kljucne: "zima priprave t1 t2 t3 t4 t5 t6 t7 t8 t9" },
       { naslov: "Pomlad P1–P13", opis: "Spomladanski treningi do junija 2027", href: "/treningi/2027-03-16", kljucne: "pomlad p1 p13 sezona prvenstvo" },
       { naslov: "December in predloge", opis: "Decembrski treningi, predloge in programi", href: "/treningi/2026-12-04", kljucne: "december predloge program" },
       { naslov: "Urnik tedna", opis: "Tedenski razpored in obremenitve", href: "/urnik", kljucne: "urnik teden koledar razpored" },
-      { naslov: "Načrt zimskih priprav", opis: "Faze, testiranja in okvir priprav", href: "/priprave", kljucne: "nacrt priprave faze osnovna specialna situacijska 30-15 testi" },
       { naslov: "Moč, pliometrija in obnova", opis: "Struktura moči, kontakti, PHV in časi obnove", href: "/priprave#priprave-moc-obnova", kljucne: "moc pliometrija obnova regeneracija phv kontakti" },
       { naslov: "Periodizacija", opis: "MD-5 do MD-1 in pravila obnove", href: "/treningi/periodizacija", kljucne: "periodizacija md-4 md-3 md-2 md-1 obnova mikrocikel" },
       { naslov: "Program med odmorom", opis: "3-tedenski individualni program", href: "/priprave/odmor", kljucne: "odmor pocitnice moc doma individualni" },
