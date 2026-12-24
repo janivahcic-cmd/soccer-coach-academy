@@ -885,9 +885,9 @@ export const treningiPriprave31: Trening[] = [
   sestavi("2027-03-01", "Ponedeljek, 1. 3. 2027 (T8-1, predlog)", 6, "Ponovni test 30-15 IFT, obrambna linija + 6 (premik, kritje, klici), srednji blok",
     "Preveriti vzdržljivost (primerjava s T1) in organizirano obrambo.", ["Klici in premik linije.", "Pritisk ali kritje.", "Kompaktnost ≤ 35 m na tekmi."],
     [[15, ogTest(15)], [25, ift(25)], [18, polovici(18, "linija", 3, 4.5, 1.5)], [22, polovici(22, "blok", 3, 6, 1.5)], [10, ohl(10, "odlocitev")]], ["Ogrevanje pred testom enako kot v T1 (zaporedje A + 3 progresivni teki)."], ["Obnova: po maksimalnem testu 30-15 IFT torek 2. 3. prost (48–72 h do naslednjega intenzivnega dne); moč šele v četrtek 4. 3. po testih hitrosti.", "Test 30-15 IFT samo spočiti: če je bila tekma 28. 2. (nedelja), test izvedi v sredo 3. 3. namesto igre 7v7 v strukturi tekme, danes pa samo obrambna linija in srednji blok (RPE ≤ 5); če je bila tekma 27. 2. (sobota), test danes.", "Igralci z več kot 60 min na tekmi testa ne tečejo, če ga ni mogoče prestaviti – zanje velja vrednost iz T1 + ocena trenerja."]),
-  sestavi("2027-03-03", "Sreda, 3. 3. 2027 (T8-2, predlog)", 7, "Celoten model igre: štirje trenutki, visok pritisk, igra 7v7 v strukturi tekme",
-    "Povezati vse 4 trenutke igre.", ["Vedenje v vsakem trenutku.", "Kateri trenutek je zdaj.", "Model igre na generalki."],
-    [[15, og(15, "B", "vzdrz")], [20, igra7(20, "stirjeTrenutki", 2, 8, 2)], [23, polovici(23, "presing", 3, 6, 1.5)], [24, igra7(24, "tekma", 3, 6.5, 1.5)], [8, ohl(8, "odlocitev")]]),
+  sestavi("2027-03-03", "Sreda, 3. 3. 2027 (T8-2, predlog)", 5, "Celoten model igre pri srednji intenzivnosti: štirje trenutki v kratkih serijah, struktura gradnje, učni cikel 3/6 – dan pred testi",
+    "Povezati vse 4 trenutke igre brez utrujanja pred četrtkovimi testi.", ["Vedenje v vsakem trenutku.", "Kateri trenutek je zdaj.", "Model igre na generalki."],
+    [[15, og(15, "B", "vzdrz")], [20, igra7(20, "stirjeTrenutki", 4, 3, 2)], [23, polovici(23, "izhodNizka", 3, 6, 1.5)], [24, igra7(24, "tekma", 3, 6.5, 1.5)], [8, ohl(8, "odlocitev")]], [], ["Obnova pred testi: jutri (čet 4. 3.) maksimalni testi šprint 30 m in CMJ – danes RPE ≤ 5, kratke serije (4 × 3 min), brez šprintov nad 20 m, brez moči in pliometrije. Anaerobni napori potrebujejo 48–72 h, zato visok pritisk ostane za T9."]),
   sestavi("2027-03-04", "Četrtek, 4. 3. 2027 (T8-3, predlog)", 5, "Ponovni testi (šprint 30 m, vodenje, CMJ) na spočite noge, igra z glavo v obrambi, prekinitve v obrambi, moč – vzdrževanje",
     "Preveriti hitrost in moč (primerjava s T1) ter obrambo prekinitev.", ["Svoja naloga pri obrambi kota.", "Cona ali pokrivanje.", "Brez prejetega gola iz prekinitve."],
     [[15, og(15, "C", "pospesek")], [26, testi(26)], [12, glava(12)], [23, standardne(23, "obrambaKomb")], [10, moc(10, "vzdr")], [4, ohl(4, "rpe")]], [], ["Obnova v T8: test 30-15 IFT (pon 1. 3.) → testi hitrosti in CMJ danes po 72 h, na spočite noge; moč (vzdrževanje) šele po testih, 48 h pred generalko. Torek 2. 3. prosto, sreda 3. 3. brez moči in brez maksimalnih šprintov."]),
@@ -926,7 +926,8 @@ for (const t of treningiPriprave31) {
   const T = (t.sklop ?? "").replace("Priprave · ", "");
   for (const v of t.vaje) {
     if (v.del !== "glavni" || !KONDICIJSKA.test(v.naslov) || /nizke intenzivnosti|brez točkovanja/.test(v.naslov)) continue;
-    if (![...v.pravila, ...v.potek].some((x) => x.startsWith("Ciljna cona") || x.includes("cona ≈"))) v.pravila = [...v.pravila, CONE[T]];
+    const pred = t.id === "2027-03-03" ? "Ciljna cona (dan pred testi): 150–165 utripov/min (≈ 85 % VIFT), RPE ≤ 5 – brez anaerobnih naporov, obnova do četrtka." : CONE[T];
+    if (![...v.pravila, ...v.potek].some((x) => x.startsWith("Ciljna cona") || x.includes("cona ≈"))) v.pravila = [...v.pravila, pred];
   }
 }
 // Tedenski volumen šprintov (največja hitrost + RSA) – zapisan v vsaki vaji hitrosti.

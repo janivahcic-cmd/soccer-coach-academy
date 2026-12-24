@@ -10,6 +10,8 @@ export const KATALOG: PodrocjeKataloga[] = [
     postavke: [
       { naslov: "Program priprav T1–T9", opis: "9 tednov do 13. 3.: faze, obremenitev, moč, hitrost, testi", href: "/priprave", kljucne: "program priprav priprave nacrt zimske faze osnovna specialna situacijska 30-15 testi tedni t1 t9" },
       { naslov: "Program priprav po dnevih", opis: "Vsak trening in tekma od 11. 1. do 13. 3.", href: "/priprave#priprave-po-dnevih", kljucne: "program po dnevih koledar dnevi razpored priprave datum" },
+      { naslov: "Kondicija z žogo", opis: "15 vaj z diagrami in tedenski načrt T1–T9", href: "/priprave#priprave-kondicija-zoga", kljucne: "kondicija z zogo vzdrzljivost ssg rsa intervali vaje" },
+      { naslov: "Kalkulator 30-15 IFT · sRPE · PHV", opis: "Razdalje 15/15, cone utripa, obremenitev tedna", href: "/priprave#priprave-kalkulator", kljucne: "kalkulator vift 30-15 ift cone utrip srpe phv razdalje" },
       { naslov: "Vsi treningi", opis: "Seznam vseh terminov in načrtov", href: "/treningi", kljucne: "treningi sezona termin seznam" },
       { naslov: "Treningi priprav T1–T9", opis: "Posamezni treningi od 11. 1. do 12. 3. 2027", href: "/treningi/2027-01-11", kljucne: "zima priprave t1 t2 t3 t4 t5 t6 t7 t8 t9" },
       { naslov: "Pomlad P1–P13", opis: "Spomladanski treningi do junija 2027", href: "/treningi/2027-03-16", kljucne: "pomlad p1 p13 sezona prvenstvo" },

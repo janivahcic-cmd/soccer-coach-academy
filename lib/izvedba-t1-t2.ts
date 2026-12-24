@@ -65,7 +65,7 @@ export const OPISI_T1_T2: Record<string, Opis> = {
       { napaka: "Sprejem z zaprtim telesom, igralec se mora obrniti.", popravek: "Sprejem z odprtim telesom v smer naslednje podaje." },
     ],
   },
-  "Izhod z vratarjem in šestico (tekmovalna vaja, raven C)": {
+  "Izhod z vratarjem in šestico (raven C, srednja intenzivnost – dan pred testi)": {
     izvedba: [
       "2 polovici 32 × 30 m; na čelni črti gol, ob sredini ciljna cona 5 m.",
       "Na vsaki polovici vratar + 7 modrih (2, 3, 4, 5, 6, 8, 10) proti 7 rdečim; 5 rdečih pritiska, 2 branita ciljno cono.",

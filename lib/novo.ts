@@ -5,6 +5,8 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "priprave-kondicija-zoga", datum: "2026-12-24", opis: "Kondicija z žogo: 15 vaj za T1–T9" },
+  { id: "priprave-kalkulator", datum: "2026-12-24", opis: "Kalkulator 30-15 IFT, sRPE in PHV" },
   { id: "priprave-po-dnevih", datum: "2026-12-24", opis: "Program priprav po dnevih (11. 1. – 13. 3.)" },
   { id: "domov-iskanje", datum: "2026-12-24", opis: "Prenovljena domača stran: hitro iskanje, 4 področja, zavihki modulov" },
   { id: "priprave-moc-obnova", datum: "2026-12-24", opis: "Priprave: moč, pliometrija in obnova (T1–T9)" },
