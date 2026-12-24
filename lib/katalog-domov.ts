@@ -1,0 +1,62 @@
+// Katalog modulov za domačo stran (4 področja + zavihki) in za hitro iskanje v artifaktu.
+// Povezave so poti aplikacije; build artifakta jih pretvori v »datoteka.html#oznaka«.
+export type PostavkaKataloga = { naslov: string; opis: string; href: string; kljucne: string };
+export type PodrocjeKataloga = { id: string; naslov: string; ikona: string; opis: string; href: string; cipi: { naslov: string; href: string }[]; postavke: PostavkaKataloga[] };
+
+export const KATALOG: PodrocjeKataloga[] = [
+  {
+    id: "treningi", naslov: "Treningi in sezona", ikona: "▦", opis: "Priprave T1–T9, pomlad P1–P13, december in urnik", href: "/treningi",
+    cipi: [{ naslov: "Vsi treningi", href: "/treningi" }, { naslov: "Zima T1–T9", href: "/treningi/2027-01-11" }, { naslov: "Pomlad P1–P13", href: "/treningi/2027-03-16" }, { naslov: "December", href: "/treningi/2026-12-04" }, { naslov: "Urnik", href: "/urnik" }],
+    postavke: [
+      { naslov: "Vsi treningi", opis: "Seznam vseh terminov in načrtov", href: "/treningi", kljucne: "treningi sezona termin seznam" },
+      { naslov: "Zimske priprave T1–T9", opis: "Treningi od 11. 1. do 13. 3. 2027", href: "/treningi/2027-01-11", kljucne: "zima priprave t1 t2 t3 t4 t5 t6 t7 t8 t9" },
+      { naslov: "Pomlad P1–P13", opis: "Spomladanski treningi do junija 2027", href: "/treningi/2027-03-16", kljucne: "pomlad p1 p13 sezona prvenstvo" },
+      { naslov: "December in predloge", opis: "Decembrski treningi, predloge in programi", href: "/treningi/2026-12-04", kljucne: "december predloge program" },
+      { naslov: "Urnik tedna", opis: "Tedenski razpored in obremenitve", href: "/urnik", kljucne: "urnik teden koledar razpored" },
+      { naslov: "Načrt zimskih priprav", opis: "Faze, testiranja in okvir priprav", href: "/priprave", kljucne: "nacrt priprave faze osnovna specialna situacijska 30-15 testi" },
+      { naslov: "Moč, pliometrija in obnova", opis: "Struktura moči, kontakti, PHV in časi obnove", href: "/priprave#priprave-moc-obnova", kljucne: "moc pliometrija obnova regeneracija phv kontakti" },
+      { naslov: "Periodizacija", opis: "MD-5 do MD-1 in pravila obnove", href: "/treningi/periodizacija", kljucne: "periodizacija md-4 md-3 md-2 md-1 obnova mikrocikel" },
+      { naslov: "Program med odmorom", opis: "3-tedenski individualni program", href: "/priprave/odmor", kljucne: "odmor pocitnice moc doma individualni" },
+      { naslov: "Nov trening", opis: "Sestavi nov trening iz vaj", href: "/nov-trening", kljucne: "nov trening sestavi kreator" },
+    ],
+  },
+  {
+    id: "vaje", naslov: "Vaje in metodika", ikona: "★", opis: "Model igre 1-4-3-3, 3D igrišče, Ball Mastery in viri", href: "/metodika",
+    cipi: [{ naslov: "Metodika", href: "/metodika" }, { naslov: "Vaje v 3D", href: "#vaje-3d" }, { naslov: "Ball Mastery", href: "/ball-mastery" }, { naslov: "Baza vaj", href: "/razvojna-baza" }, { naslov: "Viri U-15", href: "/viri" }],
+    postavke: [
+      { naslov: "Igra in metodika", opis: "Temelji 1-4-3-3 in sklopi", href: "/metodika", kljucne: "metodika 1-4-3-3 sklopi principi" },
+      { naslov: "Sodobni standardi in viri U-15", opis: "60 virov, 6 stebrov, 5 metodik", href: "/viri", kljucne: "viri standardi stebri metodike knjiznica" },
+      { naslov: "Vaje v 3D", opis: "Interaktivno 3D igrišče z animacijami", href: "#vaje-3d", kljucne: "3d vaje animacije igrisce" },
+      { naslov: "Ball Mastery", opis: "Animacije vseh sklopov A–H", href: "/ball-mastery", kljucne: "ball mastery tehnika podplat finte" },
+      { naslov: "Baza vaj po pozicijah", opis: "Vaje za vsa igralna mesta", href: "/razvojna-baza", kljucne: "baza vaj pozicije vratar branilec vezist napadalec" },
+      { naslov: "Model igre", opis: "Napad, obramba in prehodi", href: "/game-model", kljucne: "model igre faze napad obramba prehod" },
+      { naslov: "Razvojni moduli", opis: "Učni cikli, rondoji, gradnja, pritisk", href: "/moduli", kljucne: "moduli rondo gradnja pritisk zakljucek" },
+      { naslov: "Arhiv vaj", opis: "Knjižnica vseh preteklih vaj", href: "/treningi/arhiv", kljucne: "arhiv knjiznica vaj" },
+      { naslov: "Dokumenti in PDF gradivo", opis: "PDF načrti, priročniki in videi", href: "/gradivo", kljucne: "gradivo pdf dokumenti prirocnik video" },
+    ],
+  },
+  {
+    id: "tekme", naslov: "Tekme in analiza", ikona: "◎", opis: "Rezultati, analiza tekme, video studio in diagnostika", href: "/tekme",
+    cipi: [{ naslov: "Tekme", href: "/tekme" }, { naslov: "Analiza tekme", href: "/analiza-tekme" }, { naslov: "Video studio", href: "/video" }, { naslov: "Diagnostika", href: "/analiziraj" }],
+    postavke: [
+      { naslov: "Tekme in rezultati", opis: "Razpored, zapisniki in hitri zapis", href: "/tekme", kljucne: "tekme rezultati zimska liga zapisnik" },
+      { naslov: "Analiza tekme", opis: "4 faze igre, diagnoza in prenos v trening", href: "/analiza-tekme", kljucne: "analiza tekme diagnoza ocena" },
+      { naslov: "Video studio", opis: "Taktični posnetki in označevanje", href: "/video", kljucne: "video studio posnetki oznake" },
+      { naslov: "Diagnostika problemov", opis: "Od težave na tekmi do vaje", href: "/analiziraj", kljucne: "diagnostika problemi analiza vzroki" },
+    ],
+  },
+  {
+    id: "ekipa", naslov: "Ekipa in obremenitev", ikona: "♟", opis: "sRPE, semafor obremenitve, razvoj igralcev in skupine", href: "/obremenitev",
+    cipi: [{ naslov: "Obremenitev in sRPE", href: "/obremenitev" }, { naslov: "Razvoj (IDP)", href: "/razvoj" }, { naslov: "Ekipe", href: "/ekipe" }, { naslov: "Komunikacija", href: "/komunikacija" }],
+    postavke: [
+      { naslov: "Prisotnost in obremenitev", opis: "sRPE, ACWR semafor in kalkulator", href: "/obremenitev", kljucne: "obremenitev prisotnost rpe srpe acwr semafor" },
+      { naslov: "Razvoj igralcev (IDP)", opis: "Profili, 90-dnevni načrti in analize", href: "/razvoj", kljucne: "razvoj igralci idp profili" },
+      { naslov: "Ekipe", opis: "Razporeditev kadra 28 + 3 po skupinah", href: "/ekipe", kljucne: "ekipe skupine kader 28+3" },
+      { naslov: "Individualizacija po testih", opis: "30-15 IFT, PHV in prilagoditve", href: "/priprave/individualizacija", kljucne: "individualizacija testi 30-15 phv" },
+      { naslov: "Razvojne prioritete", opis: "Matrika blokov in ključni poudarki", href: "/prioritete", kljucne: "prioritete matrika bloki" },
+      { naslov: "Komunikacija", opis: "Klici na igrišču, predloge in vprašanja", href: "/komunikacija", kljucne: "komunikacija klici starsi igralci" },
+      { naslov: "AI pomočniki", opis: "Diagnostik, generator vaj in prompti", href: "/agenti", kljucne: "ai agenti pomocniki prompti generator" },
+      { naslov: "Center kakovosti", opis: "Samodejna in ročna kontrola kakovosti", href: "/kakovost", kljucne: "kakovost kontrola standardi" },
+    ],
+  },
+];

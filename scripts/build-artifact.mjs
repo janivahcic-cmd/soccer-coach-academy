@@ -6,6 +6,7 @@ import { vstavi3D, preveriKatalog, kopirajJs } from "./vstavi-3d.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { NOVO, DNI_NOVO } from "../lib/novo.ts";
+import { KATALOG } from "../lib/katalog-domov.ts";
 import { skriptaShramba, skriptaKopija } from "../app/components/shramba.ts";
 import { skriptaSemafor } from "../app/components/semafor.ts";
 import { skriptaNaIgriscu } from "../app/components/na-igriscu-skripta.ts";
@@ -100,6 +101,23 @@ const kjeJe = new Map();
 for (const s of sekcije) kjeJe.set(s.id, datoteka(s.id));
 for (const s of sekcije) for (const m of s.main.matchAll(/\sid="([^"]+)"/g)) if (!kjeJe.has(m[1])) kjeJe.set(m[1], datoteka(s.id));
 
+// Pregleden sloj (CSS) in lupina (iskanje, spodnja vrstica na telefonu, »← Domov«) s katalogom modulov.
+const oblikaCss = readFileSync(new URL("./artifact-oblika.css", import.meta.url), "utf8");
+const lupinaJs = readFileSync(new URL("./artifact-lupina.js", import.meta.url), "utf8");
+function ciljKataloga(href) {
+  const [pot, sidro] = href.split("#");
+  const id = sidro || oznaka(pot);
+  const file = id === "vaje-3d" ? "index" : kjeJe.get(id);
+  if (!file) throw new Error(`Katalog domov: povezava ${href} ne obstaja v artifaktu.`);
+  return { file: `${file}.html`, hash: id };
+}
+const katalogJs = JSON.stringify(KATALOG.map((p) => ({
+  id: p.id, title: p.naslov, icon: p.ikona,
+  items: p.postavke.map((x) => ({ name: x.naslov, desc: x.opis, kw: x.kljucne, ...ciljKataloga(x.href) })),
+}))).replace(/</g, "\\u003c");
+for (const p of KATALOG) for (const h of [p.href, ...p.cipi.map((c) => c.href)]) ciljKataloga(h);
+const lupina = (dat) => lupinaJs.replace("__KATALOG__", () => katalogJs).replace("__DATOTEKA__", JSON.stringify(`${dat}.html`));
+
 function povezaveMedDatotekami(html, dat, lokalne) {
   return html.replace(/href="#([^"]+)"/g, (m, id) => {
     if (lokalne.has(id)) return m;
@@ -186,6 +204,7 @@ const glava = `<!DOCTYPE html>
    COLOUR and TYPE: temna klubska modra s steklenimi paneli, modri in cian poudarki; Inter/sistemska pisava.
    LAYOUT: ena stran naenkrat, stranski meni (na telefonu vrstica zgoraj), vsebina do 1150 px; datoteke po obdobjih. */
 ${css}
+${oblikaCss}
 html{scroll-padding-top:170px}@media(min-width:1024px){html{scroll-padding-top:96px}}
 body{overflow-x:clip}
 .pg[hidden]{display:none}
@@ -207,7 +226,7 @@ for (const dat of DATOTEKE) {
     .map((s) => `<section class="pg" id="${s.id}" data-naslov="${s.naslov.replace(/"/g, "&quot;")}" hidden>${povezaveMedDatotekami(s.main, dat, lokalne)}</section>`)
     .join("\n");
   const html = `${glava}\n<script>${skriptaShramba}${skriptaSemafor}${skriptaKopija}</script>\n${povezaveMedDatotekami(navbar, dat, lokalne)}\n${strani}\n${skripta(PRIVZETA[dat] ?? moje[0]?.id ?? "domov")}
-${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("data-igrisce") ? `\n<script>${skriptaNaIgriscu}</script>` : ""}${strani.includes("data-ht=") ? `\n<script>${skriptaHitriTrening}</script>` : ""}\n</body></html>`;
+${skriptaNovo}\n<script>${skriptaAnimacijaDiagrama}</script>${strani.includes("data-igrisce") ? `\n<script>${skriptaNaIgriscu}</script>` : ""}${strani.includes("data-ht=") ? `\n<script>${skriptaHitriTrening}</script>` : ""}\n<script>${lupina(dat)}</script>\n</body></html>`;
   zgrajene[dat] = vstavi3D(html, dat);
   console.log(`Zapisano: artifact/${dat}.html · ${moje.length} strani · ${(zgrajene[dat].length / 1024).toFixed(0)} KB`);
 }

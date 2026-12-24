@@ -5,6 +5,7 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "domov-iskanje", datum: "2026-12-24", opis: "Prenovljena domača stran: hitro iskanje, 4 področja, zavihki modulov" },
   { id: "priprave-moc-obnova", datum: "2026-12-24", opis: "Priprave: moč, pliometrija in obnova (T1–T9)" },
   { id: "viri-top10", datum: "2026-12-24", opis: "Viri: top 10 brezplačnih virov" },
   { id: "viri-stebri", datum: "2026-12-24", opis: "Viri: 6 stebrov in standardi pred U-17" },

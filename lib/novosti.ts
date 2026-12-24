@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/#domov-iskanje", naslov: "Prenovljen videz: hitro iskanje (tudi tipka /), 4 glavna področja, zavihki vseh modulov, na telefonu spodnja vrstica in gumb »← Domov«", kje: "Domov" },
   { href: "/priprave#priprave-moc-obnova", naslov: "Prenova priprav T1–T9: faze osnovna / specialna / situacijska, moč 2 × na teden do T5, hitrost z 2–3 min odmora, cone utripa, SSG v T3-2, RSA 2 × 6 × 15 m v T4, T8 z obnovo po testu, enotna časovnica T9", kje: "Načrt sezone → Priprave" },
   { href: "/viri#viri-top10", naslov: "Nov modul Sodobni standardi in viri U-15: 6 stebrov, standardi pred U-17, primerjava 5 metodik, knjižnica 62 virov z iskalnikom in filtri ter top 10 brezplačnih virov", kje: "Igra in metodika → Sodobni standardi in viri" },
   { href: "/treningi/periodizacija#pravila-obnove", naslov: "Pomlad P1–P13 očiščena: pravila obnove na vrhu Periodizacije; nordijski upogib samo v bloku moči na MD-4; šprinti MD-1 z 2–3 min aktivnega odmora in 7–10 min med serijama; pravilni popravki doskokov v S3; prioriteta, sprožilec in 6 vprašanj po temi tedna; P7 brez torka (38 treningov); P13 testi, zaključna igra in turnir 7v7 z razporedom 28 + 3; seštevki igralcev povsod 28 + 3", kje: "Treningi → Periodizacija in pomlad P1–P13" },

@@ -12,6 +12,7 @@ import { aktualniTeden } from "@/lib/tedni";
 import PregledTedna from "./components/PregledTedna";
 import { skriptaSemafor } from "./components/semafor";
 import { skriptaOpravila } from "./domov-opravila";
+import { KATALOG } from "@/lib/katalog-domov";
 // Statični izvoz: izbiro »naslednji / zadnji« ob odprtju popravi skripta glede na današnji datum.
 const skriptaDanes = `(function () {
   var d = new Date();
@@ -75,13 +76,31 @@ export default function Home() {
     <>
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-8">
-        <div className="mb-6 lg:hidden">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5ce1d2]">{EKIPA}</p>
-          <h1 className="mt-1 text-3xl font-extrabold">Ta teden</h1>
+        <section id="domov-iskanje" className="u15-home-hero" aria-label="Danes na igrišču">
+          <div className="u15-hero-top">
+            <div>
+              <p className="u15-hero-eyebrow">{EKIPA} · 28 + 3 · 1-4-3-3</p>
+              <h1 className="u15-hero-title">Danes na igrišču</h1>
+              <p className="u15-hero-sub">Hiter dostop do treningov, 3D vaj, analiz in obremenitve ekipe.</p>
+            </div>
+            <div className="u15-hero-pills">
+              <Link className="u15-pill is-primary" href="/treningi/2027-01-11">Priprave T1–T9 →</Link>
+              <Link className="u15-pill" href="/treningi/2027-03-16">Pomlad P1–P13</Link>
+              <a className="u15-pill" href="#vaje-3d">▶ Vaje v 3D</a>
+              <Link className="u15-pill" href="/viri">★ Viri U-15</Link>
+            </div>
+          </div>
+          <div className="u15-home-search-wrap">
+            <span className="u15-home-search-ic" aria-hidden="true">🔍</span>
+            <input id="u15-home-search" className="u15-home-search" type="search" placeholder="Hitro iskanje: trening, 3D vaje, sRPE, PDF …" autoComplete="off" aria-label="Hitro iskanje modulov" />
+            <div id="u15-home-search-results" className="u15-search-results" hidden />
+          </div>
+        </section>
+        <div className="u15-section-head" style={{ marginTop: 0 }}>
+          <h2>Ta teden</h2>
+          <span>Samodejno iz urnika in baze</span>
         </div>
-        <h1 className="sr-only max-lg:hidden">Ta teden</h1>
-
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="u15-today-grid grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <Okvir naslov="Naslednji trening" povezava={{ href: "/treningi", naslov: "Vsi treningi" }}>
             <div data-izbira="naslednji" className="flex-1">
               {datirani.map((t) => (
@@ -155,6 +174,49 @@ export default function Home() {
             </Link>
           ))}
         </nav>
+
+        <div className="u15-section-head">
+          <h2>4 glavna področja</h2>
+          <span>Vse ključno na en klik</span>
+        </div>
+        <div className="u15-core-grid">
+          {KATALOG.map((p) => (
+            <article key={p.id} className="u15-core-card">
+              <Link className="u15-core-top" href={p.href}>
+                <span className="u15-core-icon" aria-hidden="true">{p.ikona}</span>
+                <div>
+                  <h3>{p.naslov}</h3>
+                  <p>{p.opis}</p>
+                </div>
+              </Link>
+              <div className="u15-core-links">
+                {p.cipi.map((c) => (
+                  <Link key={c.href + c.naslov} className="u15-chip" href={c.href}>{c.naslov}</Link>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="u15-section-head">
+          <h2>Vsi moduli</h2>
+          <span>Razvrščeni po področjih</span>
+        </div>
+        <div id="u15-mod-tabs" className="u15-mod-tabs" role="tablist">
+          {KATALOG.map((p, i) => (
+            <button key={p.id} type="button" role="tab" className={i === 0 ? "u15-mod-tab is-active" : "u15-mod-tab"} data-mod-tab={p.id}>{p.naslov}</button>
+          ))}
+        </div>
+        {KATALOG.map((p, i) => (
+          <div key={p.id} className="u15-mod-panel" data-mod-panel={p.id} hidden={i !== 0}>
+            {p.postavke.map((x) => (
+              <Link key={x.href + x.naslov} className="u15-drawer-link" href={x.href}>
+                <strong>{x.naslov}</strong>
+                <span>{x.opis}</span>
+              </Link>
+            ))}
+          </div>
+        ))}
 
         {tedenZdaj && (
           <section className="mt-8">
