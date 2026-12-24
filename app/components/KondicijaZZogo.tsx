@@ -13,6 +13,58 @@ function planTedna(t: string): number {
   return treningi.filter((x) => x.sklop === `Priprave · ${t}`).reduce((s, x) => s + Number((x.posebnosti ?? [])[0]?.match(/sRPE ≈ (\d+)/)?.[1] ?? 0), 0);
 }
 
+export function KalkulatorKondicije() {
+  return (
+      <section id="priprave-kalkulator" className="mt-8 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/15 p-4 sm:p-5">
+      <h2 className="text-2xl font-semibold">Kalkulator: cone 30-15 IFT, sRPE in PHV</h2>
+      <p className="mt-1 max-w-3xl text-sm text-slate-300">Vpiši rezultat testa (VIFT). Kalkulator izračuna razdalje za intervale 15/15 in cone utripa ter sešteje obremenitev tedna. Nič se ne shrani; vpisuj samo številke dresov, ne imen.</p>
+      <div className="mt-4 grid gap-5 lg:grid-cols-2">
+        <div>
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            <label className="block">VIFT (km/h)<input id="kk-vift" type="number" step="0.5" min="12" max="24" defaultValue="19" inputMode="decimal" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-base" /></label>
+            <label className="block">HRmax (neobvezno)<input id="kk-hrmax" type="number" min="170" max="225" placeholder="npr. 205" inputMode="numeric" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-base" /></label>
+            <label className="flex items-center gap-2"><input id="kk-zoga" type="checkbox" className="h-5 w-5" /> z žogo (−10 %)</label>
+            <label className="flex items-center gap-2"><input id="kk-phv" type="checkbox" className="h-5 w-5" /> hitra rast (PHV)</label>
+          </div>
+          <div id="kk-tabela" className="mt-3 overflow-x-auto" />
+          <p className="mt-2 text-xs text-slate-400">Cilji po fazah: {CONE_KALK.map((c) => `${c.faza} ${c.pct.join("/")} % · ${c.utrip}`).join(" · ")}.</p>
+        </div>
+        <div className="space-y-5">
+          <div>
+            <h3 className="font-semibold">Razdalje za vso ekipo</h3>
+            <label className="mt-1 block text-sm">Odstotek VIFT
+              <select id="kk-pct" defaultValue="90" className="ml-2 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1">{[85, 90, 95, 100, 105].map((p) => <option key={p} value={p}>{p} %</option>)}</select>
+            </label>
+            <textarea id="kk-ekipa" rows={5} placeholder={"7 18,5\n10 19\n4 17,5"} className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 font-mono text-sm" />
+            <div id="kk-ekipa-izhod" className="overflow-x-auto" />
+          </div>
+          <div>
+            <h3 className="font-semibold">sRPE tedna (RPE × minute)</h3>
+            <label className="mt-1 block text-sm">Teden
+              <select id="kk-teden" defaultValue="0" className="ml-2 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1">
+                <option value="0">brez primerjave</option>
+                {["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"].map((t) => <option key={t} value={planTedna(t)}>{t} · načrt {planTedna(t)} AU</option>)}
+              </select>
+            </label>
+            <div className="mt-2 space-y-1.5">
+              {["Trening 1", "Trening 2", "Trening 3", "Trening 4", "Tekma"].map((n) => (
+                <div key={n} data-srpe="" className="flex items-center gap-2 text-sm">
+                  <span className="w-20 shrink-0 text-slate-300">{n}</span>
+                  <input data-rpe="" type="number" min="0" max="10" placeholder="RPE" inputMode="numeric" className="w-16 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5" />
+                  <input data-min="" type="number" min="0" max="150" placeholder="min" inputMode="numeric" className="w-16 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5" />
+                  <span data-au="" className="text-slate-400">—</span>
+                </div>
+              ))}
+            </div>
+            <p id="kk-srpe-izhod" className="mt-2 text-sm font-semibold text-emerald-200" />
+          </div>
+        </div>
+      </div>
+      <ZaganjalnikSkripte koda={skriptaKalkulator} />
+    </section>
+  );
+}
+
 export default function KondicijaZZogo() {
   const poId = new Map(KOND_VAJE.map((v) => [v.id, v]));
   return (
@@ -81,53 +133,6 @@ export default function KondicijaZZogo() {
         </div>
       </section>
 
-      <section id="priprave-kalkulator" className="mt-8 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/15 p-4 sm:p-5">
-        <h2 className="text-2xl font-semibold">Kalkulator: cone 30-15 IFT, sRPE in PHV</h2>
-        <p className="mt-1 max-w-3xl text-sm text-slate-300">Vpiši rezultat testa (VIFT). Kalkulator izračuna razdalje za intervale 15/15 in cone utripa ter sešteje obremenitev tedna. Nič se ne shrani; vpisuj samo številke dresov, ne imen.</p>
-        <div className="mt-4 grid gap-5 lg:grid-cols-2">
-          <div>
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              <label className="block">VIFT (km/h)<input id="kk-vift" type="number" step="0.5" min="12" max="24" defaultValue="19" inputMode="decimal" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-base" /></label>
-              <label className="block">HRmax (neobvezno)<input id="kk-hrmax" type="number" min="170" max="225" placeholder="npr. 205" inputMode="numeric" className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-base" /></label>
-              <label className="flex items-center gap-2"><input id="kk-zoga" type="checkbox" className="h-5 w-5" /> z žogo (−10 %)</label>
-              <label className="flex items-center gap-2"><input id="kk-phv" type="checkbox" className="h-5 w-5" /> hitra rast (PHV)</label>
-            </div>
-            <div id="kk-tabela" className="mt-3 overflow-x-auto" />
-            <p className="mt-2 text-xs text-slate-400">Cilji po fazah: {CONE_KALK.map((c) => `${c.faza} ${c.pct.join("/")} % · ${c.utrip}`).join(" · ")}.</p>
-          </div>
-          <div className="space-y-5">
-            <div>
-              <h3 className="font-semibold">Razdalje za vso ekipo</h3>
-              <label className="mt-1 block text-sm">Odstotek VIFT
-                <select id="kk-pct" defaultValue="90" className="ml-2 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1">{[85, 90, 95, 100, 105].map((p) => <option key={p} value={p}>{p} %</option>)}</select>
-              </label>
-              <textarea id="kk-ekipa" rows={5} placeholder={"7 18,5\n10 19\n4 17,5"} className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 font-mono text-sm" />
-              <div id="kk-ekipa-izhod" className="overflow-x-auto" />
-            </div>
-            <div>
-              <h3 className="font-semibold">sRPE tedna (RPE × minute)</h3>
-              <label className="mt-1 block text-sm">Teden
-                <select id="kk-teden" defaultValue="0" className="ml-2 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1">
-                  <option value="0">brez primerjave</option>
-                  {["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"].map((t) => <option key={t} value={planTedna(t)}>{t} · načrt {planTedna(t)} AU</option>)}
-                </select>
-              </label>
-              <div className="mt-2 space-y-1.5">
-                {["Trening 1", "Trening 2", "Trening 3", "Trening 4", "Tekma"].map((n) => (
-                  <div key={n} data-srpe="" className="flex items-center gap-2 text-sm">
-                    <span className="w-20 shrink-0 text-slate-300">{n}</span>
-                    <input data-rpe="" type="number" min="0" max="10" placeholder="RPE" inputMode="numeric" className="w-16 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5" />
-                    <input data-min="" type="number" min="0" max="150" placeholder="min" inputMode="numeric" className="w-16 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5" />
-                    <span data-au="" className="text-slate-400">—</span>
-                  </div>
-                ))}
-              </div>
-              <p id="kk-srpe-izhod" className="mt-2 text-sm font-semibold text-emerald-200" />
-            </div>
-          </div>
-        </div>
-        <ZaganjalnikSkripte koda={skriptaKalkulator} />
-      </section>
     </>
   );
 }

@@ -16,7 +16,8 @@ import { T1B_POGOJI, T1B_TEDEN, T1B_OPOMBE, T1_AB, treningiT1B } from "@/lib/ted
 import { T2B_TEDEN, T2B_OPOMBE, T2B_POUDARKI, T2B_KONTROLNI, T2B_EVIDENCA, T2B_EVIDENCA_OPOMBA, treningiT2B } from "@/lib/teden-t2b";
 import PdfGumb from "../components/PdfGumb";
 import ProgramPoDnevih from "../components/ProgramPoDnevih";
-import KondicijaZZogo from "../components/KondicijaZZogo";
+import KondicijaZZogo, { KalkulatorKondicije } from "../components/KondicijaZZogo";
+import SvetovalecPriprav from "../components/SvetovalecPriprav";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { skriptaPdfPrenos } from "../components/pdf-prenos";
 
@@ -112,82 +113,57 @@ function TabelaProgresije({ naslov, data }: { naslov: string; data: Progresija[]
   );
 }
 
+const skriptaZavihki = `(function () {
+  var nav = document.querySelector("[data-pp-tabs]"); if (!nav || nav.dataset.ok) return; nav.dataset.ok = "1";
+  var panels = [].slice.call(document.querySelectorAll("[data-pp-panel]")), tabs = [].slice.call(nav.querySelectorAll("[data-pp-tab]"));
+  function aktiviraj(k) {
+    panels.forEach(function (p) { p.hidden = p.dataset.ppPanel !== k; });
+    tabs.forEach(function (t) { var a = t.dataset.ppTab === k; t.setAttribute("aria-current", a ? "page" : "false"); t.style.background = a ? "#0f766e" : ""; t.style.color = a ? "#fff" : ""; t.style.borderColor = a ? "#14b8a6" : ""; });
+  }
+  function izHasha(skok) {
+    var h = decodeURIComponent(location.hash.slice(1)), el = h && document.getElementById(h), p = el && el.closest("[data-pp-panel]");
+    if (h.indexOf("pp-") === 0 && !p) p = document.querySelector('[data-pp-panel="' + h.slice(3) + '"]');
+    aktiviraj(p ? p.dataset.ppPanel : (panels.some(function (x) { return !x.hidden; }) ? panels.filter(function (x) { return !x.hidden; })[0].dataset.ppPanel : "pregled"));
+    if (el && skok) setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 30);
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function (e) { e.preventDefault(); aktiviraj(t.dataset.ppTab); history.replaceState(null, "", "#pp-" + t.dataset.ppTab); nav.scrollIntoView({ block: "start" }); }); });
+  window.addEventListener("hashchange", function () { izHasha(true); });
+  izHasha(true);
+})();`;
+
 export default function PripravePage() {
   return (
     <>
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-12">
-        <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · spomladanski del 2027</p>
-        <h1 className="mt-2 text-4xl font-bold">Program zimskih priprav T1–T9</h1>
-
-        <nav aria-label="Kazalo priprav" className="mt-4 flex flex-wrap gap-2 text-sm">
-          <a href="#priprave-po-dnevih" className="rounded-lg bg-cyan-600 px-3 py-1.5 font-semibold text-white hover:bg-cyan-500">📅 Program po dnevih</a>
-          <a href="#priprave-kondicija-zoga" className="rounded-lg bg-cyan-700 px-3 py-1.5 font-semibold text-white hover:bg-cyan-600">⚽ Kondicija z žogo (15 vaj)</a>
-          <a href="#priprave-kalkulator" className="rounded-lg bg-emerald-700 px-3 py-1.5 font-semibold text-white hover:bg-emerald-600">🧮 Kalkulator 30-15 · sRPE · PHV</a>
-          <a href="#ogrevanje" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">↻ Ogrevanje A/B/C</a>
-          <a href="#hitrost" className="rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-500">➚ Hitrost</a>
-          <Link href="/treningi/2027-01-18" className="rounded-lg border border-slate-600 px-3 py-1.5 hover:border-blue-500">Primer v treningu: 18. 1. (vaja 1) →</Link>
+        <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · zimske priprave 11. 1. – 13. 3. 2027</p>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Program zimskih priprav T1–T9</h1>
+        <p className="mt-2 max-w-3xl text-slate-300">9 tednov, 3 faze, 35 treningov in 6 tekem do prvenstvene tekme 13. 3. Začni pri svetovalcu: izberi teden in cilj.</p>
+        <nav aria-label="Zavihki priprav" data-pp-tabs="" className="sticky top-14 z-20 -mx-2 mt-5 flex gap-1 overflow-x-auto border-b border-slate-700 bg-slate-950/95 px-2 pb-0 pt-2 backdrop-blur">
+          <a href="#pp-pregled" data-pp-tab="pregled" className="shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 px-3 py-2 text-sm font-semibold border-slate-600 text-slate-200">Pregled in svetovalec</a>
+          <a href="#pp-program" data-pp-tab="program" className="shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 px-3 py-2 text-sm font-semibold border-slate-600 text-slate-200">Program po dnevih</a>
+          <a href="#pp-kondicija" data-pp-tab="kondicija" className="shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 px-3 py-2 text-sm font-semibold border-slate-600 text-slate-200">Kondicija</a>
+          <a href="#pp-taktika" data-pp-tab="taktika" className="shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 px-3 py-2 text-sm font-semibold border-slate-600 text-slate-200">Taktika</a>
+          <a href="#pp-orodja" data-pp-tab="orodja" className="shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 px-3 py-2 text-sm font-semibold border-slate-600 text-slate-200">Orodja in testi</a>
+          <a href="#pp-ozadje" data-pp-tab="ozadje" className="shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 px-3 py-2 text-sm font-semibold border-slate-700 text-slate-400">Ozadje</a>
         </nav>
-        <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-pp-panel="pregled" className="pt-6">
+          <span id="pp-pregled" className="block scroll-mt-28" />
+        <dl className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {[
             ["Začetek priprav", PRIPRAVE.zacetek],
             ["Prva tekma zimske lige", PRIPRAVE.prvaTekmaZimskaLiga],
             ["Prva prvenstvena tekma", PRIPRAVE.prvaPrvenstvena],
             ["Obseg", `${PRIPRAVE.tednov} tednov · ${PRIPRAVE.treningovNaTeden} treningi/teden · tekma ${PRIPRAVE.ritemTekem}`],
           ].map(([o, v]) => (
-            <div key={o} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3">
-              <dt className="text-xs uppercase text-slate-400">{o}</dt>
-              <dd className="mt-1 font-semibold">{v}</dd>
+            <div key={o} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2">
+              <dt className="text-[11px] uppercase text-slate-400">{o}</dt>
+              <dd className="text-sm font-semibold">{v}</dd>
             </div>
           ))}
         </dl>
-
-        <ProgramPoDnevih />
-        <KondicijaZZogo />
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-300">Predpostavke (preveri)</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
-              {predpostavke.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </div>
-          <Link
-            href="/priprave/odmor"
-            className="flex flex-col justify-center rounded-xl border border-blue-700 bg-blue-950/40 p-5 hover:border-blue-400"
-          >
-            <span className="text-sm uppercase tracking-wide text-blue-300">Za igralce</span>
-            <span className="mt-1 text-xl font-semibold">Program med odmorom 19. 12. – 10. 1. →</span>
-            <span className="mt-1 text-sm text-slate-400">1 teden počitka + 2 tedna po 3 kratke samostojne treninge</span>
-          </Link>
-        </div>
-
-        <Link
-          href="/treningi"
-          className="mt-4 block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
-        >
-          <span className="text-sm uppercase tracking-wide text-blue-300">Podrobni treningi</span>
-          <span className="mt-1 block text-lg font-semibold">T1 (11.–15. 1.) testiranje in vstop · T2 (18.–23. 1.) teden brez tekme z interno igro →</span>
-        </Link>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <Link
-            href="/priprave/individualizacija"
-            className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
-          >
-            <span className="text-sm uppercase tracking-wide text-blue-300">Po testih 11. in 14. 1.</span>
-            <span className="mt-1 block text-lg font-semibold">Kalkulator: osebne razdalje VIFT in ocena PHV →</span>
-          </Link>
-          <Link
-            href="/tekme"
-            className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
-          >
-            <span className="text-sm uppercase tracking-wide text-blue-300">Vsaka tekma zimske lige</span>
-            <span className="mt-1 block text-lg font-semibold">Tekma: kazalniki prioritet, ocene igralcev in trend →</span>
-          </Link>
-        </div>
-
+          <Link href="/priprave/odmor" className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-700 bg-blue-950/30 px-4 py-3 hover:border-blue-400"><span><span className="text-xs uppercase tracking-wide text-blue-300">Zdaj · za igralce</span><span className="block font-semibold">Program med odmorom 19. 12. – 10. 1.</span></span><span className="text-sm text-slate-300">1 teden počitka + 2 tedna po 3 samostojni treningi →</span></Link>
+          <SvetovalecPriprav />
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Periodizacija – 3 faze: osnovna, specialna, situacijska</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
@@ -239,192 +215,6 @@ export default function PripravePage() {
             <p className="mt-2 text-xs text-slate-400">Obremenitev = % ciljne tekmovalne tedenske obremenitve (sRPE).</p>
           </div>
         </section>
-
-        <section id="t1-mikrocikel" className="mt-12 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
-          <h2 className="text-2xl font-semibold">Prvi mikrocikel priprav – 11.–17. 1. 2027</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-300">Kakovostna vrnitev v trenažni proces, začetna ocena pripravljenosti ter nogometna in kondicijska osnova. {T1_POGOJI.igralci} · igrišče {T1_POGOJI.igrisce} · 4 treningi po 90 min · {T1_POGOJI.trenerji}. Dnevi so predlog.</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Poudarek</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
-              <tbody>
-                {T1_TEDEN.map(([dan, tr, p, rpe, au]) => {
-                  const t = treningiT1.find((x) => x.datum.includes(dan.split(" ").slice(1).join(" ")));
-                  return (
-                    <tr key={dan} className="border-t border-slate-800 align-top">
-                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
-                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tr}</Link> : tr}</td>
-                      <td className="pr-3 text-slate-300">{p}</td>
-                      <td className="pr-3">{rpe || "—"}</td>
-                      <td>{au || "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Kontrola tedna</h3>
-              <table className="mt-1 w-full text-sm"><tbody>{T1_KONTROLA.map(([k, o]) => <tr key={k} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-sky-300">{k}</td><td className="text-slate-300">{o}</td></tr>)}</tbody></table>
-            </div>
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="t1-razlicica-b" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
-          <h2 className="text-2xl font-semibold">T1 – različica B: prvi teden brez maksimalnih testov</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-300">Pon / Tor / Čet / Sob, 4 × 90 min · {T1B_POGOJI.igralci} · {T1B_POGOJI.igrisce} · obremenitev {T1B_POGOJI.obremenitev}. Vsak trening ima glavni problem, tri učne izide in oceno 1–3 po treningu. Izberi A ali B – oba ne.</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Glavni problem</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
-              <tbody>
-                {T1B_TEDEN.map(([dan, id, tema, problem, rpe, au]) => {
-                  const t = treningiT1B.find((x) => x.id === id);
-                  return (
-                    <tr key={dan} className="border-t border-slate-800 align-top">
-                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
-                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tema}</Link> : tema}</td>
-                      <td className="pr-3 text-slate-300">{problem}</td>
-                      <td className="pr-3">{rpe || "—"}</td>
-                      <td>{au || "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">A ali B</h3>
-              <table className="mt-1 w-full text-sm">
-                <thead className="text-xs uppercase text-slate-500"><tr><th className="py-1 pr-2 text-left"></th><th className="pr-2 text-left">A (s testi)</th><th className="text-left">B (brez testov)</th></tr></thead>
-                <tbody>{T1_AB.map(([k, a, b]) => <tr key={k} className="border-t border-slate-800 align-top"><td className="py-1 pr-2 font-semibold text-sky-300">{k}</td><td className="pr-2 text-slate-300">{a}</td><td className="text-slate-300">{b}</td></tr>)}</tbody>
-              </table>
-            </div>
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="t2-razlicica-b" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
-          <h2 className="text-2xl font-semibold">T2 – različica B: podporni koti, posest in izgradnja napada (18.–24. 1.)</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-300">Nadaljevanje poti B: Pon / Tor / Čet / Sob, 4 × 90 min, 31 igralcev (8 / 8 / 8 / 7) na 65 × 30 m. Največ 2 igralni polji hkrati, ostali v tehnični nalogi ali valu. Pot A za ta teden je v tabeli T2–T9 spodaj.</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Glavni problem</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
-              <tbody>
-                {T2B_TEDEN.map(([dan, id, tema, problem, rpe, au]) => {
-                  const t = treningiT2B.find((x) => x.id === id);
-                  return (
-                    <tr key={dan} className="border-t border-slate-800 align-top">
-                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
-                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tema}</Link> : tema}</td>
-                      <td className="pr-3 text-slate-300">{problem}</td>
-                      <td className="pr-3">{rpe || "—"}</td>
-                      <td>{au || "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Trije skupni učni poudarki tedna</h3>
-              <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-200">{T2B_POUDARKI.map((o) => <li key={o}>{o}</li>)}</ol>
-            </div>
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T2B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
-            </div>
-          </div>
-          <div id="t2b-evidenca" data-evidenca="evidenca-t2b" className="mt-5 scroll-mt-20 rounded-lg border border-slate-700 bg-slate-900/40 p-4">
-            <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Kontrolni seznam trenerja (pred vsako enoto)</h3>
-            <ul className="mt-2 space-y-1 text-sm text-slate-200">
-              {T2B_KONTROLNI.map((k, i) => (
-                <li key={k}><label className="flex items-start gap-2"><input type="checkbox" data-ev={`kontrola-${i}`} className="mt-1" /> <span>{k}</span></label></li>
-              ))}
-            </ul>
-            <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-slate-400">Evidenčni list tedna</h3>
-            <div className="mt-1 overflow-x-auto">
-              <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-2">Dan</th><th className="pr-2">Prisotnih</th><th className="pr-2">Trajanje (min)</th><th className="pr-2">RPE 1–10</th><th className="pr-2">sRPE</th><th>Glavna ugotovitev / prilagoditev</th></tr></thead>
-                <tbody>
-                  {T2B_EVIDENCA.map(([k, d]) => (
-                    <tr key={k} data-ev-vrstica={k} className="border-t border-slate-800">
-                      <td className="whitespace-nowrap py-1 pr-2 font-semibold">{d}</td>
-                      <td className="pr-2"><input data-ev={`${k}-pris`} type="number" inputMode="numeric" min={0} max={31} className="w-16 rounded bg-slate-800 px-2 py-1" /></td>
-                      <td className="pr-2"><input data-ev={`${k}-min`} type="number" inputMode="numeric" min={0} max={120} className="w-16 rounded bg-slate-800 px-2 py-1" /></td>
-                      <td className="pr-2"><input data-ev={`${k}-rpe`} type="number" inputMode="numeric" min={1} max={10} className="w-14 rounded bg-slate-800 px-2 py-1" /></td>
-                      <td className="pr-2 font-semibold" data-ev-srpe="">—</td>
-                      <td><input data-ev={`${k}-ugot`} type="text" maxLength={200} className="w-full rounded bg-slate-800 px-2 py-1" placeholder="brez imen igralcev" /></td>
-                    </tr>
-                  ))}
-                  <tr className="border-t border-slate-700 font-semibold"><td className="py-1">Skupaj</td><td></td><td data-ev-minut="">—</td><td></td><td data-ev-vsota="">—</td><td className="text-xs font-normal text-slate-400">cilj poti B ≈ 2070 AU (brez tekme)</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-2 text-xs text-slate-400">{T2B_EVIDENCA_OPOMBA} Brez imen – samo številke.</p>
-            <p className="mt-1">Stanje shrambe: <span data-shramba-stanje="" className="text-sm text-slate-400">⏳ Nalagam podatke …</span></p>
-          </div>
-          <PdfGumb href="/pdf/prirocnik-t2b.pdf" oznaka="Tedenski priročnik T2-B (naslovnica, kontrolni in evidenčni list + 4 treningi)" ime="prirocnik-t2b.pdf" id="pdf-prirocnik-t2b" />
-          <ZaganjalnikSkripte koda={skriptaEvidenca + skriptaPdfPrenos} />
-        </section>
-
-        <section id="priprave-31" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
-          <h2 className="text-2xl font-semibold">Tedni T2–T9 do prvenstva 13. 3. – 31 igralcev, 65 × 30 m</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-300">Vsak trening ima razdelitev igralcev na 31, površine znotraj 65 × 30 m, časi se seštejejo v trajanje (90 min; razbremenitev T6 3 × 75 min, zmanjševanje T9 75–60 min) in merila pri glavnih vajah. Dnevi so predlog, tekme iz programa priprav – potrdi.</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left text-sm">
-              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="pr-3">Poudarek</th><th className="pr-3">Treningi</th><th className="pr-3">sRPE treningov</th><th>Konec tedna</th></tr></thead>
-              <tbody>
-                {PRIPRAVE31_TEDNI.map(([tt, dat, p, konec]) => {
-                  const tr = treningiPriprave31.filter((x) => x.sklop === `Priprave · ${tt}`);
-                  const au = tr.reduce((s, x) => s + Number(x.posebnosti[0].match(/sRPE ≈ (\d+)/)?.[1] ?? 0), 0);
-                  return (
-                    <tr key={tt} className="border-t border-slate-800 align-top">
-                      <td className="whitespace-nowrap py-1.5 pr-3"><b>{tt}</b><br /><span className="text-xs text-slate-400">{dat}</span></td>
-                      <td className="pr-3 text-slate-300">{p}</td>
-                      <td className="pr-3">{tr.map((x, i) => <span key={x.id}>{i ? " · " : ""}<Link href={`/treningi/${x.id}`} className="text-blue-300 hover:underline">{x.datum.split(",")[0].slice(0, 3)} {x.id.slice(8).replace(/^0/, "")}. {Number(x.id.slice(5, 7))}.</Link> <span className="text-xs text-slate-500">{x.trajanje}′</span></span>)}</td>
-                      <td className="pr-3">{au} AU</td>
-                      <td className="text-slate-300">{konec}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-xs text-slate-400">sRPE = ciljni RPE × minute treningov (brez tekme). Tekma do 60–70 min doda ≈ 420–490 AU.</p>
-        </section>
-
-        <section id="primerjava-36" className="mt-8 scroll-mt-20 rounded-xl border border-amber-700/70 bg-amber-950/10 p-5">
-          <h2 className="text-2xl font-semibold">Primerjava z 9-tedenskim programom (36 enot)</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-300">Naš načrt T1–T9 ostane (35 treningov, izdelanih do vaje natančno). Iz programa je prevzeto, kar je manjkalo; kjer se razlikujemo, je razlog zapisan, pri »odloči« čaka tvoja odločitev.</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[760px] text-sm">
-              <thead><tr className="border-b border-slate-600 text-left text-xs uppercase text-slate-400"><th className="py-1 pr-3">Teden</th><th className="pr-3">9-tedenski program</th><th className="pr-3">Naš načrt</th><th className="pr-3">Ocena</th><th>Opomba</th></tr></thead>
-              <tbody>{P36.PRIMERJAVA_36.map((r) => (
-                <tr key={r.teden} className="border-b border-slate-800 align-top">
-                  <td className="whitespace-nowrap py-1.5 pr-3 font-semibold text-sky-300">{r.teden}<span className="block text-xs font-normal text-slate-400">{r.datum}</span></td>
-                  <td className="pr-3 text-slate-300">{r.program}</td>
-                  <td className="pr-3">{r.nas}</td>
-                  <td className="pr-3"><span className={`rounded px-1.5 py-0.5 text-xs font-bold ${r.ocena === "enako" ? "bg-emerald-900/60 text-emerald-300" : r.ocena === "drugače" ? "bg-sky-900/60 text-sky-300" : "bg-amber-900/60 text-amber-300"}`}>{r.ocena}</span></td>
-                  <td className="text-xs text-slate-300">{r.opomba}</td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            <div><p className="text-sm font-semibold text-emerald-300">Prevzeto</p><ul className="mt-1 list-disc pl-5 text-sm">{P36.PREVZETO_36.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            <div><p className="text-sm font-semibold text-slate-300">Ne prevzeto – zakaj</p><ul className="mt-1 list-disc pl-5 text-sm text-slate-400">{P36.NE_PREVZETO_36.map((x) => <li key={x}>{x}</li>)}</ul></div>
-          </div>
-        </section>
-
         <section id="forma-13-3" className="mt-12 scroll-mt-20 rounded-xl border border-emerald-700 bg-emerald-950/20 p-5">
           <h2 className="text-2xl font-semibold">Pot do vrhunske forme 13. 3.</h2>
           <p className="mt-1 max-w-3xl text-sm text-slate-300">{F.FORMA_UVOD}</p>
@@ -493,46 +283,68 @@ export default function PripravePage() {
             </div>
           </div>
         </section>
-
-        <section id="primerjava-okvir" className="mt-12 scroll-mt-20 rounded-xl border border-teal-800 bg-slate-900 p-5">
-          <h2 className="text-2xl font-semibold">Preverjanje: naš načrt proti 6-tedenskemu okviru obremenitve</h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Primerjava z uveljavljenim 6-tedenskim okvirom (tedenski sRPE starejših mladincev) – ali naš 9-tedenski načrt sledi istim načelom. Številke okvira so izhodišče, ne pravilo.
-          </p>
+        </div>
+        <div data-pp-panel="program" hidden className="pt-6">
+          <span id="pp-program" className="block scroll-mt-28" />
+          <ProgramPoDnevih />
+        <section id="priprave-31" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">Tedni T2–T9 do prvenstva 13. 3. – 31 igralcev, 65 × 30 m</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Vsak trening ima razdelitev igralcev na 31, površine znotraj 65 × 30 m, časi se seštejejo v trajanje (90 min; razbremenitev T6 3 × 75 min, zmanjševanje T9 75–60 min) in merila pri glavnih vajah. Dnevi so predlog, tekme iz programa priprav – potrdi.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[820px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="pr-3">Poudarek</th><th className="pr-3">Treningi</th><th className="pr-3">sRPE treningov</th><th>Konec tedna</th></tr></thead>
+              <tbody>
+                {PRIPRAVE31_TEDNI.map(([tt, dat, p, konec]) => {
+                  const tr = treningiPriprave31.filter((x) => x.sklop === `Priprave · ${tt}`);
+                  const au = tr.reduce((s, x) => s + Number(x.posebnosti[0].match(/sRPE ≈ (\d+)/)?.[1] ?? 0), 0);
+                  return (
+                    <tr key={tt} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3"><b>{tt}</b><br /><span className="text-xs text-slate-400">{dat}</span></td>
+                      <td className="pr-3 text-slate-300">{p}</td>
+                      <td className="pr-3">{tr.map((x, i) => <span key={x.id}>{i ? " · " : ""}<Link href={`/treningi/${x.id}`} className="text-blue-300 hover:underline">{x.datum.split(",")[0].slice(0, 3)} {x.id.slice(8).replace(/^0/, "")}. {Number(x.id.slice(5, 7))}.</Link> <span className="text-xs text-slate-500">{x.trajanje}′</span></span>)}</td>
+                      <td className="pr-3">{au} AU</td>
+                      <td className="text-slate-300">{konec}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-slate-400">sRPE = ciljni RPE × minute treningov (brez tekme). Tekma do 60–70 min doda ≈ 420–490 AU.</p>
+        </section>
+        <section id="t1-mikrocikel" className="mt-12 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">Prvi mikrocikel priprav – 11.–17. 1. 2027</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Kakovostna vrnitev v trenažni proces, začetna ocena pripravljenosti ter nogometna in kondicijska osnova. {T1_POGOJI.igralci} · igrišče {T1_POGOJI.igrisce} · 4 treningi po 90 min · {T1_POGOJI.trenerji}. Dnevi so predlog.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Poudarek</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
+              <tbody>
+                {T1_TEDEN.map(([dan, tr, p, rpe, au]) => {
+                  const t = treningiT1.find((x) => x.datum.includes(dan.split(" ").slice(1).join(" ")));
+                  return (
+                    <tr key={dan} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
+                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tr}</Link> : tr}</td>
+                      <td className="pr-3 text-slate-300">{p}</td>
+                      <td className="pr-3">{rpe || "—"}</td>
+                      <td>{au || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>
-              <h3 className="text-sm font-semibold text-teal-300">6-tedenski okvir</h3>
-              <table className="mt-2 w-full text-left text-sm">
-                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Teden</th><th className="py-1 pr-2">Fokus</th><th className="py-1 pr-2">AU</th><th className="py-1">% vrha</th></tr></thead>
-                <tbody>{PP.OKVIR_6_TEDNOV.map((t) => (
-                  <tr key={t.teden} className="border-t border-slate-800"><td className="py-1 pr-2 font-semibold">{t.teden}</td><td className="py-1 pr-2 text-slate-300">{t.fokus}</td><td className="py-1 pr-2">{t.au}</td><td className="py-1">{t.pct} %</td></tr>
-                ))}</tbody>
-              </table>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Kontrola tedna</h3>
+              <table className="mt-1 w-full text-sm"><tbody>{T1_KONTROLA.map(([k, o]) => <tr key={k} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-sky-300">{k}</td><td className="text-slate-300">{o}</td></tr>)}</tbody></table>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-teal-300">Naš načrt (orientacija: 100 % ≈ {PP.VRH_U15_AU} AU)</h3>
-              <table className="mt-2 w-full text-left text-sm">
-                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Teden</th><th className="py-1 pr-2">%</th><th className="py-1 pr-2">≈ AU</th><th className="py-1">Sprememba</th></tr></thead>
-                <tbody>{PP.NAS_NACRT.map((t) => (
-                  <tr key={t.teden} className="border-t border-slate-800"><td className="py-1 pr-2 font-semibold">{t.teden}</td><td className="py-1 pr-2">{t.pct} %</td><td className="py-1 pr-2">{t.au}</td><td className={`py-1 ${t.porast !== null && t.porast < 0 ? "text-sky-300" : "text-slate-300"}`}>{t.porast === null ? "–" : `${t.porast > 0 ? "+" : ""}${t.porast}`}</td></tr>
-                ))}</tbody>
-              </table>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
             </div>
           </div>
-          <h3 className="mt-5 text-sm font-semibold text-slate-200">Ugotovitve</h3>
-          <ul className="mt-2 grid gap-2 text-sm md:grid-cols-2">
-            {PP.UGOTOVITVE.map((u) => (
-              <li key={u.tema} className={`rounded-lg border p-3 ${u.ocena === "ok" ? "border-emerald-800" : "border-amber-700"}`}>
-                <span className={`font-semibold ${u.ocena === "ok" ? "text-emerald-300" : "text-amber-300"}`}>{u.ocena === "ok" ? "✓" : "!"} {u.tema}</span>
-                <span className="mt-1 block text-xs text-slate-400">Okvir: {u.okvir}</span>
-                <span className="mt-1 block text-slate-300">Mi: {u.mi}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 rounded-lg bg-slate-950 p-3 text-sm text-slate-300"><b className="text-teal-300">Vaja za T4:</b> {PP.VAJA_PRITISK_PRIPRAVE}</p>
-          <p className="mt-2 text-sm"><Link href="/obremenitev" className="text-teal-300 hover:underline">Kalkulator intervalov 30-15 in hitrostnih con (stran Obremenitev) →</Link></p>
         </section>
-
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Tedenski mikrocikel</h2>
           <p className="mt-1 text-sm text-slate-400">
@@ -592,33 +404,33 @@ export default function PripravePage() {
             ))}
           </div>
         </section>
-
-        <section className="mt-12 rounded-xl border border-cyan-800/60 bg-slate-900 p-5">
-          <h2 className="text-2xl font-semibold">{RAZVOJNI_CIKEL.naslov}</h2>
-          <p className="text-sm text-cyan-300">{RAZVOJNI_CIKEL.obdobje}</p>
-          <ol className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {razvojniCikel.map((t) => (
-              <li key={t.teden} className="rounded-lg border border-slate-700 p-3 text-sm">
-                <span className="font-bold">{t.teden}</span> <span className="text-slate-400">{t.datumi}</span>
-                <span className="block font-semibold">{t.naslov}</span>
-              </li>
-            ))}
-          </ol>
-          <Link href="/moduli#razvojni-cikel" className="mt-3 inline-block text-sm text-blue-400 hover:underline">Cikel in moduli →</Link>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold">Nogometne vsebine</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {nogometneVsebine.map((n) => (
-              <article key={n.tip} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
-                <h3 className="font-semibold">{n.tip}</h3>
-                <p className="mt-2 text-sm text-slate-300">{n.vsebina}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
+        <Link
+          href="/treningi"
+          className="mt-4 block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
+        >
+          <span className="text-sm uppercase tracking-wide text-blue-300">Podrobni treningi</span>
+          <span className="mt-1 block text-lg font-semibold">T1 (11.–15. 1.) testiranje in vstop · T2 (18.–23. 1.) teden brez tekme z interno igro →</span>
+        </Link>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Link
+            href="/priprave/individualizacija"
+            className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
+          >
+            <span className="text-sm uppercase tracking-wide text-blue-300">Po testih 11. in 14. 1.</span>
+            <span className="mt-1 block text-lg font-semibold">Kalkulator: osebne razdalje VIFT in ocena PHV →</span>
+          </Link>
+          <Link
+            href="/tekme"
+            className="block rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-blue-500"
+          >
+            <span className="text-sm uppercase tracking-wide text-blue-300">Vsaka tekma zimske lige</span>
+            <span className="mt-1 block text-lg font-semibold">Tekma: kazalniki prioritet, ocene igralcev in trend →</span>
+          </Link>
+        </div>
+        </div>
+        <div data-pp-panel="kondicija" hidden className="pt-6">
+          <span id="pp-kondicija" className="block scroll-mt-28" />
+        <KondicijaZZogo />
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Telesna priprava – progresije</h2>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
@@ -639,40 +451,6 @@ export default function PripravePage() {
             <Link href="/treningi/periodizacija#pravila-obnove" className="mt-3 inline-block text-sm text-emerald-300 hover:underline">Pravila obnove in tedenski razpored →</Link>
           </div>
         </section>
-
-        <section id="vaje-priprave" className="mt-12 scroll-mt-20 rounded-xl border border-lime-800/70 bg-lime-950/10 p-5">
-          <h2 className="text-2xl font-semibold">Taktične vaje po tednih – do igralne forme 13. 3.</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-300">Vsaka vaja nosi taktično temo tedna in kondicijski namen dneva. Od T1 do T9 napreduje od učenja (raven C) do tekmovalne oblike (raven A). Kartice z diagrami: Metodika → Tekmovalne vaje.</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-            {TV.TV_FAZE.map((f) => (
-              <div key={f.faza} className="rounded-lg border border-slate-700 bg-slate-900/60 p-2 text-xs">
-                <p className="font-semibold text-lime-200">{f.faza}</p>
-                <p className="text-slate-400">{f.tedni} · raven {f.raven}</p>
-                <p className="mt-1 text-slate-300">{f.cilj}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Dan</th><th className="py-1 pr-3">Vaja</th><th className="py-1 pr-3">Raven</th><th className="py-1 pr-3">Doza</th><th className="py-1">Kondicijski namen</th></tr></thead>
-              <tbody>{TV.TV_PRIPRAVE.map((r, k) => {
-                const t = r.i >= 0 ? TV.TV_VAJE[r.i] : null;
-                return (
-                  <tr key={k} className="border-t border-slate-800 align-top">
-                    <td className="py-1 pr-3 whitespace-nowrap"><span className="font-semibold text-lime-200">{r.teden}</span> <span className="text-xs text-slate-500">{r.datumi}</span></td>
-                    <td className="py-1 pr-3 text-slate-300">{r.dan}</td>
-                    <td className="py-1 pr-3">{t ? <a href={t.drugje ?? `/metodika#tv-${r.i}`} className="text-slate-100 underline decoration-slate-600 hover:text-lime-200">{t.vaja.naslov}</a> : <span className="text-slate-300">Po nasprotniku</span>}</td>
-                    <td className="py-1 pr-3 font-semibold text-slate-200">{r.raven}</td>
-                    <td className="py-1 pr-3 whitespace-nowrap text-slate-300">{r.doza}</td>
-                    <td className="py-1 text-slate-400">{r.kondicija}</td>
-                  </tr>
-                );
-              })}</tbody>
-            </table>
-          </div>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">{TV.TV_PRIPRAVE_OPOMBE.map((x) => <li key={x}>{x}</li>)}</ul>
-        </section>
-
         <section id="ogrevanje" className="mt-12 scroll-mt-20">
           <h2 className="text-2xl font-semibold">Ogrevanje – sistem A / B / C (U-15)</h2>
           <p className="mt-1 text-sm text-slate-400">Štirje deli od vrha navzdol: segrevanje → mobilnost → aktivacija → priprava. Vsak dan eno zaporedje (stolpec A, B ali C) in priprava po tipu treninga; ~15 min.</p>
@@ -746,7 +524,6 @@ export default function PripravePage() {
             <VajaKartica v={VAJA_STAFETA} predpona="st" />
           </div>
         </section>
-
         <section id="hitrost" className="mt-12 scroll-mt-20">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -854,7 +631,69 @@ export default function PripravePage() {
             <p className="mt-3 text-xs text-slate-400">Sestavine in načela: <Link href="/metodika#hitrost-z-zogo" className="text-rose-300 underline">Metodika → Hitrost z žogo</Link>.</p>
           </div>
         </section>
-
+        </div>
+        <div data-pp-panel="taktika" hidden className="pt-6">
+          <span id="pp-taktika" className="block scroll-mt-28" />
+        <section className="mt-12 rounded-xl border border-cyan-800/60 bg-slate-900 p-5">
+          <h2 className="text-2xl font-semibold">{RAZVOJNI_CIKEL.naslov}</h2>
+          <p className="text-sm text-cyan-300">{RAZVOJNI_CIKEL.obdobje}</p>
+          <ol className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {razvojniCikel.map((t) => (
+              <li key={t.teden} className="rounded-lg border border-slate-700 p-3 text-sm">
+                <span className="font-bold">{t.teden}</span> <span className="text-slate-400">{t.datumi}</span>
+                <span className="block font-semibold">{t.naslov}</span>
+              </li>
+            ))}
+          </ol>
+          <Link href="/moduli#razvojni-cikel" className="mt-3 inline-block text-sm text-blue-400 hover:underline">Cikel in moduli →</Link>
+        </section>
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Nogometne vsebine</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {nogometneVsebine.map((n) => (
+              <article key={n.tip} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+                <h3 className="font-semibold">{n.tip}</h3>
+                <p className="mt-2 text-sm text-slate-300">{n.vsebina}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="vaje-priprave" className="mt-12 scroll-mt-20 rounded-xl border border-lime-800/70 bg-lime-950/10 p-5">
+          <h2 className="text-2xl font-semibold">Taktične vaje po tednih – do igralne forme 13. 3.</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Vsaka vaja nosi taktično temo tedna in kondicijski namen dneva. Od T1 do T9 napreduje od učenja (raven C) do tekmovalne oblike (raven A). Kartice z diagrami: Metodika → Tekmovalne vaje.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {TV.TV_FAZE.map((f) => (
+              <div key={f.faza} className="rounded-lg border border-slate-700 bg-slate-900/60 p-2 text-xs">
+                <p className="font-semibold text-lime-200">{f.faza}</p>
+                <p className="text-slate-400">{f.tedni} · raven {f.raven}</p>
+                <p className="mt-1 text-slate-300">{f.cilj}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Teden</th><th className="py-1 pr-3">Dan</th><th className="py-1 pr-3">Vaja</th><th className="py-1 pr-3">Raven</th><th className="py-1 pr-3">Doza</th><th className="py-1">Kondicijski namen</th></tr></thead>
+              <tbody>{TV.TV_PRIPRAVE.map((r, k) => {
+                const t = r.i >= 0 ? TV.TV_VAJE[r.i] : null;
+                return (
+                  <tr key={k} className="border-t border-slate-800 align-top">
+                    <td className="py-1 pr-3 whitespace-nowrap"><span className="font-semibold text-lime-200">{r.teden}</span> <span className="text-xs text-slate-500">{r.datumi}</span></td>
+                    <td className="py-1 pr-3 text-slate-300">{r.dan}</td>
+                    <td className="py-1 pr-3">{t ? <a href={t.drugje ?? `/metodika#tv-${r.i}`} className="text-slate-100 underline decoration-slate-600 hover:text-lime-200">{t.vaja.naslov}</a> : <span className="text-slate-300">Po nasprotniku</span>}</td>
+                    <td className="py-1 pr-3 font-semibold text-slate-200">{r.raven}</td>
+                    <td className="py-1 pr-3 whitespace-nowrap text-slate-300">{r.doza}</td>
+                    <td className="py-1 text-slate-400">{r.kondicija}</td>
+                  </tr>
+                );
+              })}</tbody>
+            </table>
+          </div>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">{TV.TV_PRIPRAVE_OPOMBE.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+        </div>
+        <div data-pp-panel="orodja" hidden className="pt-6">
+          <span id="pp-orodja" className="block scroll-mt-28" />
+        <KalkulatorKondicije />
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Testiranje</h2>
           <div className="mt-4 overflow-x-auto">
@@ -880,7 +719,14 @@ export default function PripravePage() {
             </table>
           </div>
         </section>
-
+        <section className="mt-12 rounded-xl border border-slate-700 bg-slate-900 p-5">
+          <h2 className="text-2xl font-semibold">Spremljanje obremenitve in zdravja</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">
+            {spremljanje.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </section>
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Rezervni plan – vreme in igrišča</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -897,15 +743,190 @@ export default function PripravePage() {
             ))}
           </div>
         </section>
-
-        <section className="mt-12 rounded-xl border border-slate-700 bg-slate-900 p-5">
-          <h2 className="text-2xl font-semibold">Spremljanje obremenitve in zdravja</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300">
-            {spremljanje.map((s) => (
-              <li key={s}>{s}</li>
+        </div>
+        <div data-pp-panel="ozadje" hidden className="pt-6">
+          <span id="pp-ozadje" className="block scroll-mt-28" />
+          <p className="max-w-3xl text-sm text-slate-400">Predpostavke, različice B prvih dveh tednov in primerjave z drugimi okviri. Glavni program jih ne potrebuje; ostanejo za preverjanje odločitev.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-xl border border-amber-700 bg-amber-950/30 p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-300">Predpostavke (preveri)</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300">
+              {predpostavke.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+          <Link
+            href="/priprave/odmor"
+            className="flex flex-col justify-center rounded-xl border border-blue-700 bg-blue-950/40 p-5 hover:border-blue-400"
+          >
+            <span className="text-sm uppercase tracking-wide text-blue-300">Za igralce</span>
+            <span className="mt-1 text-xl font-semibold">Program med odmorom 19. 12. – 10. 1. →</span>
+            <span className="mt-1 text-sm text-slate-400">1 teden počitka + 2 tedna po 3 kratke samostojne treninge</span>
+          </Link>
+        </div>
+        <section id="t1-razlicica-b" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">T1 – različica B: prvi teden brez maksimalnih testov</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Pon / Tor / Čet / Sob, 4 × 90 min · {T1B_POGOJI.igralci} · {T1B_POGOJI.igrisce} · obremenitev {T1B_POGOJI.obremenitev}. Vsak trening ima glavni problem, tri učne izide in oceno 1–3 po treningu. Izberi A ali B – oba ne.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Glavni problem</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
+              <tbody>
+                {T1B_TEDEN.map(([dan, id, tema, problem, rpe, au]) => {
+                  const t = treningiT1B.find((x) => x.id === id);
+                  return (
+                    <tr key={dan} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
+                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tema}</Link> : tema}</td>
+                      <td className="pr-3 text-slate-300">{problem}</td>
+                      <td className="pr-3">{rpe || "—"}</td>
+                      <td>{au || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">A ali B</h3>
+              <table className="mt-1 w-full text-sm">
+                <thead className="text-xs uppercase text-slate-500"><tr><th className="py-1 pr-2 text-left"></th><th className="pr-2 text-left">A (s testi)</th><th className="text-left">B (brez testov)</th></tr></thead>
+                <tbody>{T1_AB.map(([k, a, b]) => <tr key={k} className="border-t border-slate-800 align-top"><td className="py-1 pr-2 font-semibold text-sky-300">{k}</td><td className="pr-2 text-slate-300">{a}</td><td className="text-slate-300">{b}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T1B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+        <section id="t2-razlicica-b" className="mt-8 scroll-mt-20 rounded-xl border border-sky-700 bg-sky-950/20 p-5">
+          <h2 className="text-2xl font-semibold">T2 – različica B: podporni koti, posest in izgradnja napada (18.–24. 1.)</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Nadaljevanje poti B: Pon / Tor / Čet / Sob, 4 × 90 min, 31 igralcev (8 / 8 / 8 / 7) na 65 × 30 m. Največ 2 igralni polji hkrati, ostali v tehnični nalogi ali valu. Pot A za ta teden je v tabeli T2–T9 spodaj.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-3">Dan</th><th className="pr-3">Trening</th><th className="pr-3">Glavni problem</th><th className="pr-3">RPE</th><th>sRPE (AU)</th></tr></thead>
+              <tbody>
+                {T2B_TEDEN.map(([dan, id, tema, problem, rpe, au]) => {
+                  const t = treningiT2B.find((x) => x.id === id);
+                  return (
+                    <tr key={dan} className="border-t border-slate-800 align-top">
+                      <td className="whitespace-nowrap py-1.5 pr-3 font-semibold">{dan}</td>
+                      <td className="pr-3">{t ? <Link href={`/treningi/${t.id}`} className="text-blue-300 hover:underline">{tema}</Link> : tema}</td>
+                      <td className="pr-3 text-slate-300">{problem}</td>
+                      <td className="pr-3">{rpe || "—"}</td>
+                      <td>{au || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Trije skupni učni poudarki tedna</h3>
+              <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-200">{T2B_POUDARKI.map((o) => <li key={o}>{o}</li>)}</ol>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Opombe</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">{T2B_OPOMBE.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          </div>
+          <div id="t2b-evidenca" data-evidenca="evidenca-t2b" className="mt-5 scroll-mt-20 rounded-lg border border-slate-700 bg-slate-900/40 p-4">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-slate-400">Kontrolni seznam trenerja (pred vsako enoto)</h3>
+            <ul className="mt-2 space-y-1 text-sm text-slate-200">
+              {T2B_KONTROLNI.map((k, i) => (
+                <li key={k}><label className="flex items-start gap-2"><input type="checkbox" data-ev={`kontrola-${i}`} className="mt-1" /> <span>{k}</span></label></li>
+              ))}
+            </ul>
+            <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-slate-400">Evidenčni list tedna</h3>
+            <div className="mt-1 overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left text-sm">
+                <thead className="text-xs uppercase text-slate-400"><tr><th className="py-1 pr-2">Dan</th><th className="pr-2">Prisotnih</th><th className="pr-2">Trajanje (min)</th><th className="pr-2">RPE 1–10</th><th className="pr-2">sRPE</th><th>Glavna ugotovitev / prilagoditev</th></tr></thead>
+                <tbody>
+                  {T2B_EVIDENCA.map(([k, d]) => (
+                    <tr key={k} data-ev-vrstica={k} className="border-t border-slate-800">
+                      <td className="whitespace-nowrap py-1 pr-2 font-semibold">{d}</td>
+                      <td className="pr-2"><input data-ev={`${k}-pris`} type="number" inputMode="numeric" min={0} max={31} className="w-16 rounded bg-slate-800 px-2 py-1" /></td>
+                      <td className="pr-2"><input data-ev={`${k}-min`} type="number" inputMode="numeric" min={0} max={120} className="w-16 rounded bg-slate-800 px-2 py-1" /></td>
+                      <td className="pr-2"><input data-ev={`${k}-rpe`} type="number" inputMode="numeric" min={1} max={10} className="w-14 rounded bg-slate-800 px-2 py-1" /></td>
+                      <td className="pr-2 font-semibold" data-ev-srpe="">—</td>
+                      <td><input data-ev={`${k}-ugot`} type="text" maxLength={200} className="w-full rounded bg-slate-800 px-2 py-1" placeholder="brez imen igralcev" /></td>
+                    </tr>
+                  ))}
+                  <tr className="border-t border-slate-700 font-semibold"><td className="py-1">Skupaj</td><td></td><td data-ev-minut="">—</td><td></td><td data-ev-vsota="">—</td><td className="text-xs font-normal text-slate-400">cilj poti B ≈ 2070 AU (brez tekme)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-slate-400">{T2B_EVIDENCA_OPOMBA} Brez imen – samo številke.</p>
+            <p className="mt-1">Stanje shrambe: <span data-shramba-stanje="" className="text-sm text-slate-400">⏳ Nalagam podatke …</span></p>
+          </div>
+          <PdfGumb href="/pdf/prirocnik-t2b.pdf" oznaka="Tedenski priročnik T2-B (naslovnica, kontrolni in evidenčni list + 4 treningi)" ime="prirocnik-t2b.pdf" id="pdf-prirocnik-t2b" />
+          <ZaganjalnikSkripte koda={skriptaEvidenca + skriptaPdfPrenos} />
+        </section>
+        <section id="primerjava-36" className="mt-8 scroll-mt-20 rounded-xl border border-amber-700/70 bg-amber-950/10 p-5">
+          <h2 className="text-2xl font-semibold">Primerjava z 9-tedenskim programom (36 enot)</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-300">Naš načrt T1–T9 ostane (35 treningov, izdelanih do vaje natančno). Iz programa je prevzeto, kar je manjkalo; kjer se razlikujemo, je razlog zapisan, pri »odloči« čaka tvoja odločitev.</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[760px] text-sm">
+              <thead><tr className="border-b border-slate-600 text-left text-xs uppercase text-slate-400"><th className="py-1 pr-3">Teden</th><th className="pr-3">9-tedenski program</th><th className="pr-3">Naš načrt</th><th className="pr-3">Ocena</th><th>Opomba</th></tr></thead>
+              <tbody>{P36.PRIMERJAVA_36.map((r) => (
+                <tr key={r.teden} className="border-b border-slate-800 align-top">
+                  <td className="whitespace-nowrap py-1.5 pr-3 font-semibold text-sky-300">{r.teden}<span className="block text-xs font-normal text-slate-400">{r.datum}</span></td>
+                  <td className="pr-3 text-slate-300">{r.program}</td>
+                  <td className="pr-3">{r.nas}</td>
+                  <td className="pr-3"><span className={`rounded px-1.5 py-0.5 text-xs font-bold ${r.ocena === "enako" ? "bg-emerald-900/60 text-emerald-300" : r.ocena === "drugače" ? "bg-sky-900/60 text-sky-300" : "bg-amber-900/60 text-amber-300"}`}>{r.ocena}</span></td>
+                  <td className="text-xs text-slate-300">{r.opomba}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div><p className="text-sm font-semibold text-emerald-300">Prevzeto</p><ul className="mt-1 list-disc pl-5 text-sm">{P36.PREVZETO_36.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div><p className="text-sm font-semibold text-slate-300">Ne prevzeto – zakaj</p><ul className="mt-1 list-disc pl-5 text-sm text-slate-400">{P36.NE_PREVZETO_36.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          </div>
+        </section>
+        <section id="primerjava-okvir" className="mt-12 scroll-mt-20 rounded-xl border border-teal-800 bg-slate-900 p-5">
+          <h2 className="text-2xl font-semibold">Preverjanje: naš načrt proti 6-tedenskemu okviru obremenitve</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            Primerjava z uveljavljenim 6-tedenskim okvirom (tedenski sRPE starejših mladincev) – ali naš 9-tedenski načrt sledi istim načelom. Številke okvira so izhodišče, ne pravilo.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold text-teal-300">6-tedenski okvir</h3>
+              <table className="mt-2 w-full text-left text-sm">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Teden</th><th className="py-1 pr-2">Fokus</th><th className="py-1 pr-2">AU</th><th className="py-1">% vrha</th></tr></thead>
+                <tbody>{PP.OKVIR_6_TEDNOV.map((t) => (
+                  <tr key={t.teden} className="border-t border-slate-800"><td className="py-1 pr-2 font-semibold">{t.teden}</td><td className="py-1 pr-2 text-slate-300">{t.fokus}</td><td className="py-1 pr-2">{t.au}</td><td className="py-1">{t.pct} %</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-teal-300">Naš načrt (orientacija: 100 % ≈ {PP.VRH_U15_AU} AU)</h3>
+              <table className="mt-2 w-full text-left text-sm">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-2">Teden</th><th className="py-1 pr-2">%</th><th className="py-1 pr-2">≈ AU</th><th className="py-1">Sprememba</th></tr></thead>
+                <tbody>{PP.NAS_NACRT.map((t) => (
+                  <tr key={t.teden} className="border-t border-slate-800"><td className="py-1 pr-2 font-semibold">{t.teden}</td><td className="py-1 pr-2">{t.pct} %</td><td className="py-1 pr-2">{t.au}</td><td className={`py-1 ${t.porast !== null && t.porast < 0 ? "text-sky-300" : "text-slate-300"}`}>{t.porast === null ? "–" : `${t.porast > 0 ? "+" : ""}${t.porast}`}</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </div>
+          <h3 className="mt-5 text-sm font-semibold text-slate-200">Ugotovitve</h3>
+          <ul className="mt-2 grid gap-2 text-sm md:grid-cols-2">
+            {PP.UGOTOVITVE.map((u) => (
+              <li key={u.tema} className={`rounded-lg border p-3 ${u.ocena === "ok" ? "border-emerald-800" : "border-amber-700"}`}>
+                <span className={`font-semibold ${u.ocena === "ok" ? "text-emerald-300" : "text-amber-300"}`}>{u.ocena === "ok" ? "✓" : "!"} {u.tema}</span>
+                <span className="mt-1 block text-xs text-slate-400">Okvir: {u.okvir}</span>
+                <span className="mt-1 block text-slate-300">Mi: {u.mi}</span>
+              </li>
             ))}
           </ul>
+          <p className="mt-4 rounded-lg bg-slate-950 p-3 text-sm text-slate-300"><b className="text-teal-300">Vaja za T4:</b> {PP.VAJA_PRITISK_PRIPRAVE}</p>
+          <p className="mt-2 text-sm"><Link href="/obremenitev" className="text-teal-300 hover:underline">Kalkulator intervalov 30-15 in hitrostnih con (stran Obremenitev) →</Link></p>
         </section>
+        </div>
+        <ZaganjalnikSkripte koda={skriptaZavihki} />
       </main>
     </>
   );
