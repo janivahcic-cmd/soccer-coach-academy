@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/viri#viri-top10", naslov: "Nov modul Sodobni standardi in viri U-15: 6 stebrov, standardi pred U-17, primerjava 5 metodik, knjižnica 62 virov z iskalnikom in filtri ter top 10 brezplačnih virov", kje: "Igra in metodika → Sodobni standardi in viri" },
   { href: "/treningi/periodizacija#pravila-obnove", naslov: "Pomlad P1–P13 očiščena: pravila obnove na vrhu Periodizacije; nordijski upogib samo v bloku moči na MD-4; šprinti MD-1 z 2–3 min aktivnega odmora in 7–10 min med serijama; pravilni popravki doskokov v S3; prioriteta, sprožilec in 6 vprašanj po temi tedna; P7 brez torka (38 treningov); P13 testi, zaključna igra in turnir 7v7 z razporedom 28 + 3; seštevki igralcev povsod 28 + 3", kje: "Treningi → Periodizacija in pomlad P1–P13" },
   { href: "/#domov-opravila", naslov: "Domov na telefonu: na vrhu samo 3 kartice – naslednji trening (s fokusom iz tekme), naslednja tekma in odprta opravila tedna (manjkajoče analize, nevnesena prisotnost, opozorila obremenitve); stari zapisi sprememb so v »Arhiv različic«", kje: "Domov" },
   { href: "/tekme#hitri-zapis", naslov: "⚡ Hitri zapis po tekmi (60 s): goli, 1 stvar, ki je delovala, 1 fokus za naslednji trening – takoj v zasebno shrambo, fokus se pokaže na Domov in na vrhu naslednjega treninga", kje: "Tekme" },

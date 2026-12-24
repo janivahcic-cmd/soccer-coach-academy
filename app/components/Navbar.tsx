@@ -48,6 +48,7 @@ export const RAZDELKI = [
     ikona: "★",
     povezave: [
       { href: "/metodika", naslov: "Metodika" },
+      { href: "/viri", naslov: "Sodobni standardi in viri U-15" },
       { href: "/game-model", naslov: "Model igre" },
       { href: "/moduli", naslov: "Razvojni moduli" },
       { href: "/ball-mastery", naslov: "Ball Mastery" },

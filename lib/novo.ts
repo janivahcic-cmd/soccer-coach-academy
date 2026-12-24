@@ -5,6 +5,10 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "viri-top10", datum: "2026-12-24", opis: "Viri: top 10 brezplačnih virov" },
+  { id: "viri-stebri", datum: "2026-12-24", opis: "Viri: 6 stebrov in standardi pred U-17" },
+  { id: "viri-metodike", datum: "2026-12-24", opis: "Viri: primerjava 5 metodik" },
+  { id: "viri-knjiznica", datum: "2026-12-24", opis: "Viri: knjižnica z iskalnikom in filtri" },
   { id: "pravila-obnove", datum: "2026-12-24", opis: "Periodizacija: pravila obnove in zakaj sta MD-4 in MD-1 na teh dneh" },
   { id: "domov-opravila", datum: "2026-12-24", opis: "Domov: odprta opravila tedna (analize, prisotnost, semafor)" },
   { id: "arhiv-razlicic", datum: "2026-12-24", opis: "Domov: arhiv različic (stari zapisi sprememb)" },
