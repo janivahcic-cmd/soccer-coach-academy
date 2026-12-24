@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/revidiran-program#revidiran-program", naslov: "Revidiran program 2027: periodizacija T1–T9 in P1–P13, 4 enote na teden (pon, tor, čet, sob) z našim treningom ob vsakem datumu, brez dvojnih treningov, popravki, standard za 31 igralcev in nadzor obremenitve", kje: "Treningi → Revidiran program 2027" },
   { href: "/vaje-po-periodizaciji#banka-vaj", naslov: "Banka vaj: 26 vaj z diagrami in ravnmi A/B/C – rondi z izhodom, gradnja od vratarja, past na boku, sprožilec podaja nazaj, preventivna obramba 3 + 2, prehodi, globinske podaje, turnir 3v3, 1v1", kje: "Treningi → Vaje po periodizaciji" },
   { href: "/priprave#priprave-kondicija-brez-zoge", naslov: "Kondicija brez žoge: 13 vaj (hitrost, pospešek, moč nog, zaviranje, ponavljajoči šprinti, preventiva, test 5–10–5) z odmerkom po tednih in diagramom – Sestavi teden jih doda sam", kje: "Priprave → Kondicija" },
   { href: "/sestavi-teden#sestavi-teden-orodje", naslov: "Sestavi teden: vneseš urnik, orodje prepozna obdobje (T1–T9, P1–P13), določi MD-oznake in obremenitev ter za vsak dan sestavi trening iz naših vaj", kje: "Treningi → Sestavi teden" },

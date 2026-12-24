@@ -835,7 +835,7 @@ export const vajeCO: Vaja[] = [
   {
     ...z(12, 14),
     naslov: "Centralna premoč + zaključek",
-    del: "zakljucni",
+    del: "glavni",
     cilj: "Izkoristiti centralno premoč, podaja v medprostor in zaključek.",
     kognitivniCilj: "Kdo je prost v medprostoru po odložitvi 9?",
     prostor: "3 postaje: 2 pred velikima goloma (25 × 30 m), 1 s prenosljivim golom na sredini (15 × 30 m).",
@@ -855,7 +855,7 @@ export const vajeCO: Vaja[] = [
   {
     ...z(13, 12),
     naslov: "Tretji igralec + vrnjena podaja",
-    del: "zakljucni",
+    del: "glavni",
     cilj: "Tretji igralec, prodor krila in povratna podaja na rob kazenskega prostora.",
     kognitivniCilj: "Kdaj krilo poda nazaj in kdaj strelja samo?",
     prostor: "4 postaje (2 velika + 2 prenosljiva gola), 30 × 22 m pred golom.",
@@ -875,7 +875,7 @@ export const vajeCO: Vaja[] = [
   {
     ...z(14, 12),
     naslov: "3v2 + zaključek",
-    del: "zakljucni",
+    del: "glavni",
     cilj: "Prepoznati, kdaj podati, kdaj voditi žogo in kdaj zaključiti.",
     kognitivniCilj: "Kaj naredi najbližji branilec?",
     prostor: "3 postaje 20 × 25 m pred goli.",
