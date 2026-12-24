@@ -15,6 +15,7 @@ import * as P3 from "@/lib/proti-343";
 import * as ROT from "@/lib/rotacija-prostor";
 import * as PL from "@/lib/prosta-linija";
 import * as P52 from "@/lib/proti-352";
+import { PROTI_SISTEMI } from "@/lib/proti-sistemi";
 import * as ZN from "@/lib/izhod-zunaj-notri";
 import * as KR from "@/lib/hitra-krila";
 import * as MS from "@/lib/menjava-strani";
@@ -421,6 +422,31 @@ export default function MetodikaPage() {
           </div>
           <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a> · <a href="#tv-3" className="text-sky-300 underline">Hiter izhod po osvojitvi</a> · <a href="#tv-6" className="text-sky-300 underline">Protinapad prek devetke</a> · <a href="#tv-2" className="text-sky-300 underline">Gor–nazaj–skozi</a></p>
         </details>
+        {PROTI_SISTEMI.map((p) => (
+          <details key={p.id} id={p.id} className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+            <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
+              <span className="transition group-open:rotate-90">▸</span>
+              Naš 1-4-3-3 {p.naslov.charAt(0).toLowerCase() + p.naslov.slice(1)} (1 vaja) <span className="h-px flex-1 bg-slate-800" />
+            </summary>
+            <p className="mt-2 max-w-3xl text-sm text-slate-300">{p.ideja}</p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="text-xs text-slate-400"><tr><th className="py-1 pr-3">Nasprotnik</th><th className="py-1 pr-3">Posledica za nas</th><th className="py-1">Naš odgovor</th></tr></thead>
+                <tbody>{p.tocke.map((r) => <tr key={r.njihovo} className="border-t border-slate-800 align-top"><td className="py-1 pr-3 font-semibold text-sky-200">{r.njihovo}</td><td className="py-1 pr-3 text-slate-300">{r.posledica}</td><td className="py-1 text-slate-300">{r.nas}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-sky-300">Vaja</h3>
+            <details id={`${p.id}-vaja`} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-100">{p.vaja.naslov}</summary>
+              <VajaKartica v={p.vaja} predpona={p.id} />
+            </details>
+            <div className="mt-4 rounded-xl border border-emerald-800 bg-emerald-950/20 p-3 text-sm">
+              <h3 className="font-bold text-emerald-300">U-15</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{p.u15.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#proti-352" className="text-sky-300 underline">1-4-3-3 proti 1-3-5-2</a> · <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a></p>
+          </details>
+        ))}
         <details id="hitra-krila" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
             <span className="transition group-open:rotate-90">▸</span>
