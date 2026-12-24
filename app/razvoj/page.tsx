@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "@/app/components/ZaganjalnikSkripte";
 import { skriptaShramba } from "@/app/components/shramba";
-import { skriptaRazvoj } from "./skripta";
+import { skriptaRazvoj, skriptaRazvojAnalize } from "./skripta";
 import { skriptaRazvojZapisi } from "./zapisi";
 import ProgramRazvoja, { skriptaProfil } from "./ProgramRazvoja";
 import { existsSync, readFileSync } from "node:fs";
@@ -81,6 +81,15 @@ export default function RazvojPage() {
               konkreten vzorčni trening in naslednji termini. Zaporedje {VERZIJA}: problem → dokazi → diagnoza → prioriteta → rešitev.
             </p>
             <div id="rz-ekipno" className="mt-2 text-sm text-slate-400">Nalagam …</div>
+          </section>
+
+          <section id="rz-analize" className="mt-10 scroll-mt-20">
+            <h2 className="text-2xl font-semibold">1b · Analize tekem: EVALUATE → ADAPT</h2>
+            <p className="mt-1 text-sm text-slate-400">
+              Iz hitrega obrazca na strani <Link href="/tekme" className="text-blue-400 hover:underline">Tekme</Link> (goli, 3 opažanja, 3 kazalniki):
+              kazalniki postanejo izhodišče, ki ga primerjamo na naslednji tekmi; opažanja usmerijo poudarke naslednjih 3 treningov.
+            </p>
+            <div id="rz-analize-seznam" className="mt-2 text-sm text-slate-400">Nalagam …</div>
           </section>
 
           <section className="mt-10">
@@ -338,7 +347,7 @@ export default function RazvojPage() {
           </table>
         </section>
 
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj + skriptaRazvojZapisi + skriptaProfil} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaRazvoj + skriptaRazvojZapisi + skriptaProfil + skriptaRazvojAnalize} />
       </main>
     </>
   );

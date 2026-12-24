@@ -33,6 +33,7 @@ import { treningiPriprave31 } from "./priprave-31.ts";
 import { vstaviUcniCikel } from "./cikel-priprave.ts";
 import { vstaviProtiGolu } from "./cikel-pomlad.ts";
 import { vstaviNoveVaje } from "./vstavki-nove.ts";
+import { dopolniKakovost } from "./dopolni-kakovost.ts";
 
 export type Tocka = { x: number; y: number };
 
@@ -4018,6 +4019,8 @@ vstaviNoveVaje(treningi);
 
 // Od 11. 1. 2027 ima vsaka podporna vaja (ogrevanje, moč, ohlajanje …) skico, izvedbo in napake.
 for (const t of treningi) if (/^2027-/.test(t.id)) t.vaje.forEach(dopolniStandard);
+// Center kakovosti: dopolni le prazna polja glavnih vaj (A/B/C, napake, progresija, odmerek, rotacije, principi).
+dopolniKakovost(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);

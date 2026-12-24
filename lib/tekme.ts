@@ -16,6 +16,8 @@ export type TekmaKoledar = {
   rezultat?: string;
   /** Kratka analiza po tekmi (trenerjevi podatki) in priporočila. Brez imen igralcev. */
   analiza?: { goli: string; dobro: string; popraviti: string; priporocila: string[] };
+  /** Tekma iz programa priprav – datum in nasprotnik še nista potrjena. */
+  potrdi?: boolean;
 };
 
 export const EKIPA_U15 = "NK Ljubljana U-15 Jani Vahčič";
@@ -84,3 +86,23 @@ export const koledarTekem: TekmaKoledar[] = [
     sklop: "December · teden 14.–20. 12. (Priloga C)",
   },
 ];
+
+/** Tekme iz programa priprav 11. 1. – 13. 3. (datumi vikendov iz programa; termin in nasprotnika potrdi trener). */
+export const tekmeProgram: TekmaKoledar[] = [
+  ["2027-01-16", "Sob/ned 16./17. 1. 2027", "Zimska liga – T1 (do 45 min na igralca)"],
+  ["2027-01-30", "Sob/ned 30./31. 1. 2027", "Zimska liga – T3 (do 60 min na igralca)"],
+  ["2027-02-13", "Sob/ned 13./14. 2. 2027", "Zimska liga – T5 (do 70 min na igralca)"],
+  ["2027-02-27", "Sob/ned 27./28. 2. 2027", "Zimska liga – T7"],
+  ["2027-03-06", "Sob/ned 6./7. 3. 2027", "Generalka – T8 (2 × 40 min za predvideno začetno enajsterico)"],
+  ["2027-03-13", "Sobota, 13. 3. 2027", "Prvenstvo – prva tekma"],
+].map(([datum, dan, tekmovanje]) => ({
+  datum, dan, ura: "potrdi termin", domaci: EKIPA_U15, gostje: "nasprotnik (potrdi)", ekipa: "U15" as const,
+  tekmovanje: `${tekmovanje} · po programu priprav`, sklop: "Priprave 11. 1. – 13. 3.", potrdi: true,
+}));
+
+/** Enoten vir tekem za Domov, Urnik, Tekme in Razvoj: koledar (odigrane in potrjene) + program priprav.
+ *  Tekma iz programa se ne podvoji, če je v koledarju že tekma isti vikend. */
+export const vseTekme: TekmaKoledar[] = [
+  ...koledarTekem,
+  ...tekmeProgram.filter((p) => !koledarTekem.some((k) => Math.abs(Date.parse(k.datum) - Date.parse(p.datum)) <= 864e5)),
+].sort((a, b) => a.datum.localeCompare(b.datum) || a.ura.localeCompare(b.ura));

@@ -74,7 +74,7 @@ export default function KakovostPage() {
 
         <section id="kk-rocno" className="mt-12 scroll-mt-24">
           <h2 className="text-2xl font-bold">2 · Merila, ki jih potrdi trener</h2>
-          <p className="mt-2 text-slate-400">Vpiši dokaz (datum, kje, kaj) – kljukica se postavi sama. Brez imen igralcev.</p>
+          <p className="mt-2 text-slate-400">Odkljukaj merilo ali vpiši dokaz (datum, kje, kaj) – oboje se shrani v tvojo zasebno shrambo. Brez imen igralcev.</p>
           <p data-shramba-stanje="" className="mt-1 text-sm text-slate-400" />
           {ROCNA.map((p, pi) => (
             <div key={p.podrocje} className="mt-5">

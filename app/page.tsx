@@ -3,10 +3,11 @@ import { NOVOSTI, POSODOBLJENO } from "@/lib/novosti";
 import Navbar from "./components/Navbar";
 import { EKIPA, razvojniPoudarek } from "@/lib/sistem";
 import { treningi } from "@/lib/treningi";
-import { koledarTekem } from "@/lib/tekme";
+import { vseTekme as koledarTekem } from "@/lib/tekme";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
 import TekmaKartica from "./components/TekmaKartica";
 import ZaganjalnikSkripte from "./components/ZaganjalnikSkripte";
+import { skriptaShramba } from "./components/shramba";
 import { aktualniTeden } from "@/lib/tedni";
 import PregledTedna from "./components/PregledTedna";
 // Statični izvoz: izbiro »naslednji / zadnji« ob odprtju popravi skripta glede na današnji datum.
@@ -22,6 +23,24 @@ const skriptaDanes = `(function () {
     el.forEach(function (x) { x.hidden = x !== izbran; });
     var prazno = box.querySelector(":scope > [data-prazno]");
     if (prazno) prazno.hidden = !!izbran;
+  });
+})();`;
+// Ročno vnesene tekme (stran Tekme, zasebna shramba): če je prihodnja ročna tekma bližje od tekme iz koledarja/programa, jo pokaži.
+const skriptaRocneTekme = `(function () {
+  var S = window.U15Shramba; var box = document.getElementById("domov-tekma");
+  if (!S || !box || box.dataset.zagnano) return; box.dataset.zagnano = "1";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var d = new Date(), danes = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  S.nalozi("tekme").then(function (T) {
+    var r = ((T && T.seznam) || []).filter(function (t) { return t.datum && t.datum >= danes && !t.rezultat; }).sort(function (a, b) { return String(a.datum).localeCompare(String(b.datum)); })[0];
+    if (!r) return;
+    var vidna = Array.prototype.slice.call(box.querySelectorAll(":scope > [data-datum]")).filter(function (x) { return !x.hidden; })[0];
+    if (vidna && vidna.getAttribute("data-datum") <= r.datum) return;
+    if (vidna) vidna.hidden = true;
+    var p = box.querySelector(":scope > [data-prazno]"); if (p) p.hidden = true;
+    var el = document.createElement("div"); el.className = "h-full"; el.setAttribute("data-rocna", "");
+    el.innerHTML = '<article class="flex h-full flex-col rounded-2xl border border-amber-500/60 bg-amber-950/25 p-5"><div class="flex flex-wrap items-center justify-between gap-2 text-xs"><span class="font-semibold text-slate-300">' + esc(r.datum) + '</span><span class="rounded-md border border-amber-600 px-2 py-0.5 font-bold tracking-wider text-amber-300">TEKMA · ROČNI VNOS</span></div><h3 class="mt-2 text-lg font-bold leading-snug">NK Ljubljana U-15 – ' + esc(r.nasprotnik || "nasprotnik") + '</h3><p class="text-sm text-slate-400">Vneseno na strani Tekme</p></article>';
+    box.appendChild(el);
   });
 })();`;
 
@@ -87,14 +106,14 @@ export default function Home() {
           </Okvir>
 
           <Okvir naslov="Naslednja tekma" povezava={{ href: "/tekme", naslov: "Tekme" }}>
-            <div data-izbira="naslednji" className="flex-1">
+            <div id="domov-tekma" data-izbira="naslednji" className="flex-1">
               {prihodnje.map((k) => (
                 <div key={k.datum + k.ura} data-datum={k.datum} hidden={k.datum !== naslTekma} className="h-full">
                   <TekmaKartica tekma={k} />
                 </div>
               ))}
               <p data-prazno hidden={!!naslTekma} className="rounded-2xl border border-dashed border-slate-600 p-5 text-sm text-slate-400">
-                Ni vnesene tekme.
+                V koledarju in programu ni prihodnje tekme – vnesi jo na strani Tekme.
               </p>
             </div>
           </Okvir>
@@ -175,7 +194,7 @@ export default function Home() {
             ))}
           </div>
         </details>
-        <ZaganjalnikSkripte koda={skriptaDanes} />
+        <ZaganjalnikSkripte koda={skriptaDanes + skriptaShramba + skriptaRocneTekme} />
       </main>
     </>
   );

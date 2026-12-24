@@ -17,6 +17,9 @@ import * as ROT from "@/lib/rotacija-prostor";
 import * as PL from "@/lib/prosta-linija";
 import * as P52 from "@/lib/proti-352";
 import { PROTI_SISTEMI } from "@/lib/proti-sistemi";
+import { MATCHPACK, SKLOP_12, CONE_GOLA, ENAJSTMETROVKE } from "@/lib/matchpack";
+import { skriptaShramba } from "../components/shramba";
+import { skriptaMatchpack } from "./matchpack-skripta";
 import * as ZN from "@/lib/izhod-zunaj-notri";
 import * as KR from "@/lib/hitra-krila";
 import * as MS from "@/lib/menjava-strani";
@@ -375,7 +378,7 @@ export default function MetodikaPage() {
           </div>
           <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-sky-300">Vaje</h3>
           {P3.P343_VAJE.map((vaja) => (
-            <details key={vaja.st} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+            <details key={vaja.st} id={`p343-${vaja.st}`} className="mt-2 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
               <summary className="cursor-pointer font-semibold text-slate-100"><span className="mr-2 text-xs font-bold text-sky-300">Situacija {vaja.st}</span>{vaja.naslov}</summary>
               <VajaKartica v={vaja} predpona={`p343${vaja.st}`} />
             </details>
@@ -453,6 +456,68 @@ export default function MetodikaPage() {
             <p className="mt-3 text-sm text-slate-400">Povezano: <a href="#proti-352" className="text-sky-300 underline">1-4-3-3 proti 1-3-5-2</a> · <a href="#proti-343" className="text-sky-300 underline">1-4-3-3 proti 1-3-4-3</a></p>
           </details>
         ))}
+        <details id="matchpack" className="group mt-4 scroll-mt-20 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="cursor-pointer text-xl font-semibold">Matchpack proti nasprotniku – izberi formacijo</summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">Izberi, kako igra naslednji nasprotnik: dobiš 3 sprožilce pritiska, 2 ključna prostora za napad in 2 priporočeni vaji iz naše baze za teden pred tekmo.</p>
+          <label className="mt-3 block text-sm">Formacija nasprotnika{" "}
+            <select data-matchpack-izbira="" className="ml-2 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5">
+              {MATCHPACK.map((m) => <option key={m.id} value={m.id}>{m.formacija}</option>)}
+            </select>
+          </label>
+          {MATCHPACK.map((m, i) => (
+            <div key={m.id} data-matchpack={m.id} hidden={i !== 0} className="mt-3 grid gap-3 md:grid-cols-3">
+              <div className="rounded-xl border border-rose-800 bg-slate-950/60 p-3 text-sm"><p className="font-bold text-rose-300">3 sprožilci pritiska</p><ol className="mt-1 list-decimal space-y-1 pl-5 text-slate-300">{m.sprozilci.map((x) => <li key={x}>{x}</li>)}</ol></div>
+              <div className="rounded-xl border border-emerald-800 bg-slate-950/60 p-3 text-sm"><p className="font-bold text-emerald-300">2 ključna prostora za napad</p><ol className="mt-1 list-decimal space-y-1 pl-5 text-slate-300">{m.prostori.map((x) => <li key={x}>{x}</li>)}</ol></div>
+              <div className="rounded-xl border border-sky-800 bg-slate-950/60 p-3 text-sm"><p className="font-bold text-sky-300">2 priporočeni vaji</p><ul className="mt-1 space-y-1">{m.vaje.map((v) => <li key={v.href}><a href={v.href} className="text-blue-400 underline">{v.naslov} →</a></li>)}</ul></div>
+            </div>
+          ))}
+          <h3 id="sklop-12" className="mt-6 scroll-mt-20 text-sm font-bold uppercase tracking-wide text-sky-300">Sklop 12 taktičnih in situacijskih tem</h3>
+          <ol className="mt-2 grid gap-2 md:grid-cols-2">
+            {SKLOP_12.map((t) => (
+              <li key={t.st} className="rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-sm">
+                <p className="font-semibold text-slate-100">{t.st}. {t.tema}</p>
+                <p className="mt-1 text-slate-300">{t.kaj}</p>
+                <p className="mt-1">{t.vaje.map((v) => <a key={v.href + v.naslov} href={v.href} className="mr-3 text-blue-400 underline">{v.naslov} →</a>)}</p>
+              </li>
+            ))}
+          </ol>
+        </details>
+
+        <details id="enajstmetrovke" className="group mt-4 scroll-mt-20 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
+          <summary className="cursor-pointer text-xl font-semibold">Enajstmetrovke in cone zaključka – beleženje na treningu</summary>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">{ENAJSTMETROVKE.ideja}</p>
+          <p className="mt-2 max-w-3xl rounded-lg border border-amber-800 bg-amber-950/30 p-2 text-xs text-amber-100">{ENAJSTMETROVKE.opomba}</p>
+          <div className="mt-3 grid gap-3 md:grid-cols-3 text-sm">
+            <div><p className="font-bold text-sky-300">Rutina izvajalca</p><ol className="mt-1 list-decimal space-y-1 pl-5 text-slate-300">{ENAJSTMETROVKE.rutina.map((x) => <li key={x}>{x}</li>)}</ol></div>
+            <div><p className="font-bold text-sky-300">Vaja na treningu</p><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{ENAJSTMETROVKE.vaja.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div><p className="font-bold text-sky-300">U-15</p><ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">{ENAJSTMETROVKE.u15.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          </div>
+          <div id="em-belezenje" className="mt-4 rounded-xl border border-slate-700 bg-slate-950/60 p-3">
+            <p className="text-sm font-semibold">Beleženje (zasebna shramba, samo številke igralcev)</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+              <label>Datum <input data-em="datum" type="date" className="rounded border border-slate-700 bg-slate-950 px-2 py-1" /></label>
+              <label>Št. igralca <input data-em="st" type="number" min={1} max={99} className="w-20 rounded border border-slate-700 bg-slate-950 px-2 py-1" /></label>
+              <label>Vrsta <select data-em="vrsta" className="rounded border border-slate-700 bg-slate-950 px-2 py-1"><option value="11m">enajstmetrovka</option><option value="zakljucek">zaključek iz igre</option></select></label>
+            </div>
+            <p className="mt-2 text-xs text-slate-400">Klikni cono (pogled izvajalca), nato izid.</p>
+            <div className="mt-1 grid max-w-sm grid-cols-3 gap-1 rounded-lg border-4 border-slate-200 p-1">
+              {CONE_GOLA.map((c) => (
+                <button key={c.id} type="button" data-em-cona={c.id} title={c.naziv} className="rounded bg-slate-800 px-1 py-3 text-xs text-slate-200 hover:bg-slate-700">
+                  {c.naziv}<span data-em-proc={c.id} className="block font-bold text-emerald-300" />
+                </button>
+              ))}
+            </div>
+            <div className="mt-2 flex gap-2 text-sm">
+              <button type="button" data-em-izid="gol" className="rounded-lg bg-emerald-700 px-3 py-1.5 font-semibold">Gol</button>
+              <button type="button" data-em-izid="obramba" className="rounded-lg bg-amber-700 px-3 py-1.5 font-semibold">Obranjen</button>
+              <button type="button" data-em-izid="mimo" className="rounded-lg bg-rose-800 px-3 py-1.5 font-semibold">Mimo okvirja</button>
+              <button type="button" data-em-razveljavi="" className="rounded-lg border border-slate-600 px-3 py-1.5">Razveljavi zadnjega</button>
+            </div>
+            <p data-em-stanje="" className="mt-2 text-sm text-slate-300" />
+            <div data-em-tabela="" className="mt-2 overflow-x-auto text-xs" />
+          </div>
+        </details>
+
         <details id="hitra-krila" className="group mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 px-4 py-3">
           <summary className="flex cursor-pointer items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
             <span className="transition group-open:rotate-90">▸</span>
@@ -674,7 +739,7 @@ export default function MetodikaPage() {
             </details>
           ))}
         </details>
-        <ZaganjalnikSkripte koda={skriptaOdpri} />
+        <ZaganjalnikSkripte koda={skriptaOdpri + skriptaShramba + skriptaMatchpack} />
       </main>
     </>
   );

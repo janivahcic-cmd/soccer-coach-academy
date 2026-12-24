@@ -5,6 +5,16 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "matchpack", datum: "2026-12-24", opis: "Matchpack proti nasprotniku: formacija → 3 sprožilci, 2 prostora, 2 vaji" },
+  { id: "sklop-12", datum: "2026-12-24", opis: "Sklop 12 taktičnih in situacijskih tem s povezavami na vaje" },
+  { id: "enajstmetrovke", datum: "2026-12-24", opis: "Enajstmetrovke in cone zaključka z beleženjem po conah" },
+  { id: "analiza-2026-12-16", datum: "2026-12-24", opis: "Hitra analiza tekme 16. 12.: goli, 3 opažanja, 3 kazalniki" },
+  { id: "rz-analize", datum: "2026-12-24", opis: "EVALUATE → ADAPT: analize tekem na strani Razvoj" },
+  { id: "domov-tekma", datum: "2026-12-24", opis: "Naslednja tekma iz enotnega seznama tekem" },
+  { id: "kk-samodejno", datum: "2026-12-24", opis: "Center kakovosti 100 % na vseh treningih" },
+  { id: "kk-rocno", datum: "2026-12-24", opis: "Ročna merila: kljukice se shranijo" },
+  { id: "kk-krog", datum: "2026-12-24", opis: "Preizkus zanke: kljukice se shranijo" },
+  { id: "ag-prompt", datum: "2026-12-24", opis: "Gumb »Kopiraj prompt za AI« pri 6 pomočnikih" },
   { id: "rz-90", datum: "2026-12-21", opis: "Prvih 90 dni: razvojna pot igralca" },
   { id: "rz-pasti", datum: "2026-12-21", opis: "5 pasti pri ocenjevanju potenciala" },
   { id: "rz-5-vprasanj", datum: "2026-12-21", opis: "5 vprašanj za vsakega igralca" },

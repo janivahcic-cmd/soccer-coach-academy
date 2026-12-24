@@ -68,7 +68,7 @@ export const tedni: Teden[] = [
     poudarki: [
       "Načrt po Prilogi C: ko ena ekipa gradi (A1), druga pritiska (D3) – vlogi se menjata po 2 serijah.",
       "Matrika 12 blokov je pokazala vrzel v obrambi in prehodih – ta teden jih zapolnimo.",
-      "Sreda 16. 12.: kontrolna igra z meritvijo (preigravanja prve linije, osvojitve v napadalni tretjini, nepotrebni dueli) – primerjava po pripravah.",
+      "Četrtek 17. 12.: kontrolna igra z meritvijo (preigravanja prve linije, osvojitve v napadalni tretjini, nepotrebni dueli) – primerjava po pripravah.",
       "Petek: tehnični izzivi se ponovijo 11. 1.; vsi prejmejo program med odmorom.",
     ],
   },

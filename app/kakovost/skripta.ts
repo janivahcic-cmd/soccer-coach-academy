@@ -35,10 +35,16 @@ export const skriptaKakovost = String.raw`
     el.querySelector("[data-datum]").textContent = v.trim() ? "potrjeno " + D.potrjeno[el.dataset.merilo].datum.split("-").reverse().join(". ") : "";
     shrani();
   });
-  koren.addEventListener("click", function (e) {
-    var c = e.target.closest("input[type=checkbox]"); if (!c || c.hasAttribute("data-krog")) return;
-    e.preventDefault(); var inp = c.closest("[data-merilo]").querySelector("input[data-dokaz]"); inp.focus();
-    if (!inp.value.trim()) inp.placeholder = "Najprej vpiši dokaz – kljukica se postavi sama.";
+  koren.addEventListener("change", function (e) {
+    var c = e.target; if (c.type !== "checkbox" || c.hasAttribute("data-krog")) return;
+    var el = c.closest("[data-merilo]"), id = el.dataset.merilo, inp = el.querySelector("input[data-dokaz]");
+    if (c.checked) {
+      var dok = inp.value.trim() || "odkljukano ročno";
+      D.potrjeno[id] = { dokaz: dok, datum: (D.potrjeno[id] || {}).datum || danes() };
+      inp.value = dok; inp.focus(); inp.select();
+    } else { delete D.potrjeno[id]; inp.value = ""; }
+    el.querySelector("[data-datum]").textContent = c.checked ? "potrjeno " + D.potrjeno[id].datum.split("-").reverse().join(". ") + " – dokaz lahko dopišeš" : "";
+    shrani();
   });
   document.getElementById("kk-krog").addEventListener("change", function (e) {
     var c = e.target.closest("[data-krog]"); if (!c) return; if (c.checked) D.krog[c.dataset.krog] = true; else delete D.krog[c.dataset.krog]; shrani();

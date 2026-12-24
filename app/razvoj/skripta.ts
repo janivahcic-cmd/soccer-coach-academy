@@ -120,3 +120,32 @@ export const skriptaRazvoj = String.raw`
   });
 })();
 `;
+
+// EVALUATE → ADAPT: analize tekem iz hitrega obrazca (ključ »analize-tekem«) → izhodišča in poudarki naslednjih 3 treningov.
+export const skriptaRazvojAnalize = String.raw`
+(function () {
+  var S = window.U15Shramba, el = document.getElementById("rz-analize-seznam"), koren = document.getElementById("rz-orodje");
+  if (!S || !el || el.dataset.zagnano) return; el.dataset.zagnano = "1";
+  var TR = JSON.parse(koren.dataset.treningi || "[]");
+  var artifakt = !!document.querySelector('a[href="#treningi"]');
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function izrisi(A) {
+    var s = Object.keys(A || {}).map(function (k) { return A[k]; }).sort(function (a, b) { return String(b.datum).localeCompare(String(a.datum)); });
+    if (!s.length) { el.innerHTML = '<p>Še ni analiz. Na strani <strong>Tekme</strong> izpolni hitri obrazec pod odigrano tekmo (npr. 16. 12., Modri 6:2).</p>'; return; }
+    var nasl = TR.filter(function (t) { return /^\d/.test(t.id); });
+    el.innerHTML = s.map(function (a) {
+      var po = nasl.filter(function (t) { return t.id > a.datum; }).slice(0, 3);
+      var k = (a.kazalniki || []).filter(function (x) { return x.naziv; });
+      var o = (a.opazanja || []).filter(Boolean);
+      return '<div class="mt-3 rounded-xl border border-amber-700 bg-slate-900 p-4 text-slate-300">' +
+        '<h3 class="font-semibold text-slate-100">' + esc(a.datum) + ' · ' + esc(a.nasprotnik) + ' ' + esc(a.rezultat) + '</h3>' +
+        (a.goli ? '<p class="mt-1"><span class="font-bold text-amber-300">Goli:</span> ' + esc(a.goli) + '</p>' : '') +
+        (o.length ? '<p class="mt-2 font-bold text-cyan-300">EVALUATE – opažanja</p><ul class="list-disc pl-5">' + o.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (k.length ? '<p class="mt-2 font-bold text-cyan-300">Izhodišče (primerjaj na naslednji tekmi)</p><ul class="list-disc pl-5">' + k.map(function (x) { return '<li>' + esc(x.naziv) + ': <strong>' + esc(x.vrednost || '–') + '</strong> → cilj na naslednji tekmi: izboljšaj</li>'; }).join('') + '</ul>' : '') +
+        '<p class="mt-2 font-bold text-green-300">ADAPT – naslednji treningi</p><p>' + (po.length ? po.map(function (t) { return '<a class="text-blue-400 underline" href="' + (artifakt ? '#trening-' + t.id : '/treningi/' + t.id) + '">' + esc(t.datum) + '</a>'; }).join(' · ') + ' – v uvodu treninga poudari opažanja zgoraj, v glavnem delu meri iste kazalnike.' : 'Ni načrtovanih treningov po tej tekmi.') + '</p></div>';
+    }).join('');
+  }
+  S.nalozi("analize-tekem").then(izrisi);
+  S.naSpremembo("analize-tekem", function () { izrisi(S.dobi("analize-tekem")); });
+})();
+`;

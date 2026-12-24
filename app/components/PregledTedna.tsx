@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Obremenitev, Teden } from "@/lib/tedni";
 import { treningi } from "@/lib/treningi";
-import { koledarTekem } from "@/lib/tekme";
+import { vseTekme as koledarTekem } from "@/lib/tekme";
 import { PDF_TRENINGI } from "@/lib/dokumenti";
 
 const OBREMENITEV: Record<Obremenitev, { oznaka: string; stopnja: number; barva: string }> = {

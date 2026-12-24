@@ -12,7 +12,9 @@ import { EKIPE_TEKME, LESTVICA_OCEN, POLOZAJI, kriterijiOcene } from "@/lib/ekip
 import { skriptaShramba } from "@/app/components/shramba";
 import { OMEJITVE_MINUT } from "@/lib/obremenitev";
 import { skriptaTekme } from "./skripta";
-import { koledarTekem } from "@/lib/tekme";
+import { vseTekme } from "@/lib/tekme";
+import AnalizaTekme from "./AnalizaTekme";
+import { skriptaAnalizaTekme } from "./analiza";
 import TekmaKartica from "../components/TekmaKartica";
 
 export const metadata: Metadata = {
@@ -85,12 +87,15 @@ export default function TekmePage() {
         <p className="text-sm text-slate-400">Razvojni cikel: EVALUATE → ADAPT</p>
         <h1 className="mt-2 text-4xl font-bold">Tekme</h1>
         <section className="mt-6">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Tekme v koledarju · rezultat in analiza</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-300">Tekme v koledarju in programu priprav · rezultat in analiza</h2>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
-            {[...koledarTekem].reverse().map((k) => (
+            {[...vseTekme].reverse().map((k) => (
               <TekmaKartica key={k.datum + k.ekipa} tekma={k} />
             ))}
           </div>
+          {vseTekme.filter((k) => k.rezultat && !k.analiza).map((k) => (
+            <AnalizaTekme key={`a${k.datum}${k.ekipa}`} tekma={k} />
+          ))}
         </section>
 
         <h2 className="mt-10 text-2xl font-bold">Vnos tekme</h2>
@@ -275,7 +280,7 @@ export default function TekmePage() {
             ))}
           </div>
         </section>
-        <ZaganjalnikSkripte koda={skriptaShramba + skriptaTekme} />
+        <ZaganjalnikSkripte koda={skriptaShramba + skriptaTekme + skriptaAnalizaTekme} />
       </main>
     </>
   );

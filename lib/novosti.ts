@@ -1,7 +1,18 @@
 // Zadnje dodano v aplikacijo – okvir »Novo« na začetni strani.
-export const POSODOBLJENO = "22. 12. 2026";
+import { preveriVse } from "./kakovost.ts";
+import { treningi } from "./treningi.ts";
+export const POSODOBLJENO = "24. 12. 2026";
+
+/** Dejansko stanje Centra kakovosti (izračunano ob gradnji). */
+const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi }), { ok: 0, vsi: 0 });
+const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/metodika#matchpack", naslov: "Matchpack proti nasprotniku: izberi formacijo (8 sistemov) → 3 sprožilci pritiska, 2 ključna prostora za napad in 2 vaji iz naše baze; sklop 12 taktičnih in situacijskih tem s povezavami na vaje", kje: "Znanje → Metodika" },
+  { href: "/metodika#enajstmetrovke", naslov: "Enajstmetrovke in cone zaključka: rutina strelca, vaja pod utripom, beleženje strelov po 9 conah in po številki igralca (zasebna shramba)", kje: "Znanje → Metodika" },
+  { href: "/agenti#ag-prompt", naslov: "AI agenti: gumb »Kopiraj prompt za AI« pri vseh 6 pomočnikih – prompt iz naslednjih treningov, tekem in tvoje analize, brez imen", kje: "AI Trener Jani → AI agenti" },
+  { href: "/kakovost", naslov: `Center kakovosti ${KAK_PROC} % (${KAK.ok}/${KAK.vsi}): ${treningi.length} treningov po 11 merilih – dopolnjene ravni A/B/C in napake, odmerek in rotacije, progresija in regresija ter principi modela igre; ročna preverjanja in test zanke zdaj odkljukaš in se shranijo`, kje: "Dokumenti in podatki → Center kakovosti" },
+  { href: "/tekme#analiza-2026-12-16", naslov: "Tekme: enoten seznam (koledar + tekme iz programa priprav »potrdi termin« + ročni vnos) za Domov, Urnik in Tekme; hitri obrazec za analizo tekme 16. 12. (goli, 3 opažanja, 3 kazalniki), ki se pokaže na strani Razvoj (EVALUATE → ADAPT)", kje: "Tekme → Razvoj" },
   { href: "/metodika#proti-532", naslov: "Video animacije pod vsako od treh vaj proti sistemom (1-5-3-2, romb, 1-3-4-2-1) – upočasnjeno, za ogled z igralci", kje: "Metodika → proti sistemom" },
   { href: "/metodika#proti-532", naslov: "Trije novi nasprotnikovi sistemi z vajo za zimsko igrišče 65 × 30 m: proti 1-5-3-2 v nizkem bloku (krili pribijeta bočna, osmica v polprostor), proti rombu (menjava strani, 2 proti 1 na šibki strani), proti 1-3-4-2-1 (predaja desetke v polprostoru, izhod za bočnega)", kje: "Metodika → proti sistemom" },
   { href: "/treningi/2027-01-22", naslov: "Nove vaje v programu priprav: 22. 1. rondo 5 + 2 proti 3 v peterokotniku, 27. 1. igra 6 proti 6 + 1 v štirih kvadratih, 19. 2. klic »SAM« ali »HRBET«, 22. 2. obramba v rombu proti jokerju (minute treningov ostanejo, PDF-ji posodobljeni)", kje: "Treningi → Priprave T2, T3, T6, T7" },
@@ -64,7 +75,7 @@ export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
   { href: "/moduli#visok-pritisk", naslov: "Nova razvojna modula: Gradnja proti visokemu pritisku (lestvica premoči do igre z izzivom gradnje, 3 proti 2 proti dvema spredaj) in Gradnja napada glede na obrambo nasprotnika (sprožilec → odziv, pritisk treh, nizki blok, bok, 5 koridorjev)", kje: "Soccer Coach Academy → Razvojni moduli" },
   { href: "/analiziraj#vz-preizkusi", naslov: "Preizkus hipoteze shrani tudi opažanja, ki si jih izbral, ter naslov problema in hipoteze; evidenca preizkusov je v karticah, preglednih na telefonu", kje: "Diagnostika problemov" },
   { href: "/video#vr-porocilo-tisk", naslov: "Video studio: poročilo za tisk / PDF – pregledno poročilo igralca z učnim ciljem, pregledom po principih, usmeritvami za trening, »ekipa – ne samo ti« in mini igriščem pri vsakem dogodku", kje: "Analiza tekem → Video studio" },
-  { href: "/kakovost", naslov: "Center kakovosti 100 %: vsi treningi imajo diagram postavitve, progresijo in regresijo ter povezavo z modelom igre (dodanih 36 diagramov)", kje: "Dokumenti in podatki → Center kakovosti" },
+  { href: "/kakovost", naslov: "Center kakovosti: vsi treningi imajo diagram postavitve (dodanih 36 diagramov) – trenutno stanje vseh meril je v vrhu dnevnika", kje: "Dokumenti in podatki → Center kakovosti" },
   { href: "/treningi/2027-02-08", naslov: "Izhod zunaj–notri vstavljen: 8. 2. (T5) izmenjava notranji ven – bočni noter, 24. 2. (T7) igra s prvo tretjino – izhod prek notranjega šteje", kje: "Treningi → Priprave T5 in T7" },
   { href: "/video", naslov: "Video studio: kolektivna kontrola po fazi igre (5 vprašanj za ekipo, preden oceniš posameznika), odgovornost in alternativna razlaga; poročilo pokaže kolektivne vzorce", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: do 3 trenutki na taktičnem igrišču s predvajanjem premikov, predlagani položaj analiziranega igralca (odmik v metrih) in učni primer prehoda v obrambo (simulacija)", kje: "Analiza tekem → Video studio" },
@@ -74,7 +85,7 @@ export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
   { href: "/video", naslov: "Video studio: pravilna rešitev korak za korakom (zaporedje + puščice po vrsti) in seznam izsekov v CSV za program za rezanje videa", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio: ločena ocena odločitve, izvedbe in izida (s predlogom, kaj trenirati), polčas, hitrost 0,75×, prosto risanje in besedilo na kadru, števci napak odločanja/izvedbe in dogodkov za ponovno oceno", kje: "Analiza tekem → Video studio" },
   { href: "/video", naslov: "Video studio 1.0: posnetek tekme v brskalniku (0,5× / 0,25×, sličica za sličico, izsek v zanki), risanje na zamrznjen kader, princip modela igre, animirana pravilna rešitev in primerjava z dobrim primerom iz naše tekme", kje: "Analiza tekem → Video studio" },
-  { href: "/kakovost", naslov: "Center kakovosti: aplikacija sama preveri vseh 91 treningov po 11 merilih (časovnica, progresija, diagram, principi …) in pokaže, kje ne drži; ročna merila potrdiš z dokazom", kje: "Dokumenti in podatki → Center kakovosti" },
+  { href: "/kakovost", naslov: "Center kakovosti: aplikacija sama preveri vse treninge po 11 merilih (časovnica, progresija, diagram, principi …) in pokaže, kje ne drži; ročna merila potrdiš z dokazom", kje: "Dokumenti in podatki → Center kakovosti" },
   { href: "/analiziraj", naslov: "Učni krog: števci (hipoteze v preverjanju, preizkusi, hipoteze, ki zdržijo, razvojni cilji), lastna hipoteza trenerja z dokazi in pogojem ovržbe, odločitev trenerja po preizkusu", kje: "Diagnostika problemov" },
   { href: "/razvoj#rz-zapisi", naslov: "Razvojni zapisi: stanje in rezultat ob ponovni oceni (napreduje / brez sprememb / nazaduje / cilj dosežen) ter izvoz razvojnega pregleda v TXT", kje: "Razvoj igralcev" },
   { href: "/analiziraj", naslov: "Prenos v trening: iz opažanja (vir tekma/trening/video), hipoteze in ustvarjene vaje sistem sestavi osnutek za naslednji trening – kopiraj ali prenesi TXT", kje: "Diagnostika problemov" },
