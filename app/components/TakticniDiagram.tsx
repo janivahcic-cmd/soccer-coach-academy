@@ -1,4 +1,4 @@
-import type { Diagram } from "@/lib/treningi";
+import type { Diagram, DiagramPuscica } from "@/lib/treningi";
 
 const BARVE = {
   A: "#3b82f6",
@@ -9,7 +9,7 @@ const BARVE = {
 
 /** Izriše taktični diagram iz podatkov (enote = metri). */
 /** animacija: igralci in žoga se premikajo po puščicah (skripta app/components/animacija-diagrama.ts). */
-export default function TakticniDiagram({ d, id, animacija = false }: { d: Diagram; id: string; animacija?: boolean }) {
+export default function TakticniDiagram({ d, id, animacija = false, anim3d }: { d: Diagram; id: string; animacija?: boolean; anim3d?: DiagramPuscica[] }) {
   // Velikost simbolov je sorazmerna z velikostjo prostora.
   const k = Math.max(d.sirina, d.visina) / 30;
   const r = 0.85 * k;
@@ -19,6 +19,7 @@ export default function TakticniDiagram({ d, id, animacija = false }: { d: Diagr
   return (
     <figure
       className="rounded-xl border border-slate-700 bg-slate-900 p-4"
+      data-anim3d={anim3d?.length ? JSON.stringify({ k, i: d.igralci.map((g) => [g.x, g.y]), p: anim3d.map((q) => [q.od.x, q.od.y, q.do.x, q.do.y, q.vrsta[0], q.oznaka ?? ""]), z: d.zoge?.[0] ? [d.zoge[0].x, d.zoge[0].y] : null }) : undefined}
       data-anim={animacija && d.puscice?.length ? JSON.stringify({ k, i: d.igralci.map((g) => [g.x, g.y]), p: d.puscice.map((q) => [q.od.x, q.od.y, q.do.x, q.do.y, q.vrsta[0], q.oznaka ?? ""]), z: d.zoge?.[0] ? [d.zoge[0].x, d.zoge[0].y] : null }) : undefined}
     >
       <figcaption className="mb-3 flex items-center justify-between gap-2 text-sm font-semibold">

@@ -1,6 +1,6 @@
 // Kondicijska priprava z žogo za zimske priprave U-15 (T1–T9, 11. 1. – 13. 3. 2027, kader 28 + 3, 65 × 30 m).
 // 15 lastnih vaj: vsaka ima merljivo delo/odmor, ciljno cono (% VIFT in utrip), RPE, PHV prilagoditev in diagram.
-import type { Diagram } from "./treningi.ts";
+import type { Diagram, DiagramPuscica } from "./treningi.ts";
 
 export type KategorijaKond = "Aerobna moč" | "Aerobno-anaerobna" | "Ponavljajoči šprinti z žogo" | "Hitrostna vzdržljivost" | "Obnova in aktivacija";
 
@@ -22,6 +22,8 @@ export type KondVaja = {
   regresija: string;
   phv: string;
   diagram: Diagram;
+  /** Koraki gibanja za 3D animacijo (izhodišče = trenutni položaj igralca ali žoge). */
+  koraki3d: DiagramPuscica[];
 };
 
 const A = "A" as const, B = "B" as const, N = "N" as const, GK = "GK" as const;
@@ -53,6 +55,7 @@ export const KOND_VAJE: KondVaja[] = [
     ],
     progresija: "Obrat z notranjim/zunanjim delom stopala po klicu.", regresija: "Brez obrata (tek v eno smer, nazaj hoja).",
     phv: "−10 % razdalje in 1 serija manj; brez ostrih obratov.",
+    koraki3d: [{ od: { x: 4, y: 2 }, do: { x: 27, y: 2 }, vrsta: "vodenje", oznaka: "vodenje do stožca (15 s)" }, { od: { x: 27, y: 2 }, do: { x: 6, y: 2 }, vrsta: "vodenje", oznaka: "obrat in nazaj" }, { od: { x: 4, y: 6.3 }, do: { x: 29, y: 6.3 }, vrsta: "tek", oznaka: "val 1 – naslednja proga" }, { od: { x: 29, y: 6.3 }, do: { x: 5, y: 6.3 }, vrsta: "tek", oznaka: "obrat in nazaj" }, { od: { x: 1, y: 2 }, do: { x: 3, y: 3.5 }, vrsta: "tek", oznaka: "val 2 se pripravi" }],
     diagram: {
       naslov: "Intervali 15/15 z vodenjem – 7 prog, stožec na individualni razdalji", sirina: 65, visina: 30,
       cone: [0, 4.3, 8.6, 12.9, 17.2, 21.5, 25.8].map((y, i) => ({ x: 2, y, s: 26 + (i % 3) * 2, v: 4, oznaka: i === 0 ? "proga po VIFT" : undefined })),
@@ -80,6 +83,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Sprejem z obrnjenim hrbtom – žoga se ustavi.", popravek: "Telo odprto proti naslednji postaji, sprejem z daljšo nogo." },
     ],
     progresija: "Dvojna žoga v krogu (2 žogi hkrati).", regresija: "Krajše stranice (25 × 20 m).", phv: "Krajše stranice, 1 serija manj.",
+    koraki3d: [{ od: { x: 3, y: 3 }, do: { x: 31, y: 3 }, vrsta: "podaja", oznaka: "podaja na postajo 2" }, { od: { x: 3, y: 3 }, do: { x: 29, y: 4.5 }, vrsta: "tek", oznaka: "teci za žogo" }, { od: { x: 31, y: 3 }, do: { x: 31, y: 26 }, vrsta: "podaja", oznaka: "podaja na postajo 3" }, { od: { x: 31, y: 3 }, do: { x: 29.5, y: 24 }, vrsta: "tek", oznaka: "teci za žogo" }, { od: { x: 31, y: 26 }, do: { x: 17, y: 14.5 }, vrsta: "podaja", oznaka: "podaja na sredino" }, { od: { x: 17, y: 14.5 }, do: { x: 3, y: 26 }, vrsta: "podaja", oznaka: "povratna na postajo 4" }, { od: { x: 31, y: 26 }, do: { x: 5, y: 24.5 }, vrsta: "tek", oznaka: "teci za žogo" }],
     diagram: {
       naslov: "Podajni krog 30 × 25 m – podaj in teci za žogo", sirina: 65, visina: 30,
       cone: [{ x: 2, y: 2, s: 30, v: 25, oznaka: "krog 1" }, { x: 34, y: 2, s: 30, v: 25, oznaka: "krog 2" }],
@@ -108,6 +112,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Joker drži žogo predolgo.", popravek: "Joker največ 2 dotika." },
     ],
     progresija: "Točka samo za menjavo strani.", regresija: "Jokerja dva za ekipo v posesti.", phv: "Krajša serija (3 min), več menjav z jokerjem.",
+    koraki3d: [{ od: { x: 4, y: 3 }, do: { x: 12, y: 10 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 12, y: 10 }, do: { x: 16, y: 15 }, vrsta: "podaja", oznaka: "podaja jokerju" }, { od: { x: 4, y: 27 }, do: { x: 9, y: 28.5 }, vrsta: "tek", oznaka: "širina na šibki strani" }, { od: { x: 16, y: 15 }, do: { x: 22, y: 25 }, vrsta: "podaja", oznaka: "menjava strani" }, { od: { x: 16, y: 24 }, do: { x: 20, y: 24 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 22, y: 25 }, do: { x: 28, y: 15 }, vrsta: "podaja", oznaka: "točka – 8 podaj" }],
     diagram: {
       naslov: "Posest 7v7 + joker – dve polji 32 × 30", sirina: 65, visina: 30,
       cone: [{ x: 0, y: 0, s: 32, v: 30, oznaka: "polje 1" }, { x: 33, y: 0, s: 32, v: 30, oznaka: "polje 2" }],
@@ -135,6 +140,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Notranji se skrijejo za branilca.", popravek: "Pokaži se v diagonalo, med dva branilca." },
     ],
     progresija: "Zunanji samo na dveh stranicah.", regresija: "Notranji 3 dotiki.", phv: "Serija 90 s namesto 2 min.",
+    koraki3d: [{ od: { x: 8, y: 4 }, do: { x: 1, y: 7 }, vrsta: "podaja", oznaka: "podaja zunanjemu" }, { od: { x: 1, y: 7 }, do: { x: 14, y: 10 }, vrsta: "podaja", oznaka: "povratna v sredino" }, { od: { x: 11, y: 7 }, do: { x: 13, y: 9 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 14, y: 10 }, do: { x: 16, y: 14 }, vrsta: "podaja", oznaka: "zunanji (1 dotik)" }, { od: { x: 22, y: 5 }, do: { x: 20, y: 11 }, vrsta: "tek", oznaka: "odpiranje v diagonalo" }, { od: { x: 16, y: 14 }, do: { x: 20, y: 11 }, vrsta: "podaja", oznaka: "podaja v diagonalo" }, { od: { x: 20, y: 11 }, do: { x: 32, y: 7 }, vrsta: "podaja", oznaka: "zunanji – točka" }],
     diagram: {
       naslov: "4v4 + zunanji – polje 20 × 15 (4 polja na 65 × 30)", sirina: 65, visina: 30,
       cone: [{ x: 1, y: 0, s: 31, v: 14.5, oznaka: "1" }, { x: 33, y: 0, s: 31, v: 14.5, oznaka: "2" }, { x: 1, y: 15.5, s: 31, v: 14.5, oznaka: "3" }, { x: 33, y: 15.5, s: 31, v: 14.5, oznaka: "4" }],
@@ -162,6 +168,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Zunanji stojijo na črti.", popravek: "Korak nazaj ali vstran pred podajo – kot za podajo." },
     ],
     progresija: "2 dotika → 1 dotik.", regresija: "Mreža 14 × 14 m.", phv: "Brez spremembe (nizka obremenitev).",
+    koraki3d: [{ od: { x: 4, y: 6 }, do: { x: 10, y: 3 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 9, y: 8 }, do: { x: 9.5, y: 5 }, vrsta: "tek", oznaka: "pritisk 1. branilca" }, { od: { x: 10, y: 3 }, do: { x: 16, y: 7 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 16, y: 7 }, do: { x: 13, y: 15 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 11, y: 11 }, do: { x: 12.5, y: 13 }, vrsta: "tek", oznaka: "pritisk 2. branilca" }, { od: { x: 13, y: 15 }, do: { x: 6, y: 15 }, vrsta: "podaja", oznaka: "podaja mimo" }, { od: { x: 12.5, y: 13 }, do: { x: 10, y: 17.5 }, vrsta: "tek", oznaka: "menjava – okoli stožca" }],
     diagram: {
       naslov: "Rondo 5v2 s tekom za menjavo – mreža 12 × 12", sirina: 30, visina: 20,
       cone: [{ x: 4, y: 3, s: 12, v: 12, oznaka: "mreža" }, { x: 18, y: 3, s: 12, v: 12 }],
@@ -189,6 +196,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Joker teče kot igralec obeh ekip – ni širine.", popravek: "Joker ostane na bočni strani, 1–2 dotika." },
     ],
     progresija: "Brez jokerja (3v3).", regresija: "Polje 18 × 15 m, 2 jokerja.", phv: "Serija 90 s, 1 serija manj; brez skokov v duelu.",
+    koraki3d: [{ od: { x: 4, y: 4 }, do: { x: 7.5, y: 13.5 }, vrsta: "podaja", oznaka: "podaja jokerju" }, { od: { x: 7, y: 8 }, do: { x: 8.5, y: 12 }, vrsta: "tek", oznaka: "pritisk na jokerja" }, { od: { x: 7.5, y: 14 }, do: { x: 9, y: 7 }, vrsta: "podaja", oznaka: "joker – povratna" }, { od: { x: 9, y: 7 }, do: { x: 13.5, y: 7.5 }, vrsta: "vodenje", oznaka: "vodenje na gol" }, { od: { x: 11, y: 4 }, do: { x: 13, y: 6 }, vrsta: "tek", oznaka: "povratek branilca" }],
     diagram: {
       naslov: "SSG 3v3 + joker: 4 polja 15 × 15 m, na vsakem 2 mala vrata", sirina: 65, visina: 30,
       cone: [0, 16.5, 33, 49.5].map((x, i) => ({ x, y: 0, s: 15, v: 15, oznaka: String(i + 1) })),
@@ -216,6 +224,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Branilci vsi na žogi.", popravek: "Eden na žogo, eden zapira šibka vrata." },
     ],
     progresija: "Polje 20 × 20 m.", regresija: "Serija 2 min.", phv: "Serija 2 min, 3 serije.",
+    koraki3d: [{ od: { x: 14, y: 12 }, do: { x: 10, y: 18 }, vrsta: "podaja", oznaka: "podaja na šibko stran" }, { od: { x: 12, y: 9 }, do: { x: 11, y: 15.5 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 10, y: 18 }, do: { x: 18, y: 21 }, vrsta: "vodenje", oznaka: "vodenje – prosta vrata" }, { od: { x: 20, y: 18 }, do: { x: 20, y: 20.5 }, vrsta: "tek", oznaka: "zapiranje" }, { od: { x: 18, y: 21 }, do: { x: 24.5, y: 22 }, vrsta: "podaja", oznaka: "gol na šibki strani = 2" }],
     diagram: {
       naslov: "4v4 na 4 mala vrata – polje 20 × 25", sirina: 30, visina: 25,
       cone: [{ x: 5, y: 0, s: 20, v: 25, oznaka: "polje 20 × 25" }],
@@ -243,6 +252,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Napadalca stojita v liniji.", popravek: "Eden kratek, drugi globok – ustvari trikotnik s podajalcem." },
     ],
     progresija: "Brez podajalcev (2v2 na mala vrata).", regresija: "Delo 30 s.", phv: "Delo 30 s / odmor 90 s, 4 serije.",
+    koraki3d: [{ od: { x: 1.5, y: 7.5 }, do: { x: 7, y: 5 }, vrsta: "podaja", oznaka: "podajalec v polje" }, { od: { x: 9, y: 7 }, do: { x: 8, y: 5.8 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 12, y: 10 }, do: { x: 11, y: 11.5 }, vrsta: "tek", oznaka: "odpiranje" }, { od: { x: 7, y: 5 }, do: { x: 11, y: 11.5 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 13, y: 6 }, do: { x: 12, y: 9.5 }, vrsta: "tek", oznaka: "zavarovanje" }, { od: { x: 11, y: 11.5 }, do: { x: 18.5, y: 7.5 }, vrsta: "podaja", oznaka: "točka – drugi podajalec" }],
     diagram: {
       naslov: "2v2 + 2 podajalca – polje 15 × 12", sirina: 20, visina: 15,
       cone: [{ x: 2.5, y: 1.5, s: 15, v: 12, oznaka: "15 × 12" }],
@@ -269,6 +279,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Strel iz slabega položaja po prvi podaji.", popravek: "Strel, ko je kot odprt; drugače podaja v vtek." },
     ],
     progresija: "Prehod šteje 3.", regresija: "Polje 32 × 25 m (manj teka).", phv: "Igra 2 od 4 serij.",
+    koraki3d: [{ od: { x: 18, y: 15 }, do: { x: 14.3, y: 15 }, vrsta: "podaja", oznaka: "prestrežena podaja – osvojitev" }, { od: { x: 14.3, y: 15 }, do: { x: 22, y: 22 }, vrsta: "podaja", oznaka: "prva podaja naprej" }, { od: { x: 20, y: 6 }, do: { x: 26, y: 10 }, vrsta: "tek", oznaka: "vtek" }, { od: { x: 22, y: 22 }, do: { x: 28, y: 18 }, vrsta: "vodenje", oznaka: "prehod v 8 s" }, { od: { x: 28, y: 18 }, do: { x: 31.5, y: 16 }, vrsta: "podaja", oznaka: "strel" }],
     diagram: {
       naslov: "5v5 + vratarja – polje 32 × 30", sirina: 32, visina: 30,
       goli: [{ x: 0, y: 15, navpicen: true, velikost: 5 }, { x: 32, y: 15, navpicen: true, velikost: 5 }],
@@ -296,6 +307,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Strel z ravno nogo v polnem teku.", popravek: "Zadnja 2 koraka krajša, stojna noga ob žogi." },
     ],
     progresija: "T5: 20 m.", regresija: "1 serija × 6.", phv: "1 serija × 6 × 15 m; brez strela iz prve.",
+    koraki3d: [{ od: { x: 5, y: 12 }, do: { x: 21, y: 12 }, vrsta: "tek", oznaka: "šprint 15–20 m" }, { od: { x: 24, y: 2.5 }, do: { x: 22, y: 11 }, vrsta: "podaja", oznaka: "podaja trenerja" }, { od: { x: 22, y: 11 }, do: { x: 31.5, y: 14 }, vrsta: "podaja", oznaka: "strel iz prve" }, { od: { x: 21, y: 12 }, do: { x: 6, y: 12 }, vrsta: "tek", oznaka: "hoja nazaj (20 s)" }, { od: { x: 5, y: 18 }, do: { x: 21, y: 18 }, vrsta: "tek", oznaka: "naslednji šprint" }, { od: { x: 31.5, y: 14 }, do: { x: 22, y: 17 }, vrsta: "podaja", oznaka: "nova žoga" }, { od: { x: 22, y: 17 }, do: { x: 31.5, y: 16 }, vrsta: "podaja", oznaka: "zaključek" }],
     diagram: {
       naslov: "Ponavljajoči šprinti z zaključkom – polovica 32 × 30", sirina: 32, visina: 30,
       goli: [{ x: 32, y: 15, navpicen: true, velikost: 5 }],
@@ -323,6 +335,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Po 6 s igralci še tečejo – odmor se skrajša.", popravek: "Pisk = stop, hoja na izhodišče." },
     ],
     progresija: "Pritisk 5 s.", regresija: "Pritisk 3 proti 3.", phv: "1 serija × 6.",
+    koraki3d: [{ od: { x: 6, y: 5 }, do: { x: 14, y: 4 }, vrsta: "podaja", oznaka: "posest rdečih" }, { od: { x: 9, y: 2 }, do: { x: 12.5, y: 3.5 }, vrsta: "tek", oznaka: "pritisk na žogo (6 s)" }, { od: { x: 17, y: 9 }, do: { x: 15, y: 6 }, vrsta: "tek", oznaka: "zapiranje podaje" }, { od: { x: 14, y: 4 }, do: { x: 10, y: 12 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 11, y: 15 }, do: { x: 10.5, y: 13.5 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 3, y: 9 }, do: { x: 8, y: 10.5 }, vrsta: "tek", oznaka: "trikotnik zadaj" }, { od: { x: 10.5, y: 13.5 }, do: { x: 10, y: 12.4 }, vrsta: "tek", oznaka: "osvojitev v 6 s" }],
     diagram: {
       naslov: "Ponavljajoči protipritisk 4 proti 3 – polje 20 × 15", sirina: 22, visina: 17,
       cone: [{ x: 1, y: 1, s: 20, v: 15, oznaka: "20 × 15" }],
@@ -349,6 +362,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Povratek 2v1 v hoji.", popravek: "Povratek je del vaje: šprint do sredine." },
     ],
     progresija: "Akcija ≤ 8 s.", regresija: "Odmor 60 s.", phv: "4 valovi v seriji.",
+    koraki3d: [{ od: { x: 8, y: 15 }, do: { x: 16, y: 15 }, vrsta: "vodenje", oznaka: "vodenje na branilca" }, { od: { x: 16, y: 15 }, do: { x: 22, y: 6 }, vrsta: "podaja", oznaka: "podaja v tek" }, { od: { x: 8, y: 8 }, do: { x: 21.5, y: 6 }, vrsta: "tek", oznaka: "vtek" }, { od: { x: 22, y: 11 }, do: { x: 23, y: 8 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 22, y: 6 }, do: { x: 31.5, y: 13 }, vrsta: "podaja", oznaka: "strel (≤ 10 s)" }, { od: { x: 31.5, y: 13 }, do: { x: 20, y: 20 }, vrsta: "podaja", oznaka: "vratar – povratek" }, { od: { x: 22, y: 19 }, do: { x: 20.5, y: 20.5 }, vrsta: "tek", oznaka: "branilec na žogo" }, { od: { x: 20.5, y: 20.5 }, do: { x: 3, y: 22 }, vrsta: "vodenje", oznaka: "povratek 2v1" }],
     diagram: {
       naslov: "Valovi 3v2 → povratek 2v1 na mala vrata (polovica 32 × 30)", sirina: 32, visina: 30,
       goli: [{ x: 32, y: 15, navpicen: true, velikost: 5 }, { x: 0, y: 8, navpicen: true, velikost: 2 }, { x: 0, y: 22, navpicen: true, velikost: 2 }],
@@ -375,6 +389,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Branilec teče za napadalcem, ne med njim in golom.", popravek: "Pot v loku proti golu – notranja pot." },
     ],
     progresija: "Napadalec mora prej zaobiti stožec (lok).", regresija: "Branilec 4 m za napadalcem.", phv: "3 teki v seriji, kanal 25 m.",
+    koraki3d: [{ od: { x: 4, y: 4 }, do: { x: 22, y: 6 }, vrsta: "podaja", oznaka: "podaja v prostor" }, { od: { x: 10, y: 8 }, do: { x: 22, y: 6.5 }, vrsta: "tek", oznaka: "start ob podaji" }, { od: { x: 12, y: 9 }, do: { x: 22, y: 8 }, vrsta: "tek", oznaka: "branilec – notranja pot" }, { od: { x: 22, y: 6.5 }, do: { x: 27, y: 7 }, vrsta: "vodenje", oznaka: "dvoboj 1v1" }, { od: { x: 27, y: 7 }, do: { x: 31.5, y: 7.5 }, vrsta: "podaja", oznaka: "strel" }],
     diagram: {
       naslov: "Tek za hrbet z dvobojem – kanal 32 × 12", sirina: 32, visina: 14,
       cone: [{ x: 0, y: 1, s: 32, v: 12, oznaka: "kanal" }],
@@ -402,6 +417,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Po oknu igralci obstanejo.", popravek: "Po oknu takoj nazaj v strukturo." },
     ],
     progresija: "Okno 25 s.", regresija: "1 okno na serijo.", phv: "Okno 15 s, 2 seriji.",
+    koraki3d: [{ od: { x: 6, y: 9 }, do: { x: 6, y: 21 }, vrsta: "podaja", oznaka: "gradnja" }, { od: { x: 9, y: 18 }, do: { x: 7.5, y: 19.5 }, vrsta: "tek", oznaka: "okno – pritisk" }, { od: { x: 14, y: 9 }, do: { x: 11, y: 15 }, vrsta: "tek", oznaka: "zapri sredino" }, { od: { x: 6, y: 21 }, do: { x: 13, y: 25 }, vrsta: "podaja", oznaka: "podaja na krilo" }, { od: { x: 15, y: 21 }, do: { x: 13.5, y: 23.5 }, vrsta: "tek", oznaka: "pritisk" }, { od: { x: 13, y: 25 }, do: { x: 17, y: 17 }, vrsta: "podaja", oznaka: "prestrežena podaja" }, { od: { x: 20, y: 11 }, do: { x: 17, y: 17 }, vrsta: "tek", oznaka: "osvojitev" }, { od: { x: 17, y: 17 }, do: { x: 27, y: 15 }, vrsta: "vodenje", oznaka: "okno: gol × 2" }, { od: { x: 27, y: 15 }, do: { x: 31.5, y: 15 }, vrsta: "podaja", oznaka: "strel" }],
     diagram: {
       naslov: "Igra 7v7 z oknom pritiska – polje 32 × 30", sirina: 32, visina: 30,
       goli: [{ x: 0, y: 15, navpicen: true, velikost: 5 }, { x: 32, y: 15, navpicen: true, velikost: 5 }],
@@ -429,6 +445,7 @@ export const KOND_VAJE: KondVaja[] = [
       { napaka: "Igralec z bolečino vseeno teče.", popravek: "Bolečina ≥ 3 → samo mobilnost, javi trenerju." },
     ],
     progresija: "—", regresija: "Samo postaji 3 in 4.", phv: "Enako (nizka obremenitev).",
+    koraki3d: [{ od: { x: 4, y: 4 }, do: { x: 11, y: 4 }, vrsta: "podaja", oznaka: "rondo v hoji" }, { od: { x: 7, y: 7 }, do: { x: 9.5, y: 5.5 }, vrsta: "tek", oznaka: "branilec v kasu" }, { od: { x: 11, y: 4 }, do: { x: 8, y: 11 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 8, y: 11 }, do: { x: 4, y: 4 }, vrsta: "podaja", oznaka: "podaja" }, { od: { x: 4, y: 20 }, do: { x: 12, y: 26 }, vrsta: "tek", oznaka: "lahek tek in mobilnost" }, { od: { x: 19, y: 26 }, do: { x: 25, y: 22 }, vrsta: "tek", oznaka: "tempo pogovora" }],
     diagram: {
       naslov: "Obnovitveni krog – 4 postaje na polovici 32 × 30", sirina: 32, visina: 30,
       cone: [{ x: 1, y: 1, s: 14, v: 13, oznaka: "1 rondo" }, { x: 17, y: 1, s: 14, v: 13, oznaka: "2 glava v paru" }, { x: 1, y: 16, s: 14, v: 13, oznaka: "3 vodenje + mobilnost" }, { x: 17, y: 16, s: 14, v: 13, oznaka: "4 dolge podaje" }],

@@ -64,7 +64,7 @@ function koraki(D){
 
 class Vaja{
  constructor(fig){this.fig=fig;const svg=this.svg=fig.querySelector('svg');this.naslov=(fig.querySelector('figcaption span')||fig.querySelector('figcaption')||fig).textContent.trim();
-  const ig=[...svg.querySelectorAll('[data-ig]')];this.D=fig.dataset.anim?JSON.parse(fig.dataset.anim):{k:1,p:[],i:ig.map(g=>{const c=g.querySelector('circle');return[+c.getAttribute('cx'),+c.getAttribute('cy')]})};
+  const ig=[...svg.querySelectorAll('[data-ig]')];this.D=(fig.dataset.anim||fig.dataset.anim3d)?JSON.parse(fig.dataset.anim||fig.dataset.anim3d):{k:1,p:[],i:ig.map(g=>{const c=g.querySelector('circle');return[+c.getAttribute('cx'),+c.getAttribute('cy')]})};
   this.K=koraki(this.D);const vb=svg.getAttribute('viewBox').split(/\s+/).map(Number),r=svg.querySelectorAll('rect')[1],at=(e,a)=>+e.getAttribute(a)||0;
   this.w=at(r,'width')||vb[2];this.h=at(r,'height')||vb[3];const cx=this.cx=at(r,'x')+this.w/2,cy=this.cy=at(r,'y')+this.h/2;
   // igralci zunaj roba polja (menjave, čakalne vrste) naj bodo v kadru

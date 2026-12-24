@@ -67,7 +67,7 @@ export default function KondicijaZZogo() {
                 <div><dt className="inline font-semibold text-slate-400">RPE: </dt><dd className="inline">{v.rpe}</dd></div>
                 <div><dt className="inline font-semibold text-slate-400">PHV: </dt><dd className="inline">{v.phv}</dd></div>
               </dl>
-              <div className="mt-3"><TakticniDiagram d={v.diagram} id={`kz${v.st}`} /></div>
+              <div className="mt-3"><TakticniDiagram d={v.diagram} id={`kz${v.st}`} anim3d={v.koraki3d} /></div>
               <details className="mt-2">
                 <summary className="cursor-pointer text-sm font-semibold text-cyan-300">Izvedba, napake, progresija</summary>
                 <ol className="mt-2 list-decimal space-y-0.5 pl-5 text-sm text-slate-200">{v.izvedba.map((x) => <li key={x}>{x}</li>)}</ol>

@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/priprave#priprave-kondicija-zoga", naslov: "3D video za vseh 15 vaj kondicije z žogo: igralci in žoga se premikajo po korakih (podaja, tek, vodenje, zaključek)", kje: "Načrt sezone → Priprave" },
   { href: "/priprave#priprave-kalkulator", naslov: "Kalkulator: razdalje 15/15 po VIFT (tudi za vso ekipo po številkah), cone utripa po HRmax, sRPE tedna proti načrtu, PHV −10 %", kje: "Načrt sezone → Priprave" },
   { href: "/priprave#priprave-kondicija-zoga", naslov: "Kondicijska priprava z žogo: 15 vaj z diagrami, delom/odmorom, cono in PHV + tedenski načrt T1–T9; T1-2 in T8-2 brez anaerobnih iger dan pred četrtkovimi testi", kje: "Načrt sezone → Priprave" },
   { href: "/priprave#priprave-po-dnevih", naslov: "Program priprav po dnevih: 9 tednov, vsak trening (dan, oznaka MD, minute, tema, PDF) in vsaka tekma do 13. 3.", kje: "Načrt sezone → Priprave" },

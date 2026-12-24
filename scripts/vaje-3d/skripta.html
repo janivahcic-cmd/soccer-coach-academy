@@ -14,7 +14,7 @@
     if (!svg || !cap || !svg.querySelector("[data-ig] circle") || f.querySelector("[data-gumb-3d]")) return;
     cap.style.flexWrap = "wrap";
     var b = document.createElement("button");
-    b.type = "button"; b.setAttribute("data-gumb-3d", ""); b.setAttribute("aria-pressed", "false"); b.textContent = b.dataset.ime = f.querySelector("[data-anim-igraj]") ? "▶ 3D video" : "3D pogled";
+    b.type = "button"; b.setAttribute("data-gumb-3d", ""); b.setAttribute("aria-pressed", "false"); b.textContent = b.dataset.ime = (f.querySelector("[data-anim-igraj]") || f.hasAttribute("data-anim3d")) ? "▶ 3D video" : "3D pogled";
     b.className = "print:hidden rounded-lg bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white hover:bg-blue-500";
     b.style.whiteSpace = "nowrap";
     b.onclick = function () {
