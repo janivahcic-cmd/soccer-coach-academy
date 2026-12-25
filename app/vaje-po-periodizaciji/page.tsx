@@ -6,6 +6,8 @@ import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { STEBRI, kazaloVaj } from "@/lib/vaje-po-periodizaciji";
 import BankaVaj from "../components/BankaVaj";
 import LestvicaVaj from "../components/LestvicaVaj";
+import { BANKA_VAJ } from "@/lib/banka-vaj";
+import { LESTVICA_VAJ } from "@/lib/lestvica-vaj";
 
 export const metadata: Metadata = { title: `Vaje po periodizaciji – ${IME_STRANI}` };
 
@@ -35,7 +37,7 @@ const skripta = `(function () {
   }
   function rang(t) { var m = t.match(/T(\\d)\\s*–\\s*T(\\d)/), o = []; if (m) for (var i = +m[1]; i <= +m[2]; i++) o.push("T" + i); return o; }
   function pokazi() {
-    podi.forEach(function (b) { b.hidden = st.s !== "vse" && b.dataset.vpSteber !== st.s; });
+    podi.forEach(function (b) { b.hidden = st.s === "vse" || b.dataset.vpSteber !== st.s; });
     oznaci("[data-vp-s]", "data-vp-s", st.s); oznaci("[data-vp-pod]", "data-vp-pod", st.p); oznaci("[data-vp-o]", "data-vp-o", st.o);
     [].slice.call(tSel.options).forEach(function (o) { o.hidden = o.value !== "vse" && st.o !== "vse" && o.dataset.o !== st.o; });
     var n = 0, vidne = 0;
@@ -58,6 +60,19 @@ const skripta = `(function () {
   q.addEventListener("input", function () { st.q = q.value.trim().toLowerCase(); st.n = 30; pokazi(); });
   var h = location.hash.replace(/^#vp-/, ""); if (STEBRI_ID.indexOf(h) >= 0) st.s = h;
   pokazi();
+})();
+(function () {
+  var g = document.getElementById("vp-zavihki"); if (!g || g.dataset.ok) return; g.dataset.ok = "1";
+  var gumbi = [].slice.call(g.querySelectorAll("[data-vp-zav]")), plosce = [].slice.call(document.querySelectorAll("[data-vp-plosca]"));
+  function odpri(id) { plosce.forEach(function (p) { p.hidden = p.dataset.vpPlosca !== id; }); gumbi.forEach(function (b) { var a = b.dataset.vpZav === id; b.setAttribute("aria-selected", a ? "true" : "false"); b.classList.toggle("vp-zav-akt", a); }); }
+  g.addEventListener("click", function (e) { var b = e.target.closest("[data-vp-zav]"); if (b) odpri(b.dataset.vpZav); });
+  function izHash() {
+    var h = decodeURIComponent(location.hash.slice(1)); if (!h) return; var t = document.getElementById(h); if (!t) return;
+    var p = t.closest("[data-vp-plosca]"); if (!p) return; odpri(p.dataset.vpPlosca);
+    if (t.tagName === "DETAILS") t.open = true;
+    if (t !== p) setTimeout(function () { t.scrollIntoView({ block: "start" }); }, 60);
+  }
+  window.addEventListener("hashchange", izHash); izHash();
 })();`;
 
 export default function VajePoPeriodizaciji() {
@@ -71,14 +86,20 @@ export default function VajePoPeriodizaciji() {
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · sezona 2026/27</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Vaje po periodizaciji</h1>
-        <p className="mt-2 max-w-3xl text-slate-300">Vseh {K.length} vaj iz naših treningov na enem mestu: izberi steber in podsegment, obdobje ali teden – vaja se odpre z enim klikom. Ne veš, kaj ta teden potrebuješ? <Link href="/priprave#svetovalec" className="font-semibold text-emerald-300 hover:underline">Svetovalec priprav →</Link></p>
+        <p className="mt-2 max-w-3xl text-slate-300">Vse vaje na enem mestu. Poišči vajo iz naših treningov ali odpri banko vaj in metodično lestvico. Ne veš, kaj ta teden potrebuješ? <Link href="/priprave#svetovalec" className="font-semibold text-emerald-300 hover:underline">Svetovalec priprav →</Link></p>
+        <div id="vp-zavihki" role="tablist" className="sticky top-16 z-10 mt-6 grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/95 p-1 text-sm backdrop-blur">
+          <button type="button" role="tab" data-vp-zav="iskanje" aria-selected="true" className="vp-zav vp-zav-akt rounded-lg px-2 py-2 font-semibold">🔎 Poišči<span className="hidden sm:inline"> vajo</span><span className="hidden text-[11px] font-normal opacity-70 sm:block">{K.length} vaj iz treningov</span></button>
+          <button type="button" role="tab" data-vp-zav="banka" aria-selected="false" className="vp-zav rounded-lg px-2 py-2 font-semibold">📚 Banka vaj<span className="hidden text-[11px] font-normal opacity-70 sm:block">{BANKA_VAJ.length} z opisom</span></button>
+          <button type="button" role="tab" data-vp-zav="lestvica" aria-selected="false" className="vp-zav rounded-lg px-2 py-2 font-semibold">🪜 <span className="sm:hidden">Lestvica</span><span className="hidden sm:inline">Metodična lestvica</span><span className="hidden text-[11px] font-normal opacity-70 sm:block">{LESTVICA_VAJ.length} napad · obramba</span></button>
+        </div>
 
-        <div id="vaje-po-periodizaciji-iskalnik" className="mt-6">
+        <div data-vp-plosca="iskanje" className="mt-6">
+        <div id="vaje-po-periodizaciji-iskalnik">
           <div className="grid gap-2 sm:grid-cols-5">
             <button type="button" data-vp-s="vse" className="vp-gumb rounded-xl border border-slate-600 bg-slate-900 p-3 text-left"><span className="block text-lg">⚡</span><b>Vse</b><span className="block text-xs text-slate-400">{K.length} vaj</span></button>
             {STEBRI.map((s) => (
               <button key={s.id} type="button" data-vp-s={s.id} className="vp-gumb rounded-xl border border-slate-600 bg-slate-900 p-3 text-left">
-                <span className="block text-lg">{s.ikona}</span><b>{s.naslov}</b><span className="block text-xs text-slate-400">{steviloS(s.id)} · {s.opis}</span>
+                <span className="block text-lg">{s.ikona}</span><b>{s.naslov}</b><span className="block text-xs text-slate-400">{steviloS(s.id)} vaj</span>
               </button>
             ))}
           </div>
@@ -106,24 +127,26 @@ export default function VajePoPeriodizaciji() {
           <div className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {K.map((k, i) => (
               <article key={k.href + i} data-vp="" data-s={k.stebri.join(" ")} data-p={k.pod.join(" ")} data-o={k.obdobje} data-t={k.teden} data-md={k.md} data-k={k.kljuc} hidden={i >= 30}
-                className="flex flex-col rounded-xl border border-slate-700 bg-slate-950/60 p-3">
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                  <span className={`rounded px-1.5 py-0.5 ${BARVA_OB[k.obdobje]}`}>{OB_IME[k.obdobje]}{k.teden ? ` · ${k.teden}` : ""}{k.md ? ` · ${k.md}` : ""}</span>
-                  <span className="text-slate-400">{k.datum} · {k.minute}</span>
-                </div>
-                <h2 className="mt-1.5 text-base font-bold leading-snug">{k.naslov}</h2>
-                {k.opis && <p className="mt-1 text-sm text-slate-300">{k.opis}</p>}
-                <p className="mt-1 text-xs text-slate-400">{[k.del, k.prostor, k.igralci].filter(Boolean).join(" · ")}</p>
-                <Link href={k.href} className="mt-auto pt-2 text-sm font-semibold text-blue-300 hover:underline">Odpri vajo →</Link>
+                className="rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-600">
+                <Link href={k.href} className="flex h-full flex-col p-3">
+                  <span className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                    <span className={`rounded px-1.5 py-0.5 ${BARVA_OB[k.obdobje]}`}>{OB_IME[k.obdobje]}{k.teden ? ` · ${k.teden}` : ""}{k.md ? ` · ${k.md}` : ""}</span>
+                    <span className="text-slate-400">{k.datum} · {k.minute}</span>
+                  </span>
+                  <span className="mt-1.5 font-semibold leading-snug text-slate-100">{k.naslov}</span>
+                  {k.opis && <span className="mt-1 line-clamp-2 text-sm text-slate-400">{k.opis}</span>}
+                  <span className="mt-auto pt-2 text-sm font-semibold text-blue-300">Odpri →</span>
+                </Link>
               </article>
             ))}
           </div>
           <p id="vp-prazno" hidden className="mt-4 rounded-lg border border-slate-700 p-4 text-sm text-slate-300">Za izbrani filter ni vaj. Počisti filter ali izberi »Celo sezono«.</p>
           <button id="vp-vec" type="button" className="mt-4 w-full rounded-lg border border-slate-600 py-2 font-semibold hover:border-blue-400">Prikaži več</button>
         </div>
-        <BankaVaj />
-        <LestvicaVaj />
-        <style>{`.vp-akt{border-color:#14b8a6!important;background:#0f766e33!important;color:#fff}`}</style>
+        </div>
+        <div data-vp-plosca="banka" hidden className="mt-6"><BankaVaj /></div>
+        <div data-vp-plosca="lestvica" hidden className="mt-6"><LestvicaVaj /></div>
+        <style>{`.vp-akt{border-color:#14b8a6!important;background:#0f766e33!important;color:#fff}.vp-zav{color:#94a3b8}.vp-zav-akt{background:#0f766e;color:#fff}.vp-vaja>summary::-webkit-details-marker{display:none}`}</style>
         <ZaganjalnikSkripte koda={`var STEBRI_ID = ${JSON.stringify(STEBRI.map((s) => s.id))};` + skripta} />
       </main>
     </>
