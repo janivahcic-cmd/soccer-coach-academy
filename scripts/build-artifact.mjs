@@ -333,4 +333,11 @@ if (existsSync(PDF_PB)) {
   copyFileSync(PDF_PB, join(DEST, "pdf/periodizacija-vaj-barve.pdf"));
   console.log("Kopirano: artifact/pdf/periodizacija-vaj-barve.pdf");
 }
+// Celoten program 2027 po dnevih → artifact/pdf/program-2027-po-dnevih.pdf.
+const PDF_P27 = new URL("../dokumenti/program-2027-po-dnevih.pdf", import.meta.url).pathname;
+if (existsSync(PDF_P27)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_P27, join(DEST, "pdf/program-2027-po-dnevih.pdf"));
+  console.log("Kopirano: artifact/pdf/program-2027-po-dnevih.pdf");
+}
 console.log(`Skupaj ${sekcije.length} strani.`);
