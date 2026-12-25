@@ -32,7 +32,8 @@
     "gen:periodizacija-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-periodizacija-barve-pdf.mjs",
     "gen:program-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-program-celoten-pdf.mjs",
     "gen:treningi-1-stran": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-treningi-ena-stran-pdf.mjs",
-    "gen:ogrevanja-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-ogrevanja-pdf.mjs"
+    "gen:ogrevanja-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-ogrevanja-pdf.mjs",
+    "gen:ogrevanje-abc": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-ogrevanje-vaje-pdf.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

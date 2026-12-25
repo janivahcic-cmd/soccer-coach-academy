@@ -333,6 +333,13 @@ if (existsSync(PDF_PB)) {
   copyFileSync(PDF_PB, join(DEST, "pdf/periodizacija-vaj-barve.pdf"));
   console.log("Kopirano: artifact/pdf/periodizacija-vaj-barve.pdf");
 }
+// Vaje ogrevanja A/B/C.
+const PDF_OGV = new URL("../dokumenti/ogrevanje-vaje-abc.pdf", import.meta.url).pathname;
+if (existsSync(PDF_OGV)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_OGV, join(DEST, "pdf/ogrevanje-vaje-abc.pdf"));
+  console.log("Kopirano: artifact/pdf/ogrevanje-vaje-abc.pdf");
+}
 // Vsa ogrevanja.
 const PDF_OG = new URL("../dokumenti/ogrevanja-vsa.pdf", import.meta.url).pathname;
 if (existsSync(PDF_OG)) {
