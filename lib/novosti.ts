@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/vaje-po-periodizaciji#pdf-treningi-1-stran", naslov: "PDF: vsak trening po dnevih na eni strani A4 – barvno po obdobjih in ciljih vaj (69 strani)", kje: "Metodika → Vaje po periodizaciji" },
   { href: "/vaje-po-periodizaciji#pdf-program-2027", naslov: "PDF: program 2027 po dnevih in periodizaciji – 69 treningov, vsaka vaja z natančnim opisom in diagramom (317 strani)", kje: "Metodika → Vaje po periodizaciji" },
   { href: "/zimske-priprave#pv-2027-01-12-1", naslov: "7 vaj po programu: dinamična tehnika po linijah in dvojna povratna (12. 1.), odvzem po zraku (4. 3.), situacijska TE-TA po pozicijah (6. 4.), podajalni vzorec v dveh skupinah (14. 4.), sprejem z obratom skozi ovire (11. 5.), 1. cona – pritisk veznih in napadalcev (18. 5.)", kje: "Priprave in Tekmovalna sezona → Po datumih" },
   { href: "/pomocnik", naslov: "AI pomočnik (prototip): vpišeš urnik tedna, pomočnik po periodizaciji sestavi treninge samo iz naše banke vaj, s cilji in povezavo do diagrama; popravek s pogovorom (dež, manj igralcev)", kje: "Znanje in gradivo → AI pomočnik" },

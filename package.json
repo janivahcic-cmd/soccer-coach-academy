@@ -30,7 +30,8 @@
     "gen:prirocnik-t2b": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-tedenski-prirocnik.mjs",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/*.test.mjs\"",
     "gen:periodizacija-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-periodizacija-barve-pdf.mjs",
-    "gen:program-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-program-celoten-pdf.mjs"
+    "gen:program-pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-program-celoten-pdf.mjs",
+    "gen:treningi-1-stran": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-treningi-ena-stran-pdf.mjs"
   },
   "dependencies": {
     "next": "16.2.10",
