@@ -9,6 +9,7 @@
 import type { Diagram, DiagramPuscica, Trening, Vaja } from "./treningi.ts";
 import { sestaviOgrevanje } from "./ogrevanje.ts";
 import { tedniPomlad, type TedenSezone } from "./sezona-pomlad.ts";
+import { MOC_PO_TEDNIH, RONDO_PO_TEDNIH, SPRINT_PO_TEDNIH, SPRINT_DRAZLJAJI } from "./pomlad-raznolikost.ts";
 
 // --- Diagram iz kratkega opisa -------------------------------------------------------
 
@@ -33,6 +34,8 @@ export type DSpec = {
   cone?: Diagram["cone"];
   pu?: [number, number, number, number, "p" | "t" | "v", string?][];
   leg: string[];
+  /** Ročna postavitev igralcev (nadomesti A/B/N/lay). */
+  igr?: Diagram["igralci"];
 };
 
 function razporedi(n: number, x0: number, x1: number, v: number): { x: number; y: number }[] {
@@ -81,7 +84,9 @@ export function diagram(naslov: string, d: DSpec): Diagram {
       { x: s, y: v / 4, navpicen: true, velikost: 2 }, { x: s, y: (3 * v) / 4, navpicen: true, velikost: 2 },
     );
   const igralci: Diagram["igralci"] = [];
-  if (d.lay === "rondo") {
+  if (d.igr) {
+    igralci.push(...d.igr);
+  } else if (d.lay === "rondo") {
     obod(d.A, s, v).forEach((p) => igralci.push({ ...p, ekipa: "A" }));
     razporedi(d.B, s * 0.35, s * 0.65, v).forEach((p) => igralci.push({ ...p, ekipa: "B" }));
     razporedi(d.N ?? 0, s * 0.5, s * 0.5, v).forEach((p) => igralci.push({ ...p, ekipa: "N", oznaka: "J" }));
@@ -238,7 +243,7 @@ export const PRIORITETA_TEDNA: Record<number, number> = {
 // --- Stalni deli (enaki po strukturi, prilagojeni mezociklu) ----------------------------------
 
 type Napake = [string, string][];
-const NAPAKE_MOCI: Record<1 | 2 | 3, { nap: Napake; pou: string[] }> = {
+const NAPAKE_MOCI: Record<1 | 2 | 3 | 4, { nap: Napake; pou: string[] }> = {
   1: {
     nap: [["Koleno uhaja navznoter pri bolgarskem počepu.", "»Koleno sledi prstom, potisni skozi peto.«"], ["Nordijski upogib s pregibom v kolku.", "»Ena ravna linija od kolena do glave.«"]],
     pou: ["Trup stabilen, kolk ostane raven.", "Počasen spust pri nordijskem upogibu.", "Tempo 3 s dol – kakovost pred številom."],
@@ -251,9 +256,13 @@ const NAPAKE_MOCI: Record<1 | 2 | 3, { nap: Napake; pou: string[] }> = {
     nap: [["Trd doskok na pete z iztegnjenimi koleni.", "»Mehko na celo stopalo, kolena in kolk se upogneta skupaj.«"], ["Koleno pri enonožnem odrivu uhaja navznoter (kolk–koleno–gleženj ni v liniji).", "»Kolk, koleno in gleženj v eni liniji – koleno nad drugim prstom.«"], ["Trup pri doskoku pade naprej ali vstran.", "»Prsni koš pokonci, trebuh napet – doskok zadrži 2 s.«"], ["Predolg stik s tlemi pri zaporednih odrivih.", "»Tla so vroča – kratek, hiter odriv.«"]],
     pou: ["Mehak doskok na celo stopalo.", "Kolk–koleno–gleženj v liniji, trup stabilen.", "Kratek stik s tlemi pri zaporednih odrivih."],
   },
+  4: {
+    nap: [["Pri zaustavitvi koleno uhaja navznoter, trup pade naprej.", "»Nizko v kolku, koleno nad prsti, prsni koš pokonci.«"], ["Zaustavitev v enem dolgem koraku (trda peta).", "»Dva do trije kratki koraki – zaviraj postopno.«"]],
+    pou: ["Zaustavitev v 2–3 kratkih korakih, nizka drža.", "Koleno nad prsti, trup pokonci.", "Nordijski upogib na koncu bloka, počasen spust."],
+  },
 };
 
-const MOC_VAJE: Record<1 | 2 | 3, { n: string; pot: string[]; int: string; abc: [string, string, string] }> = {
+const MOC_VAJE: Record<1 | 2 | 3 | 4, { n: string; pot: string[]; int: string; abc: [string, string, string] }> = {
   1: {
     n: "Moč – vzdrževanje: enonožna moč in preventiva zadnje lože / primikalk",
     pot: [
@@ -275,6 +284,17 @@ const MOC_VAJE: Record<1 | 2 | 3, { n: string; pot: string[]; int: string; abc: 
     ],
     int: "3 kontrasti × 3 ponovitve; polni odmor 60–90 s (kakovost hitrosti, ne utrujenost).",
     abc: ["3 × 3 kontrasti, šprint na znak (reakcija).", "3 × 3 kontrasti po zapisu.", "2 × 3, brez upora partnerja (samo skok + šprint)."],
+  },
+  4: {
+    n: "Moč – zaviranje in trup: zaustavitve, bočni izpad, nordijski, bočna opora",
+    pot: [
+      "Postaja 1: pospešek 8 m → zaustavitev v 2–3 korakih v nizki drži (zadrži 2 s) 2 × 4.",
+      "Postaja 2: bočni izpad z zaustavitvijo in odrivom nazaj 2 × 5 na nogo.",
+      "Postaja 3: nordijski upogib s partnerjem 2 × 4 (počasen spust) – edini ekscentrični odmerek dneva.",
+      "Postaja 4: bočna opora z dvigom zgornje noge 2 × 20 s na stran.",
+    ],
+    int: "4 postaje × 2 seriji; 40 s dela / 20 s menjava, 1 min med krogoma.",
+    abc: ["Zaustavitev na znak partnerja (levo ali desno) in takoj pospešek nazaj.", "Po zapisu.", "Zaustavitev iz teka 5 m, bočni izpad brez odriva, opora na kolenu."],
   },
   3: {
     n: "Moč – nizek volumen, visoka kakovost: skok v daljino, enonožni odrivi, nordijski",
@@ -315,11 +335,11 @@ function ogrevanjeTorek(): Spec {
   };
 }
 
-function mocTorek(m: 1 | 2 | 3): Spec {
+function mocTorek(m: 1 | 2 | 3 | 4): Spec {
   const x = MOC_VAJE[m];
   return {
     n: x.n,
-    c: m === 2 ? "Prenos moči v hitrost prvega koraka (kontrast) – vzdrževanje iz priprav." : "Vzdrževati moč iz priprav z majhnim volumnom; preventiva zadnje lože in dimelj.",
+    c: m === 2 ? "Prenos moči v hitrost prvega koraka (kontrast) – vzdrževanje iz priprav." : m === 4 ? "Zaviranje in sprememba smeri brez poškodb; moč trupa za dvoboj – vzdrževanje z majhnim volumnom." : "Vzdrževati moč iz priprav z majhnim volumnom; preventiva zadnje lože in dimelj.",
     k: m === 3 ? "Igralec oceni kakovost doskoka (tiho, mehko, v liniji) in sam prekine serijo, ko doskok postane trd." : "Igralec oceni kakovost ponovitve (tehnika pred številom) in sam prekine serijo, ko tehnika pade.",
     p: "Rob igrišča, 4 postaje (ali 4 proge po 15 m za kontrast).",
     i: "28 igralcev v parih na 4 postajah (7 igralcev = 3–4 pari na postajo); vratarji s trenerjem vratarjev.",
@@ -423,65 +443,136 @@ export const SPRINT_MD1 = {
   medSerijama: "7–10 min (rondo z nizko intenzivnostjo)",
 };
 
-function aktivacijaPetek(m: 1 | 2 | 3, serije: 1 | 2 = 2): Spec {
+function aktivacijaPetek(m: 1 | 2 | 3, serije: 1 | 2 = 2, st = 1): Spec {
   const n = serije === 1 ? "4" : SPRINT_MD1.ponovitve(m);
+  const dr = SPRINT_DRAZLJAJI[SPRINT_PO_TEDNIH[st] ?? 1];
   return {
-    n: serije === 1 ? "Aktivacija B (skrajšana) + reakcijski šprinti 5–10 m (1 serija)" : "Aktivacija B (skrajšana) + reakcijski šprinti 5–10 m – 1. serija",
+    n: `Aktivacija B (skrajšana) + reakcijski šprinti: ${dr.ime}${serije === 1 ? " (1 serija)" : " – 1. serija"}`,
     c: "Svežina in hitrost reakcije dan pred tekmo; največja hitrost, zelo majhen volumen, popolna obnova med ponovitvami.",
-    k: "Igralec reagira na vizualni signal (barva, smer roke), ne na glas – kot na tekmi.",
+    k: `Igralec reagira na dražljaj, kot ga ponudi tekma: ${dr.signal.toLowerCase()}.`,
     p: "Polovica igrišča, 4 proge po 10 m.",
     i: "28 igralcev v 4 skupinah po 7; vratarji s trenerjem vratarjev.",
     o: ["16 stožcev", "Barvni stožci (2 barvi)", "Žoge za podaje v odmoru"],
     int: `Ogrevanje 5–6′, nato ${serije === 1 ? "1 serija" : "1. serija"} × ${n} reakcijskih šprintov (5–10 m, ≈ 2 s, ≥ 95 %); med ponovitvami ${SPRINT_MD1.odmor}.${serije === 2 ? ` 2. serija sledi po ${SPRINT_MD1.medSerijama}.` : ""}`,
     rot: "Pari tekmujejo; v odmoru par hodi nazaj in si lahko podaja (brez teka).",
-    pol: "Pari na startni črti, trener 10 m pred njimi z dvema barvnima stožcema.",
+    pol: `Pari na startni črti, trener 10 m pred njimi – dražljaj tedna: ${dr.signal.toLowerCase()}.`,
     vl: "Tekmovalca; zadnji v vrsti kliče rezultat.",
     pot: [
       ...sestaviOgrevanje("B", "Pred igro (praksa)", true).slice(0, 3),
-      "Reakcijski šprinti: trener dvigne barvo → šprint k stožcu te barve (5 m levo ali desno, nato 5 m naprej).",
+      `Reakcijski šprinti (${dr.ime}): ${dr.opis}`,
       `Med ponovitvami ${SPRINT_MD1.odmor} – naslednji šprint šele, ko je igralec spočit.`,
       "Zadnji šprint serije: start iz hrbta ali sede.",
     ],
     pr: ["Popolna obnova: 2–3 min med ponovitvami – vsak šprint ≥ 95 %.", "Pari po hitrosti (enakovredni).", "Ko hitrost pade (opazno počasnejši), serija konča."],
     pou: ["Prvi korak v pravo smer.", "Nizek start, roke delajo.", "Tekmovalnost brez utrujenosti."],
     kode: [],
-    prog: ["Dvojni signal (barva + smer)."],
+    prog: [dr.abc[0]],
     reg: ["PHV: 1 serija × 2–3 šprinti, brez starta s tal."],
-    nap: [["Napačen prvi korak (proti signalu).", "»Glej barvo, ne trenerja.«"], ["Igralec začne naslednji šprint, preden je spočit.", "»Počakaj 2–3 min – vsak šprint polno.«"]],
-    abc: ["Dvojni signal, start iz hrbta.", "Barvni signal.", "Signal z roko, start iz preže."],
+    nap: [dr.napaka, ["Igralec začne naslednji šprint, preden je spočit.", "»Počakaj 2–3 min – vsak šprint polno.«"]],
+    abc: dr.abc,
     mer: ["Vsi šprinti s polno hitrostjo (opazovanje).", "≥ 80 % pravilnih prvih korakov.", "Odmor med ponovitvami ≥ 2 min (trener meri s štoparico)."],
     t: "Hitrost reakcije ob izgubi in osvojitvi žoge – sveže noge za soboto.",
   };
 }
 
-function sprintiSerija2(m: 1 | 2 | 3): Spec {
+function sprintiSerija2(m: 1 | 2 | 3, st = 1): Spec {
   const n = SPRINT_MD1.ponovitve(m);
+  const dr = SPRINT_DRAZLJAJI[SPRINT_PO_TEDNIH[st] ?? 1];
   return {
-    n: "Reakcijski šprinti 5–10 m – 2. serija (po 7–10 min odmora)",
+    n: `Reakcijski šprinti: ${dr.ime} – 2. serija (po 7–10 min odmora)`,
     c: "Druga serija največje hitrosti po popolni obnovi; enaka kakovost kot v 1. seriji.",
-    k: "Igralec reagira na signal soigralca (dvig roke), ne trenerja.",
+    k: `Igralec reagira na dražljaj soigralca (${dr.signal.toLowerCase()}), ne trenerja.`,
     p: "Iste 4 proge po 10 m.",
     i: "28 igralcev v istih parih (4 skupine po 7); vratarji s trenerjem vratarjev (odrivi in izhodi).",
     o: ["Barvni stožci (2 barvi)", "Štoparica"],
     int: `${n} reakcijski šprinti (≈ 2 s, ≥ 95 %); med ponovitvami ${SPRINT_MD1.odmor}. Odmor pred serijo: ${SPRINT_MD1.medSerijama}.`,
-    rot: "Signal da partner (dvig leve ali desne roke); po vsakem šprintu zamenjata vlogi.",
+    rot: "Dražljaj da partner; po vsakem šprintu zamenjata vlogi.",
     pol: "Pari na startni črti, partner 10 m pred njim.",
     vl: "Tekmovalec in signalist.",
-    pot: ["Signal partnerja → šprint v smer roke (5 m bočno, nato 5 m naprej).", `Med ponovitvami ${SPRINT_MD1.odmor}.`, "Tedenski volumen šprintov MD-1: skupaj ≈ 50–60 m na igralca."],
+    pot: [dr.partner, `Med ponovitvami ${SPRINT_MD1.odmor}.`, "Tedenski volumen šprintov MD-1: skupaj ≈ 50–60 m na igralca."],
     pr: ["Popolna obnova med ponovitvami.", "Ko hitrost pade, igralec konča."],
     pou: ["Prvi korak v pravo smer.", "Polna hitrost, nato sprostitev."],
     kode: [],
-    prog: ["Signal s 3 možnostmi (levo, desno, nazaj)."],
+    prog: [dr.abc[0]],
     reg: ["PHV ali bolečina: brez 2. serije – podaje v paru."],
     nap: [["Igralec teče pod polno hitrostjo.", "»Raje 1 šprint manj, a vsak polno.«"], ["Odmor prekratek.", "»2–3 min – hodi, podajaj, nato znova.«"]],
-    abc: ["Signal s 3 možnostmi, start iz hrbta.", "Signal partnerja.", "2 šprinta, start iz preže."],
+    abc: [dr.abc[0], dr.abc[1], "2 šprinta, " + dr.abc[2].charAt(0).toLowerCase() + dr.abc[2].slice(1)],
     mer: ["Vsi šprinti ≥ 95 % (opazovanje).", "Odmor med serijama 7–10 min."],
     t: "Sveža hitrost za soboto.",
-    d: { s: 12, v: 12, g: "0", A: 2, B: 0, cone: [{ x: 10, y: 1, s: 1.5, v: 1.5, oznaka: "L" }, { x: 10, y: 9.5, s: 1.5, v: 1.5, oznaka: "D" }], pu: [[1.5, 6, 6, 2, "t"], [6, 2, 10.5, 1.8, "t", "5 + 5 m"]], leg: ["Signal partnerja → šprint levo ali desno (5 m bočno, 5 m naprej)", "Med ponovitvami 2–3 min aktivnega odmora"] },
+    d: { s: 12, v: 12, g: "0", A: 2, B: 0, cone: [{ x: 10, y: 1, s: 1.5, v: 1.5, oznaka: "L" }, { x: 10, y: 9.5, s: 1.5, v: 1.5, oznaka: "D" }], pu: [[1.5, 6, 6, 2, "t"], [6, 2, 10.5, 1.8, "t", "5 + 5 m"]], leg: [`${dr.ime[0].toUpperCase()}${dr.ime.slice(1)}: dražljaj da partner`, "Med ponovitvami 2–3 min aktivnega odmora"] },
   };
 }
 
 function rondoPetek(w: TedenSezone, omejitev: string): Spec {
+  const r = RONDO_PO_TEDNIH[w.st] ?? 1;
+  const tema = w.tema.split("·")[0].trim();
+  const skupno = { o: ["16 stožcev", "8 žog", "Majice v 3 barvah"], int: "3 × 2 min / 30 s – nizka intenzivnost (hkrati aktivni odmor 7–10 min med serijama šprintov)." };
+  if (r === 2) return {
+    n: "Rondo 4 + 4 : 2 s prehodom – po osvojitvi izhod v sosednji kvadrat – hitrost igre",
+    c: "Hitrost igre in prvi odziv po menjavi posesti: kdor osvoji, žogo takoj spravi iz pritiska; kdor izgubi, takoj pritisne.",
+    k: "Igralec ob osvojitvi najprej pogleda proti sosednjemu kvadratu (izhod), šele nato kratko podajo.",
+    p: "2 kvadrata po 12 × 12 m drug ob drugem (skupaj 24 × 12 m); na igrišču 3 taki pari.",
+    i: "28 igralcev: 3 skupine po 9–10 (4 + 4 : 2, pri 10 igralcih en prosti igralec); vratarji s trenerjem vratarjev.",
+    ...skupno,
+    rot: "Kdor izgubi žogo, gre z enim soigralcem v sredino; po 2 min menjava branilcev.",
+    pol: "Ekipa v posesti 4 po robu kvadrata A, 2 branilca v sredini; ekipa 4 čaka v kvadratu B.",
+    vl: "Napadalci: posest na 2 dotika. Branilca: po osvojitvi podaja v kvadrat B (izhod), nato se ekipi zamenjata.",
+    pot: ["4 : 2 v kvadratu A na 2 dotika.", "Branilca osvojita → takoj podaja v kvadrat B, kjer čaka 4; tisti dva, ki sta izgubila, gresta pritiskat v B.", `Omejitev tedna: ${omejitev}`],
+    pr: ["2 dotika.", "8 podaj = točka; izhod v B v ≤ 3 s po osvojitvi = točka branilcem."],
+    pou: ["Po osvojitvi prvi pogled v B.", "Po izgubi takoj pritisk (5 s).", "Telo odprto proti naslednji podaji."],
+    kode: ["PO2", "PN1", "N3"],
+    prog: ["Izhod samo z dolgo podajo po tleh v B."],
+    reg: ["Večja kvadrata (14 × 14 m), 3 dotiki."],
+    nap: [["Po osvojitvi branilec vodi žogo namesto podaje v B.", "»Prva misel – ven iz pritiska!«"], ["Po izgubi igralec obstane.", "»Izguba = 5 s pritiska.«"]],
+    abc: ["1 dotik v A, izhod v 2 s.", "2 dotika, izhod v 3 s.", "3 dotiki, kvadrata 14 × 14 m."],
+    mer: ["≥ 6 izhodov v B na serijo za skupino.", "Po izgubi pritisk v ≤ 2 s (opazovanje)."],
+    t: `Prvi odziv po menjavi posesti na tekmi; povezava s temo tedna (${tema}).`,
+    d: { s: 24, v: 12, g: "0", A: 4, B: 2, igr: [{ x: 1, y: 1, ekipa: "A" }, { x: 11, y: 1, ekipa: "A" }, { x: 1, y: 11, ekipa: "A" }, { x: 11, y: 11, ekipa: "A" }, { x: 5, y: 5, ekipa: "B" }, { x: 7, y: 7, ekipa: "B" }, { x: 13, y: 2, ekipa: "N" }, { x: 23, y: 2, ekipa: "N" }, { x: 13, y: 10, ekipa: "N" }, { x: 23, y: 10, ekipa: "N" }], crte: [12], pu: [[6, 6, 18, 6, "p", "izhod v B"]], leg: ["Kvadrat A (levo): 4 modri po robu, 2 rdeča v sredini", "Kvadrat B (desno): 4 zeleni – soigralci rdečih, čakajo izhod", "Rdeča osvojita → podaja v B; modra, ki izgubita, gresta pritiskat v B"] },
+  };
+  if (r === 3) return {
+    n: "Rondo 6v3 s ciljnim igralcem – podaja skozi linijo – hitrost igre",
+    c: "Hitrost igre z namenom: posest, ki išče podajo skozi linijo do ciljnega igralca na drugi strani.",
+    k: "Igralec pred sprejemom preveri, ali je odprta podaja skozi linijo do ciljnega igralca.",
+    p: "3 polja po 18 × 12 m; na krajši stranici vsakega polja ciljna cona 3 m z igralcem.",
+    i: "28 igralcev: 3 skupine po 9 (6 + ciljni igralec : 3 – ciljni je eden od šestih po vrsti) + 1 igralec menja branilca; vratarji s trenerjem vratarjev.",
+    ...skupno,
+    rot: "Po vsaki seriji 3 nova branilca; ciljni igralec se menja po vsaki točki.",
+    pol: "5 napadalcev po robu, ciljni igralec v coni na drugi strani, 3 branilci v liniji med njimi.",
+    vl: "Napadalci: premakniti branilce in najti režo. Branilci: zapirajo sredino, eden pritisne.",
+    pot: ["Posest 5 : 3 na 2 dotika.", "Podaja skozi linijo branilcev do ciljnega igralca = točka; ciljni žogo vrne in vstopi, podajalec gre v cono.", `Omejitev tedna: ${omejitev}`],
+    pr: ["2 dotika.", "Podaja skozi linijo = 2 točki; 8 podaj = 1 točka."],
+    pou: ["Premakni branilce z 2–3 hitrimi podajami, nato skozi.", "Ciljni igralec se odpre med branilcema.", "Branilci: kompaktno, brez reže v sredini."],
+    kode: ["N2", "N4", "O3"],
+    prog: ["Ciljni igralec sme žogo sprejeti samo z obratom (1 dotik naprej)."],
+    reg: ["Polje 20 × 14 m, 3 dotiki."],
+    nap: [["Hitenje: podaja skozi linijo, ko je zaprta.", "»Najprej premakni, nato skozi.«"], ["Ciljni igralec stoji za branilcem.", "»Med dva branilca – v režo.«"]],
+    abc: ["1 dotik, polje 16 × 10 m.", "2 dotika.", "3 dotiki, polje 20 × 14 m."],
+    mer: ["≥ 3 podaje skozi linijo na serijo.", "Branilci osvojijo žogo v ≤ 20 s povprečno."],
+    t: `Igra skozi linijo na tekmi; povezava s temo tedna (${tema}).`,
+    d: { s: 18, v: 12, g: "0", A: 6, B: 3, igr: [{ x: 0.6, y: 1, ekipa: "A" }, { x: 0.6, y: 11, ekipa: "A" }, { x: 7, y: 0.6, ekipa: "A" }, { x: 7, y: 11.4, ekipa: "A" }, { x: 1, y: 6, ekipa: "A" }, { x: 11, y: 3, ekipa: "B" }, { x: 11, y: 6, ekipa: "B" }, { x: 11, y: 9, ekipa: "B" }, { x: 16.5, y: 6, ekipa: "A", oznaka: "C" }], crte: [15], cone: [{ x: 15, y: 0, s: 3, v: 12, oznaka: "cilj" }], pu: [[3, 6, 16.5, 6, "p", "skozi linijo = 2"]], leg: ["5 modrih po robu, 3 rdeči v liniji", "Ciljni igralec v coni (desno)", "Podaja skozi linijo do ciljnega = 2 točki"] },
+  };
+  if (r === 4) return {
+    n: "Rondo tri barve 4 + 4 : 4 na 2 dotika – hitrost igre",
+    c: "Varovanje posesti in menjava strani: dve barvi držita žogo proti tretji; kdor izgubi, brani.",
+    k: "Igralec pred sprejemom ve, kje je stran z manj branilci (menjava strani).",
+    p: "2 polja po 20 × 20 m (ali 3 po 16 × 16 m pri 3 skupinah po 9–10).",
+    i: "28 igralcev: 2 skupini po 12 (3 barve po 4) + 4 menjave (po seriji zamenjajo 4 igralce); vratarji s trenerjem vratarjev.",
+    ...skupno,
+    rot: "Barva, ki izgubi žogo, postane branilna barva.",
+    pol: "Dve barvi v posesti razporejeni po polju (širina), branilna barva v sredini.",
+    vl: "V posesti: širina in globina, menjava strani. Branilci: skupni pritisk, zapiranje sredine.",
+    pot: ["Dve barvi proti tretji na 2 dotika.", "Barva, ki izgubi, brani; kdor osvoji, s svojo barvo takoj igra z drugo barvo.", `Omejitev tedna: ${omejitev}`],
+    pr: ["2 dotika.", "10 podaj = točka; menjava strani (podaja z ene polovice polja na drugo) = 2 točki."],
+    pou: ["Široko – polje je veliko.", "Menjaj stran, ko branilci pritisnejo na eno stran.", "Po izgubi takoj pritisk."],
+    kode: ["N5", "N6", "PN2"],
+    prog: ["Igralec, ki poda menjavo strani, ima nato 1 dotik."],
+    reg: ["3 dotiki, branilci samo 3."],
+    nap: [["Vsi se zberejo okoli žoge.", "»Široko – en igralec vedno na drugi strani.«"], ["Po izgubi barva počasi preide v obrambo.", "»Izguba = takoj pritisk.«"]],
+    abc: ["1 dotik, polje 16 × 16 m.", "2 dotika.", "3 dotiki, polje 22 × 22 m."],
+    mer: ["≥ 2 niza po 10 podaj na serijo.", "≥ 3 menjave strani na serijo."],
+    t: `Varovanje posesti in menjava strani na tekmi; povezava s temo tedna (${tema}).`,
+    d: { s: 20, v: 20, g: "0", A: 4, B: 4, igr: [{ x: 1, y: 1, ekipa: "A" }, { x: 19, y: 1, ekipa: "A" }, { x: 1, y: 19, ekipa: "A" }, { x: 19, y: 19, ekipa: "A" }, { x: 10, y: 0.8, ekipa: "N" }, { x: 10, y: 19.2, ekipa: "N" }, { x: 0.8, y: 10, ekipa: "N" }, { x: 19.2, y: 10, ekipa: "N" }, { x: 8, y: 8, ekipa: "B" }, { x: 12, y: 8, ekipa: "B" }, { x: 8, y: 12, ekipa: "B" }, { x: 12, y: 12, ekipa: "B" }], pu: [[1, 1, 19, 19, "p", "menjava strani = 2"]], leg: ["Modri 4 v kotih in zeleni 4 na sredinah stranic držita žogo", "Rdeči 4 v sredini branijo", "Barva, ki izgubi žogo, brani"] },
+  };
   return {
     n: "Rondo 5v2 / 6v3 na 2 dotika – hitrost igre",
     c: "Hitrost odločitve in podaje; protipritisk dveh po izgubi.",
@@ -502,7 +593,7 @@ function rondoPetek(w: TedenSezone, omejitev: string): Spec {
     nap: [["Sprejem s hrbtom proti branilcu.", "»Odpri se, sprejmi z dalnjo nogo.«"], ["Oba branilca na žogo.", "»Eden pritisne, drugi zapre sredino.«"]],
     abc: ["1 dotik, 6v3 v 12 × 12 m.", "2 dotika.", "3 dotiki, 15 × 15 m."],
     mer: ["≥ 2 niza po 10 podaj na serijo.", "Branilca osvojita žogo v ≤ 15 s povprečno."],
-    t: `Hitrost igre na tekmi; povezava s temo tedna (${w.tema.split("·")[0].trim()}).`,
+    t: `Hitrost igre na tekmi; povezava s temo tedna (${tema}).`,
     d: { s: 12, v: 12, g: "0", lay: "rondo", A: 5, B: 2, pu: [[0.6, 6, 11.4, 6, "p", "razcepna = 2"]], leg: ["Modri 5 po robu, rdeča 2 v sredini", "Razcepna podaja med branilcema = 2 točki"] },
   };
 }
@@ -618,7 +709,7 @@ export const torek = (w: TedenSezone, teh: Spec, mala: Spec, dvoboj: Spec): Slot
   const m = w.mezocikel as 1 | 2 | 3;
   return [
     { min: 10, del: "uvodni", spec: ogrevanjeTorek() },
-    { min: m === 3 ? 10 : 12, del: "glavni", spec: mocTorek(m) },
+    { min: m === 3 ? 10 : 12, del: "glavni", spec: mocTorek(m === 3 && MOC_PO_TEDNIH[w.st] !== 4 ? 3 : MOC_PO_TEDNIH[w.st] ?? m) },
     { min: 14, del: "glavni", spec: teh },
     { min: 20, del: "glavni", spec: mala },
     { min: m === 3 ? 12 : 10, del: "glavni", spec: dvoboj },
@@ -642,9 +733,9 @@ export const sreda = (w: TedenSezone, p: Pick<ProTeden, "vzorec">, poz: Spec, ve
 
 // MD-1: 1. serija šprintov v aktivaciji → rondo (8′ = odmor 7–10 min) → 2. serija šprintov → standardi → kratka igra.
 export const petek = (w: TedenSezone, p: Pick<ProTeden, "kljuci">, omejitev: string, std: Spec, igra: Spec): Slot[] => [
-  { min: 12, del: "uvodni", spec: aktivacijaPetek(w.mezocikel as 1 | 2 | 3) },
+  { min: 12, del: "uvodni", spec: aktivacijaPetek(w.mezocikel as 1 | 2 | 3, 2, w.st) },
   { min: 8, del: "glavni", spec: rondoPetek(w, omejitev) },
-  { min: 5, del: "glavni", spec: sprintiSerija2(w.mezocikel as 1 | 2 | 3) },
+  { min: 5, del: "glavni", spec: sprintiSerija2(w.mezocikel as 1 | 2 | 3, w.st) },
   { min: 13, del: "glavni", spec: { ...std, int: std.int.replace(/^15 min/, "13 min") } },
   { min: 14, del: "glavni", spec: igra },
   { min: 8, del: "zakljucni", spec: navodilaPetek(p as ProTeden, w) },

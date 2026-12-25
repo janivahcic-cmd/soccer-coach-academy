@@ -1,6 +1,7 @@
 // Rubrika »Ogrevanje« na vrhu vsakega treninga 2027: ogrevanje, ki pripada datumu in periodizaciji
 // (zaporedje A/B/C po tipu dneva, blok priprav, priprava po tipu dneva) + uskladitev časov, da ima vsako
 // ogrevanje vse 4 dele (segrevanje, mobilnost, aktivacija, priprava). Brez imen igralcev.
+import { drazljajIzNaslova } from "./pomlad-raznolikost.ts";
 import { ogrevanjeDeli, ogrevanjePriprava, ogrevanjeTreningov, IZBOR_MOB, IZBOR_AKT, type Zaporedje, type TipPriprave } from "./ogrevanje.ts";
 
 export type DelRubrike = { ime: string; min: string; vaje: string[] };
@@ -177,7 +178,7 @@ export function uskladiOgrevanja(treningi: T[]) {
         { ime: "Segrevanje B", min: "2′", vaje: seg("B") },
         { ime: "Mobilnost B", min: "2′", vaje: mob("B", 3) },
         { ime: "Aktivacija B", min: "2′", vaje: akt("B", 2) },
-        { ime: "Priprava – reakcijski šprinti (pred igro)", min: "6′", vaje: ["Trener dvigne barvo → šprint k stožcu te barve (5 m levo/desno + 5 m naprej)", "1 serija × 3–4 šprinte, 2–3 min aktivnega odmora", "Zadnji šprint: start iz hrbta ali sede"] },
+        { ime: `Priprava – reakcijski šprinti: ${drazljajIzNaslova(n).ime}`, min: "6′", vaje: [drazljajIzNaslova(n).opis, "1 serija × 3–4 šprinte, 2–3 min aktivnega odmora", "Vsak šprint polno (≥ 95 %), naslednji šele spočit"] },
       ], opomba: "Dan pred tekmo (MD-1): skrajšano zaporedje B." };
     }
     if (r) t.ogrevanje = { zaporedje: z, tip, skrajsano: skr, blok, ...r };

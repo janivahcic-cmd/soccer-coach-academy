@@ -205,6 +205,9 @@ const D_MOC_POSTAJE = mocPostaje("Moč – 4 postaje ob robu igrišča (7 igralc
 const D_MOC_KONTRAST = mocPostaje("Moč-hitrost – kontrastne postaje (skok/upor → šprint 10 m)", ["K1 skok → šprint", "K2 upor partnerja", "K3 bočni odriv", "Nordijski upogib"], [
   "Najprej moč (skok ali upor), takoj nato prost šprint 10 m", "Nazaj hoja, med serijami 90 s", "Kakovost pred količino – počasen šprint ustavimo",
 ]);
+const D_MOC_ZAVIRANJE = mocPostaje("Moč – zaviranje in trup: 4 postaje ob robu igrišča", ["P1 pospešek → zaustavitev", "P2 bočni izpad", "P3 nordijski upogib", "P4 bočna opora"], [
+  "Postaja 1: pospešek 8 m → zaustavitev v 2–3 korakih v nizki drži", "Na pisk rotacija v smeri urinega kazalca",
+]);
 const D_MOC_NIZEK = mocPostaje("Moč – nizek volumen: 4 postaje", ["Skok v daljino", "Enonožni odrivi", "Nordijski upogib", "Kopenhagenska opora"], [
   "Malo ponovitev, največja kakovost", "Pri skoku v daljino merimo najboljši skok", "Mehak, zaustavljen doskok na vsaki ponovitvi",
 ]);
@@ -451,6 +454,13 @@ const STANDARD: Standard[] = [
     "Na pisk rotacija v smeri urinega kazalca na naslednjo postajo.",
     "Vratarji s trenerjem vratarjev.",
   ], napake: N_MOC },
+  { re: /^Moč – zaviranje in trup/, diagram: D_MOC_ZAVIRANJE, izvedba: [
+    "4 postaje ob robu igrišča, na vsaki 7 igralcev v parih; postaja 1 ima progo 8 m s črto za zaustavitev.",
+    "Postaja 1: pospešek 8 m → zaustavitev v 2–3 kratkih korakih v nizki drži, zadrži 2 s (2 × 4).",
+    "Postaja 2: bočni izpad z zaustavitvijo in odrivom nazaj v začetni položaj (2 × 5 na nogo).",
+    "Postaja 3: nordijski upogib s partnerjem 2 × 4, počasen spust; postaja 4: bočna opora z dvigom zgornje noge 2 × 20 s na stran.",
+    "40 s dela / 20 s menjava; na pisk rotacija v smeri urinega kazalca. Vratarji s trenerjem vratarjev.",
+  ], napake: [{ napaka: "Pri zaustavitvi koleno uhaja navznoter, trup pade naprej.", popravek: "Nizko v kolku, koleno nad prsti, prsni koš pokonci." }, { napaka: "Zaustavitev v enem dolgem koraku (trda peta).", popravek: "Dva do trije kratki koraki – zaviraj postopno." }] },
   { re: /^Moč-hitrost – kontrastni par/, diagram: D_MOC_KONTRAST, izvedba: [
     "4 postaje ob robu igrišča, za vsako proga 15 m za šprint; 7 igralcev (3–4 pari) na postajo.",
     "Kontrast 1: skok iz polčepa z zaustavljenim doskokom × 4, takoj šprint 10 m.",

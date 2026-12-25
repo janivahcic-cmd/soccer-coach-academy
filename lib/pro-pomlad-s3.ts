@@ -1136,7 +1136,7 @@ export const P13: ProTeden = {
   sre: sreda(w13, p13v, p13Poz, p13Velika, p13I11),
   // Petek 11. 6.: zaključni turnir (tekma 12. 6. ni potrjena) – 1 serija šprintov, nato turnir 7v7.
   pet: [
-    { min: 12, del: "uvodni", spec: stalni.aktivacijaPetek(3, 1) },
+    { min: 12, del: "uvodni", spec: stalni.aktivacijaPetek(3, 1, 13) },
     { min: 10, del: "glavni", spec: stalni.rondoPetek(w13, "zmagovalec kvadrata izbere pravilo za naslednjo serijo.") },
     { min: 15, del: "glavni", spec: p13Skupine },
     { min: 15, del: "glavni", spec: p13Finale },

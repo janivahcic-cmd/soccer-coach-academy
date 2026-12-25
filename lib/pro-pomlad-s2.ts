@@ -617,7 +617,7 @@ export const P7: ProTeden = {
     { min: 5, del: "zakljucni", spec: stalni.ohlajanjeSreda(w7) },
   ],
   pet: [
-    { min: 12, del: "uvodni", spec: stalni.aktivacijaPetek(2, 1) },
+    { min: 12, del: "uvodni", spec: stalni.aktivacijaPetek(2, 1, 7) },
     { min: 36, del: "glavni", spec: p7Turnir },
     { min: 8, del: "glavni", spec: p7Std },
     { min: 4, del: "zakljucni", spec: p7Iztek },

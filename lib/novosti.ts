@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/tekmovalna-sezona#pv-2027-03-26-2", naslov: "Tekmovalna sezona manj enolična: okvir MD-4 / MD-3 / MD-1 ostane, stalni bloki pa se menjajo po tednih – 4 rondoji po temi tedna (s prehodom, s ciljnim igralcem, tri barve, 5v2), 4 dražljaji za šprinte (barva, zrcalo, do žoge, iz položajev), 4 bloki moči (tudi novo: zaviranje in trup)", kje: "Tekmovalna sezona → petki in torki" },
   { href: "/prilagodi-trening", naslov: "Prilagodi trening prostoru: izbereš trening in prostor po urniku (VU, VU 1/2, MU, ODBOJ, tekaška proga), čas in število igralcev – cilj, ogrevanje in periodizacija ostanejo, vaje se pomanjšajo, razdelijo v valove ali zamenjajo z enako vajo; tisk in AI preverjanje", kje: "Znanje in gradivo → Prilagodi trening prostoru" },
   { href: "/zimske-priprave#pv-2027-01-28-5", naslov: "Pregled priprav T1–T9: največ 4 glavne vaje na trening – 28. 1. in 11. 2. dve postaji hkrati, 25. 2. prehod z nadgradnjo zaključka, 4. 2. brez polnila, 12. 1. brez podvojene vaje", kje: "Zimske priprave → Po datumih" },
   { href: "/zimske-priprave#ogr-2027-01-11", naslov: "Rubrika »Ogrevanje« na vrhu vsakega treninga: zaporedje A/B/C po datumu in periodizaciji, 4 deli s časi; fartlek 8′ + mobilnost in aktivacija 3′ + priprava 4′", kje: "Priprave, Tekmovalna sezona, vsak trening in PDF-ji" },

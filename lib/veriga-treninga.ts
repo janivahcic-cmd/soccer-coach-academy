@@ -86,7 +86,7 @@ export function verigaTreninga(t: Trening): KorakVerige[] | null {
   if (!t.ucniIzidi || !t.ciljTreninga) return null;
   // Taktični sprožilec: prva glavna vaja s principi modela igre (blok moči, testi in šprinti nimajo principov).
   // Stalni petkov rondo ima enak kognitivni cilj vsak teden – za verigo vzamemo vajo teme tedna.
-  const glavne = t.vaje.filter((v) => v.del === "glavni" && v.kognitivniCilj && !v.naslov.startsWith("Rondo 5v2 / 6v3 na 2 dotika"));
+  const glavne = t.vaje.filter((v) => v.del === "glavni" && v.kognitivniCilj && !(v.naslov.startsWith("Rondo") && /hitrost igre/.test(v.naslov)));
   const takticne = glavne.filter((v) => v.principi?.length);
   // MD-1 (pomlad): igra teme tedna je zadnja glavna vaja (pred njo so šprinti in standardi).
   const izbrana = /MD-1\)/.test(t.datum) && t.sklop?.startsWith("Pro program pomlad") ? takticne[takticne.length - 1] : takticne[0];
