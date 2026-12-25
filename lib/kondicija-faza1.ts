@@ -48,13 +48,13 @@ export const NACRT_FAZA1: [string, string, string, string, string, string, strin
   ["Tor 16. 2.", "2027-02-16", "T6", "> 180 kratko", "10'", "Tehnične postaje · dinamična tehnika po prostoru", "1 : 1 : 1 intervalna 20'", "—", "—"],
   ["Čet 18. 2.", "2027-02-18", "T6", "—", "10'", "—", "7v7 s pravili igralcev 27'", "—", "1 serija letečih"],
   ["Pon 22. 2.", "2027-02-22", "T7", "> 180 (situacijska)", "10'", "Kontrast: EM → akcija z žogo (2 kroga)", "Situacijska igra 7v7 v pogojih tekme 2 × 9' · trojka in četvorka v obrambi", "EM", "—"],
-  ["Tor 23. 2.", "2027-02-23", "T7", "situacijska", "10'", "—", "Učni cikel 1/6 · igra v treh conah z vključevanjem v napad 26'", "—", "—"],
+  ["Tor 23. 2.", "2027-02-23", "T7", "situacijska", "ogrevanje: 4 igralne oblike", "—", "Učni cikel 1/6 · igra v treh conah z vključevanjem v napad 26'", "—", "—"],
   ["Čet 25. 2.", "2027-02-25", "T7", "—", "10'", "Koordinacija pred hitrostjo", "Prehod 4v4 → 4v3 20'", "—", "5 šprintov × 6 serij + zaključek"],
   ["Pon 1. 3.", "2027-03-01", "T8", "test", "—", "Test 30-15 IFT", "Srednji blok 22'", "—", "—"],
-  ["Tor 2. 3.", "2027-03-02", "T8", "situacijska (srednja)", "10'", "—", "1 + 10 : 10 v treh conah 20'", "—", "—"],
+  ["Tor 2. 3.", "2027-03-02", "T8", "situacijska (srednja)", "ogrevanje: 4 igralne oblike", "—", "1 + 10 : 10 v treh conah 20'", "—", "—"],
   ["Čet 4. 3.", "2027-03-04", "T8", "—", "—", "Testi hitrosti · 8 postaj 25/25", "Prekinitve v obrambi", "OM + RM vzdrževanje", "samo test"],
   ["Pon 8. 3.", "2027-03-08", "T9", "> 180 (situacijska)", "10'", "Kontrast 1 krog", "Situacijska igra 7v7 v pogojih tekme 2 × 9'", "EM (pol)", "—"],
-  ["Tor 9. 3.", "2027-03-09", "T9", "situacijska", "10'", "—", "Vodena igra – plan za 13. 3.", "—", "—"],
+  ["Tor 9. 3.", "2027-03-09", "T9", "situacijska", "ogrevanje: 4 igralne oblike", "—", "Vodena igra – plan za 13. 3.", "—", "—"],
   ["Čet 11. 3.", "2027-03-11", "T9", "—", "—", "Reakcija", "Protinapad 4v3 14'", "—", "3 šprinti × 4 serije + zaključek"],
 ];
 
@@ -507,6 +507,73 @@ const SITUACIJSKA: Omit<Vaja, "st" | "zacetek" | "konec"> = {
   diagram: { ...D_TRI_KORIDORJI, naslov: "Situacijska igra 7v7 z vratarji – 2 igrišči 32 × 30 m (pravila tekme)", legenda: ["Igrišče 1: dva gola z vratarjema; igrišče 2: gol z vratarjem proti 2 malima vratoma", "Prekinitve v 5 s, trener je sodnik", "2 × 9 min, 3 min odmora kot polčas"] },
 };
 
+
+// ── Ogrevanje z igralnimi oblikami (4 postaje) – situacijska priprava, metoda igre ──
+const D_OGREVANJE_IO: Diagram = {
+  naslov: "Ogrevanje z igralnimi oblikami – 4 postaje (1 + 2 : 2 · sredine 4 : 2 · 3 : 1 z menjavo mest · 2 + 2 : 2)",
+  sirina: 65, visina: 30,
+  cone: [
+    { x: 2, y: 1, s: 14, v: 13, oznaka: "P1 1 + 2 : 2" }, { x: 46, y: 1, s: 14, v: 13, oznaka: "P2 sredine 4 : 2 (tri barve)" },
+    { x: 2, y: 16, s: 14, v: 13, oznaka: "P3 3 : 1 menjava mest" }, { x: 46, y: 16, s: 14, v: 13, oznaka: "P4 2 + 2 : 2" },
+  ],
+  stozci: [{ x: 2, y: 1 }, { x: 16, y: 1 }, { x: 2, y: 14 }, { x: 16, y: 14 }, { x: 46, y: 1 }, { x: 60, y: 1 }, { x: 46, y: 14 }, { x: 60, y: 14 },
+    { x: 2, y: 16 }, { x: 16, y: 16 }, { x: 2, y: 29 }, { x: 16, y: 29 }, { x: 46, y: 16 }, { x: 60, y: 16 }, { x: 46, y: 29 }, { x: 60, y: 29 }],
+  igralci: [
+    { x: 4, y: 3, ekipa: "A" }, { x: 14, y: 3, ekipa: "A" }, { x: 9, y: 12, ekipa: "A", oznaka: "1" }, { x: 7, y: 7, ekipa: "B" }, { x: 11, y: 8, ekipa: "B" },
+    { x: 48, y: 3, ekipa: "A" }, { x: 58, y: 3, ekipa: "N" }, { x: 48, y: 12, ekipa: "N" }, { x: 58, y: 12, ekipa: "A" }, { x: 52, y: 7, ekipa: "B" }, { x: 55, y: 8, ekipa: "B" },
+    { x: 4, y: 18, ekipa: "A" }, { x: 14, y: 27, ekipa: "A" }, { x: 4, y: 27, ekipa: "A" }, { x: 9, y: 22, ekipa: "B" },
+    { x: 48, y: 22, ekipa: "N" }, { x: 58, y: 22, ekipa: "N" }, { x: 51, y: 19, ekipa: "A" }, { x: 55, y: 26, ekipa: "A" }, { x: 52, y: 23, ekipa: "B" }, { x: 55, y: 21, ekipa: "B" },
+  ],
+  zoge: [{ x: 9.6, y: 12.6 }, { x: 48.6, y: 3.6 }, { x: 4.6, y: 18.6 }, { x: 51.6, y: 19.6 }],
+  puscice: [
+    { od: { x: 9, y: 12 }, do: { x: 4, y: 3 }, vrsta: "podaja" }, { od: { x: 4, y: 3 }, do: { x: 14, y: 3 }, vrsta: "podaja" },
+    { od: { x: 48, y: 3 }, do: { x: 58, y: 12 }, vrsta: "podaja" }, { od: { x: 58, y: 3 }, do: { x: 58, y: 7 }, vrsta: "tek" },
+    { od: { x: 4, y: 18 }, do: { x: 4, y: 27 }, vrsta: "podaja" }, { od: { x: 14, y: 27 }, do: { x: 14, y: 18 }, vrsta: "tek", oznaka: "menjava mest" },
+    { od: { x: 51, y: 19 }, do: { x: 48, y: 22 }, vrsta: "podaja" }, { od: { x: 48, y: 22 }, do: { x: 55, y: 26 }, vrsta: "podaja" },
+  ],
+  legenda: ["4 postaje 14 × 13 m, po 7 igralcev (5 v igri + 2 čakata, menjava po 45 s)", "Na vsaki postaji 3 min, 30 s menjava – v smeri urinega kazalca", "Brez dvobojev s telesnim stikom v prvem krogu postaj"],
+};
+
+const OGREVANJE_IO: Omit<Vaja, "st" | "zacetek" | "konec"> = {
+  del: "uvodni",
+  naslov: "Ogrevanje z igralnimi oblikami – 4 postaje (metoda igre)",
+  cilj: "Ogrevanje skozi igro: posest in odkrivanje v majhnih skupinah (1 + 2 : 2, sredine 4 : 2, 3 : 1 z menjavo mest, 2 + 2 : 2) – telo in glava se pripravita na tekmovalne odločitve.",
+  kognitivniCilj: "Igralec pred sprejemom pogleda in najde prostega soigralca; po izgubi takoj preklopi v obrambo.",
+  prostor: "4 kvadrati 14 × 13 m na igrišču 65 × 30 m.",
+  igralci: "4 skupine po 7 = 28; na postaji 5 v igri, 2 čakata in vstopita po 45 s. Vratarji ogrevanje s trenerjem vratarjev.",
+  zacetniPolozaji: "Skupina na svoji postaji; napadalci na stožcih ob robu, branilci v sredini.",
+  oprema: ["16 stožcev", "Ovratnice v 3 barvah", "12 žog"],
+  intervali: "2 min dinamičnega raztezanja + 4 postaje × 2:30, 30 s menjava = 14–15 min",
+  rotacije: "Po vsaki postaji skupina gre naprej v smeri urinega kazalca; v skupini se branilci menjajo po 45 s ali po osvojitvi žoge.",
+  potek: [
+    "P1 1 + 2 : 2: dva napadalca na stožcih in en v sredini proti dvema branilcema; srednji se odkriva od žoge k žogi, podaja skozi branilca šteje 1 točko.",
+    "P2 sredine 4 : 2 (tri barve): štirje na robu, dva v sredini; kdor izgubi žogo, gre v sredino z igralcem, ki je podal.",
+    "P3 3 : 1 z menjavo mest: trije na stožcih trikotnika, en branilec; po podaji igralec zamenja mesto s prostim stožcem.",
+    "P4 2 + 2 : 2: dva prosta igralca na robu in dva v sredini proti dvema; igralci v sredini iščejo podajo v sredino in obrat.",
+  ],
+  izvedba: [
+    "Trener v 2 min pokaže postaje; igralci se razdelijo v 4 skupine po 7.",
+    "2 min dinamičnega raztezanja ob postaji, nato pisk za začetek.",
+    "Na vsaki postaji 2:30 igre; branilci se menjajo po 45 s ali ob osvojitvi žoge.",
+    "Pisk: menjava postaje v 30 s (v smeri urinega kazalca).",
+    "Po 4 postajah kratko pitje in prehod v glavni del.",
+  ],
+  pravila: ["Največ 2 dotika (P2 in P3 1 dotik v drugem krogu).", "V prvi minuti branilci ne odvzemajo s telesom – samo zapirajo poti podaj.", "Žoga ven = nova žoga od trenerja."],
+  poudarki: ["Pogled čez ramo pred sprejemom.", "Odpri telo proti naslednji podaji.", "Po izgubi 3 s pritiska."],
+  napake: [
+    { napaka: "Igralci na robu stojijo pri stožcu in ne ponudijo kota podaje.", popravek: "Premik v kot podaje ob vsaki podaji – »Pokaži se med branilcema!«" },
+    { napaka: "Prehitro tempo v prvih minutah, mišice še niso ogrete.", popravek: "Prva postaja v 70 % tempa in brez odvzema s telesom, nato stopnjuj." },
+  ],
+  merila: ["≥ 8 zaporednih podaj na P2", "Vsak igralec vsaj 2-krat v sredini"],
+  principi: ["N1", "N2"], progresija: ["Ena postaja z 1 dotikom."], regresija: ["Večji kvadrati 16 × 15 m."],
+  abc: { A: "1 dotik na vseh postajah.", B: "Kot zapisano.", C: "3 dotiki, branilci samo zapirajo poti." },
+  povezavaSTekmo: "Situacijska priprava z metodo igre: že ogrevanje je igra – posest, odkrivanje in pritisk po izgubi kot na tekmi.",
+  diagram: D_OGREVANJE_IO,
+};
+
+/** Treningi v situacijski pripravi, kjer ogrevanje z igralnimi oblikami zamenja fartlek. */
+const IO_DNEVI = new Set(["2027-02-23", "2027-03-02", "2027-03-09"]);
+
 type Zamenjava = { st: number; vaja: Omit<Vaja, "st" | "zacetek" | "konec">; utrip: string };
 
 const ZAMENJAVE: Record<string, Zamenjava> = {
@@ -694,7 +761,8 @@ export function vstaviKondicijoFaza1(treningi: Trening[]) {
     }
     if (f && t.vaje[0]?.st === 1 && /^Ogrevanje [ABC] \+ priprava/.test(t.vaje[0].naslov)) {
       const [ime, korak] = PRIPRAVA[f[1]];
-      t.vaje[0] = { ...fartlek(f[2], ime, korak), st: 1, zacetek: t.vaje[0].zacetek, konec: t.vaje[0].konec } as Vaja;
+      const ogr = IO_DNEVI.has(t.id) ? OGREVANJE_IO : fartlek(f[2], ime, korak);
+      t.vaje[0] = { ...ogr, st: 1, zacetek: t.vaje[0].zacetek, konec: t.vaje[0].konec } as Vaja;
     }
     for (const [id, re, nov] of TEME) if (id === t.id && t.tema) t.tema = t.tema.replace(re, nov);
     const utrip = z?.utrip ?? f?.[3];
