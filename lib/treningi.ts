@@ -32,6 +32,7 @@ import { vstaviVajeKvadrat } from "./vaje-kvadrat.ts";
 import { vstaviIgreSituacijske } from "./igre-situacijske.ts";
 import { vstaviIgrePaket2 } from "./igre-paket-2.ts";
 import { vstaviVajePaket3 } from "./vaje-paket-3.ts";
+import { uskladiOgrevanja, type RubrikaOgrevanja } from "./ogrevanje-rubrika.ts";
 import { treningiT1B } from "./teden-t1b.ts";
 import { treningiT2B } from "./teden-t2b.ts";
 import { treningiPriprave31 } from "./priprave-31.ts";
@@ -153,6 +154,8 @@ export type Trening = {
   ocenjevanje?: string[];
   /** Lestvica ocenjevanja: 3 (privzeto, 1–3) ali 5 (1 nezadostno, 3 delno uspešno, 5 dosledno in kakovostno). */
   ocenaDo?: 3 | 5;
+  /** Rubrika »Ogrevanje« (zaporedje A/B/C po datumu in periodizaciji, 4 deli s časi). */
+  ogrevanje?: RubrikaOgrevanja;
 };
 
 /** Kontrola časa (8.2, pogl. 8 in 26): vaje si sledijo brez lukenj in se seštejejo v trajanje treninga. */
@@ -4038,6 +4041,7 @@ vstaviVajeKvadrat(treningi);
 vstaviIgreSituacijske(treningi);
 vstaviIgrePaket2(treningi);
 vstaviVajePaket3(treningi);
+uskladiOgrevanja(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);

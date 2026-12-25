@@ -128,8 +128,8 @@ export const ogrevanjePravila = [
 
 // --- Ogrevanje v datiranih treningih priprav (samo artefakt; PDF-ji ostanejo nespremenjeni) -----------------
 
-type Zaporedje = "A" | "B" | "C";
-type TipPriprave = "Pospešek" | "Največja hitrost" | "Sprememba smeri" | "Vzdržljivost" | "Pred igro (praksa)";
+export type Zaporedje = "A" | "B" | "C";
+export type TipPriprave = "Pospešek" | "Največja hitrost" | "Sprememba smeri" | "Vzdržljivost" | "Pred igro (praksa)";
 
 /** id treninga → [zaporedje, priprava, skrajšano (MD-1 / pred igro)] */
 export const ogrevanjeTreningov: Record<string, [Zaporedje, TipPriprave, boolean]> = {
@@ -185,8 +185,8 @@ export const ogrevanjeDecembra: Record<string, [Zaporedje, TipPriprave]> = {
 
 const STOLPEC: Record<Zaporedje, 1 | 2 | 3> = { A: 1, B: 2, C: 3 };
 /** Katere vrstice mobilnosti / aktivacije (indeksi) po zaporedju; skrajšano vzame prve. */
-const IZBOR_MOB: Record<Zaporedje, number[]> = { A: [0, 2, 4, 5, 7], B: [0, 1, 3, 5, 6, 8], C: [0, 2, 3, 6, 7] };
-const IZBOR_AKT: Record<Zaporedje, number[]> = { A: [0, 1, 3, 4, 5], B: [0, 2, 6], C: [0, 2, 3, 6, 7] };
+export const IZBOR_MOB: Record<Zaporedje, number[]> = { A: [0, 2, 4, 5, 7], B: [0, 1, 3, 5, 6, 8], C: [0, 2, 3, 6, 7] };
+export const IZBOR_AKT: Record<Zaporedje, number[]> = { A: [0, 1, 3, 4, 5], B: [0, 2, 6], C: [0, 2, 3, 6, 7] };
 
 function del(i: number) {
   return ogrevanjeDeli[i];

@@ -6,6 +6,7 @@ import { ObdobjeTrak } from "../../components/ObdobjeOznaka";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import VajaKartica, { Seznam } from "../../components/VajaKartica";
+import RubrikaOgrevanja from "../../components/RubrikaOgrevanja";
 import { najdiTrening, treningi, DELI_TRENINGA } from "@/lib/treningi";
 import { prioritete, oznakaPrioritete } from "@/lib/prioritete";
 import { PDF_TRENINGI, karticaZa } from "@/lib/dokumenti";
@@ -174,6 +175,14 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </div>
         )}
 
+        {t.ogrevanje && (
+          <div className="mt-6">
+            <RubrikaOgrevanja o={t.ogrevanje} id={`ogr-${t.id}`}>
+              <div id={sidroVaje(t.vaje[0].st)} className="scroll-mt-4"><VajaKartica v={t.vaje[0]} /></div>
+            </RubrikaOgrevanja>
+          </div>
+        )}
+
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">Časovnica</h2>
           <ol className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-700">
@@ -187,7 +196,8 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
           </ol>
         </section>
 
-        {t.vaje.map((v) => (
+        {t.ogrevanje && <h2 className="mt-10 text-2xl font-semibold">Vaje</h2>}
+        {t.vaje.filter((v, i) => !(t.ogrevanje && i === 0)).map((v) => (
           <div key={v.st} id={sidroVaje(v.st)} className={`scroll-mt-4 ${obdobjeIzId(t.id) ? `border-l-4 pl-3 ${obdobjeIzId(t.id)!.rob}` : ""}`}>
             <VajaKartica v={v} />
           </div>

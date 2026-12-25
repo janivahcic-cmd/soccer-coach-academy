@@ -18,6 +18,8 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pv-2027-03-01-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-02-3", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-12-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
+  { id: "ogr-2027-01-11", datum: "2026-12-25", opis: "Rubrika Ogrevanje na vrhu vsakega treninga" },
+  { id: "ogr-2027-03-16", datum: "2026-12-25", opis: "Rubrika Ogrevanje na vrhu vsakega treninga" },
   { id: "pdf-ogrevanje-abc", datum: "2026-12-25", opis: "PDF: vaje ogrevanja A, B, C" },
   { id: "pdf-ogrevanja", datum: "2026-12-25", opis: "PDF: vsa ogrevanja" },
   { id: "pdf-treningi-1-stran", datum: "2026-12-25", opis: "PDF: vsak trening na eni strani A4" },

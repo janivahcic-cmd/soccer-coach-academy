@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/zimske-priprave#ogr-2027-01-11", naslov: "Rubrika »Ogrevanje« na vrhu vsakega treninga: zaporedje A/B/C po datumu in periodizaciji, 4 deli s časi; fartlek 8′ + mobilnost in aktivacija 3′ + priprava 4′", kje: "Priprave, Tekmovalna sezona, vsak trening in PDF-ji" },
   { href: "/vaje-po-periodizaciji#pdf-ogrevanje-abc", naslov: "PDF: vaje ogrevanja po načrtu – zaporedja A, B, C in priprava po tipu dneva (4 strani)", kje: "Metodika → Vaje po periodizaciji" },
   { href: "/vaje-po-periodizaciji#pdf-ogrevanja", naslov: "PDF: vsa ogrevanja – 56 ogrevanj in aktivacij po obdobjih z datumi izvedbe in natančnim opisom", kje: "Metodika → Vaje po periodizaciji" },
   { href: "/vaje-po-periodizaciji#pdf-treningi-1-stran", naslov: "PDF: vsak trening po dnevih na eni strani A4 – barvno po obdobjih in ciljih vaj (69 strani)", kje: "Metodika → Vaje po periodizaciji" },

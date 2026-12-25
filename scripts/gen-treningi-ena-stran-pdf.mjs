@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { treningi } from "../lib/treningi.ts";
 import { obdobjeIzId } from "../lib/obdobja.ts";
 import { PM_VAJE } from "../lib/pomocnik.ts";
-import { esc, minut, diagramSvg } from "./pdf-skupno.mjs";
+import { esc, minut, diagramSvg, rubrikaOgrevanjaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -16,7 +16,7 @@ const OBD = {
 };
 const CILJ = { kondicija: { ime: "Kondicija", barva: "#dc2626" }, tehnika: { ime: "Tehnika", barva: "#d97706" }, taktika: { ime: "Taktika", barva: "#15803d" }, uvod: { ime: "Ogrevanje/obnova", barva: "#64748b" } };
 const poNaslovu = new Map(PM_VAJE.map((v) => [v.n, v]));
-const ciljVaje = (v) => poNaslovu.get(v.naslov.replace(/\s+/g, " ").trim()) ?? { c: "taktika", p: "Igra" };
+const ciljVaje = (v) => poNaslovu.get(v.naslov.replace(/\s+/g, " ").trim()) ?? (v.del === "uvodni" ? { c: "uvod", p: "Ogrevanje" } : { c: "taktika", p: "Igra" });
 const DNI = ["nedelja", "ponedeljek", "torek", "sreda", "četrtek", "petek", "sobota"];
 const kratDat = (iso) => { const d = new Date(iso.slice(0, 10) + "T12:00:00Z"); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}.`; };
 const ponedeljek = (iso) => { const d = new Date(iso.slice(0, 10) + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
@@ -31,7 +31,8 @@ const strani = tr.map((t) => {
   const B = OBD[o];
   const d = new Date(t.id.slice(0, 10) + "T12:00:00Z");
   const ted = tedenOznaka.get(ponedeljek(t.id)) ?? "";
-  const vaje = t.vaje.map((v) => {
+  const vaje = t.vaje.map((v, vi) => {
+    if (t.ogrevanje && vi === 0) return `${rubrikaOgrevanjaHtml(t.ogrevanje)}<div class="og1"><div class="dg">${v.diagram ? diagramSvg(v.diagram, `e${t.id}-${v.st}o`) : ""}</div><div class="tx"><div class="vh"><span class="st" style="background:#ea580c">${v.st}</span><b class="vn">${esc(v.naslov)}</b><span class="cas">${esc(v.zacetek)}–${esc(v.konec)}</span></div><div class="org"><b>Organizacija:</b> ${esc(kratko(v.prostor, 110))} · ${esc(kratko(v.igralci, 110))}</div><div class="org"><b>Doza:</b> ${esc(kratko(v.intervali ?? "", 220))}</div></div></div><p class="vaje-h1">Vaje</p>`;
     const c = ciljVaje(v), C = CILJ[c.c], dur = minut(v.zacetek, v.konec);
     const koraki = (v.izvedba?.length ? v.izvedba : v.potek).slice(0, 4).map((k) => `<li>${esc(kratko(k, 150))}</li>`).join("");
     const nap = v.napake?.[0];
@@ -84,6 +85,9 @@ li { margin: 0; }
 .nap b { color: #dc2626; }
 .vr, .podpis { font-size: 7pt; margin: 1.6mm 0 0; }
 .podpis { color: #555; }
+${OSNOVNI_CSS.slice(0, OSNOVNI_CSS.indexOf(".vaje-h"))}
+.og1 { display: flex; gap: 2.5mm; padding: 1mm 0 0 2mm; } .og1 .dg { flex: 0 0 30mm; } .og1 .dg svg { width: 30mm; }
+.vaje-h1 { font-size: 8pt; font-weight: 800; letter-spacing: .08em; margin: 1.5mm 0 0; border-bottom: .8pt solid #000; }
 .dpolje { fill: #ecfdf5; stroke: #166534; }
 .dcona { stroke: #166534; }
 .dpoud { fill: #fef9c3; }

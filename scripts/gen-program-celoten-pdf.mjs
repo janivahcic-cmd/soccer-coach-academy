@@ -4,7 +4,7 @@
 import { createRequire } from "node:module";
 import { treningi } from "../lib/treningi.ts";
 import { obdobjeIzId } from "../lib/obdobja.ts";
-import { esc, minut, vajaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
+import { esc, minut, vajaHtml, rubrikaOgrevanjaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
 import { PM_VAJE } from "../lib/pomocnik.ts";
 
 const require = createRequire(import.meta.url);
@@ -18,7 +18,7 @@ const OBD = {
 // Cilj vaje (steber) po naslovu – ista razvrstitev kot v aplikaciji in v PDF-ju barv.
 const CILJ = { kondicija: { ime: "Kondicija", barva: "#dc2626" }, tehnika: { ime: "Tehnika", barva: "#d97706" }, taktika: { ime: "Taktika", barva: "#15803d" }, uvod: { ime: "Ogrevanje / obnova", barva: "#64748b" } };
 const poNaslovu = new Map(PM_VAJE.map((v) => [v.n, v]));
-const ciljVaje = (v) => poNaslovu.get(v.naslov.replace(/\s+/g, " ").trim()) ?? { c: "taktika", p: "Igra" };
+const ciljVaje = (v) => poNaslovu.get(v.naslov.replace(/\s+/g, " ").trim()) ?? (v.del === "uvodni" ? { c: "uvod", p: "Ogrevanje" } : { c: "taktika", p: "Igra" });
 const barvnaVaja = (v, t) => { const c = ciljVaje(v); return vajaHtml(v, t).replace('<section class="vaja', `<section data-c="${c.c}" class="vaja c-${c.c}`).replace("</h3>", `</h3><span class="cchip" style="background:${CILJ[c.c].barva}">${esc(CILJ[c.c].ime)} · ${esc(c.p)}</span>`); };
 const DNI = ["nedelja", "ponedeljek", "torek", "sreda", "četrtek", "petek", "sobota"];
 const kratDat = (iso) => { const d = new Date(iso.slice(0, 10) + "T12:00:00Z"); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}.`; };
@@ -61,7 +61,7 @@ for (const [pon, tt] of tedni) {
 ${t.ciljTreninga ? `<p class="ciljt"><b>Cilj treninga:</b> ${esc(t.ciljTreninga)}</p>` : ""}
 <table class="cas-t">${casovnica}</table>
 ${t.vratarji?.length ? `<p class="vrk"><b>Vratarji:</b> ${t.vratarji.map(esc).join(" · ")}</p>` : ""}
-${t.vaje.map((v) => barvnaVaja(v, t)).join("")}
+${t.ogrevanje ? rubrikaOgrevanjaHtml(t.ogrevanje) + barvnaVaja(t.vaje[0], t) + `<h2 class="vaje-h">Vaje</h2>` + t.vaje.slice(1).map((v) => barvnaVaja(v, t)).join("") : t.vaje.map((v) => barvnaVaja(v, t)).join("")}
 </section>`);
   });
 }

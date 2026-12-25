@@ -144,7 +144,24 @@ ${v.abc ? `<table class="abc"><tr>${["A", "B", "C"].map((k) => `<td><span class=
 }
 
 
-export const OSNOVNI_CSS = `@page { size: A4; margin: 10mm 11mm 12mm; }
+/** Zgornja rubrika »Ogrevanje« (zaporedje po datumu in periodizaciji, 4 deli s časi). */
+export function rubrikaOgrevanjaHtml(o) {
+  if (!o) return "";
+  const glava = o.tip === "Test" ? "pred testom · standardizirano" : `zaporedje ${o.zaporedje}${o.skrajsano ? " (skrajšano)" : ""} · priprava: ${o.tip.toLowerCase()}`;
+  return `<section class="rogr"><div class="rogr-g"><b>OGREVANJE</b> <span class="rogr-z">${esc(glava)}</span> <span class="rogr-m">${o.minut} min</span></div>
+<p class="rogr-b">${esc(o.blok)}</p>
+<div class="rogr-d">${o.deli.map((d, i) => `<div><p><b>${i + 1}. ${esc(d.ime)}</b> <span>${esc(d.min)}</span></p><ul>${d.vaje.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div>`).join("")}</div>
+${o.opomba ? `<p class="rogr-b">ℹ ${esc(o.opomba)}</p>` : ""}</section>`;
+}
+
+export const OSNOVNI_CSS = `.rogr { border: 1.2pt solid #000; border-left: 3mm solid #ea580c; padding: 1.6mm 2.4mm; margin-top: 3mm; break-inside: avoid; }
+.rogr-g { font-size: 9.5pt; } .rogr-g b { letter-spacing: .08em; color: #c2410c; } .rogr-z { font-weight: 700; } .rogr-m { float: right; font-size: 8pt; }
+.rogr-b { font-size: 7.2pt; color: #444; margin: .6mm 0; }
+.rogr-d { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; }
+.rogr-d > div { border-top: .6pt solid #999; padding-top: .8mm; font-size: 7pt; line-height: 1.25; }
+.rogr-d p span { float: right; color: #555; } .rogr-d ul { margin: .4mm 0 0; padding-left: 3mm; }
+.vaje-h { font-size: 11pt; margin-top: 4mm; border-bottom: 1pt solid #000; }
+@page { size: A4; margin: 10mm 11mm 12mm; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-size: 8.2pt; line-height: 1.27; color: #000; }

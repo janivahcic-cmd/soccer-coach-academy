@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { treningi, DELI_TRENINGA } from "../lib/treningi.ts";
-import { esc, minut, seznamHtml, vajaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
+import { esc, minut, seznamHtml, vajaHtml, rubrikaOgrevanjaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
 import { prioritete, oznakaPrioritete } from "../lib/prioritete.ts";
 import { kontekstKratko, glavniProblem, evalvacijaPolja, evalvacijaIzidi } from "../lib/protokol83.ts";
 
@@ -64,7 +64,7 @@ ${problem}
 </div>
 ${kontekst}
 ${t.vratarji?.length ? `<div class="vr"><h2>Vratarji – trener vratarjev</h2>${seznamHtml(t.vratarji)}</div>` : ""}
-${t.vaje.map((v) => vajaHtml(v, t)).join("")}
+${t.ogrevanje ? rubrikaOgrevanjaHtml(t.ogrevanje) + vajaHtml(t.vaje[0], t) + `<h2 class="vaje-h">Vaje</h2>` + t.vaje.slice(1).map((v) => vajaHtml(v, t)).join("") : t.vaje.map((v) => vajaHtml(v, t)).join("")}
 <div class="po"><h2>Po treningu – kontrola kakovosti</h2>
 <div class="kk">${kontrola}</div>
 ${evalv}</div>

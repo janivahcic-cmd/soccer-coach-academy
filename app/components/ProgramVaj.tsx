@@ -7,6 +7,7 @@ import ZaganjalnikSkripte from "./ZaganjalnikSkripte";
 import TakticniDiagram from "./TakticniDiagram";
 import type { Vaja } from "@/lib/treningi";
 import { LESTVICA_VAJ } from "@/lib/lestvica-vaj";
+import RubrikaOgrevanja from "./RubrikaOgrevanja";
 
 type Vrstica = { v: Vaja; tid: string; dan: string; teden: string; st: number; cas: string; naslov: string; cilj: string; steber: string; pod: string };
 const DNEVI = ["ned", "pon", "tor", "sre", "čet", "pet", "sob"];
@@ -73,8 +74,16 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
                       <span className="text-xs text-slate-400">{t.trajanje} min</span>
                     </div>
                     <p className="mt-0.5 text-sm text-slate-300">{t.tema}</p>
+                    {t.ogrevanje && (
+                      <div className="mt-2">
+                        <RubrikaOgrevanja o={t.ogrevanje} id={`ogr-${t.id}`}>
+                          {vrste.filter((v) => v.tid === t.id && v.st === t.vaje[0].st).map((v) => <VajaPregled key={v.st} r={v} />)}
+                        </RubrikaOgrevanja>
+                        <p className="mt-2 text-xs font-bold uppercase tracking-wide text-slate-400">Vaje</p>
+                      </div>
+                    )}
                     <div className="mt-2 space-y-1.5">
-                      {vrste.filter((v) => v.tid === t.id).map((v) => <VajaPregled key={v.st} r={v} />)}
+                      {vrste.filter((v) => v.tid === t.id && !(t.ogrevanje && v.st === t.vaje[0].st)).map((v) => <VajaPregled key={v.st} r={v} />)}
                     </div>
                   </article>
                 ))}

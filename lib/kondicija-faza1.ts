@@ -62,7 +62,7 @@ export const OPOMBE_FAZA1 = [
   "Od druge polovice februarja (T7, 22. 2.) situacijska priprava z metodo igre: kondicija se razvija skozi igro s pravili tekme (prekinitve v 5 s, menjave, rezultat, točke za prehod in pritisk), prijateljske tekme pa so del treninga (termine potrdi).",
   "Utrip igralci merijo sami takoj po seriji: 15 s na vratu × 4. Nad zgornjo mejo cone = upočasni, pod spodnjo = dodaj tempo.",
   "Prvi teden brez dvobojev s telesnim stikom in brez šprintov (razen testa); hitrost od 2. tedna: šprinti 10–15 m z žogo, popoln odmor med serijami; število šprintov v seriji raste (4 → 5 → 6).",
-  "Fartlek z žogo (10 min) je začetek skoraj vsakega treninga 1. dela – osnovna vzdržljivost in ogrevanje hkrati.",
+  "Fartlek z žogo (8 min) je segrevanje skoraj vsakega treninga 1. dela – osnovna vzdržljivost in ogrevanje hkrati; sledita mobilnost in aktivacija po zaporedju dneva (3 min) in priprava (4 min).",
   "Moč: T1 osnovna (OM, 2 seriji), T2 OM + repetitivna (RM), T3 RM, T4 OM + RM, T5 RM + začetek eksplozivne (EM). Razmerje ≈ 50 : 30 : 20.",
   "Od T3 osnovna + specialna priprava: igralne oblike pri 175–180 (ponavljalna metoda, 3–5 min dela, 2–3 min odmora); nad 180 (intervalna) šele v 2. fazi.",
   "Igralci v hitri rasti: pri skokih in eksplozivni moči polovica ponovitev, enak čas dela; pri hitrosti ena serija manj.",
