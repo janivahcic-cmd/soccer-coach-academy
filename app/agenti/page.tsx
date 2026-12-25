@@ -125,6 +125,7 @@ export default function AgentiPage() {
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
           Šest pomočnikov za trenerja. Delujejo po pravilih metodike v tem brskalniku: nič se ne pošilja drugam, vsak predlog ima razlago, odločitev ostane trenerju.
         </p>
+        <a href="/pomocnik" className="mt-6 block rounded-xl border border-blue-700 bg-blue-950/30 p-4 hover:border-blue-500"><span className="font-bold text-blue-100">Novo: AI pomočnik – teden treningov →</span><span className="block text-sm text-slate-300">Vpiši urnik tedna, pomočnik sestavi treninge iz banke vaj po periodizaciji (deluje v aplikaciji na claude.ai).</span></a>
         <div id="ag-prompt" data-treningi={JSON.stringify(naslednji)} data-tekme={JSON.stringify(vseTekme)} className="mt-8 grid gap-4 md:grid-cols-2">
           {AGENTI.map((a) => (
             <article key={a.ime} className="flex flex-col rounded-xl border border-slate-800 bg-slate-900/40 p-5">

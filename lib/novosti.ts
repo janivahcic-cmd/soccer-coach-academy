@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/pomocnik", naslov: "AI pomočnik (prototip): vpišeš urnik tedna, pomočnik po periodizaciji sestavi treninge samo iz naše banke vaj, s cilji in povezavo do diagrama; popravek s pogovorom (dež, manj igralcev)", kje: "Znanje in gradivo → AI pomočnik" },
   { href: "/tekmovalna-sezona#pv-2027-05-19-3", naslov: "8 novih iger in vaj v pomladi: 9 : 6 reakcija na prebit pritisk, 10 : 8 branjenje, 6 : 4 → 6 : 5 po odvzemu, 3 + 3 : 3, 6 : 0 v drugi coni, tehnika po linijah, odvzem po tleh, situacije za zaključek; razbremenjen 22. 2.", kje: "Tekmovalna sezona" },
   { href: "/vaje-po-periodizaciji#pdf-periodizacija-barve", naslov: "PDF vseh vaj po periodizaciji v barvah: 380 vaj od 11. 1. do 11. 6. po tednih – barva obdobja (priprave 1, priprave 2, sezona) in cilja (kondicija, tehnika, taktika, ogrevanje/obnova), delež minut po ciljih za vsak teden", kje: "Metodika → Vaje po periodizaciji" },
   { href: "/zimske-priprave#pv-2027-02-23-2", naslov: "Igre po conah za situacijsko pripravo: 6 + 6 : 6 posest in pritisk po izgubi (18. 2.), 6 : 4 na 4 mala vrata z zavarovanjem (22. 2.), cirkulacija 7 : 7 + 4 prosti + 2 vratarja (23. 2.), 8 + vratar : 10 v srednjem bloku (1. 3.), 9 : 9 v štirih prostorih (2. 3.), 11 : 0 → 11 : 6 pasivno – avtomatizmi dan pred tekmo (12. 3.)", kje: "Spodnji zavihek Priprave → Po datumih" },

@@ -18,6 +18,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pv-2027-03-01-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-02-3", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-12-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
+  { id: "pomocnik-app", datum: "2026-12-25", opis: "AI pomočnik: teden treningov iz banke vaj" },
   { id: "pv-2027-03-23-4", datum: "2026-12-25", opis: "Nova vaja: 3 + 3 : 3 med linijama" },
   { id: "pv-2027-03-31-3", datum: "2026-12-25", opis: "Nova vaja: 10 : 8 faza branjenja" },
   { id: "pv-2027-04-13-3", datum: "2026-12-25", opis: "Nova vaja: 6 : 0 v drugi coni" },
