@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/zimske-priprave#pv-01-t1", naslov: "Vaje po datumih bolj pregledne: klik na vajo odpre cilj vaje, postavitev (prostor, igralci, začetni položaji, odmerek, oprema), oris vaje in izvedbo po korakih s pravili, poudarki in napakami", kje: "Spodnji zavihki → Priprave / Sezona → Po datumih" },
   { href: "/treningi#obdobja-barve", naslov: "Barvne oznake obdobij na vseh treningih in vajah: modra = pripravljalno obdobje 1 (T1–T5), vijolična = pripravljalno obdobje 2 (T6–T9), zelena = tekmovalna sezona", kje: "Treningi, Priprave, Sezona, Vaje, Periodizacija" },
   { href: "/zimske-priprave#zimske-priprave", naslov: "Spodnji zavihki: Periodizacija · Priprave · Sezona. Zimske priprave (T1–T9) in tekmovalna sezona (P1–P13) z vsemi treningi po datumih (teden → dan → vaje) in vajami po namenu (kondicija, tehnika, taktika, vratarji)", kje: "Spodnji zavihki → Priprave / Sezona" },
   { href: "/vaje-po-periodizaciji#lestvica-vaj", naslov: "Metodična lestvica za napad in obrambo: 24 lastnih vaj z diagrami (par, trojka, romb, igralne situacije, 1 proti 1, sredine, par in četvorka v obrambi, moštvo po točkah, igralne oblike z menjavo mest, tri barve, tri cone, predložki, 9 : 9 v petih conah) – 13 jih je vstavljenih v treninge priprav na točen datum", kje: "Metodika → Vaje po periodizaciji" },

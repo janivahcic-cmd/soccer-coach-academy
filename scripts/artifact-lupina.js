@@ -185,8 +185,8 @@
       bn.innerHTML =
         '<a data-tab="domov" href="' + u("index.html", "domov") + '"><span class="u15-bn-ic">◆</span><span>Domov</span></a>' +
         '<a data-tab="periodizacija" href="' + u("nacrt.html", "trening-periodizacija") + '"><span class="u15-bn-ic">▤</span><span>Periodizacija</span></a>' +
-        '<a data-tab="priprave" href="' + u("nacrt.html", "zimske-priprave") + '"><span class="u15-bn-ic">❄</span><span>Priprave</span></a>' +
-        '<a data-tab="sezona" href="' + u("nacrt.html", "tekmovalna-sezona") + '"><span class="u15-bn-ic">🏆</span><span>Sezona</span></a>' +
+        '<a data-tab="priprave" href="' + u("zima.html", "zimske-priprave") + '"><span class="u15-bn-ic">❄</span><span>Priprave</span></a>' +
+        '<a data-tab="sezona" href="' + u("pomlad.html", "tekmovalna-sezona") + '"><span class="u15-bn-ic">🏆</span><span>Sezona</span></a>' +
         '<button type="button" data-tab="meni" id="u15-bn-menu"><span class="u15-bn-ic">☰</span><span>Vsa orodja</span></button>';
       document.body.appendChild(bn);
       document.getElementById("u15-bn-menu").addEventListener("click", function () {

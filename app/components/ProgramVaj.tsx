@@ -4,9 +4,11 @@ import { ObdobjeZnacka, ObdobjaLegenda } from "./ObdobjeOznaka";
 import { treningi } from "@/lib/treningi";
 import { STEBRI, razvrsti } from "@/lib/vaje-po-periodizaciji";
 import ZaganjalnikSkripte from "./ZaganjalnikSkripte";
+import TakticniDiagram from "./TakticniDiagram";
+import type { Vaja } from "@/lib/treningi";
 import { LESTVICA_VAJ } from "@/lib/lestvica-vaj";
 
-type Vrstica = { tid: string; dan: string; teden: string; st: number; cas: string; naslov: string; cilj: string; steber: string; pod: string };
+type Vrstica = { v: Vaja; tid: string; dan: string; teden: string; st: number; cas: string; naslov: string; cilj: string; steber: string; pod: string };
 const DNEVI = ["ned", "pon", "tor", "sre", "čet", "pet", "sob"];
 const dm = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T12:00:00Z"); return `${DNEVI[d.getUTCDay()]} ${d.getUTCDate()}. ${d.getUTCMonth() + 1}.`; };
 const BARVA: Record<string, string> = { kondicija: "bg-rose-900/60 text-rose-100", tehnika: "bg-sky-900/60 text-sky-100", taktika: "bg-emerald-900/60 text-emerald-100", vratarji: "bg-amber-900/60 text-amber-100" };
@@ -35,7 +37,7 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
     const vsi = lv ? lv.pod : r.pod;
     const pod = v.del === "uvodni" ? "ogrevanje" : v.del === "zakljucni" ? "obnova" : /[Ii]zbijanje|[Oo]dvzem/.test(v.naslov) ? "obramba" : PREDNOST.find((x) => vsi.includes(x)) ?? vsi[0] ?? "igra";
     const steber = STEBRI.find((s) => s.pod.some((p) => p.id === pod))?.id ?? "taktika";
-    return { tid: t.id, dan: dm(t.id), teden: t.sklop?.match(/\b([TP]\d{1,2})\b/)?.[1] ?? "", st: v.st, cas: `${v.zacetek}–${v.konec}`, naslov: v.naslov, cilj: v.cilj ?? "", steber, pod };
+    return { v, tid: t.id, dan: dm(t.id), teden: t.sklop?.match(/\b([TP]\d{1,2})\b/)?.[1] ?? "", st: v.st, cas: `${v.zacetek}–${v.konec}`, naslov: v.naslov, cilj: v.cilj ?? "", steber, pod };
   }));
   const tedni = [...new Set(tr.map((t) => t.sklop?.match(/\b([TP]\d{1,2})\b/)?.[1] ?? ""))];
   return (
@@ -71,15 +73,9 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
                       <span className="text-xs text-slate-400">{t.trajanje} min</span>
                     </div>
                     <p className="mt-0.5 text-sm text-slate-300">{t.tema}</p>
-                    <ol className="mt-2 divide-y divide-slate-800/80">
-                      {vrste.filter((v) => v.tid === t.id).map((v) => (
-                        <li key={v.st}><Link href={`/treningi/${t.id}#${t.id}-vaja-${v.st}`} className="flex items-center gap-2 py-1.5 text-sm hover:text-cyan-300">
-                          <span className="w-16 shrink-0 text-xs tabular-nums text-slate-500">{v.cas}</span>
-                          <span className="min-w-0 flex-1 text-slate-200">{v.naslov}</span>
-                          <span className={`hidden shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold sm:inline ${BARVA[v.steber]}`}>{podIme(v.pod)}</span>
-                        </Link></li>
-                      ))}
-                    </ol>
+                    <div className="mt-2 space-y-1.5">
+                      {vrste.filter((v) => v.tid === t.id).map((v) => <VajaPregled key={v.st} r={v} />)}
+                    </div>
                   </article>
                 ))}
               </div>
@@ -120,5 +116,61 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
       <style>{`.pv-zav{color:#94a3b8}.pv-akt{background:#0f766e;color:#fff}.pv-koren summary::-webkit-details-marker{display:none}`}</style>
       <ZaganjalnikSkripte koda={skripta(koren)} />
     </div>
+  );
+}
+
+const DEL_IME: Record<string, string> = { uvodni: "Uvodni del", glavni: "Glavni del", zakljucni: "Zaključni del" };
+
+/** Pregledna kartica vaje: cilj, postavitev, skica, izvedba po korakih, pravila in napake. */
+function VajaPregled({ r }: { r: Vrstica }) {
+  const v = r.v;
+  const koraki = v.izvedba?.length ? v.izvedba : v.potek;
+  const postavitev: [string, string | undefined][] = [
+    ["Prostor", v.prostor], ["Igralci", v.igralci], ["Začetni položaji", v.zacetniPolozaji], ["Vloge", v.vloge],
+    ["Odmerek", v.intervali], ["Menjave", v.rotacije], ["Oprema", v.oprema?.join(", ")],
+  ];
+  return (
+    <details id={`pv-${r.tid}-${r.st}`} className="pv-vaja group/v scroll-mt-28 rounded-lg border border-slate-800 bg-slate-900/50 open:border-cyan-800 open:bg-slate-900">
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-2.5 py-2 text-sm">
+        <span className="w-14 shrink-0 text-xs tabular-nums text-slate-500">{r.cas}</span>
+        <span className="min-w-0 flex-1 font-medium text-slate-100">{v.naslov}</span>
+        <span className={`hidden shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold sm:inline ${BARVA[r.steber]}`}>{podIme(r.pod)}</span>
+        <span aria-hidden className="text-slate-500 transition group-open/v:rotate-90">›</span>
+      </summary>
+      <div className="space-y-3 border-t border-slate-800 p-3 text-sm">
+        <p className="rounded-lg border border-cyan-800/70 bg-cyan-950/40 p-2.5"><b className="text-cyan-300">🎯 Cilj vaje: </b><span className="text-slate-100">{v.cilj}</span>{v.kognitivniCilj && <span className="mt-1 block text-slate-300"><b className="text-slate-200">Igralec zazna in odloči: </b>{v.kognitivniCilj}</span>}</p>
+        <div className="grid gap-3 md:grid-cols-2">
+          <div>
+            <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">📐 Postavitev</h4>
+            <dl className="space-y-1">
+              {postavitev.filter(([, x]) => x).map(([k, x]) => (
+                <div key={k} className="flex gap-2"><dt className="w-24 shrink-0 text-xs font-semibold text-slate-400">{k}</dt><dd className="text-slate-200">{x}</dd></div>
+              ))}
+              <div className="flex gap-2"><dt className="w-24 shrink-0 text-xs font-semibold text-slate-400">Del treninga</dt><dd className="text-slate-200">{DEL_IME[v.del ?? ""] ?? "–"} · {r.cas}</dd></div>
+            </dl>
+          </div>
+          {v.diagram && <div><h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">🗺️ Oris vaje</h4><TakticniDiagram d={v.diagram} id={`pv-${r.tid}-${r.st}-d`} /></div>}
+        </div>
+        {koraki.length > 0 && (
+          <div>
+            <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">▶ Izvedba po korakih</h4>
+            <ol className="list-decimal space-y-1 pl-5 text-slate-200">{koraki.map((k, i) => <li key={i}>{k}</li>)}</ol>
+          </div>
+        )}
+        {v.pravila?.length > 0 && (
+          <div>
+            <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">📏 Pravila</h4>
+            <ul className="list-disc space-y-0.5 pl-5 text-slate-300">{v.pravila.map((k, i) => <li key={i}>{k}</li>)}</ul>
+          </div>
+        )}
+        {(v.poudarki?.length > 0 || v.napake?.length) && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {v.poudarki?.length > 0 && <div><h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">📣 Poudarki trenerja</h4><ul className="list-disc space-y-0.5 pl-5 text-slate-300">{v.poudarki.slice(0, 4).map((k, i) => <li key={i}>{k}</li>)}</ul></div>}
+            {v.napake?.length ? <div><h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">⚠️ Napaka → popravek</h4><ul className="space-y-1 text-slate-300">{v.napake.slice(0, 3).map((n, i) => <li key={i}><span className="text-rose-300">{n.napaka}</span> → <span className="text-emerald-300">{n.popravek}</span></li>)}</ul></div> : null}
+          </div>
+        )}
+        <a href={`/treningi/${r.tid}#${r.tid}-vaja-${r.st}`} className="inline-block text-xs font-semibold text-blue-300 hover:underline">Celoten trening (progresije, A/B/C, merila) →</a>
+      </div>
+    </details>
   );
 }
