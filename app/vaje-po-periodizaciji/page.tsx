@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import { STEBRI, kazaloVaj } from "@/lib/vaje-po-periodizaciji";
 import BankaVaj from "../components/BankaVaj";
+import LestvicaVaj from "../components/LestvicaVaj";
 
 export const metadata: Metadata = { title: `Vaje po periodizaciji – ${IME_STRANI}` };
 
@@ -121,6 +122,7 @@ export default function VajePoPeriodizaciji() {
           <button id="vp-vec" type="button" className="mt-4 w-full rounded-lg border border-slate-600 py-2 font-semibold hover:border-blue-400">Prikaži več</button>
         </div>
         <BankaVaj />
+        <LestvicaVaj />
         <style>{`.vp-akt{border-color:#14b8a6!important;background:#0f766e33!important;color:#fff}`}</style>
         <ZaganjalnikSkripte koda={`var STEBRI_ID = ${JSON.stringify(STEBRI.map((s) => s.id))};` + skripta} />
       </main>

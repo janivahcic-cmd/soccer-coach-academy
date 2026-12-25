@@ -4,6 +4,7 @@ import { treningi } from "./treningi.ts";
 import { KOND_VAJE } from "./kondicija-z-zogo.ts";
 import { KBZ_VAJE, tedniOznaka } from "./kondicija-brez-zoge.ts";
 import { BANKA_VAJ } from "./banka-vaj.ts";
+import { LESTVICA_VAJ } from "./lestvica-vaj.ts";
 
 export type Podsegment = { id: string; naslov: string; vzorec: RegExp };
 export type Steber = { id: string; naslov: string; ikona: string; opis: string; pod: Podsegment[] };
@@ -81,9 +82,9 @@ export function kazaloVaj(): VnosVaje[] {
       md: "", datum: "Kondicija brez žoge", minute: `≈ ${k.minute} min`, del: "kondicijski blok", prostor: kratko(k.prostor, 70), igralci: "28 + 3",
       opis: kratko(k.namen), stebri: k.blok === "zaznavanje" ? ["tehnika"] : ["kondicija"], pod, kljuc: `${k.naslov} ${k.namen} ${k.kategorija}`.toLowerCase() });
   }
-  for (const b of BANKA_VAJ) {
+  for (const b of [...BANKA_VAJ, ...LESTVICA_VAJ]) {
     const st = new Set(STEBRI.filter((s) => s.pod.some((p) => b.pod.includes(p.id))).map((s) => s.id));
-    out.push({ naslov: b.naslov, href: `/vaje-po-periodizaciji#${b.id}`, obdobje: "vse", teden: b.tedni, md: b.md[0], datum: "Banka vaj", minute: `≈ ${b.minute} min`,
+    out.push({ naslov: b.naslov, href: `/vaje-po-periodizaciji#${b.id}`, obdobje: "vse", teden: b.tedni, md: b.md[0], datum: b.id.startsWith("lv-") ? "Metodična lestvica" : "Banka vaj", minute: `≈ ${b.minute} min`,
       del: b.pod.includes("ogrevanje") || b.id === "bv-rondo-63-klici" ? "uvodni del" : "glavni del", prostor: kratko(b.prostor, 70), igralci: "28 + 3", opis: kratko(b.namen), stebri: [...st], pod: b.pod, kljuc: `${b.naslov} ${b.namen} ${b.skupina}`.toLowerCase() });
   }
   for (const t of treningi) {

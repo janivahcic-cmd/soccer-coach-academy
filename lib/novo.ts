@@ -5,6 +5,20 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "lestvica-vaj", datum: "2026-12-25", opis: "Metodična lestvica: 24 vaj za napad, obrambo in igralne oblike z diagrami" },
+  { id: "2027-01-21-vaja-5", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: trojka in tretji igralec" },
+  { id: "2027-01-25-vaja-5", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: romb in tretji igralec" },
+  { id: "2027-01-28-vaja-6", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: sredine 3:1 in 4:1" },
+  { id: "2027-02-01-vaja-2", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: 1 proti 1 na vrata iz klobučkov" },
+  { id: "2027-02-01-vaja-4", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: moštvo v obrambi čez linije in na vrata" },
+  { id: "2027-02-01-vaja-5", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: igralna oblika z menjavo mest" },
+  { id: "2027-02-04-vaja-5", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: situacija po sredini" },
+  { id: "2027-02-08-vaja-5", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: 1 proti 1 + 1 in + 2" },
+  { id: "2027-02-11-vaja-4", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: situacija po boku" },
+  { id: "2027-02-11-vaja-6", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: tri barve" },
+  { id: "2027-02-16-vaja-3", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: dinamična tehnika po prostoru" },
+  { id: "2027-03-01-vaja-3", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: moštvo po točkah in podani žogi" },
+  { id: "2027-03-02-vaja-2", datum: "2026-12-25", opis: "Metodična lestvica v pripravah: dotiki po conah" },
   { id: "master-program", datum: "2026-12-25", opis: "Master program 2027: 22 tednov in 89 enot po datumih (5 blokov na enoto), povezava na naš trening, 6 načel, pravila, testi in nadzor" },
   { id: "revidiran-program", datum: "2026-12-24", opis: "Revidiran program 2027: 4 enote na teden v pripravah, tedni po datumih z našimi treningi, P1–P13, popravki in nadzor" },
   { id: "banka-vaj", datum: "2026-12-24", opis: "Banka vaj: 26 vaj z diagrami (rondi, gradnja, pritisk, prehodi, zaključek, male igre, 1v1)" },
