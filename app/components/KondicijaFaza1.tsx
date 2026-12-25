@@ -5,9 +5,9 @@ import { NACRT_FAZA1, OPOMBE_FAZA1, ID_KONDICIJA_FAZA1, FAZE_FAZA1 } from "@/lib
 export default function KondicijaFaza1() {
   return (
     <details id={ID_KONDICIJA_FAZA1} className="mt-6 scroll-mt-28 rounded-xl border border-sky-800 bg-sky-950/20 p-4">
-      <summary className="cursor-pointer text-lg font-bold text-sky-200">💪 Kondicijski načrt 1. dela priprav z žogo (11. 1.–14. 2.)</summary>
+      <summary className="cursor-pointer text-lg font-bold text-sky-200">💪 Kondicijski načrt priprav z žogo: osnovna, specialna in situacijska priprava (11. 1.–13. 3.)</summary>
       <p className="mt-2 text-sm text-slate-300">
-        Po vzorčnem načrtu pripravljalnega obdobja, prilagojeno na T1–T5: fartlek z žogo na začetku treninga, poligoni in postaje moči, igralne oblike z zahtevanim utripom, hitrost od 2. tedna · vse z žogo.
+        Po vzorčnem načrtu pripravljalnega obdobja, prilagojeno na T1–T9: fartlek z žogo na začetku treninga, poligoni in postaje moči, igralne oblike z zahtevanim utripom, hitrost od 2. tedna · vse z žogo.
       </p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {FAZE_FAZA1.map(([kdaj, faza, opis]) => (
