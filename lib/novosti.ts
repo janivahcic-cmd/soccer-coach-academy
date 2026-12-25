@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/zimske-priprave#pv-2027-01-12-1", naslov: "7 vaj po programu: dinamična tehnika po linijah in dvojna povratna (12. 1.), odvzem po zraku (4. 3.), situacijska TE-TA po pozicijah (6. 4.), podajalni vzorec v dveh skupinah (14. 4.), sprejem z obratom skozi ovire (11. 5.), 1. cona – pritisk veznih in napadalcev (18. 5.)", kje: "Priprave in Tekmovalna sezona → Po datumih" },
   { href: "/pomocnik", naslov: "AI pomočnik (prototip): vpišeš urnik tedna, pomočnik po periodizaciji sestavi treninge samo iz naše banke vaj, s cilji in povezavo do diagrama; popravek s pogovorom (dež, manj igralcev)", kje: "Znanje in gradivo → AI pomočnik" },
   { href: "/tekmovalna-sezona#pv-2027-05-19-3", naslov: "8 novih iger in vaj v pomladi: 9 : 6 reakcija na prebit pritisk, 10 : 8 branjenje, 6 : 4 → 6 : 5 po odvzemu, 3 + 3 : 3, 6 : 0 v drugi coni, tehnika po linijah, odvzem po tleh, situacije za zaključek; razbremenjen 22. 2.", kje: "Tekmovalna sezona" },
   { href: "/vaje-po-periodizaciji#pdf-periodizacija-barve", naslov: "PDF vseh vaj po periodizaciji v barvah: 380 vaj od 11. 1. do 11. 6. po tednih – barva obdobja (priprave 1, priprave 2, sezona) in cilja (kondicija, tehnika, taktika, ogrevanje/obnova), delež minut po ciljih za vsak teden", kje: "Metodika → Vaje po periodizaciji" },
