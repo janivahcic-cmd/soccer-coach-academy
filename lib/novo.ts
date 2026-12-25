@@ -5,6 +5,7 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "master-program", datum: "2026-12-25", opis: "Master program 2027: 22 tednov in 89 enot po datumih (5 blokov na enoto), povezava na naš trening, 6 načel, pravila, testi in nadzor" },
   { id: "revidiran-program", datum: "2026-12-24", opis: "Revidiran program 2027: 4 enote na teden v pripravah, tedni po datumih z našimi treningi, P1–P13, popravki in nadzor" },
   { id: "banka-vaj", datum: "2026-12-24", opis: "Banka vaj: 26 vaj z diagrami (rondi, gradnja, pritisk, prehodi, zaključek, male igre, 1v1)" },
   { id: "priprave-kondicija-brez-zoge", datum: "2026-12-24", opis: "Kondicija brez žoge: 13 vaj hitrosti, moči, šprintov in preventive z odmerki T1–T9" },

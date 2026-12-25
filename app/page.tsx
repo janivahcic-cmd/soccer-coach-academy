@@ -85,6 +85,7 @@ export default function Home() {
             </div>
             <div className="u15-hero-pills">
               <Link className="u15-pill is-primary" href="/priprave">Program priprav T1–T9 →</Link>
+              <Link className="u15-pill" href="/master-program">🗓️ Master program 2027</Link>
               <Link className="u15-pill" href="/revidiran-program">📅 Revidiran program 2027</Link>
               <Link className="u15-pill" href="/sestavi-teden">🗓 Sestavi teden</Link>
               <Link className="u15-pill" href="/vaje-po-periodizaciji">⚡ Vaje po periodizaciji</Link>
