@@ -28,6 +28,7 @@ import { VAJA_ZN_1, VAJA_ZN_2 } from "./izhod-zunaj-notri.ts";
 import { VAJA_KR_3 } from "./hitra-krila.ts";
 import { treningiT1 } from "./teden-t1.ts";
 import { vstaviKondicijoFaza1 } from "./kondicija-faza1.ts";
+import { vstaviVajeKvadrat } from "./vaje-kvadrat.ts";
 import { treningiT1B } from "./teden-t1b.ts";
 import { treningiT2B } from "./teden-t2b.ts";
 import { treningiPriprave31 } from "./priprave-31.ts";
@@ -4030,6 +4031,7 @@ dopolniKakovost(treningi);
 revidirajDatume(treningi);
 // 1. del priprav (T1–T5): kondicijska vaja z žogo po načrtu 1. faze (lib/kondicija-faza1.ts).
 vstaviKondicijoFaza1(treningi);
+vstaviVajeKvadrat(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);
