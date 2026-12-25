@@ -32,6 +32,7 @@ import { vstaviVajeKvadrat } from "./vaje-kvadrat.ts";
 import { vstaviIgreSituacijske } from "./igre-situacijske.ts";
 import { vstaviIgrePaket2 } from "./igre-paket-2.ts";
 import { vstaviVajePaket3 } from "./vaje-paket-3.ts";
+import { urediPriprave } from "./uredi-priprave.ts";
 import { uskladiOgrevanja, type RubrikaOgrevanja } from "./ogrevanje-rubrika.ts";
 import { treningiT1B } from "./teden-t1b.ts";
 import { treningiT2B } from "./teden-t2b.ts";
@@ -4041,6 +4042,7 @@ vstaviVajeKvadrat(treningi);
 vstaviIgreSituacijske(treningi);
 vstaviIgrePaket2(treningi);
 vstaviVajePaket3(treningi);
+urediPriprave(treningi);
 uskladiOgrevanja(treningi);
 
 export function najdiTrening(id: string) {
