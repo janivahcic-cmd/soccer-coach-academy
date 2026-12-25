@@ -18,6 +18,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pv-2027-03-01-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-02-3", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-12-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
+  { id: "pdf-ogrevanja", datum: "2026-12-25", opis: "PDF: vsa ogrevanja" },
   { id: "pdf-treningi-1-stran", datum: "2026-12-25", opis: "PDF: vsak trening na eni strani A4" },
   { id: "pdf-program-2027", datum: "2026-12-25", opis: "PDF programa 2027 po dnevih z opisom vseh vaj" },
   { id: "pv-2027-01-12-1", datum: "2026-12-25", opis: "Nova vaja: dinamična tehnika po linijah" },

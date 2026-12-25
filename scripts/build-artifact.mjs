@@ -333,6 +333,13 @@ if (existsSync(PDF_PB)) {
   copyFileSync(PDF_PB, join(DEST, "pdf/periodizacija-vaj-barve.pdf"));
   console.log("Kopirano: artifact/pdf/periodizacija-vaj-barve.pdf");
 }
+// Vsa ogrevanja.
+const PDF_OG = new URL("../dokumenti/ogrevanja-vsa.pdf", import.meta.url).pathname;
+if (existsSync(PDF_OG)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_OG, join(DEST, "pdf/ogrevanja-vsa.pdf"));
+  console.log("Kopirano: artifact/pdf/ogrevanja-vsa.pdf");
+}
 // Treningi po dnevih – vsak na eni strani A4.
 const PDF_1S = new URL("../dokumenti/treningi-po-dnevih-1-stran.pdf", import.meta.url).pathname;
 if (existsSync(PDF_1S)) {

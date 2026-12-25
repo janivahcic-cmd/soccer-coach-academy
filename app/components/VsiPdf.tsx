@@ -6,6 +6,7 @@ type Dok = { href: string; naslov: string; opis: string };
 const SKUPINE: { naslov: string; ikona: string; dok: Dok[] }[] = [
   { naslov: "Program in priprave", ikona: "🗓️", dok: [
     { href: "/pdf/program-po-dnevih.pdf", naslov: "Program priprav po dnevih", opis: "9 tednov, vsak trening z dnevom in vsebino" },
+    { href: "/pdf/ogrevanja-vsa.pdf", naslov: "Vsa ogrevanja", opis: "56 ogrevanj z datumi izvedbe, opisom in diagramom" },
     { href: "/pdf/treningi-po-dnevih-1-stran.pdf", naslov: "Treningi po dnevih – vsak na 1 strani A4", opis: "69 strani, barvno po obdobjih in ciljih" },
     { href: "/pdf/program-2027-po-dnevih.pdf", naslov: "Program 2027 po dnevih – vse vaje z opisom", opis: "69 treningov, 317 strani, diagrami" },
     { href: "/pdf/periodizacija-vaj-barve.pdf", naslov: "Vaje po periodizaciji v barvah", opis: "380 vaj, barve obdobij in ciljev" },
