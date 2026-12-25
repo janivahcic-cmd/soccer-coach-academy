@@ -1,43 +1,52 @@
 // 1. del priprav (T1–T5, 11. 1.–14. 2. 2027): specifična kondicijska priprava z žogo.
 // Po kondicijskem priročniku za 1. fazo pripravljalnega obdobja:
-// – vzdržljivost postopno: 145–160 → 155–170 → 160–175 → (konec faze) 165–180 utripov/min;
+// – vzdržljivost po trenerjevem načrtu priprav: T1 145–160, T2 160–175, T3–T5 175–180 (osnovna + specialna);
 // – moč po vrstnem redu: osnovna (OM, ~50 %) → repetitivna (RM, ~30 %) → eksplozivna (EM, ~20 %, šele proti koncu faze);
 // – hitrost od 2. tedna: malo šprintov, malo serij, dolg odmor; nato 1–2 na teden z več šprinti in krajšim odmorom;
 // – koordinacija vedno pred hitrostjo in močjo; v odmorih raztezanje; ideje igre že v igralnih oblikah.
 // Vse vsebine so z žogo. Zamenja kondicijsko vajo v vsakem treningu T1–T5 (isti časovni okvir).
 // Brez imen igralcev.
 import type { Diagram, Trening, Vaja } from "./treningi.ts";
-import { D_OBHOD_ZOGA } from "./teden-t1.ts";
+import { D_OBHOD_ZOGA, D_FARTLEK_ZOGA } from "./teden-t1.ts";
 
 export const ID_KONDICIJA_FAZA1 = "kondicija-faza1";
 
-/** Kondicijski načrt: [dan, id treninga, teden, utrip, metoda, kondicija z žogo, moč, hitrost] */
-export const NACRT_FAZA1: [string, string, string, string, string, string, string, string][] = [
-  ["Pon 11. 1.", "2027-01-11", "T1", "145–160", "variabilna + kontinuirana", "Fartlek z vodenjem, koordinacijski poligon, igralna oblika 7 : 7 na troje vrat 2 × 11 min", "OM: 8 postaj, 2 obhoda 30/30", "—"],
-  ["Tor 12. 1.", "2027-01-12", "T1", "145–160", "kontinuirana igralna oblika", "Posest 6v6 + 2 (osnovna vzdržljivost skozi igro)", "—", "—"],
-  ["Čet 14. 1.", "2027-01-14", "T1", "145–160", "—", "Testne postaje (šprint, vodenje, CMJ), igra 6v6 + 2", "OM: 8 postaj, 1 obhod 30/30", "samo test"],
-  ["Sob 16. 1.", "2027-01-16-b", "T1", "test, nato 145–160", "test 30-15 IFT", "Rondo 5v2, igra 7v7 z vratarji 2 × 12 min", "—", "—"],
-  ["Pon 18. 1.", "2027-01-18", "T2", "155–170", "—", "Igra 7v7 (tretji igralec)", "OM + RM: 8 postaj, 35/35", "—"],
-  ["Tor 19. 1.", "2027-01-19", "T2", "155–170", "variabilna", "Kontinuirani poligon z žogo 2 × 7 min (vodenje, odbojna podaja, dolga podaja)", "—", "—"],
-  ["Čet 21. 1.", "2027-01-21", "T2", "—", "hitrost (1. trening)", "Prehodi 3v2, rondo", "—", "2 × 4 × 15 m z žogo, odmor 75 s (popoln)"],
-  ["Sob 23. 1.", "2027-01-23", "T2", "160–175", "igra", "Interni turnir 4 ekip po 7", "—", "—"],
-  ["Pon 25. 1.", "2027-01-25", "T3", "160–175", "—", "Gor – nazaj – skozi s protipritiskom", "RM: 8 postaj, 40/40, hitrejše ponovitve", "—"],
-  ["Tor 26. 1.", "2027-01-26", "T3", "170–180", "ponavljalna (prvič)", "4 : 4 na 4 mala vrata 2 × 3,5 min / 2 min", "—", "—"],
-  ["Čet 28. 1.", "2027-01-28", "T3", "—", "hitrost", "Prehodi 3v2 → 4v3, predložek", "—", "3 × 4 × 15 m z žogo, odmor 60 s"],
-  ["Pon 1. 2.", "2027-02-01", "T4", "160–175", "—", "Moštvo v obrambi 10 : 10 + 2", "RM + začetek EM: 40/40", "—"],
-  ["Tor 2. 2.", "2027-02-02", "T4", "170–180", "ponavljalna", "3 + 3 : 3 posest 2 × 4 min / 2 min", "—", "—"],
-  ["Čet 4. 2.", "2027-02-04", "T4", "—", "hitrost", "Osvoji in zaključi 4v4 → 4v2", "—", "3 × 5 × 15–20 m z zaključkom, odmor 45 s"],
-  ["Sob 6. 2.", "2027-02-06", "T4", "160–175", "igra", "Interni turnir z visokim pritiskom", "—", "—"],
-  ["Pon 8. 2.", "2027-02-08", "T5", "165–180", "—", "Izmenjava zunaj–notri", "RM + EM: 45/45 (največji volumen)", "—"],
-  ["Tor 9. 2.", "2027-02-09", "T5", "> 175 (kratko)", "specialna (prehod v 2. fazo)", "1 + 1 : 1 v omejenem prostoru 3 × 2 min / 2 min", "—", "—"],
-  ["Čet 11. 2.", "2027-02-11", "T5", "—", "hitrost", "Osvoji in zaključi 4v3, predložek", "—", "3 × 5 × 20 m z zaključkom, odmor 40 s"],
+/** Faze 1. dela priprav (vrstni red kondicijske priprave). */
+export const FAZE_FAZA1: [string, string, string][] = [
+  ["T1 · 11.–17. 1.", "1. faza – osnovna priprava (uvajanje)", "145–160 utripov/min · moč 2 seriji (OM) · brez šprintov in dvobojev"],
+  ["T2 · 18.–24. 1.", "1. faza – osnovna priprava", "160–175 · OM + RM · prvi trening hitrosti (4 šprinti × 6 serij) · ob koncu tedna interna tekma"],
+  ["T3–T4 · 25. 1.–7. 2.", "1. faza – osnovna + specialna priprava", "175–180 (ponavljalna metoda) · RM, nato OM + RM · hitrost 5 šprintov × 6 serij"],
+  ["T5 · 8.–14. 2.", "Prehod v 2. fazo – specialna priprava", "175–180, kratko > 180 · RM + začetek EM · hitrost 6 šprintov × 5 serij z zaključkom"],
+];
+
+/** Kondicijski načrt: [dan, id, teden, utrip, fartlek, kondicija z žogo (poligon / postaje), igralna oblika, moč, hitrost] */
+export const NACRT_FAZA1: [string, string, string, string, string, string, string, string, string][] = [
+  ["Pon 11. 1.", "2027-01-11", "T1", "145–160", "12'", "Koordinacijski poligon z žogo 12' · 8 postaj", "7 : 7 na troje vrat 2 × 11'", "OM 2 seriji", "—"],
+  ["Tor 12. 1.", "2027-01-12", "T1", "145–160", "12' (vodenje)", "Skeniranje v paru, sprejem skozi vratca", "Rondo 5v2, posest 6v6 + 2 20'", "—", "—"],
+  ["Čet 14. 1.", "2027-01-14", "T1", "145–160", "—", "Testne postaje · 8 postaj", "6v6 + 2 10'", "OM 1 serija", "samo test"],
+  ["Sob 16. 1.", "2027-01-16-b", "T1", "test → 145–160", "—", "Test 30-15 IFT", "7v7 z vratarji 2 × 12'", "—", "—"],
+  ["Pon 18. 1.", "2027-01-18", "T2", "160–175", "10'", "8 postaj 35/35", "7v7 14'", "OM + RM", "—"],
+  ["Tor 19. 1.", "2027-01-19", "T2", "160–175", "10'", "Krožni poligon z žogo 2 × 7'", "7v7 na končno cono 24'", "—", "—"],
+  ["Čet 21. 1.", "2027-01-21", "T2", "—", "10'", "Koordinacija pred hitrostjo", "Prehodi 3v2 20'", "—", "4 šprinti × 6 serij"],
+  ["Sob 23. 1.", "2027-01-23", "T2", "160–175", "—", "—", "Interni turnir 4 ekip po 7", "—", "—"],
+  ["Pon 25. 1.", "2027-01-25", "T3", "175–180", "10'", "8 postaj 40/40", "Gor – nazaj – skozi 24'", "RM", "—"],
+  ["Tor 26. 1.", "2027-01-26", "T3", "175–180", "10'", "—", "6 : 6 + 1 27' · 4 : 4 2 × 3,5'", "—", "—"],
+  ["Čet 28. 1.", "2027-01-28", "T3", "—", "10'", "Koordinacija pred hitrostjo", "Prehodi 3v2 → 4v3 18'", "—", "5 šprintov × 6 serij"],
+  ["Pon 1. 2.", "2027-02-01", "T4", "175–180", "10'", "8 postaj 40/40", "10 : 10 + 2 24'", "OM + RM", "—"],
+  ["Tor 2. 2.", "2027-02-02", "T4", "175–180", "10'", "—", "3 + 3 : 3 2 × 4' · 7v7 29'", "—", "—"],
+  ["Čet 4. 2.", "2027-02-04", "T4", "—", "10'", "Koordinacija pred hitrostjo", "Osvoji in zaključi 4v4 → 4v2 20'", "—", "5 šprintov × 6 serij + zaključek"],
+  ["Sob 6. 2.", "2027-02-06", "T4", "175–180", "—", "—", "Interni turnir z visokim pritiskom", "—", "—"],
+  ["Pon 8. 2.", "2027-02-08", "T5", "175–180", "10'", "8 postaj 45/45", "Izmenjava zunaj–notri 24'", "RM + EM", "—"],
+  ["Tor 9. 2.", "2027-02-09", "T5", "> 180 kratko", "10'", "1 + 1 : 1 3 × 2'", "7v7 po pozicijah 31'", "—", "—"],
+  ["Čet 11. 2.", "2027-02-11", "T5", "—", "10'", "Koordinacija pred hitrostjo", "Osvoji in zaključi 4v3 18'", "—", "6 šprintov × 5 serij + zaključek"],
 ];
 
 export const OPOMBE_FAZA1 = [
   "Utrip igralci merijo sami takoj po seriji: 15 s na vratu × 4. Nad zgornjo mejo cone = upočasni, pod spodnjo = dodaj tempo.",
-  "Prvi teden brez dvobojev s telesnim stikom in brez šprintov (razen testa); od 2. tedna en trening hitrosti, od 3. tedna dva.",
-  "Moč: T1 osnovna (OM), T2 OM + repetitivna (RM), T3 RM, T4–T5 RM + eksplozivna (EM). Razmerje v fazi ≈ 50 : 30 : 20.",
-  "Ponavljalna metoda (170–180, 3–5 min dela, 2–3 min odmora) prvič v T3, intervalna (nad 180, kratko) šele v 2. fazi.",
+  "Prvi teden brez dvobojev s telesnim stikom in brez šprintov (razen testa); hitrost od 2. tedna: šprinti 10–15 m z žogo, popoln odmor med serijami; število šprintov v seriji raste (4 → 5 → 6).",
+  "Fartlek z žogo (10 min) je začetek skoraj vsakega treninga 1. dela – osnovna vzdržljivost in ogrevanje hkrati.",
+  "Moč: T1 osnovna (OM, 2 seriji), T2 OM + repetitivna (RM), T3 RM, T4 OM + RM, T5 RM + začetek eksplozivne (EM). Razmerje ≈ 50 : 30 : 20.",
+  "Od T3 osnovna + specialna priprava: igralne oblike pri 175–180 (ponavljalna metoda, 3–5 min dela, 2–3 min odmora); nad 180 (intervalna) šele v 2. fazi.",
   "Igralci v hitri rasti: pri skokih in eksplozivni moči polovica ponovitev, enak čas dela; pri hitrosti ena serija manj.",
   "Vratarji delajo isto moč in koordinacijo s trenerjem vratarjev (padci na stran ≤ 10 na vajo), pri igralnih oblikah v golih.",
 ];
@@ -63,7 +72,7 @@ const D_KROG_ZOGA: Diagram = {
     { od: { x: 55, y: 8 }, do: { x: 57, y: 15 }, vrsta: "podaja", oznaka: "dolga 25 m" },
     { od: { x: 55, y: 22 }, do: { x: 10, y: 24 }, vrsta: "tek", oznaka: "lahkotno + nizki poskoki" },
   ],
-  legenda: ["O = odbojni igralec, D = sprejemnik dolge podaje (menjava po 1 min)", "Ves krog brez ustavljanja; 4 skupine začnejo na 4 mestih kroga", "Cilj 155–170 utripov/min"],
+  legenda: ["O = odbojni igralec, D = sprejemnik dolge podaje (menjava po 1 min)", "Ves krog brez ustavljanja; 4 skupine začnejo na 4 mestih kroga", "Cilj 160–175 utripov/min"],
 };
 
 const D_44_MALA: Diagram = {
@@ -222,40 +231,41 @@ function moc(tip: keyof typeof POSTAJE, delo: number, oznaka: string, teden: str
   };
 }
 
-function hitrost(serije: number, pon: number, razdalja: string, odmor: string, medSerijama: string, zakljucek: boolean, teden: string): Omit<Vaja, "st" | "zacetek" | "konec"> {
+function hitrost(pon: number, serije: number, razdalja: string, odmor: string, medSerijama: string, zakljucek: boolean, teden: string): Omit<Vaja, "st" | "zacetek" | "konec"> {
+  const skupaj = pon * serije;
   return {
     del: "glavni",
-    naslov: `Hitrost z žogo: ${serije} × ${pon} × ${razdalja}${zakljucek ? " z zaključkom na gol" : ""} (koordinacija pred hitrostjo)`,
-    cilj: `Razvijati hitrost reakcije, starta in hitrost z žogo po koordinacijski pripravi. ${teden === "T2" ? "Prvi trening hitrosti: malo šprintov, malo serij, popoln odmor." : "Postopno več šprintov v seriji in krajši odmor."}`,
+    naslov: `Hitrost z žogo: ${pon} ${pon < 5 ? "šprinti" : "šprintov"} × ${serije} serij po ${razdalja}${zakljucek ? " z zaključkom na gol" : ""} (koordinacija pred hitrostjo)`,
+    cilj: `Razvijati hitrost reakcije, starta in hitrost z žogo po kratki koordinacijski pripravi (${skupaj} kratkih šprintov). ${teden === "T2" ? "Prvi trening hitrosti v pripravah: kratke razdalje in popoln odmor med serijami." : "Število šprintov v seriji postopno raste, odmor med serijami ostane dovolj dolg za polno hitrost."}`,
     kognitivniCilj: "Igralec se odzove na znak (zvok, barva, smer) in pri polni hitrosti ohrani žogo blizu noge.",
     prostor: "Levi del 14 × 26 m koordinacija; 4 proge po 30 × 5 m; ob koncu prog 2 gola 5 × 2 m z vratarjema.",
-    igralci: "4 kolone po 7 = 28 igralcev, 2 vratarja v golih, tretji s trenerjem vratarjev (menja po seriji).",
+    igralci: "4 kolone po 7 = 28 igralcev, 2 vratarja v golih, tretji s trenerjem vratarjev (menja po 2 serijah).",
     zacetniPolozaji: "Kolone na začetku prog, vsak z žogo; trener ob progah daje znak.",
     oprema: ["4 lestve ali 20 klobučkov", "8 nizkih ovir", "12 stožcev", "28 žog", "2 gola 5 × 2 m"],
-    intervali: `Koordinacija 4–5 min · ${serije} serije × ${pon} ponovitev, odmor ${odmor} med ponovitvami, ${medSerijama} med serijami`,
-    rotacije: "Kolone zamenjajo progo po vsaki seriji (različen start).",
+    intervali: `Koordinacija 3 min · ${serije} serij × ${pon} šprintov ${razdalja}; med šprinti ${odmor} (vodenje nazaj ob progi), med serijami ${medSerijama} aktivnega odmora`,
+    rotacije: "Kolone zamenjajo progo po vsaki seriji (drug start).",
     potek: [
-      "Koordinacija (4–5 min): lestev (1 dotik, 2 dotika, bočno), nizke ovire z vmesnim poskokom, nato vodenje skozi stožce.",
-      "Serija 1 – start iz stoje na zvok; serija 2 – start iz sedenja ali leže na trebuhu; serija 3 – start po obratu za 180° na barvo, ki jo pokaže trener.",
-      `Ponovitev: 5 m vodenja za ritem, nato šprint z žogo do konca razdalje (${razdalja})${zakljucek ? " in zaključek na gol z vratarjem" : ", ustavitev s podplatom in vodenje nazaj ob progi"}.`,
-      `Odmor ${odmor} aktiven in zabaven: žongliranje ali podaje v paru ob progi.`,
+      "Koordinacija (3 min): lestev (1 dotik, 2 dotika, bočno), nizke ovire z vmesnim poskokom.",
+      `Serija = ${pon} ${pon < 5 ? "šprinti" : "šprintov"}: start na znak, 5 m vodenja za ritem, nato šprint z žogo do konca razdalje (${razdalja})${zakljucek ? "; zadnji šprint v seriji z zaključkom na gol z vratarjem" : ", ustavitev s podplatom"}.`,
+      "Starti se menjajo po serijah: stoja na zvok → sed → leža na trebuhu → obrat za 180° na barvo, ki jo pokaže trener (zaporedje se ponovi).",
+      `Med šprinti ${odmor}: lahkotno vodenje nazaj ob progi. Med serijami ${medSerijama}: žongliranje ali podaje v paru (zabaven aktiven odmor).`,
     ],
     izvedba: [
       "Trener postavi proge in pokaže koordinacijski del – vsi ga opravijo 2-krat.",
       "Prvi v koloni čaka na znak; ob znaku start, 5 m vodenja, šprint z žogo.",
-      zakljucek ? "Po šprintu udarec na gol s prvim ali drugim dotikom; vratar vrže žogo nazaj na stran." : "Na koncu ustavitev s podplatom, vodenje nazaj ob progi, ne po progi.",
-      `Naslednji v koloni začne po ${odmor}; trener šteje ponovitve.`,
-      `Po vsaki seriji ${medSerijama} odmora (hoja, raztezanje mečnih mišic in kolka), kolone zamenjajo progo.`,
+      zakljucek ? "Zadnji šprint v seriji konča z udarcem na gol s prvim ali drugim dotikom; vratar vrže žogo nazaj na stran." : "Na koncu ustavitev s podplatom, vodenje nazaj ob progi, ne po progi.",
+      `Naslednji v koloni začne, ko je predhodnik na polovici proge; trener šteje šprinte (${pon} v seriji).`,
+      `Po vsaki seriji ${medSerijama} odmora, kolone zamenjajo progo in način starta.`,
     ],
-    pravila: ["Vsak šprint z največjo hitrostjo – če hitrost pade, serija se konča.", "Žoga pri šprintu največ 1 m od noge.", "Brez tekmovanja pri utrujenosti – kakovost pred številom."],
-    poudarki: ["Prvi koraki kratki in hitri, telo nagnjeno naprej.", "Dotik žoge z zunanjim delom ali vrhnjim delom stopala v teku.", "Pogled dvignjen pred zaključkom."],
+    pravila: ["Vsak šprint z največjo hitrostjo – če hitrost pade, igralec izpusti eno ponovitev.", "Žoga pri šprintu največ 1 m od noge.", "Kakovost pred številom."],
+    poudarki: ["Prvi koraki kratki in hitri, telo nagnjeno naprej.", "Dotik žoge z zunanjim ali vrhnjim delom stopala v teku.", "Pogled dvignjen pred zaključkom."],
     napake: [
       { napaka: "Žoga uide predaleč, igralec jo lovi z dolgimi koraki.", popravek: "Dotik na vsak 2.–3. korak, na začetku 80 % hitrosti in nato stopnjuj." },
-      { napaka: "Kratek odmor, igralci tečejo utrujeni – to ni več hitrost.", popravek: "Trener drži odmor s štoparico; kdor je zadihan, počaka eno ponovitev." },
+      { napaka: "Prekratek odmor, igralci tečejo utrujeni – to ni več hitrost.", popravek: "Trener drži odmor med serijami s štoparico; kdor je zadihan, izpusti en šprint." },
     ],
-    merila: [`${serije * pon} šprintov na igralca brez padca hitrosti`, zakljucek ? "≥ 50 % zaključkov v okvir gola" : "Žoga pod nadzorom pri ≥ 80 % šprintov"],
+    merila: [`${skupaj} šprintov na igralca brez padca hitrosti`, zakljucek ? "≥ 50 % zaključkov v okvir gola" : "Žoga pod nadzorom pri ≥ 80 % šprintov"],
     principi: [],
-    progresija: ["Naslednji teden +1 ponovitev v seriji ali krajši odmor."],
+    progresija: ["Naslednji teden +1 šprint v seriji."],
     regresija: ["Ena serija manj; igralci v hitri rasti brez starta iz leže."],
     abc: { A: "Start po obratu in zaključek s slabšo nogo.", B: "Kot zapisano.", C: "Ena serija manj, razdalja 10 m." },
     povezavaSTekmo: "Hitri prodori z žogo in prehodi v napad – start na znak kot odziv na izgubo ali osvojitev žoge.",
@@ -263,23 +273,74 @@ function hitrost(serije: number, pon: number, razdalja: string, odmor: string, m
   };
 }
 
+/** Fartlek z žogo na začetku treninga 1. dela (10 min) + priprava za glavni del (5 min). */
+function fartlek(utrip: string, priprava: string, korak: string): Omit<Vaja, "st" | "zacetek" | "konec"> {
+  return {
+    del: "uvodni",
+    naslov: `Fartlek z žogo (10') + priprava: ${priprava}`,
+    cilj: `Ogrevanje in osnovna vzdržljivost hkrati: neprekinjeno vodenje z igro tempa (utrip proti ${utrip}), nato priprava za glavni del (${priprava}).`,
+    kognitivniCilj: "Igralec vodi z dvignjeno glavo, išče prostor in na znak takoj izvede nalogo.",
+    prostor: "Celo igrišče 65 × 30 m v 2 polovicah; 6 stožcev kot točke za menjavo smeri.",
+    igralci: "28 igralcev, vsak s svojo žogo (14 + 14). Vratarji s trenerjem vratarjev (fartlek z žogo v rokah).",
+    zacetniPolozaji: "Igralci razpršeni po polovici, vsak z žogo; trener na sredini.",
+    oprema: ["28 žog", "6 stožcev", "Piščalka"],
+    intervali: "10 min neprekinjeno (igra tempa) + 5 min priprave",
+    potek: [
+      "0'–4': lahkotno vodenje, naloge vsakih 30 s (rez za 90°, podplat in obrat, 5 dotikov žongliranja).",
+      "4'–10': igra tempa – 20 s lahkotno + 10 s srednje hitro vodenje proti stožcu in rez stran (12 ponovitev).",
+      `10'–15': ${korak}`,
+    ],
+    izvedba: [
+      "Trener razdeli igralce na 2 polovici in da znak za začetek.",
+      "Naloge kliče glasno, igralci jih izvedejo takoj in vodijo naprej.",
+      "Pri igri tempa pisk = srednje hitro (ne šprint), drugi pisk = rez in lahkotno.",
+      "Po 10 min žoga ob stožec in priprava za glavni del po zapisu.",
+    ],
+    pravila: ["Nihče ne stoji.", "Žoga največ en korak od noge.", "V fartleku ni šprinta."],
+    poudarki: ["Glava gor med vodenjem.", "Oba nogi enako.", "Tempo enakomeren skozi vseh 10 min."],
+    napake: [
+      { napaka: "Srednje hitro postane šprint, nato hoja.", popravek: "Trener pokaže tempo 60–70 % in zahteva lahkoten tek takoj po rezu." },
+      { napaka: "Gneča in trki med vodenjem.", popravek: "Naloga »pokaži prste« – igralec pove število, ki ga pokaže trener." },
+    ],
+    merila: [`Utrip po fartleku blizu ${utrip}`, "Vse naloge z obema nogama"],
+    principi: ["N3"], progresija: ["Igra tempa 15/15."], regresija: ["Brez igre tempa."],
+    abc: { A: "Naloge samo s slabšo nogo.", B: "Kot zapisano.", C: "Igra tempa 25/5." },
+    povezavaSTekmo: "Zmerno hiter tek s spremembami smeri in tempa z žogo – osnova gibanja na tekmi.",
+    diagram: D_FARTLEK_ZOGA,
+  };
+}
+
+const PRIPRAVA = {
+  A: ["sprememba smeri", "dinamično raztezanje (2 min), nato 4 × 10 m sprememba smeri pri 70–80 % (cik-cak med stožci)."],
+  B: ["vzdržljivost", "dinamično raztezanje (2 min) in rondo 5v2 2 × 90 s."],
+  C: ["pospešek", "dinamično raztezanje (2 min), skipingi in 3 progresivni teki 20 m (60 %, 75 %, 90 %)."],
+} as const;
+
+/** Treningi T2–T5, kjer ogrevanje A/B/C zamenja fartlek z žogo: [id, ključ priprave, utrip tedna]. */
+const FARTLEK_DNEVI: [string, keyof typeof PRIPRAVA, string][] = [
+  ["2027-01-18", "A", "160–175"], ["2027-01-19", "B", "160–175"], ["2027-01-21", "C", "160–175"],
+  ["2027-01-25", "A", "175–180"], ["2027-01-26", "B", "175–180"], ["2027-01-28", "C", "175–180"],
+  ["2027-02-01", "A", "175–180"], ["2027-02-02", "B", "175–180"], ["2027-02-04", "C", "175–180"],
+  ["2027-02-08", "A", "175–180"], ["2027-02-09", "B", "175–180"], ["2027-02-11", "C", "175–180"],
+];
+
 type Zamenjava = { st: number; vaja: Omit<Vaja, "st" | "zacetek" | "konec">; utrip: string };
 
 const ZAMENJAVE: Record<string, Zamenjava> = {
   "2027-01-14": { st: 3, utrip: "T1 · 145–160 utripov/min, moč OM", vaja: moc("OM", 30, "1 obhod 30/30", "T1", "Nadaljevati osnovno moč celega telesa iz ponedeljka (2. trening moči v tednu)."), },
-  "2027-01-18": { st: 3, utrip: "T2 · 155–170 utripov/min, moč OM + RM", vaja: moc("OMRM", 35, "35/35", "T2", "Prehod z osnovne na repetitivno moč: hitrejši tekoči ritem, daljše delo."), },
-  "2027-01-25": { st: 3, utrip: "T3 · 160–175 utripov/min, moč RM", vaja: moc("RM", 40, "40/40", "T3", "Repetitivna moč: veliko hitrih ponovitev, kratki stiki s tlemi, met žoge in medicinke."), },
-  "2027-02-01": { st: 3, utrip: "T4 · 160–175 utripov/min, moč RM + začetek EM", vaja: moc("RMEM", 40, "40/40", "T4", "Proti koncu 1. faze začnemo eksplozivno moč: skoki z najkrajšim stikom, meti, takoj nato kratek šprint z žogo."), },
-  "2027-02-08": { st: 3, utrip: "T5 · 165–180 utripov/min, moč RM + EM (največji volumen)", vaja: moc("RMEM", 45, "45/45", "T5", "Največji volumen moči v 1. fazi; eksplozivne postaje z udarcem po žogi in šprintom."), },
-  "2027-01-21": { st: 2, utrip: "T2 · prvi trening hitrosti (popoln odmor)", vaja: hitrost(2, 4, "15 m", "75 s", "4 min", false, "T2") },
-  "2027-01-28": { st: 2, utrip: "T3 · hitrost 1–2 na teden", vaja: hitrost(3, 4, "15 m", "60 s", "3 min", false, "T3") },
-  "2027-02-04": { st: 2, utrip: "T4 · hitrost z zaključkom", vaja: hitrost(3, 5, "15–20 m", "45 s", "3 min", true, "T4") },
-  "2027-02-11": { st: 2, utrip: "T5 · hitrost z zaključkom (krajši odmor)", vaja: hitrost(3, 5, "20 m", "40 s", "2,5 min", true, "T5") },
+  "2027-01-18": { st: 3, utrip: "T2 · 160–175 utripov/min, moč OM + RM", vaja: moc("OMRM", 35, "35/35", "T2", "Prehod z osnovne na repetitivno moč: hitrejši tekoči ritem, daljše delo."), },
+  "2027-01-25": { st: 3, utrip: "T3 · 175–180 utripov/min, moč RM", vaja: moc("RM", 40, "40/40", "T3", "Repetitivna moč: veliko hitrih ponovitev, kratki stiki s tlemi, met žoge in medicinke."), },
+  "2027-02-01": { st: 3, utrip: "T4 · 175–180 utripov/min, moč OM + RM", vaja: moc("OMRM", 40, "40/40", "T4", "Osnovna + repetitivna moč (osnovna + specialna priprava): daljše delo v tekočem ritmu."), },
+  "2027-02-08": { st: 3, utrip: "T5 · 175–180 utripov/min, moč RM + začetek EM (največji volumen)", vaja: moc("RMEM", 45, "45/45", "T5", "Največji volumen moči v 1. fazi; eksplozivne postaje z udarcem po žogi in šprintom."), },
+  "2027-01-21": { st: 2, utrip: "T2 · prvi trening hitrosti (popoln odmor)", vaja: hitrost(4, 6, "10–15 m", "~30 s", "90 s", false, "T2") },
+  "2027-01-28": { st: 2, utrip: "T3 · hitrost 1–2 na teden", vaja: hitrost(5, 6, "10–15 m", "~25 s", "75 s", false, "T3") },
+  "2027-02-04": { st: 2, utrip: "T4 · hitrost z zaključkom", vaja: hitrost(5, 6, "15 m", "~25 s", "90 s", true, "T4") },
+  "2027-02-11": { st: 2, utrip: "T5 · hitrost z zaključkom (krajši odmor)", vaja: hitrost(6, 5, "15–20 m", "~25 s", "90 s", true, "T5") },
   "2027-01-19": {
-    st: 2, utrip: "T2 · 155–170 utripov/min, variabilna metoda",
+    st: 2, utrip: "T2 · 160–175 utripov/min, variabilna metoda",
     vaja: {
       del: "glavni", naslov: "Kontinuirani poligon z žogo – osnovna vzdržljivost z variabilno metodo (2 × 7 min)",
-      cilj: "Razvijati osnovno vzdržljivost pri 155–170 utripih/min z neprekinjenim gibanjem z žogo: vodenje, odbojna podaja, dolga podaja, spremembe tempa in smeri.",
+      cilj: "Razvijati osnovno vzdržljivost pri 160–175 utripih/min z neprekinjenim gibanjem z žogo: vodenje, odbojna podaja, dolga podaja, spremembe tempa in smeri.",
       kognitivniCilj: "Igralec ves čas vodi z dvignjeno glavo in pravočasno pripravi podajo odbojnemu igralcu in sprejemniku dolge podaje.",
       prostor: "Krog 60 × 26 m po celem igrišču (glej diagram).",
       igralci: "4 skupine po 7 = 28; na vsaki skupini en odbojni (O) in en sprejemnik dolge podaje (D), menjava vsako minuto. Vratarji s trenerjem vratarjev.",
@@ -306,7 +367,7 @@ const ZAMENJAVE: Record<string, Zamenjava> = {
         { napaka: "Igralci se zgostijo pri odbojnem in čakajo.", popravek: "Razmik 4 s; kdor čaka, naredi krog lahkotnega vodenja okoli stožca." },
         { napaka: "Dolga podaja brez pogleda, žoga gre izven kroga.", popravek: "Pogled na D pred zadnjim dotikom vodenja, podaja z notranjim delom nart." },
       ],
-      merila: ["Utrip po serijah 155–170", "≥ 80 % dolgih podaj sprejetih"],
+      merila: ["Utrip po serijah 160–175", "≥ 80 % dolgih podaj sprejetih"],
       ...brez,
       progresija: ["T3: 2 × 9 min ali 3 × 6 min."], regresija: ["2 × 5 min."],
       abc: { A: "Dolga podaja s slabšo nogo, odbojna z enim dotikom.", B: "Kot zapisano.", C: "Brez dolge podaje – vodenje do D." },
@@ -413,7 +474,7 @@ const ZAMENJAVE: Record<string, Zamenjava> = {
 };
 
 const TEME: [string, RegExp, string][] = [
-  ["2027-01-19", /intervali 15\/15 \(90 % VIFT\)/, "kontinuirani poligon z žogo (155–170)"],
+  ["2027-01-19", /intervali 15\/15 \(90 % VIFT\)/, "kontinuirani poligon z žogo (160–175)"],
   ["2027-01-26", /specialna vzdržljivost SSG 3v3 \+ joker/, "ponavljalna metoda 4 : 4 na 4 mala vrata"],
   ["2027-02-02", /RSA 2 × 6 × 15 m/, "ponavljalna metoda 3 + 3 : 3"],
   ["2027-02-09", /ponavljajoči šprinti 2 × 6 × 20 m/, "specialna vzdržljivost 1 + 1 : 1"],
@@ -428,6 +489,11 @@ export function vstaviKondicijoFaza1(treningi: Trening[]) {
     if (i < 0) continue;
     const stara = t.vaje[i];
     t.vaje[i] = { ...z.vaja, st: stara.st, zacetek: stara.zacetek, konec: stara.konec } as Vaja;
+    const f = FARTLEK_DNEVI.find(([id]) => id === t.id);
+    if (f && t.vaje[0]?.st === 1 && /^Ogrevanje [ABC] \+ priprava/.test(t.vaje[0].naslov)) {
+      const [ime, korak] = PRIPRAVA[f[1]];
+      t.vaje[0] = { ...fartlek(f[2], ime, korak), st: 1, zacetek: t.vaje[0].zacetek, konec: t.vaje[0].konec } as Vaja;
+    }
     for (const [id, re, nov] of TEME) if (id === t.id && t.tema) t.tema = t.tema.replace(re, nov);
     t.posebnosti = [`Kondicija 1. faze z žogo – ${z.utrip}. Utrip merijo igralci sami po seriji (15 s × 4).`, ...(t.posebnosti ?? [])];
   }
