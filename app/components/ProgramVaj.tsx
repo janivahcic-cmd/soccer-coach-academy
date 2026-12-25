@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { obdobjeIzId } from "@/lib/obdobja";
+import { ObdobjeZnacka, ObdobjaLegenda } from "./ObdobjeOznaka";
 import { treningi } from "@/lib/treningi";
 import { STEBRI, razvrsti } from "@/lib/vaje-po-periodizaciji";
 import ZaganjalnikSkripte from "./ZaganjalnikSkripte";
@@ -41,6 +43,7 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
       <p className="text-sm uppercase tracking-widest text-blue-400">{nadnaslov}</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl" data-naslov-strani="">{naslov}</h1>
       <p className="mt-2 max-w-3xl text-slate-300">{uvod} · {tr.length} treningov · {vrste.length} vaj</p>
+      <ObdobjaLegenda className="mt-3" />
       <div role="tablist" className="sticky top-16 z-10 mt-5 grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/95 p-1 text-sm backdrop-blur">
         <button type="button" role="tab" data-pv-zav="datum" aria-selected="true" className="pv-zav pv-akt rounded-lg py-2 font-semibold">📅 Po datumih</button>
         <button type="button" role="tab" data-pv-zav="namen" aria-selected="false" className="pv-zav rounded-lg py-2 font-semibold">🎯 Po namenu</button>
@@ -51,18 +54,18 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
           const tt = tr.filter((t) => (t.sklop?.match(/\b([TP]\d{1,2})\b/)?.[1] ?? "") === w);
           const faza = tt[0]?.datum.match(/\(([^)]*)\)/)?.[1]?.replace(/^[TP]\d+\s*·\s*/, "") ?? "";
           return (
-            <details key={w} id={`pv-${od.slice(5,7)}-${w.toLowerCase()}`} data-od={tt[0].id.slice(0, 10)} data-do={tt.at(-1)!.id.slice(0, 10)} className="group scroll-mt-28 rounded-2xl border border-slate-800 bg-slate-900/40 open:border-slate-600">
+            <details key={w} id={`pv-${od.slice(5,7)}-${w.toLowerCase()}`} data-od={tt[0].id.slice(0, 10)} data-do={tt.at(-1)!.id.slice(0, 10)} className={`group scroll-mt-28 rounded-2xl border border-l-4 border-slate-800 bg-slate-900/40 ${obdobjeIzId(tt[0].id)!.rob}`}>
               <summary className="flex cursor-pointer list-none items-center gap-3 p-3 sm:p-4">
-                <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-900/60 font-bold text-cyan-100">{w}</span>
+                <span className={`flex h-10 w-12 shrink-0 items-center justify-center rounded-xl font-bold ${obdobjeIzId(tt[0].id)!.znacka}`}>{w}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold text-slate-100">{dm(tt[0].id)} – {dm(tt.at(-1)!.id)} <span data-pv-oznaka="" hidden className="ml-1 rounded bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold text-slate-950">TA TEDEN</span></span>
-                  <span className="block truncate text-xs text-slate-400">{tt.length} treningov{faza && !/MD/.test(faza) ? ` · ${faza}` : ""}</span>
+                  <span className="block truncate text-xs text-slate-400"><ObdobjeZnacka o={obdobjeIzId(tt[0].id)!} /> {tt.length} treningov{faza && !/MD/.test(faza) ? ` · ${faza}` : ""}</span>
                 </span>
                 <span aria-hidden className="text-slate-500 transition group-open:rotate-90">›</span>
               </summary>
               <div className="space-y-3 border-t border-slate-800 p-3 sm:p-4">
                 {tt.map((t) => (
-                  <article key={t.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                  <article key={t.id} className={`rounded-xl border border-l-4 border-slate-800 bg-slate-950/60 p-3 ${obdobjeIzId(t.id)!.rob}`}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <Link href={`/treningi/${t.id}`} className="font-bold text-slate-100 hover:text-cyan-300">{dm(t.id)}{t.id.endsWith("-b") ? " (B)" : ""} · {t.datum.match(/MD[-+]?\d?|· [A-D] –[^,)]*/)?.[0]?.replace(/^· /, "") ?? ""}</Link>
                       <span className="text-xs text-slate-400">{t.trajanje} min</span>
@@ -101,6 +104,7 @@ export default function ProgramVaj({ od, doDatum, naslov, uvod, nadnaslov }: { o
                     <ol className="divide-y divide-slate-800/80 border-t border-slate-800 px-3">
                       {vv.map((v) => (
                         <li key={v.tid + v.st}><Link href={`/treningi/${v.tid}#${v.tid}-vaja-${v.st}`} className="flex items-center gap-2 py-1.5 text-sm hover:text-cyan-300">
+                          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${obdobjeIzId(v.tid)!.pika}`} title={obdobjeIzId(v.tid)!.ime} />
                           <span className="w-24 shrink-0 text-xs font-semibold text-slate-400">{v.dan}{v.teden ? ` · ${v.teden}` : ""}</span>
                           <span className="min-w-0 flex-1 text-slate-200">{v.naslov}</span>
                         </Link></li>

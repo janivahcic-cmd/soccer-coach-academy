@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
+import { obdobjeIzId } from "@/lib/obdobja";
+import { ObdobjeZnacka, ObdobjaLegenda } from "../components/ObdobjeOznaka";
 import Navbar from "../components/Navbar";
 import { treningi } from "@/lib/treningi";
 import { DRIVE_MAPA, PDF_KARTICE, PDF_PRIROCNIK_TRIKOTNIKI, PDF_TRENINGI } from "@/lib/dokumenti";
@@ -107,8 +109,8 @@ function SklopSekcija({ sklop }: { sklop: string }) {
                     </li>
                   ) : t ? (
                     <li key={t.id} data-tr-besedilo={`${t.id} ${t.datum} ${t.tema} ${t.ciljTreninga} ${t.sklop ?? ""}`.toLowerCase()}>
-                      <Link href={`/treningi/${t.id}`} className="flex h-full flex-col rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-blue-500">
-                        <span className="text-xs font-semibold text-slate-400">{t.datum} · {t.trajanje} min</span>
+                      <Link href={`/treningi/${t.id}`} className={`flex h-full flex-col rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-blue-500 ${obdobjeIzId(t.id) ? `border-l-4 ${obdobjeIzId(t.id)!.rob}` : ""}`}>
+                        <span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400">{obdobjeIzId(t.id) && <ObdobjeZnacka o={obdobjeIzId(t.id)!} />}{t.datum} · {t.trajanje} min</span>
                         <span className="mt-1 font-semibold leading-snug">{t.tema}</span>
                       </Link>
                     </li>
@@ -133,6 +135,7 @@ export default function TreningiPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-extrabold">Treningi in načrtovanje</h1>
+            <div id="obdobja-barve" className="mt-2"><ObdobjaLegenda /></div>
             <p className="mt-1 text-sm text-slate-400">{treningi.length} treningov – vsak z diagrami, časovnico in PDF.</p>
           </div>
           <div className="flex flex-wrap gap-2">

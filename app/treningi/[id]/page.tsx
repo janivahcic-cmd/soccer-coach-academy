@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IME_STRANI } from "@/lib/sistem";
 import Link from "next/link";
+import { obdobjeIzId } from "@/lib/obdobja";
+import { ObdobjeTrak } from "../../components/ObdobjeOznaka";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import VajaKartica, { Seznam } from "../../components/VajaKartica";
@@ -84,6 +86,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         </p>
         <h1 className="mt-2 text-4xl font-bold">Trening – {t.datum}</h1>
         <p className="mt-2 text-lg text-slate-300">{t.tema}</p>
+        {obdobjeIzId(t.id) && <ObdobjeTrak o={obdobjeIzId(t.id)!} />}
         <HitriTrening t={t} prej={/^\d{4}-\d{2}-\d{2}/.test(t.id) ? treningi.map((x) => x.id.slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < t.id.slice(0, 10)).sort().pop() : undefined} />
         <ZaganjalnikSkripte koda={skriptaHitriTrening} />
         {cikel && (
@@ -185,7 +188,7 @@ export default async function TreningPage({ params }: PageProps<"/treningi/[id]"
         </section>
 
         {t.vaje.map((v) => (
-          <div key={v.st} id={sidroVaje(v.st)} className="scroll-mt-4">
+          <div key={v.st} id={sidroVaje(v.st)} className={`scroll-mt-4 ${obdobjeIzId(t.id) ? `border-l-4 pl-3 ${obdobjeIzId(t.id)!.rob}` : ""}`}>
             <VajaKartica v={v} />
           </div>
         ))}

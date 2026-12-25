@@ -9,6 +9,8 @@ import { PRO_STANDARD } from "@/lib/pro-pomlad";
 import { PRO_TEDNI } from "@/lib/treningi-pomlad";
 import { SKLOPI, treningiSklopa, type Sklop } from "@/lib/sklopi-periodizacije";
 import ZaganjalnikSkripte from "../../components/ZaganjalnikSkripte";
+import { obdobjeIzId } from "@/lib/obdobja";
+import { ObdobjaLegenda } from "../../components/ObdobjeOznaka";
 import { OBNOVA, OBNOVA_TEDEN } from "@/lib/obnova";
 import { TEKMOVALNI_TEDEN, PRILAGODITEV_TEDNA, POPRAVKI_TEDNA } from "@/lib/tekmovalni-teden";
 
@@ -46,6 +48,7 @@ export default function PeriodizacijaPage() {
         <p className="mt-1 text-sm text-slate-400">
           {SKUPAJ} datiranih treningov + načrt tekmovalnega dela. Dva pogleda: po <b>sklopih</b> (kondicija, tehnika, uigranost, sezona) ali <b>po času</b> (obdobja → tedni). Klikni naslov, da se odpre. <Link href="/razvoj#rz-temelj" className="text-emerald-300 hover:underline">Temelj: teorija treniranja →</Link> <Link href="/metodika#obramba-metodika" className="text-orange-300 hover:underline">Metodika obrambe →</Link> <Link href="/metodika#bocni-branilci" className="text-cyan-300 hover:underline">Bočni branilec →</Link>
         </p>
+        <ObdobjaLegenda className="mt-3" />
 
         <section id="pravila-obnove" className="mt-6 scroll-mt-20 rounded-2xl border border-emerald-700/60 bg-emerald-950/20 p-5">
           <h2 className="text-xl font-bold text-emerald-200">Pravila obnove – koliko časa telo potrebuje</h2>
@@ -172,6 +175,7 @@ export default function PeriodizacijaPage() {
                           <ul className="mt-2 space-y-1 text-sm">
                             {t.treningi.map((x) => (
                               <li key={x.href + x.datum} className="flex gap-2">
+                                {(() => { const o = obdobjeIzId(x.href.replace(/^\/treningi\//, "")); return <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${o ? o.pika : "bg-transparent"}`} title={o?.ime} />; })()}
                                 <span className="w-12 shrink-0 text-xs text-slate-500">{kratko(x.datum)}</span>
                                 {x.vrsta === "trening" ? (
                                   <Link href={x.href} className="text-slate-100 hover:text-blue-300 hover:underline">▸ {x.tema}</Link>

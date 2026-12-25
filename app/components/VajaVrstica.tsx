@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { obdobjaIzTednov } from "@/lib/obdobja";
+import { ObdobjeZnacka } from "./ObdobjeOznaka";
 import TakticniDiagram from "./TakticniDiagram";
 import type { BankaVaja } from "@/lib/banka-vaj";
 
@@ -11,6 +13,7 @@ export default function VajaVrstica({ v, st, kje = [] }: { v: BankaVaja; st: num
         <span className="min-w-0 flex-1">
           <span className="block font-semibold leading-snug text-slate-100">{v.naslov}</span>
           <span className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-medium text-slate-400">
+            {obdobjaIzTednov(v.tedni).map((o) => <ObdobjeZnacka key={o.kljuc} o={o} />)}
             <span className="rounded bg-slate-800 px-1.5 py-0.5">{v.tedni}</span>
             <span className="rounded bg-slate-800 px-1.5 py-0.5">{v.md.join(" · ")}</span>
             <span className="rounded bg-slate-800 px-1.5 py-0.5">≈ {v.minute} min</span>

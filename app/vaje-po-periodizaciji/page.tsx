@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { obdobjeIzId } from "@/lib/obdobja";
+import { ObdobjeZnacka, ObdobjaLegenda } from "../components/ObdobjeOznaka";
 import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
@@ -87,6 +89,7 @@ export default function VajePoPeriodizaciji() {
         <p className="text-sm uppercase tracking-widest text-blue-400">NK Ljubljana U-15 · sezona 2026/27</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Vaje po periodizaciji</h1>
         <p className="mt-2 max-w-3xl text-slate-300">Vse vaje na enem mestu. Poišči vajo iz naših treningov ali odpri banko vaj in metodično lestvico. Ne veš, kaj ta teden potrebuješ? <Link href="/priprave#svetovalec" className="font-semibold text-emerald-300 hover:underline">Svetovalec priprav →</Link></p>
+        <ObdobjaLegenda className="mt-3" />
         <div id="vp-zavihki" role="tablist" className="sticky top-16 z-10 mt-6 grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/95 p-1 text-sm backdrop-blur">
           <button type="button" role="tab" data-vp-zav="iskanje" aria-selected="true" className="vp-zav vp-zav-akt rounded-lg px-2 py-2 font-semibold">🔎 Poišči<span className="hidden sm:inline"> vajo</span><span className="hidden text-[11px] font-normal opacity-70 sm:block">{K.length} vaj iz treningov</span></button>
           <button type="button" role="tab" data-vp-zav="banka" aria-selected="false" className="vp-zav rounded-lg px-2 py-2 font-semibold">📚 Banka vaj<span className="hidden text-[11px] font-normal opacity-70 sm:block">{BANKA_VAJ.length} z opisom</span></button>
@@ -127,10 +130,11 @@ export default function VajePoPeriodizaciji() {
           <div className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {K.map((k, i) => (
               <article key={k.href + i} data-vp="" data-s={k.stebri.join(" ")} data-p={k.pod.join(" ")} data-o={k.obdobje} data-t={k.teden} data-md={k.md} data-k={k.kljuc} hidden={i >= 30}
-                className="rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-600">
+                className={`rounded-xl border border-slate-800 bg-slate-950/50 hover:border-slate-600 ${obdobjeIzId(k.href.replace(/^\/treningi\//, ""))?.rob ? `border-l-4 ${obdobjeIzId(k.href.replace(/^\/treningi\//, ""))!.rob}` : ""}`}>
                 <Link href={k.href} className="flex h-full flex-col p-3">
                   <span className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                    <span className={`rounded px-1.5 py-0.5 ${BARVA_OB[k.obdobje]}`}>{OB_IME[k.obdobje]}{k.teden ? ` · ${k.teden}` : ""}{k.md ? ` · ${k.md}` : ""}</span>
+                    {(() => { const o = obdobjeIzId(k.href.replace(/^\/treningi\//, "")); return o ? <ObdobjeZnacka o={o} /> : <span className={`rounded px-1.5 py-0.5 ${BARVA_OB[k.obdobje]}`}>{OB_IME[k.obdobje]}</span>; })()}
+                    {(k.teden || k.md) && <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">{[k.teden, k.md].filter(Boolean).join(" · ")}</span>}
                     <span className="text-slate-400">{k.datum} · {k.minute}</span>
                   </span>
                   <span className="mt-1.5 font-semibold leading-snug text-slate-100">{k.naslov}</span>
