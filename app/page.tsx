@@ -81,19 +81,23 @@ export default function Home() {
             <div>
               <p className="u15-hero-eyebrow">{EKIPA} · 28 + 3 · 1-4-3-3</p>
               <h1 className="u15-hero-title">Danes na igrišču</h1>
-              <p className="u15-hero-sub">Hiter dostop do treningov, 3D vaj, analiz in obremenitve ekipe.</p>
+              <p className="u15-hero-sub">Samo glavno za vodenje ekipe – vse ostalo je v »Vsa orodja« spodaj.</p>
             </div>
-            <div className="u15-hero-pills">
-              <Link className="u15-pill is-primary" href="/priprave">Program priprav T1–T9 →</Link>
-              <Link className="u15-pill" href="/master-program">🗓️ Master program 2027</Link>
-              <Link className="u15-pill" href="/revidiran-program">📅 Revidiran program 2027</Link>
-              <Link className="u15-pill" href="/sestavi-teden">🗓 Sestavi teden</Link>
-              <Link className="u15-pill" href="/vaje-po-periodizaciji">⚡ Vaje po periodizaciji</Link>
-              <Link className="u15-pill" href="/treningi/2027-01-11">1. trening 11. 1.</Link>
-              <Link className="u15-pill" href="/treningi/2027-03-16">Pomlad P1–P13</Link>
-              <a className="u15-pill" href="#vaje-3d">▶ Vaje v 3D</a>
-              <Link className="u15-pill" href="/viri">★ Viri U-15</Link>
-            </div>
+            <nav aria-label="Glavno" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {[
+                { href: "/priprave", ikona: "🏃", naslov: "Program priprav", opis: "T1–T9 · 11. 1. – 13. 3." },
+                { href: "/treningi", ikona: "📋", naslov: "Treningi", opis: "vsi treningi po datumih" },
+                { href: "/vaje-po-periodizaciji", ikona: "⚽", naslov: "Vaje", opis: "poišči · banka · lestvica" },
+                { href: "/tekme", ikona: "🏆", naslov: "Tekme", opis: "koledar, vnos, analiza" },
+                { href: "/obremenitev", ikona: "📈", naslov: "Ekipa", opis: "prisotnost, RPE, semafor" },
+                { href: "/gradivo#vsi-pdf", ikona: "📄", naslov: "Vsi PDF-ji", opis: "dokumenti za tisk" },
+              ].map((g) => (
+                <Link key={g.href} href={g.href} className="flex items-center gap-3 rounded-2xl border border-slate-700 bg-slate-900/80 px-3 py-3 hover:border-cyan-400">
+                  <span className="text-2xl" aria-hidden="true">{g.ikona}</span>
+                  <span className="min-w-0"><span className="block font-semibold leading-tight text-slate-100">{g.naslov}</span><span className="hidden text-xs text-slate-400 sm:block">{g.opis}</span></span>
+                </Link>
+              ))}
+            </nav>
           </div>
           <div className="u15-home-search-wrap">
             <span className="u15-home-search-ic" aria-hidden="true">🔍</span>
@@ -166,20 +170,27 @@ export default function Home() {
           </Okvir>
         </div>
 
-        <nav aria-label="Hitri dostop" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            { href: "/obremenitev", naslov: "Vnesi trening", opis: "prisotnost in RPE" },
-            { href: "/tekme", naslov: "Vnesi tekmo", opis: "minute, RPE, ocene" },
-            { href: "/nov-trening", naslov: "Nov trening", opis: "sestavi iz vaj" },
-            { href: "/treningi/arhiv", naslov: "Arhiv vaj", opis: "poišči vajo" },
-          ].map((h) => (
-            <Link key={h.href} href={h.href} className="flex min-h-16 flex-col justify-center rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-              <span className="font-semibold text-slate-100">{h.naslov} →</span>
-              <span className="text-xs text-slate-400">{h.opis}</span>
-            </Link>
-          ))}
-        </nav>
+        <div className="mt-4 flex flex-wrap gap-2 text-sm">
+          <Link href="/obremenitev" className="rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500">+ Vnesi trening</Link>
+          <Link href="/tekme" className="rounded-xl border border-slate-600 px-4 py-2 font-semibold hover:border-cyan-400">+ Vnesi tekmo</Link>
+          <Link href="/nov-trening" className="rounded-xl border border-slate-600 px-4 py-2 font-semibold hover:border-cyan-400">+ Nov trening</Link>
+        </div>
 
+        <section id="novo" className="mt-8 rounded-2xl border border-slate-700 bg-slate-900/50 p-4">
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Zadnje novosti · {POSODOBLJENO}</h2>
+          <ul className="mt-2 space-y-1.5">
+            {NOVOSTI.slice(0, 3).map((n) => (
+              <li key={n.href + n.naslov}>
+                <Link href={n.href} className="block rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 hover:border-amber-400">
+                  <span className="block text-xs text-slate-400">{n.kje}</span>
+                  <span className="line-clamp-2 text-sm text-slate-100">{n.naslov}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <details id="vsa-orodja" className="mt-6 rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+          <summary className="cursor-pointer text-lg font-bold">🧰 Vsa orodja in moduli</summary>
         <div className="u15-section-head">
           <h2>4 glavna področja</h2>
           <span>Vse ključno na en klik</span>
@@ -237,31 +248,6 @@ export default function Home() {
           </section>
         )}
 
-        <section id="novo" className="mt-8 rounded-2xl border border-amber-500/60 bg-amber-950/20 p-4">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-amber-300">Novo · posodobljeno {POSODOBLJENO}</h2>
-          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {NOVOSTI.slice(0, 6).map((n) => (
-              <li key={n.href + n.naslov}>
-                <Link href={n.href} className="block rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 hover:border-amber-400">
-                  <span className="block font-semibold text-slate-100">{n.naslov}</span>
-                  <span className="block text-xs text-slate-400">{n.kje} →</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {NOVOSTI.length > 6 && (
-            <details id="arhiv-razlicic" className="mt-3">
-              <summary className="cursor-pointer text-sm font-semibold text-amber-200">Arhiv različic ({NOVOSTI.length - 6} zapisov)</summary>
-              <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
-                {NOVOSTI.slice(6).map((n) => (
-                  <li key={n.href + n.naslov}>
-                    <Link href={n.href} className="text-slate-300 hover:text-amber-200 hover:underline">{n.naslov}</Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </section>
         <details className="mt-8 rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
           <summary className="cursor-pointer text-lg font-bold">Razvojni poudarek tedna</summary>
           <div className="mb-3 mt-2 flex flex-wrap items-end justify-between gap-2">
@@ -282,7 +268,8 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </details>
+        </details>        </details>
+
         <ZaganjalnikSkripte koda={skriptaDanes + skriptaShramba + skriptaRocneTekme + skriptaSemafor + skriptaOpravila} />
       </main>
     </>

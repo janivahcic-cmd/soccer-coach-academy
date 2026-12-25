@@ -37,7 +37,6 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "viri-knjiznica", datum: "2026-12-24", opis: "Viri: knjižnica z iskalnikom in filtri" },
   { id: "pravila-obnove", datum: "2026-12-24", opis: "Periodizacija: pravila obnove in zakaj sta MD-4 in MD-1 na teh dneh" },
   { id: "domov-opravila", datum: "2026-12-24", opis: "Domov: odprta opravila tedna (analize, prisotnost, semafor)" },
-  { id: "arhiv-razlicic", datum: "2026-12-24", opis: "Domov: arhiv različic (stari zapisi sprememb)" },
   { id: "hitri-zapis", datum: "2026-12-24", opis: "Tekme: hitri zapis po tekmi (60 s)" },
   { id: "semafor", datum: "2026-12-24", opis: "Obremenitev: semafor U-15 (rast × RPE × minute)" },
   { id: "hitro-2027-01-11", datum: "2026-12-24", opis: "Trening: prisotnost, prilagoditev oblik in 5 min pred treningom" },

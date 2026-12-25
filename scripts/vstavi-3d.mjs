@@ -35,7 +35,8 @@ export function vstavi3D(html, dat) {
     html = zamenjajEnkrat(html, '<a href="#treningi">Vsi treningi</a>', '<a href="#treningi">Vsi treningi</a><a href="#vaje-3d">Vaje v 3D</a>', "meni");
     // Gumb »Vaje v 3D« pod tremi karticami Domov (vrh ostane: trening, tekma, opravila).
     const hitri = '<nav aria-label="Hitri dostop"';
-    html = zamenjajEnkrat(html, hitri, GUMB.replace('style="margin-bottom:20px"', 'style="margin-top:20px"') + hitri, "gumb na Domov");
+    // Poenostavljen Domov (25. 12.) nima več vrstice »Hitri dostop«: 3D je v »Vaje« in v meniju.
+    if (html.includes(hitri)) html = zamenjajEnkrat(html, hitri, GUMB.replace('style="margin-bottom:20px"', 'style="margin-top:20px"') + hitri, "gumb na Domov");
     const video = '<section class="pg" id="video"';
     html = zamenjajEnkrat(html, video, KATALOG + "\n" + video, "katalog");
     return html;

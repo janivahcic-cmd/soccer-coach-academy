@@ -3,6 +3,8 @@ import { IME_STRANI } from "@/lib/sistem";
 import Navbar from "../components/Navbar";
 import ZaganjalnikSkripte from "../components/ZaganjalnikSkripte";
 import PdfGumb from "../components/PdfGumb";
+import VsiPdf from "../components/VsiPdf";
+import { skriptaPdfPrenos } from "../components/pdf-prenos";
 import { DRIVE_MAPA, PDF_KARTICE } from "@/lib/dokumenti";
 import { POPIS_VAJ_DRIVE } from "@/lib/vaje-drive";
 import { ONEDRIVE_DOKUMENTI, ONEDRIVE_KOREN, ONEDRIVE_MAPE, ONEDRIVE_VIDEI } from "@/lib/onedrive-gradivo";
@@ -25,8 +27,9 @@ export default function GradivoPage() {
       <main className="mx-auto max-w-6xl px-6 py-10">
         <h1 className="text-3xl font-extrabold">Gradivo</h1>
         <p className="mt-1 text-sm text-slate-400">Vse zunanje gradivo na enem mestu: PDF-ji treningov, vaje iz Drivea, videi in mape, OneDrive. Klikni naslov, da se odpre.</p>
+        <VsiPdf />
         <section className="mt-6 rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">PDF-ji</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">PDF-ji na Google Drivu</h2>
           <div className="mt-2 flex flex-wrap gap-2">
             <PdfGumb href={DRIVE_MAPA} oznaka="Vsi PDF-ji (mapa)" />
             {PDF_KARTICE.map((k) => <PdfGumb key={k.href} href={k.href} oznaka={k.oznaka} />)}
@@ -124,7 +127,7 @@ export default function GradivoPage() {
             </details>
           ))}
         </details>
-        <ZaganjalnikSkripte koda={skriptaOdpri} />
+        <ZaganjalnikSkripte koda={skriptaOdpri + skriptaPdfPrenos} />
       </main>
     </>
   );
