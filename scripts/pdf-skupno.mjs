@@ -25,10 +25,10 @@ export function diagramSvg(d, id) {
 <pattern id="${id}-n" width="${0.35 * k}" height="${0.35 * k}" patternUnits="userSpaceOnUse"><path d="M0,0 L${0.35 * k},${0.35 * k} M${0.35 * k},0 L0,${0.35 * k}" stroke="#000" stroke-width="${0.03 * k}"/></pattern>
 </defs>`);
   // Igrišče
-  o.push(`<rect x="0" y="0" width="${d.sirina}" height="${d.visina}" fill="#fff" stroke="#000" stroke-width="${crta * 1.6}"/>`);
+  o.push(`<rect class="dpolje" x="0" y="0" width="${d.sirina}" height="${d.visina}" fill="#fff" stroke="#000" stroke-width="${crta * 1.6}"/>`);
   // Cone
   for (const c of d.cone ?? []) {
-    o.push(`<rect x="${c.x}" y="${c.y}" width="${c.s}" height="${c.v}" fill="${c.poudarjena ? `url(#${id}-h)` : "none"}" stroke="#000" stroke-opacity="${c.poudarjena ? 0.9 : 0.55}" stroke-width="${crta}" stroke-dasharray="${0.55 * k} ${0.35 * k}"/>`);
+    o.push(`<rect class="${c.poudarjena ? "dcona dpoud" : "dcona"}" x="${c.x}" y="${c.y}" width="${c.s}" height="${c.v}" fill="${c.poudarjena ? `url(#${id}-h)` : "none"}" stroke="#000" stroke-opacity="${c.poudarjena ? 0.9 : 0.55}" stroke-width="${crta}" stroke-dasharray="${0.55 * k} ${0.35 * k}"/>`);
     if (c.oznaka) o.push(`<text x="${c.x + 0.35 * k}" y="${c.y + 1.05 * k}" font-size="${0.75 * k}" fill="#000" font-style="italic" stroke="#fff" stroke-width="${0.25 * k}" paint-order="stroke">${esc(c.oznaka)}</text>`);
   }
   // Goli (z mrežo)
@@ -72,15 +72,15 @@ export function diagramSvg(d, id) {
   for (const ig of d.igralci) {
     const sw = crta * 1.2;
     if (ig.ekipa === "GK") {
-      o.push(`<rect x="${ig.x - r}" y="${ig.y - r}" width="${2 * r}" height="${2 * r}" rx="${0.25 * r}" fill="#fff" stroke="#000" stroke-width="${sw * 1.6}"/>`);
+      o.push(`<rect class="dGK" x="${ig.x - r}" y="${ig.y - r}" width="${2 * r}" height="${2 * r}" rx="${0.25 * r}" fill="#fff" stroke="#000" stroke-width="${sw * 1.6}"/>`);
     } else if (ig.ekipa === "A") {
-      o.push(`<circle cx="${ig.x}" cy="${ig.y}" r="${r}" fill="#000"/>`);
+      o.push(`<circle class="dA" cx="${ig.x}" cy="${ig.y}" r="${r}" fill="#000"/>`);
     } else if (ig.ekipa === "B") {
-      o.push(`<circle cx="${ig.x}" cy="${ig.y}" r="${r}" fill="#fff" stroke="#000" stroke-width="${sw * 1.4}"/>`);
+      o.push(`<circle class="dB" cx="${ig.x}" cy="${ig.y}" r="${r}" fill="#fff" stroke="#000" stroke-width="${sw * 1.4}"/>`);
     } else {
-      o.push(`<circle cx="${ig.x}" cy="${ig.y}" r="${r}" fill="#b5b5b5" stroke="#000" stroke-width="${sw}"/>`);
+      o.push(`<circle class="dN" cx="${ig.x}" cy="${ig.y}" r="${r}" fill="#b5b5b5" stroke="#000" stroke-width="${sw}"/>`);
     }
-    if (ig.oznaka) o.push(`<text x="${ig.x}" y="${ig.y + 0.29 * k}" font-size="${0.8 * k}" font-weight="700" text-anchor="middle" fill="${ig.ekipa === "A" ? "#fff" : "#000"}">${esc(ig.oznaka)}</text>`);
+    if (ig.oznaka) o.push(`<text class="dt${ig.ekipa}" x="${ig.x}" y="${ig.y + 0.29 * k}" font-size="${0.8 * k}" font-weight="700" text-anchor="middle" fill="${ig.ekipa === "A" ? "#fff" : "#000"}">${esc(ig.oznaka)}</text>`);
   }
   // Žoge
   for (const z of d.zoge ?? []) {
@@ -98,16 +98,16 @@ export function legenda(d) {
   const vr = (v) => (d.puscice ?? []).some((p) => p.vrsta === v);
   const s = (svg) => `<svg viewBox="0 0 24 12" width="18" height="9">${svg}</svg>`;
   const el = [];
-  if (ima("A")) el.push(`${s('<circle cx="6" cy="6" r="5" fill="#000"/>')}modri`);
-  if (ima("B")) el.push(`${s('<circle cx="6" cy="6" r="4.4" fill="#fff" stroke="#000" stroke-width="1.3"/>')}rdeči`);
-  if (ima("N")) el.push(`${s('<circle cx="6" cy="6" r="4.6" fill="#b5b5b5" stroke="#000" stroke-width=".7"/>')}joker (sivi)`);
-  if (ima("GK")) el.push(`${s('<rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="#fff" stroke="#000" stroke-width="1.3"/>')}vratar (rumeni)`);
+  if (ima("A")) el.push(`${s('<circle class="dA" cx="6" cy="6" r="5" fill="#000"/>')}modri`);
+  if (ima("B")) el.push(`${s('<circle class="dB" cx="6" cy="6" r="4.4" fill="#fff" stroke="#000" stroke-width="1.3"/>')}rdeči`);
+  if (ima("N")) el.push(`${s('<circle class="dN" cx="6" cy="6" r="4.6" fill="#b5b5b5" stroke="#000" stroke-width=".7"/>')}joker (sivi)`);
+  if (ima("GK")) el.push(`${s('<rect class="dGK" x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="#fff" stroke="#000" stroke-width="1.3"/>')}vratar (rumeni)`);
   if (vr("podaja")) el.push(`${s('<line x1="1" y1="6" x2="19" y2="6" stroke="#000" stroke-width="1.2"/><path d="M17,2.5 L23,6 L17,9.5z"/>')}podaja`);
   if (vr("tek")) el.push(`${s('<line x1="1" y1="6" x2="19" y2="6" stroke="#000" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M17,2.5 L23,6 L17,9.5z"/>')}tek`);
   if (vr("vodenje")) el.push(`${s('<path d="M1,6 L4,3.5 L7,8.5 L10,3.5 L13,8.5 L16,6 L19,6" fill="none" stroke="#000" stroke-width="1.1"/><path d="M17,2.5 L23,6 L17,9.5z"/>')}vodenje`);
   if ((d.stozci ?? []).length) el.push(`${s('<polygon points="6,1.5 1.5,10 10.5,10" fill="#000"/>')}stožec`);
   if ((d.zoge ?? []).length) el.push(`${s('<circle cx="6" cy="6" r="4.2" fill="#fff" stroke="#000"/><circle cx="6" cy="6" r="1.4"/>')}žoga`);
-  if ((d.cone ?? []).some((c) => c.poudarjena)) el.push(`${s('<rect x="1" y="2" width="14" height="8" fill="#e5e5e5" stroke="#000" stroke-dasharray="2 1.4" stroke-width=".8"/>')}cona (rumena)`);
+  if ((d.cone ?? []).some((c) => c.poudarjena)) el.push(`${s('<rect class="dpoud" x="1" y="2" width="14" height="8" fill="#e5e5e5" stroke="#000" stroke-dasharray="2 1.4" stroke-width=".8"/>')}cona (rumena)`);
   return `<div class="leg">${el.map((e) => `<span>${e}</span>`).join("")}</div>`;
 }
 

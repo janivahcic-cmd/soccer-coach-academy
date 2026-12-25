@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { treningi } from "../lib/treningi.ts";
 import { obdobjeIzId } from "../lib/obdobja.ts";
 import { esc, minut, vajaHtml, OSNOVNI_CSS } from "./pdf-skupno.mjs";
+import { PM_VAJE } from "../lib/pomocnik.ts";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -14,6 +15,11 @@ const OBD = {
   pr2: { ime: "Pripravljalno obdobje 2", cas: "T6–T9 · 15. 2. – 13. 3. 2027", opis: "Specialna priprava (T6 nižji obseg), od 22. 2. situacijska priprava z metodo igre: igre po conah, igra v pogojih tekme, testi, svežina za prvo tekmo 13. 3.", barva: "#7c3aed", svetla: "#ede9fe" },
   tek: { ime: "Tekmovalna sezona", cas: "pomlad · 16. 3. – 11. 6. 2027", opis: "Tedenski mikrocikel do tekme: vzdrževanje moči in hitrosti, tema tedna iz modela igre, standardne situacije, dan pred tekmo nizka intenzivnost.", barva: "#047857", svetla: "#d1fae5" },
 };
+// Cilj vaje (steber) po naslovu – ista razvrstitev kot v aplikaciji in v PDF-ju barv.
+const CILJ = { kondicija: { ime: "Kondicija", barva: "#dc2626" }, tehnika: { ime: "Tehnika", barva: "#d97706" }, taktika: { ime: "Taktika", barva: "#15803d" }, uvod: { ime: "Ogrevanje / obnova", barva: "#64748b" } };
+const poNaslovu = new Map(PM_VAJE.map((v) => [v.n, v]));
+const ciljVaje = (v) => poNaslovu.get(v.naslov.replace(/\s+/g, " ").trim()) ?? { c: "taktika", p: "Igra" };
+const barvnaVaja = (v, t) => { const c = ciljVaje(v); return vajaHtml(v, t).replace('<section class="vaja', `<section data-c="${c.c}" class="vaja c-${c.c}`).replace("</h3>", `</h3><span class="cchip" style="background:${CILJ[c.c].barva}">${esc(CILJ[c.c].ime)} · ${esc(c.p)}</span>`); };
 const DNI = ["nedelja", "ponedeljek", "torek", "sreda", "četrtek", "petek", "sobota"];
 const kratDat = (iso) => { const d = new Date(iso.slice(0, 10) + "T12:00:00Z"); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}.`; };
 const ponedeljek = (iso) => { const d = new Date(iso.slice(0, 10) + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
@@ -46,8 +52,8 @@ for (const [pon, tt] of tedni) {
   const ned = new Date(pon + "T12:00:00Z"); ned.setUTCDate(ned.getUTCDate() + 6);
   tt.forEach((t, i) => {
     const d = new Date(t.id.slice(0, 10) + "T12:00:00Z");
-    const casovnica = t.vaje.map((v) => `<tr><td class="num">${esc(v.zacetek)}–${esc(v.konec)}</td><td>${v.st}. ${esc(v.naslov)}</td><td class="num r">${minut(v.zacetek, v.konec) || ""}′</td></tr>`).join("");
-    deli.push(`<section class="trening">
+    const casovnica = t.vaje.map((v) => `<tr style="border-left:2.2mm solid ${CILJ[ciljVaje(v).c].barva}"><td class="num">${esc(v.zacetek)}–${esc(v.konec)}</td><td>${v.st}. ${esc(v.naslov)}</td><td class="num r">${minut(v.zacetek, v.konec) || ""}′</td></tr>`).join("");
+    deli.push(`<section class="trening obd-${o}">
 <div class="tpas" style="background:${B.svetla};border-left:4mm solid ${B.barva}"><span style="color:${B.barva}">${esc(B.ime)}${oznakaTedna(tt) ? " · " + esc(oznakaTedna(tt)) : ""} · teden ${kratDat(pon)} – ${kratDat(ned.toISOString())}${i === 0 ? "" : ` · trening ${i + 1}/${tt.length}`}</span></div>
 <h1 class="tdan">${DNI[d.getUTCDay()]}, ${kratDat(t.id)} 2027${t.id.endsWith("-b") ? " (pot B)" : ""}</h1>
 <p class="tmeta">${esc(t.ura)} · ${t.trajanje} min · ${esc(t.lokacija ?? "")}</p>
@@ -55,7 +61,7 @@ for (const [pon, tt] of tedni) {
 ${t.ciljTreninga ? `<p class="ciljt"><b>Cilj treninga:</b> ${esc(t.ciljTreninga)}</p>` : ""}
 <table class="cas-t">${casovnica}</table>
 ${t.vratarji?.length ? `<p class="vrk"><b>Vratarji:</b> ${t.vratarji.map(esc).join(" · ")}</p>` : ""}
-${t.vaje.map((v) => vajaHtml(v, t)).join("")}
+${t.vaje.map((v) => barvnaVaja(v, t)).join("")}
 </section>`);
   });
 }
@@ -78,12 +84,31 @@ table.kaz tr.ko td { color: #fff; font-weight: 700; font-size: 9pt; padding: 1.5
 .tdan { font-size: 17pt; margin: 2mm 0 0; text-transform: capitalize; }
 .tmeta { font-size: 8.5pt; color: #444; }
 .vrk { font-size: 7.6pt; margin: 1.5mm 0; }
+/* Barve obdobij */
+${Object.entries(OBD).map(([k, b]) => `.obd-${k} .vaja { border-top: 1.6mm solid ${b.barva}; } .obd-${k} .st { background: ${b.barva}; } .obd-${k} h3 { color: ${b.barva}; } .obd-${k} .poud { background: ${b.svetla}; } .obd-${k} .abc .sk { background: ${b.barva}; color: #fff; } .obd-${k} h4 { color: ${b.barva}; } .obd-${k} .tema { border-left: 1.5mm solid ${b.barva}; padding-left: 2mm; }`).join("\n")}
+.cchip { color: #fff; font-size: 7pt; font-weight: 700; padding: .5mm 1.8mm; border-radius: .8mm; white-space: nowrap; }
+.vaja.c-kondicija .cilj:first-of-type { border-left: 1.2mm solid #dc2626; padding-left: 1.5mm; }
+.vaja.c-tehnika .cilj:first-of-type { border-left: 1.2mm solid #d97706; padding-left: 1.5mm; }
+.vaja.c-taktika .cilj:first-of-type { border-left: 1.2mm solid #15803d; padding-left: 1.5mm; }
+.vaja.c-uvod .cilj:first-of-type { border-left: 1.2mm solid #64748b; padding-left: 1.5mm; }
+.nap li b { color: #dc2626; }
+/* Barvni diagrami */
+.dpolje { fill: #ecfdf5; stroke: #166534; }
+.dcona { stroke: #166534; }
+.dpoud { fill: #fef9c3; }
+.dA { fill: #2563eb; stroke: #1e3a8a; }
+.dB { fill: #dc2626; stroke: #7f1d1d; }
+.dN { fill: #a3a3a3; stroke: #404040; }
+.dGK { fill: #facc15; stroke: #854d0e; }
+.dtA, .dtB { fill: #fff; }
 `;
 const html = `<!doctype html><html lang="sl"><head><meta charset="utf-8"><style>${CSS}</style></head><body>
 <div class="naslovnica"><div class="klub">NK Ljubljana · U-15 · sezona 2026/27</div>
 <h1>Program treningov 2027 po dnevih in periodizaciji</h1>
 <p>${tr.length} treningov od ${kratDat(tr[0].id)} do ${kratDat(tr.at(-1).id)} 2027 · ${tr.reduce((a, t) => a + t.vaje.length, 0)} vaj · vsaka vaja z natančnim opisom: cilj, organizacija, izvedba korak za korakom, pravila, poudarki, pogoste napake s popravki, ravni A/B/C in diagram.</p>
 <div class="leg">${Object.values(OBD).map((o) => `<span><i style="background:${o.barva}"></i>${esc(o.ime)} (${esc(o.cas)})</span>`).join("")}</div></div>
+<div class="leg"><b>Cilj vaje:</b>${Object.values(CILJ).map((c) => `<span><i style="background:${c.barva}"></i>${esc(c.ime)}</span>`).join("")}</div>
+<div class="leg"><b>Diagrami:</b><span><i style="background:#2563eb"></i>modri</span><span><i style="background:#dc2626"></i>rdeči</span><span><i style="background:#a3a3a3"></i>joker</span><span><i style="background:#facc15"></i>vratar</span></div>
 <h2 style="margin-top:8mm">Kazalo po tednih</h2>
 <table class="kaz">${kazalo.join("")}</table>
 ${deli.join("\n")}
