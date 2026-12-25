@@ -326,4 +326,11 @@ if (existsSync(PDF_BM)) {
   copyFileSync(PDF_BM, join(DEST, "pdf/ball-mastery.pdf"));
   console.log("Kopirano: artifact/pdf/ball-mastery.pdf");
 }
+// PDF vaj po periodizaciji v barvah → artifact/pdf/periodizacija-vaj-barve.pdf.
+const PDF_PB = new URL("../dokumenti/periodizacija-vaj-barve.pdf", import.meta.url).pathname;
+if (existsSync(PDF_PB)) {
+  mkdirSync(join(DEST, "pdf"), { recursive: true });
+  copyFileSync(PDF_PB, join(DEST, "pdf/periodizacija-vaj-barve.pdf"));
+  console.log("Kopirano: artifact/pdf/periodizacija-vaj-barve.pdf");
+}
 console.log(`Skupaj ${sekcije.length} strani.`);

@@ -90,6 +90,10 @@ export default function VajePoPeriodizaciji() {
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Vaje po periodizaciji</h1>
         <p className="mt-2 max-w-3xl text-slate-300">Vse vaje na enem mestu. Poišči vajo iz naših treningov ali odpri banko vaj in metodično lestvico. Ne veš, kaj ta teden potrebuješ? <Link href="/priprave#svetovalec" className="font-semibold text-emerald-300 hover:underline">Svetovalec priprav →</Link></p>
         <ObdobjaLegenda className="mt-3" />
+        <a id="pdf-periodizacija-barve" href="/pdf/periodizacija-vaj-barve.pdf" target="_blank" rel="noreferrer" className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-sm hover:border-blue-500">
+          <span className="font-semibold text-slate-100">📄 PDF: vse vaje po periodizaciji v barvah</span>
+          <span className="text-slate-400">380 vaj od 11. 1. do 11. 6. · barva obdobja (priprave 1, priprave 2, sezona) in cilja (kondicija, tehnika, taktika, ogrevanje/obnova) · 17 strani ↗</span>
+        </a>
         <div id="vp-zavihki" role="tablist" className="sticky top-16 z-10 mt-6 grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/95 p-1 text-sm backdrop-blur">
           <button type="button" role="tab" data-vp-zav="iskanje" aria-selected="true" className="vp-zav vp-zav-akt rounded-lg px-2 py-2 font-semibold">🔎 Poišči<span className="hidden sm:inline"> vajo</span><span className="hidden text-[11px] font-normal opacity-70 sm:block">{K.length} vaj iz treningov</span></button>
           <button type="button" role="tab" data-vp-zav="banka" aria-selected="false" className="vp-zav rounded-lg px-2 py-2 font-semibold">📚 Banka vaj<span className="hidden text-[11px] font-normal opacity-70 sm:block">{BANKA_VAJ.length} z opisom</span></button>

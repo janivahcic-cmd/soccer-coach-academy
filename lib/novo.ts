@@ -18,6 +18,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pv-2027-03-01-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-02-3", datum: "2026-12-25", opis: "Igra situacijske priprave" },
   { id: "pv-2027-03-12-4", datum: "2026-12-25", opis: "Igra situacijske priprave" },
+  { id: "pdf-periodizacija-barve", datum: "2026-12-25", opis: "PDF vseh vaj po periodizaciji v barvah" },
   { id: "pv-01-t1", datum: "2026-12-25", opis: "Vaje po datumih: cilj, postavitev, oris in izvedba po korakih" },
   { id: "obdobja-barve", datum: "2026-12-25", opis: "Barvne oznake obdobij: priprave 1, priprave 2, tekmovalna sezona" },
   { id: "zimske-priprave", datum: "2026-12-25", opis: "Zimske priprave: treningi T1–T9 po datumih in vaje po namenu" },
