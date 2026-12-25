@@ -85,12 +85,12 @@ export default function Home() {
             </div>
             <nav aria-label="Glavno" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {[
-                { href: "/priprave", ikona: "🏃", naslov: "Program priprav", opis: "T1–T9 · 11. 1. – 13. 3." },
-                { href: "/treningi", ikona: "📋", naslov: "Treningi", opis: "vsi treningi po datumih" },
+                { href: "/zimske-priprave", ikona: "❄️", naslov: "Zimske priprave", opis: "T1–T9 · po datumih in namenu" },
+                { href: "/tekmovalna-sezona", ikona: "🏆", naslov: "Tekmovalna sezona", opis: "P1–P13 · po datumih in namenu" },
+                { href: "/treningi/periodizacija", ikona: "📊", naslov: "Periodizacija", opis: "obremenitev po tednih" },
                 { href: "/vaje-po-periodizaciji", ikona: "⚽", naslov: "Vaje", opis: "poišči · banka · lestvica" },
-                { href: "/tekme", ikona: "🏆", naslov: "Tekme", opis: "koledar, vnos, analiza" },
+                { href: "/tekme", ikona: "🎯", naslov: "Tekme", opis: "koledar, vnos, analiza" },
                 { href: "/obremenitev", ikona: "📈", naslov: "Ekipa", opis: "prisotnost, RPE, semafor" },
-                { href: "/gradivo#vsi-pdf", ikona: "📄", naslov: "Vsi PDF-ji", opis: "dokumenti za tisk" },
               ].map((g) => (
                 <Link key={g.href} href={g.href} className="flex items-center gap-3 rounded-2xl border border-slate-700 bg-slate-900/80 px-3 py-3 hover:border-cyan-400">
                   <span className="text-2xl" aria-hidden="true">{g.ikona}</span>
@@ -174,6 +174,7 @@ export default function Home() {
           <Link href="/obremenitev" className="rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500">+ Vnesi trening</Link>
           <Link href="/tekme" className="rounded-xl border border-slate-600 px-4 py-2 font-semibold hover:border-cyan-400">+ Vnesi tekmo</Link>
           <Link href="/nov-trening" className="rounded-xl border border-slate-600 px-4 py-2 font-semibold hover:border-cyan-400">+ Nov trening</Link>
+          <Link href="/gradivo#vsi-pdf" className="rounded-xl border border-slate-600 px-4 py-2 font-semibold hover:border-cyan-400">📄 Vsi PDF-ji</Link>
         </div>
 
         <section id="novo" className="mt-8 rounded-2xl border border-slate-700 bg-slate-900/50 p-4">

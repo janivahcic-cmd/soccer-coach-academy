@@ -184,9 +184,9 @@
       bn.setAttribute("aria-label", "Hitra mobilna navigacija");
       bn.innerHTML =
         '<a data-tab="domov" href="' + u("index.html", "domov") + '"><span class="u15-bn-ic">◆</span><span>Domov</span></a>' +
-        '<a data-tab="treningi" href="' + u("index.html", "treningi") + '"><span class="u15-bn-ic">▦</span><span>Treningi</span></a>' +
-        '<a data-tab="vaje" href="' + u("metodika.html", "metodika") + '"><span class="u15-bn-ic">★</span><span>Vaje</span></a>' +
-        '<a data-tab="tekme" href="' + u("index.html", "tekme") + '"><span class="u15-bn-ic">◎</span><span>Tekme</span></a>' +
+        '<a data-tab="periodizacija" href="' + u("nacrt.html", "trening-periodizacija") + '"><span class="u15-bn-ic">▤</span><span>Periodizacija</span></a>' +
+        '<a data-tab="priprave" href="' + u("nacrt.html", "zimske-priprave") + '"><span class="u15-bn-ic">❄</span><span>Priprave</span></a>' +
+        '<a data-tab="sezona" href="' + u("nacrt.html", "tekmovalna-sezona") + '"><span class="u15-bn-ic">🏆</span><span>Sezona</span></a>' +
         '<button type="button" data-tab="meni" id="u15-bn-menu"><span class="u15-bn-ic">☰</span><span>Vsa orodja</span></button>';
       document.body.appendChild(bn);
       document.getElementById("u15-bn-menu").addEventListener("click", function () {
@@ -218,15 +218,10 @@
     // Aktivni zavihek v spodnji vrstici
     var tab = "domov";
     if (!isHome) {
-      if (path === "zima.html" || path === "pomlad.html" || path === "december.html" || id === "treningi" || id === "urnik" || id === "priprave" || id === "trening-periodizacija" || id === "odmor") {
-        tab = "treningi";
-      } else if (path === "metodika.html" || id === "vaje-3d" || id === "gradivo") {
-        tab = "vaje";
-      } else if (id === "tekme" || id === "analiza-tekme" || id === "video") {
-        tab = "tekme";
-      } else {
-        tab = "meni";
-      }
+      if (id === "trening-periodizacija" || id === "master-program" || id === "revidiran-program" || id === "odmor") tab = "periodizacija";
+      else if (id === "zimske-priprave" || id === "priprave" || path === "zima.html") tab = "priprave";
+      else if (id === "tekmovalna-sezona" || path === "pomlad.html") tab = "sezona";
+      else tab = "meni";
     }
     document.querySelectorAll("#u15-bottom-nav [data-tab]").forEach(function (el) {
       el.classList.toggle("is-active", el.getAttribute("data-tab") === tab);

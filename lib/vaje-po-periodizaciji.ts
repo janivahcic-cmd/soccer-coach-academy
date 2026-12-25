@@ -54,7 +54,7 @@ function obdobjeOd(id: string): Obdobje {
   return "december";
 }
 
-function razvrsti(naslov: string, del: string): { stebri: string[]; pod: string[] } {
+export function razvrsti(naslov: string, del: string): { stebri: string[]; pod: string[] } {
   const pod: string[] = [], stebri = new Set<string>();
   for (const s of STEBRI) for (const p of s.pod) if (p.vzorec.test(naslov)) { pod.push(p.id); stebri.add(s.id); }
   if (del === "uvodni" && !pod.includes("ogrevanje")) { pod.push("ogrevanje"); stebri.add("tehnika"); }
