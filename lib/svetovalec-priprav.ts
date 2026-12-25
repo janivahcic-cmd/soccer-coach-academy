@@ -20,7 +20,7 @@ export const NALOGE_TEDNOV: NalogaTedna[] = [
   {
     t: "T1", faza: "osnovna", naslov: "Vstop in izhodiščni testi",
     cilj: "Varna vrnitev po odmoru, izhodiščne meritve in individualne cone za vse nadaljnje tedne.",
-    obvezno: ["30-15 IFT (pon 11. 1.) → VIFT vsakega igralca v kalkulator", "Šprint 10/30 m in CMJ (čet 14. 1.) po 72 h brez visokih hitrosti", "1 × aerobna moč 15/15 pri 85 % VIFT (sre, dan pred testi: RPE ≤ 6)", "2 × osnovna moč z lastno težo (tehnika gibanja, 2 × 8–10)", "Preventivno ogrevanje na vsakem treningu (nordijski upogib, kopenhagenska opora)"],
+    obvezno: ["30-15 IFT (sob 16. 1., po prvem tednu osnovne priprave) → VIFT vsakega igralca v kalkulator", "Šprint 10/30 m in CMJ (čet 14. 1.) po 72 h brez visokih hitrosti", "1 × aerobna moč 15/15 pri 85 % VIFT (sre, dan pred testi: RPE ≤ 6)", "2 × osnovna moč z lastno težo (tehnika gibanja, 2 × 8–10)", "Preventivno ogrevanje na vsakem treningu (nordijski upogib, kopenhagenska opora)"],
     kpi: ["Testiranih 100 % igralcev in vratarjev (oba testa)", "Tekma zimske lige 16./17. 1.: ≤ 45 min na igralca", "Tedenska obremenitev ≈ 60 % ciljne (sRPE)", "Seznam igralcev v hitri rasti (PHV) – po številkah"],
     izogibaj: ["Maksimalni šprinti pred testi", "Male igre z visokim pritiskom dan pred testi", "Visoka pliometrija (pred oceno pristajanja)"],
     pogoj: "V T2 greš, ko so izračunane osebne razdalje (85/90 % VIFT) in ima vsak igralec svojo skupino hitrosti.",

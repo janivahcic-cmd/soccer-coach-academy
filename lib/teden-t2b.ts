@@ -19,7 +19,7 @@ export const T2B_OPOMBE = [
   "Ocena tedna ≈ 2070 AU (T1-B ≈ 1710 AU, +21 %). Pot A ima v T2 intervale pri 90 % VIFT; pot B jih nima – vzdržljivost gradimo skozi posest.",
   "Sobota je lahko prijateljska tekma: tekma nadomesti enoto 23. 1. in se ne doda kot peta obremenitev. Igralci z malo minutami dobijo individualno, zmerno dopolnitev – ne samodejno.",
   "Na 65 × 30 m nikoli 4 velike postaje hkrati: največ 2 igralni polji, ostali v tehnični nalogi ali v valu – nikoli v vrsti brez naloge.",
-  "Na poti B testi (30-15 IFT, šprint 30 m, CMJ) pridejo v T3: IFT v ponedeljek 25. 1., šprint in CMJ v četrtek 28. 1. Intervali po VIFT začnejo v T3.",
+  "30-15 IFT je bil v soboto 16. 1.; šprint 30 m in CMJ na poti B pridejo v T3 (četrtek 28. 1.).",
   "Brez vratarja ali gola: začetek pri centralnem branilcu in označena ciljna vrata (stožca 3 m).",
 ];
 

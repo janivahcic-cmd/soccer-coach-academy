@@ -46,7 +46,7 @@ export function pripravljeni(): Record<string, string> {
 }
 
 export const DNEVI_TESTOV: Record<string, string> = {
-  "2027-01-11": "30-15 IFT", "2027-01-14": "šprint 10/30 m in CMJ", "2027-03-01": "30-15 IFT", "2027-03-04": "šprint 10/30 m in CMJ",
+  "2027-01-16": "30-15 IFT", "2027-01-14": "šprint 10/30 m in CMJ", "2027-03-01": "30-15 IFT", "2027-03-04": "šprint 10/30 m in CMJ",
 };
 
 export const IMENA_POD: Record<string, string> = Object.fromEntries(STEBRI.flatMap((s) => s.pod.map((p) => [p.id, p.naslov])));
