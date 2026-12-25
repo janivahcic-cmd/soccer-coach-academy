@@ -45,10 +45,10 @@ export const NACRT_FAZA1: [string, string, string, string, string, string, strin
   ["Tor 9. 2.", "2027-02-09", "T5", "> 180 kratko", "10'", "1 + 1 : 1 3 × 2'", "7v7 po pozicijah 31'", "—", "—"],
   ["Čet 11. 2.", "2027-02-11", "T5", "—", "10'", "Koordinacija pred hitrostjo", "Osvoji in zaključi 4v3 18'", "—", "6 šprintov × 5 serij + zaključek"],
   ["Pon 15. 2.", "2027-02-15", "T6", "160–175", "10'", "Moč −40 %", "Turnir 4v4 na mala vrata 27'", "OM (manj)", "—"],
-  ["Tor 16. 2.", "2027-02-16", "T6", "> 180 kratko", "10'", "Tehnične postaje · 1 : 1 : 1 intervalna 15'", "7v7 brez točkovanja 20'", "—", "—"],
+  ["Tor 16. 2.", "2027-02-16", "T6", "> 180 kratko", "10'", "Tehnične postaje · dinamična tehnika po prostoru", "1 : 1 : 1 intervalna 20'", "—", "—"],
   ["Čet 18. 2.", "2027-02-18", "T6", "—", "10'", "—", "7v7 s pravili igralcev 27'", "—", "1 serija letečih"],
-  ["Pon 22. 2.", "2027-02-22", "T7", "> 180 (situacijska)", "10'", "Kontrast: EM → akcija z žogo (2 kroga)", "Situacijska igra 7v7 v pogojih tekme 2 × 9' · romb 4 + 2 : 4", "EM", "—"],
-  ["Tor 23. 2.", "2027-02-23", "T7", "situacijska", "10'", "—", "Učni cikel 1/6 · igra s prvo tretjino 26'", "—", "—"],
+  ["Pon 22. 2.", "2027-02-22", "T7", "> 180 (situacijska)", "10'", "Kontrast: EM → akcija z žogo (2 kroga)", "Situacijska igra 7v7 v pogojih tekme 2 × 9' · trojka in četvorka v obrambi", "EM", "—"],
+  ["Tor 23. 2.", "2027-02-23", "T7", "situacijska", "10'", "—", "Učni cikel 1/6 · igra v treh conah z vključevanjem v napad 26'", "—", "—"],
   ["Čet 25. 2.", "2027-02-25", "T7", "—", "10'", "Koordinacija pred hitrostjo", "Prehod 4v4 → 4v3 20'", "—", "5 šprintov × 6 serij + zaključek"],
   ["Pon 1. 3.", "2027-03-01", "T8", "test", "—", "Test 30-15 IFT", "Srednji blok 22'", "—", "—"],
   ["Tor 2. 3.", "2027-03-02", "T8", "situacijska (srednja)", "10'", "—", "1 + 10 : 10 v treh conah 20'", "—", "—"],
@@ -253,7 +253,7 @@ function hitrost(pon: number, serije: number, razdalja: string, odmor: string, m
   const skupaj = pon * serije;
   return {
     del: "glavni",
-    naslov: `Hitrost z žogo: ${pon} ${pon < 5 ? "šprinti" : "šprintov"} × ${serije} serij po ${razdalja}${zakljucek ? " z zaključkom na gol" : ""} (koordinacija pred hitrostjo)`,
+    naslov: `Hitrost z žogo: ${pon} ${pon < 5 ? "šprinti" : "šprintov"} × ${serije} ${serije < 5 ? "serije" : "serij"} po ${razdalja}${zakljucek ? " z zaključkom na gol" : ""} (koordinacija pred hitrostjo)`,
     cilj: `Razvijati hitrost reakcije, starta in hitrost z žogo po kratki koordinacijski pripravi (${skupaj} kratkih šprintov). ${teden === "T2" ? "Prvi trening hitrosti v pripravah: kratke razdalje in popoln odmor med serijami." : "Število šprintov v seriji postopno raste, odmor med serijami ostane dovolj dolg za polno hitrost."}`,
     kognitivniCilj: "Igralec se odzove na znak (zvok, barva, smer) in pri polni hitrosti ohrani žogo blizu noge.",
     prostor: "Levi del 14 × 26 m koordinacija; 4 proge po 30 × 5 m; ob koncu prog 2 gola 5 × 2 m z vratarjema.",
@@ -440,7 +440,7 @@ const INTERVALNA_111: Omit<Vaja, "st" | "zacetek" | "konec"> = {
   igralci: "28 igralcev v trojkah: 4 polja po 2 trojki (8 × 3 = 24) + 4 v polju z vratarji (1 : 1 : 1 + podajalec), menjava po 4 min. 2 vratarja v golih, tretji menja.",
   zacetniPolozaji: "Trojka na črti ob polju, druga trojka čaka; trener ali podajalec ob sredini polja z žogami.",
   oprema: ["8 malih vrat 3 m", "2 gola 5 × 2 m", "30 žog", "Ovratnice v 3 barvah"],
-  intervali: "Napor 15–20 s, odmor ~60–90 s (druga trojka igra); vsak igralec 6 naporov v 12–15 min",
+  intervali: "Napor 15–20 s, odmor ~60–90 s (druga trojka igra); vsak igralec 6–8 naporov v 20 min",
   rotacije: "Trojki v polju se izmenjujeta; po 4 min ena skupina zamenja polje z vratarji.",
   potek: [
     "Trener poda žogo v polje, trije igralci se borijo zanjo; kdor jo osvoji, napada katerakoli vrata, druga dva branita.",
@@ -671,7 +671,7 @@ const TEME: [string, RegExp, string][] = [
 /** V treningih T1–T5 zamenja kondicijsko vajo z vajo z žogo po načrtu 1. faze (isti čas). */
 /** Dodatne zamenjave (druga vaja v istem treningu). */
 const ZAMENJAVE_2: Record<string, { st: number; vaja: Omit<Vaja, "st" | "zacetek" | "konec"> }> = {
-  "2027-02-16": { st: 3, vaja: INTERVALNA_111 },
+  "2027-02-16": { st: 4, vaja: INTERVALNA_111 },
   "2027-02-22": { st: 3, vaja: SITUACIJSKA },
   "2027-03-08": { st: 4, vaja: SITUACIJSKA },
 };
