@@ -31,7 +31,7 @@ export const VSTAVKI_LESTVICA: VstavekL[] = [
     napake: [{ napaka: "Barva, ki izgubi žogo, se ne odzove takoj.", popravek: "Odštevaj na glas 5 s pritiska; brez pritiska točka nasprotniku." }] },
   { id: "2027-02-16", st: 3, prej: "Zaključek po kombinaciji", vaja: "lv-dinamicna-po-prostoru", odmerek: "3 × 3 min nizke intenzivnosti, 1 min odmora (razbremenitev)",
     napake: [{ napaka: "Akcija se začne, preden trikotnik stoji.", popravek: "»Najprej oblika, potem akcija!« – trener zaustavi in pokaže razdalje." }] },
-  { id: "2027-02-22", st: 5, prej: "4 + 2 proti 4", vaja: "lv-obr-trojka-cetvorka", odmerek: "2 × 5 min, 1 min odmora (2 + 3 : 3, nato 2 + 4 : 4) – situacijska priprava",
+  { id: "2027-02-22", st: 5, prej: "4 + 2 proti 4", vaja: "lv-obr-trojka-cetvorka", odmerek: "2 × 5 min, 1 min odmora (2 + 3 : 3, nato 2 + 4 : 4) – srednja intenzivnost, napadalci v teku, ne v šprintu (razbremenitev težkega dne)",
     napake: [{ napaka: "Branilca ob žogi napadeta oba, prostor za njima ostane prazen.", popravek: "Eden napade, drugi varuje po diagonali – »Ti greš, jaz varujem!«" }] },
   { id: "2027-02-23", st: 4, prej: "Igra s prvo tretjino", vaja: "lv-io-vkljucevanje-v-napad", odmerek: "3 × 7 min, 1:30 odmora – metoda igre (situacijska priprava)",
     napake: [{ napaka: "Branilci se ne vključijo v napad, ko je žoga v srednji coni.", popravek: "Prehod v napadalno cono šteje le, če je vključen igralec iz zadnje cone." }] },

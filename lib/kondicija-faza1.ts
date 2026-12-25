@@ -47,7 +47,7 @@ export const NACRT_FAZA1: [string, string, string, string, string, string, strin
   ["Pon 15. 2.", "2027-02-15", "T6", "160–175", "10'", "Moč −40 %", "Turnir 4v4 na mala vrata 27'", "OM (manj)", "—"],
   ["Tor 16. 2.", "2027-02-16", "T6", "> 180 kratko", "10'", "Tehnične postaje · dinamična tehnika po prostoru", "1 : 1 : 1 intervalna 20'", "—", "—"],
   ["Čet 18. 2.", "2027-02-18", "T6", "—", "10'", "—", "6 + 6 : 6 posest in pritisk po izgubi", "—", "1 serija letečih"],
-  ["Pon 22. 2.", "2027-02-22", "T7", "> 180 (situacijska)", "10'", "Kontrast: EM → akcija z žogo (2 kroga)", "Situacijska igra 7v7 2 × 9' · 6 : 4 na 4 mala vrata · trojka in četvorka v obrambi", "EM", "—"],
+  ["Pon 22. 2.", "2027-02-22", "T7", "> 180 (situacijska)", "10'", "Kontrast: EM → akcija z žogo (1 krog)", "Situacijska igra 7v7 2 × 9' · 6 : 4 na 4 mala vrata (2 × 6') · trojka in četvorka v obrambi (hoja–tek, razbremenitev)", "EM", "—"],
   ["Tor 23. 2.", "2027-02-23", "T7", "situacijska", "ogrevanje: 4 igralne oblike", "—", "Cirkulacija 7 : 7 + 4 + 2 vratarja · učni cikel 1/6 · vključevanje v napad", "—", "—"],
   ["Čet 25. 2.", "2027-02-25", "T7", "—", "10'", "Koordinacija pred hitrostjo", "Prehod 4v4 → 4v3 20'", "—", "5 šprintov × 6 serij + zaključek"],
   ["Pon 1. 3.", "2027-03-01", "T8", "test", "—", "Test 30-15 IFT", "8 + vratar : 10 v srednjem bloku 22'", "—", "—"],
@@ -577,7 +577,7 @@ const IO_DNEVI = new Set(["2027-02-23", "2027-03-02", "2027-03-09"]);
 type Zamenjava = { st: number; vaja: Omit<Vaja, "st" | "zacetek" | "konec">; utrip: string };
 
 const ZAMENJAVE: Record<string, Zamenjava> = {
-  "2027-02-22": { st: 2, utrip: "T7 · začetek situacijske priprave: igra v pogojih tekme > 180, eksplozivna moč (kontrast)", vaja: kontrast(2, "Situacijska priprava", "Začetek situacijske priprave: specialna moč nogometaša – eksplozivna in odrivna – takoj v nogometni akciji.") },
+  "2027-02-22": { st: 2, utrip: "T7 · začetek situacijske priprave: igra v pogojih tekme > 180, eksplozivna moč (kontrast)", vaja: kontrast(1, "Situacijska priprava", "Začetek situacijske priprave: specialna moč nogometaša – eksplozivna in odrivna – takoj v nogometni akciji; 1 krog, ker sledita igra v pogojih tekme in 6 : 4.") },
   "2027-02-25": { st: 2, utrip: "T7 · situacijska priprava: hitrost z zaključkom", vaja: hitrost(5, 6, "15–20 m", "~25 s", "75 s", true, "T7") },
   "2027-03-04": { st: 5, utrip: "T8 · moč – vzdrževanje (OM + RM) po testih", vaja: moc("OMRM", 25, "vzdrževanje 25/25", "T8", "Vzdrževanje osnovne in repetitivne moči po testih hitrosti – krajši čas dela.") },
   "2027-03-08": { st: 2, utrip: "T9 · situacijska priprava: kontrast pol volumna", vaja: kontrast(1, "Situacijska priprava", "Situacijska priprava pred prvenstvom: kakovost in hitrost, polovica obsega.") },

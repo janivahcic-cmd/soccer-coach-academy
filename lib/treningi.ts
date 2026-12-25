@@ -30,6 +30,7 @@ import { treningiT1 } from "./teden-t1.ts";
 import { vstaviKondicijoFaza1 } from "./kondicija-faza1.ts";
 import { vstaviVajeKvadrat } from "./vaje-kvadrat.ts";
 import { vstaviIgreSituacijske } from "./igre-situacijske.ts";
+import { vstaviIgrePaket2 } from "./igre-paket-2.ts";
 import { treningiT1B } from "./teden-t1b.ts";
 import { treningiT2B } from "./teden-t2b.ts";
 import { treningiPriprave31 } from "./priprave-31.ts";
@@ -4034,6 +4035,7 @@ revidirajDatume(treningi);
 vstaviKondicijoFaza1(treningi);
 vstaviVajeKvadrat(treningi);
 vstaviIgreSituacijske(treningi);
+vstaviIgrePaket2(treningi);
 
 export function najdiTrening(id: string) {
   return treningi.find((t) => t.id === id);

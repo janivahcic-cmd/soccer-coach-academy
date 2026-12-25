@@ -99,7 +99,7 @@ const IGRA_6V4: Nova = {
   igralci: "28 = 2 šesterici (12) + 4 skupine branilcev po 4 (16): na vsakem polju 6 : 4, dve skupini branilcev čakata in vstopita po 90 s. Vratarji s trenerjem vratarjev.",
   zacetniPolozaji: "Šesterica pri svoji končni črti (2 + 2 + 2), četverica v liniji pred vrati, ki jih brani.",
   oprema: ["8 malih vrat 2 m", "Ovratnice", "20 žog", "Štoparica"],
-  intervali: "2 × 8 min (branilci se menjajo po 90 s), 2 min odmora; po 1. seriji šesterici in branilci zamenjajo vloge (polovica)",
+  intervali: "2 × 6 min (branilci se menjajo po 90 s), 2 min odmora; po 1. seriji šesterici in branilci zamenjajo vloge (polovica); zadnje 4 min aktivni odmor s podajami v parih – 22. 2. je težek dan (kontrast in igra v pogojih tekme)",
   rotacije: "Branilci po 90 s; po 1. seriji 8 branilcev postane napad, napadalci postanejo branilci.",
   potek: [
     "Trener poda žogo šesterici; ta napada 2 mala vrata na nasprotni strani.",
