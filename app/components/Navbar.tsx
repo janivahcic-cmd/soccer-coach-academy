@@ -61,6 +61,7 @@ export const RAZDELKI = [
       { href: "/razvojna-baza", naslov: "Baza vaj po pozicijah" },
       { href: "/prioritete", naslov: "Prioritete" },
       { href: "/gradivo", naslov: "Dokumenti in gradivo" },
+      { href: "/prilagodi-trening", naslov: "Prilagodi trening prostoru (urnik)" },
       { href: "/pomocnik", naslov: "AI pomočnik (teden treningov)" },
       { href: "/agenti", naslov: "AI agenti" },
       { href: "/kakovost", naslov: "Center kakovosti" },

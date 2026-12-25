@@ -32,6 +32,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pv-2027-04-14-1", datum: "2026-12-25", opis: "Nova vaja: podajalni vzorec v dveh skupinah" },
   { id: "pv-2027-05-11-3", datum: "2026-12-25", opis: "Nova vaja: sprejem z obratom skozi ovire" },
   { id: "pv-2027-05-18-4", datum: "2026-12-25", opis: "Nova vaja: 1. cona – vezni in napadalci v pritisku" },
+  { id: "prilagodi-app", datum: "2026-12-25", opis: "Prilagodi trening prostoru po urniku (VU, VU 1/2, MU, ODBOJ, proga)" },
   { id: "pomocnik-app", datum: "2026-12-25", opis: "AI pomočnik: teden treningov iz banke vaj" },
   { id: "pv-2027-03-23-4", datum: "2026-12-25", opis: "Nova vaja: 3 + 3 : 3 med linijama" },
   { id: "pv-2027-03-31-3", datum: "2026-12-25", opis: "Nova vaja: 10 : 8 faza branjenja" },
