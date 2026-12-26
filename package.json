@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sestavi": "node scripts/sestavi.mjs",
+    "predev": "npm run sestavi",
+    "prebuild": "npm run sestavi",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

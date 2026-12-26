@@ -1,0 +1,37 @@
+<script>
+{
+  const strani = [...document.querySelectorAll(".pg")];
+  const sidroMenija = (a) => (a.getAttribute("href") || "").replace(/^[a-z]+\.html/, "");
+  function pokazi() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let cilj = h ? document.getElementById(h) : null;
+    let stran = cilj ? (cilj.classList.contains("pg") ? cilj : cilj.closest(".pg")) : null;
+    if (!stran) { stran = document.getElementById("domov") || strani[0]; cilj = null; }
+    for (const s of strani) s.hidden = s !== stran;
+    document.title = stran.dataset.naslov || "U-15 Jani Vahčič";
+    const kljuc = "#" + (stran.id.startsWith("trening-") && stran.id !== "trening-periodizacija" && stran.id !== "trening-arhiv" ? "treningi" : stran.id);
+    let akt = null;
+    for (const sk of document.querySelectorAll(".stranska .skupina")) {
+      let ima = false;
+      for (const a of sk.querySelectorAll(".pod-strani a")) {
+        if (sidroMenija(a) === kljuc) { a.setAttribute("aria-current", "page"); ima = true; akt = a; } else a.removeAttribute("aria-current");
+      }
+      if (ima) sk.setAttribute("data-odprta", ""); else sk.removeAttribute("data-odprta");
+      const g = sk.querySelector("a.glavna");
+      if (g) { if (ima) g.setAttribute("aria-current", "page"); else g.removeAttribute("aria-current"); }
+    }
+    // Telefon: aktivni razdelek pomakni v vidni del vrstice menija.
+    const ag = document.querySelector(".stranska a.glavna[aria-current]"), vr = ag && ag.closest(".skupine");
+    if (vr && vr.scrollWidth > vr.clientWidth) vr.scrollLeft = Math.max(0, ag.getBoundingClientRect().left - vr.getBoundingClientRect().left + vr.scrollLeft - 12);
+    for (const ns of document.querySelectorAll("[data-naslov-strani]")) ns.textContent = stran.id.startsWith("trening-2") || stran.id.startsWith("trening-p") && !stran.id.startsWith("trening-periodizacija") ? "Trening" : akt ? akt.textContent.trim() : (stran.dataset.naslov || "").split(" – ")[0];
+    // Cilj v zaprtem razdelku (details): odpri njega in vse nadrejene.
+    for (let d = cilj; d && d !== stran; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", pokazi);
+  pokazi();
+  // Brskalnik ob nalaganju sam skoči na sidro – položaj popravimo po nalaganju.
+  window.addEventListener("load", pokazi);
+}
+</script>

@@ -1,0 +1,30 @@
+<script>
+(function () {
+  // Hitri dostop: prikaži naslednjih 5 datiranih treningov od danes naprej.
+  var d = new Date();
+  var danes = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var vrste = Array.prototype.slice.call(document.querySelectorAll("[data-hitri]"));
+  var prihodnji = vrste.filter(function (x) { return x.getAttribute("data-hitri") >= danes; }).slice(0, 5);
+  vrste.forEach(function (x) { x.hidden = prihodnji.indexOf(x) < 0; });
+  var ni = document.getElementById("tr-ni-prihodnjih"); if (ni) ni.hidden = prihodnji.length > 0;
+})();
+(function () {
+  var v = document.getElementById("tr-isci"), f = document.getElementById("tr-sklop");
+  if (!v || v.dataset.zagnano) return; v.dataset.zagnano = "1";
+  function filtriraj() {
+    var q = v.value.trim().toLowerCase(), s = f.value;
+    document.querySelectorAll("[data-tr-sklop]").forEach(function (sek) {
+      var vidnih = 0;
+      sek.querySelectorAll("[data-tr-besedilo]").forEach(function (li) {
+        var ok = (!s || sek.dataset.trSklop === s) && (!q || li.dataset.trBesedilo.indexOf(q) >= 0);
+        li.hidden = !ok; if (ok) vidnih++;
+      });
+      sek.hidden = vidnih === 0;
+      if (q || s) sek.open = vidnih > 0;
+    });
+  }
+  v.addEventListener("input", filtriraj); f.addEventListener("change", filtriraj);
+  var h = location.hash.slice(1), cilj = h && document.getElementById(h);
+  if (cilj && cilj.tagName === "DETAILS") { cilj.open = true; cilj.scrollIntoView(); }
+})();
+</script>

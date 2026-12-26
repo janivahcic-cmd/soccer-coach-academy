@@ -1,0 +1,24 @@
+<script>(function () {
+  var KEY = "ocene:" + (location.pathname.split("/").pop() || "index.html");
+  var shr = {};
+  try { shr = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { shr = {}; }
+  function zapisi() { try { localStorage.setItem(KEY, JSON.stringify(shr)); } catch (e) {} }
+  document.querySelectorAll("[data-ocena-pr]").forEach(function (s) {
+    var stevec = s.querySelector("[data-ocena-stevec]");
+    var radii = s.querySelectorAll("input[type=radio]");
+    var imena = {}; radii.forEach(function (r) { imena[r.name] = 1; });
+    var vseh = Object.keys(imena).length;
+    function osvezi() { stevec.textContent = s.querySelectorAll("input[type=radio]:checked").length + "/" + vseh; }
+    radii.forEach(function (r) { if (shr[r.name] === r.value) r.checked = true; });
+    s.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t && t.type === "radio" && t.checked) { shr[t.name] = t.value; zapisi(); }
+      osvezi();
+    });
+    s.querySelector("[data-ocena-ponastavi]").addEventListener("click", function () {
+      radii.forEach(function (r) { r.checked = false; delete shr[r.name]; });
+      zapisi(); osvezi();
+    });
+    osvezi();
+  });
+})();</script>
