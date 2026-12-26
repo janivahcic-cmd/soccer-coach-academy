@@ -257,7 +257,7 @@ const NAPAKE_MOCI: Record<1 | 2 | 3 | 4, { nap: Napake; pou: string[] }> = {
     pou: ["Mehak doskok na celo stopalo.", "Kolk–koleno–gleženj v liniji, trup stabilen.", "Kratek stik s tlemi pri zaporednih odrivih."],
   },
   4: {
-    nap: [["Pri zaustavitvi koleno uhaja navznoter, trup pade naprej.", "»Nizko v kolku, koleno nad prsti, prsni koš pokonci.«"], ["Zaustavitev v enem dolgem koraku (trda peta).", "»Dva do trije kratki koraki – zaviraj postopno.«"]],
+    nap: [["Pri zaustavitvi koleno uhaja navznoter, trup pade naprej.", "»Nizko v kolku, koleno nad prsti, prsni koš pokonci.«"], ["Žoga uide naprej, ker igralec zavira šele v coni.", "»Zadnja 2 dotika pred cono krajša – žoga ostane ob nogi.«"]],
     pou: ["Zaustavitev v 2–3 kratkih korakih, nizka drža.", "Koleno nad prsti, trup pokonci.", "Nordijski upogib na koncu bloka, počasen spust."],
   },
 };
@@ -286,15 +286,15 @@ const MOC_VAJE: Record<1 | 2 | 3 | 4, { n: string; pot: string[]; int: string; a
     abc: ["3 × 3 kontrasti, šprint na znak (reakcija).", "3 × 3 kontrasti po zapisu.", "2 × 3, brez upora partnerja (samo skok + šprint)."],
   },
   4: {
-    n: "Moč – zaviranje in trup: zaustavitve, bočni izpad, nordijski, bočna opora",
+    n: "Moč – zaviranje in trup: zaustavitev z žogo, bočni izpad, nordijski, bočna opora",
     pot: [
-      "Postaja 1: pospešek 8 m → zaustavitev v 2–3 korakih v nizki drži (zadrži 2 s) 2 × 4.",
+      "Postaja 1: hitri koraki čez 4 palice → vodenje z žogo s pospeškom 12 m → v coni 3 m (krožniki) zaustavitev žoge s podplatom in telesa v nizki drži v 2–3 korakih → obrat in vodenje nazaj 5 m (2 × 4).",
       "Postaja 2: bočni izpad z zaustavitvijo in odrivom nazaj 2 × 5 na nogo.",
       "Postaja 3: nordijski upogib s partnerjem 2 × 4 (počasen spust) – edini ekscentrični odmerek dneva.",
       "Postaja 4: bočna opora z dvigom zgornje noge 2 × 20 s na stran.",
     ],
     int: "4 postaje × 2 seriji; 40 s dela / 20 s menjava, 1 min med krogoma.",
-    abc: ["Zaustavitev na znak partnerja (levo ali desno) in takoj pospešek nazaj.", "Po zapisu.", "Zaustavitev iz teka 5 m, bočni izpad brez odriva, opora na kolenu."],
+    abc: ["Zaustavitev z žogo na znak partnerja (levo ali desno) in takoj vodenje v to smer.", "Po zapisu.", "Zaustavitev brez žoge po teku 8 m, bočni izpad brez odriva, opora na kolenu."],
   },
   3: {
     n: "Moč – nizek volumen, visoka kakovost: skok v daljino, enonožni odrivi, nordijski",

@@ -31,6 +31,7 @@ import { vstaviKondicijoFaza1 } from "./kondicija-faza1.ts";
 import { vstaviVajeKvadrat } from "./vaje-kvadrat.ts";
 import { vstaviIgreSituacijske } from "./igre-situacijske.ts";
 import { vstaviIgrePaket2 } from "./igre-paket-2.ts";
+import { vstaviVajePaket4 } from "./vaje-paket-4.ts";
 import { vstaviVajePaket3 } from "./vaje-paket-3.ts";
 import { urediPriprave } from "./uredi-priprave.ts";
 import { uskladiOgrevanja, type RubrikaOgrevanja } from "./ogrevanje-rubrika.ts";
@@ -4041,7 +4042,7 @@ vstaviKondicijoFaza1(treningi);
 vstaviVajeKvadrat(treningi);
 vstaviIgreSituacijske(treningi);
 vstaviIgrePaket2(treningi);
-vstaviVajePaket3(treningi);
+vstaviVajePaket3(treningi); vstaviVajePaket4(treningi);
 urediPriprave(treningi);
 uskladiOgrevanja(treningi);
 
