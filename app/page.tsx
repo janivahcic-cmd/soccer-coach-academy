@@ -4,7 +4,6 @@ const modules = [
   { href: "/index.html", label: "Nadzorna plošča U-15" },
   { href: "/metodika.html", label: "Metodika" },
   { href: "/nacrt.html", label: "Načrt" },
-  { href: "/december.html", label: "Treningi · december" },
   { href: "/zima.html", label: "Treningi · zima" },
   { href: "/pomlad.html", label: "Treningi · pomlad" },
   { href: "/fcis-51.html", label: "FCIS 5.1 · Diagnostika" },
