@@ -106,7 +106,7 @@ export default function RazvojPage() {
             {POZ.POZ_PROFILI.map((p, pi) => (
               <article key={p.id} className="bg-slate-950 p-4">
                 <h3 className="text-2xl font-black uppercase leading-none tracking-tight text-white">{p.pozicija}</h3>
-                <div className="mt-2 h-1 w-24 rounded" style={{ background: ["#16a34a", "#2563eb", "#dc2626", "#eab308", "#dc2626", "#16a34a"][pi % 6] }} />
+                <div className="mt-2 h-1 w-24 rounded" style={{ background: ["#16a34a", "#2563eb", "#dc2626", "#eab308", "#f97316", "#dc2626", "#16a34a"][pi % 7] }} />
                 <ul className="mt-3 space-y-3">
                   {p.lastnosti.map((l, i) => (
                     <li key={l.ime} className="flex items-start gap-3">

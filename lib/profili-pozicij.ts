@@ -58,16 +58,30 @@ export const POZ_PROFILI: ProfilPozicije[] = [
     ],
   },
   {
-    id: "vezni",
-    pozicija: "Vezni igralci",
-    stevilke: "6, 8",
+    id: "sestica",
+    pozicija: "Zadnji vezist (šestica)",
+    stevilke: "6",
     lastnosti: [
-      { ime: "Pogled pred sprejemom", vprasanje: "Kolikokrat pogleda čez ramo, preden žoga pride?", merilo: "Število pogledov v zadnjih 3 s pred sprejemom (cilj ≥ 2).", ikona: "oko", igralcu: "Kolikokrat pogledaš okoli sebe, preden prejmeš žogo?" },
-      { ime: "Hitrost odločitve", vprasanje: "Ali sprejme, oceni in odigra v največ dveh dotikih, ko je pod pritiskom?", merilo: "Akcije v 1–2 dotikih pod pritiskom / vse; podaje naprej.", ikona: "glava", igralcu: "Sprejmi – oceni – odigraj. Največ dva dotika." },
-      { ime: "Delo do konca", vprasanje: "Ali se tudi v zadnjih minutah pravilno odloča in pokriva prostor?", merilo: "Kakovost odločitev v zadnjih 15′ v primerjavi s prvimi 15′.", ikona: "tek", igralcu: "Ali se tudi v zadnjih minutah dobro odločaš?" },
+      { ime: "Prosti igralec v gradnji", vprasanje: "Ali se postavi tako, da ga štoper vidi in mu lahko poda mimo napadalca (ali se spusti med štoperja, ko sta pokrita)?", merilo: "Sprejemi v gradnji s telesom, obrnjenim naprej; podaje skozi prvo linijo na tekmo.", ikona: "oko", igralcu: "Kje te štoper vidi in ti lahko poda?" },
+      { ime: "Menjava strani", vprasanje: "Ali po sprejemu hitro prenese igro na šibko stran, ko je ena stran zaprta?", merilo: "Uspešne menjave strani v 1–2 dotikih / vse poskuse.", ikona: "zoga", igralcu: "Zaprta stran? Prenesi igro na drugo stran." },
+      { ime: "Varovanje za žogo", vprasanje: "Ali med našim napadom ostane za žogo, zapre sredino in po izgubi prvi ustavi protinapad?", merilo: "Ustavljeni protinapadi v sredini v 5 s; protinapadi nasprotnika skozi sredino (cilj 0–1).", ikona: "scit", igralcu: "Ko napadamo, si ti ključ zavarovanja." },
     ],
     vaje: [
+      { href: "/moduli#vezna-trojka", naslov: "Modul vezna trojka" },
       { href: "/metodika#vaje-odlocanje", naslov: "Vaje za odločanje" },
+    ],
+  },
+  {
+    id: "osmica",
+    pozicija: "Vezista med linijami (8 in 10)",
+    stevilke: "8, 10",
+    lastnosti: [
+      { ime: "Pogled čez obe rami", vprasanje: "Ali pred sprejemom med linijami pogleda čez obe rami in ve, ali se lahko obrne?", merilo: "Pogledi v zadnjih 3 s pred sprejemom (cilj ≥ 2); sprejemi z obratom / vse sprejeme med linijami.", ikona: "oko", igralcu: "Pred sprejemom že veš: obrat ali odložitev?" },
+      { ime: "Obrat ali odložitev", vprasanje: "Ali se obrne, ko je prostor, in odloži tretjemu (ali napadalcu), ko je za njim branilec?", merilo: "Pravilne odločitve med linijami / vse; izgube žoge med linijami.", ikona: "glava", igralcu: "Prostor – obrni se. Branilec za tabo – odloži." },
+      { ime: "Vstop v kazenski prostor", vprasanje: "Ali z zamikom vstopi v kazenski prostor ob predložku ali povratni podaji in po izgubi takoj pritisne?", merilo: "Vstopi v kazenski prostor ob zaključni akciji; pritisk v 5 s po izgubi v zadnji tretjini.", ikona: "tarca", igralcu: "Pridi v kazenski z zamikom – in takoj pritisni, ko izgubimo žogo." },
+    ],
+    vaje: [
+      { href: "/moduli#med-linijami", naslov: "Modul sprejem med linijami" },
       { href: "/moduli#vezna-trojka", naslov: "Modul vezna trojka" },
     ],
   },

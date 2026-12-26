@@ -8,6 +8,7 @@ const KAK = preveriVse().reduce((a, m) => ({ ok: a.ok + m.ok, vsi: a.vsi + m.vsi
 const KAK_PROC = KAK.vsi ? Math.floor((100 * KAK.ok) / KAK.vsi) : 0;
 
 export const NOVOSTI: { href: string; naslov: string; kje: string }[] = [
+  { href: "/razvoj#poz-sestica", naslov: "Profili pozicij: vezisti razdeljeni na šestico (prosti igralec v gradnji, menjava strani, varovanje za žogo) in vezista med linijami 8 in 10 (pogled čez obe rami, obrat ali odložitev, vstop v kazenski prostor)", kje: "Razvoj igralcev → Profili pozicij" },
   { href: "/tekmovalna-sezona#pv-2027-03-30-5", naslov: "Nova vaja 30. 3.: usmerjanje navzven – 5v5 + 2 jokerja na 2 vratci ob robu, sredina zaprta (namesto podvojenih valov 3v2)", kje: "Tekmovalna sezona → P3, torek 30. 3." },
   { href: "/prilagodi-trening", naslov: "Prilagodi trening: samodejni izbor najboljših vaj iz banke (isto obdobje in dan v tednu) glede na igrišče, razmere (dež, sneg, vročina), zadnjo tekmo in šibke točke; izbira skupine A (tekmovalna) ali B (igralci v razvoju)", kje: "Znanje in gradivo → Prilagodi trening prostoru" },
   { href: "/tekmovalna-sezona#pv-2027-04-20-5", naslov: "Iz izbora 9 videov dodani samo 2 novosti: dvoboj iz zaostanka na boku (20. 4., teden umika in vključevanja od zadaj) in zaviranje z žogo v torkovem bloku moči (23. 3., 6. 4., 18. 5., 1. 6.)", kje: "Tekmovalna sezona → torki" },

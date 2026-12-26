@@ -5,6 +5,8 @@
 export const DNI_NOVO = 7;
 
 export const NOVO: { id: string; datum: string; opis: string }[] = [
+  { id: "poz-sestica", datum: "2026-12-26", opis: "Profil pozicije: zadnji vezist (šestica)" },
+  { id: "poz-osmica", datum: "2026-12-26", opis: "Profil pozicije: vezista med linijami (8 in 10)" },
   { id: "pv-2027-03-30-5", datum: "2026-12-26", opis: "Usmerjanje navzven 5v5 + 2 na 2 vratci ob robu" },
   { id: "kondicija-faza1", datum: "2026-12-25", opis: "Kondicijski načrt 1. dela priprav z žogo (T1–T5)" },
   { id: "pdf-trening-2027-01-11", datum: "2026-12-25", opis: "11. 1. na novo: 1. faza priprav – specifična kondicija z žogo (fartlek, koordinacija, osnovna moč, igralna oblika 7 : 7)" },
