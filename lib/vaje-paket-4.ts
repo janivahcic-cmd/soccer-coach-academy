@@ -68,8 +68,76 @@ const DVOBOJ_ZAOSTANEK: Nova = {
   },
 };
 
+
+const USMERJANJE_NAVZVEN: Nova = {
+  del: "glavni",
+  naslov: "Usmerjanje navzven: 5v5 + 2 jokerja na 2 vratci ob robu končne črte, sredina zaprta",
+  cilj: "Ekipa brez žoge s pritiskom, kritjem in ravnotežjem zapre sredino in nasprotnika usmeri proti robu, kjer ga osvoji; ekipa z žogo z jokerjema išče podajo skozi vratca.",
+  kognitivniCilj: "Igralec, ki pritiska, s postavitvijo telesa odloči, kam bo šla naslednja podaja (navzven), soigralci pa vedo, kdo krije in kdo zapira sredino.",
+  prostor: "2 polji 32 × 25 m (MU ali VU 1/2); na vsaki končni črti 2 vratca širine 3 m, 3 m od stranske črte; sredina končne črte (19 m) brez vratc.",
+  igralci: "28 = 2 × 14: na vsakem polju 5v5 + 2 jokerja (igrata z ekipo v posesti), 2 igralca na menjavi.",
+  zacetniPolozaji: "Ekipi v postavitvi 2-1-2 na svoji polovici, jokerja ob stranskih črtah na sredini polja; žoga pri trenerju na sredini.",
+  oprema: ["16 stožcev za vratca", "16 klobučkov", "20 žog", "Majice 3 barv"],
+  intervali: "10 min: 3 × 2 min 30 s / 45 s odmora (menjava 2 igralcev v vsakem odmoru)",
+  rotacije: "V vsakem odmoru 2 z menjave zamenjata jokerja, jokerja gresta na menjavo, 2 igralca iz ekip postaneta jokerja.",
+  potek: [
+    "Trener poda žogo v polje; ekipa z žogo doseže točko s kontrolirano podajo skozi ena od 2 vratc na nasprotni končni črti.",
+    "Ekipa brez žoge zapira sredino: najbližji pritiska z zunanje strani (telo obrne igro navzven), drugi krije diagonalno, ostali zapirajo sredino.",
+    "Osvojitev v zunanji tretjini polja (ob stranski črti) = 1 točka branilcem, nato takoj napad na nasprotna vratca.",
+    "Žoga čez stransko črto po pritisku = točka branilcem; nova žoga od trenerja.",
+  ],
+  izvedba: [
+    "Trener 1 minuto pokaže položaj telesa pri pritisku: z zunanje strani, sprednja noga zapira podajo v sredino.",
+    "1. serija: jokerja brez omejitve dotikov.",
+    "2. serija: jokerja na 1 dotik (težje za napad, lažje za obrambo).",
+    "3. serija: osvojitev ob robu velja 2 točki – ekipe tekmujejo, katera bolje usmerja.",
+    "Na koncu vsaka ekipa pove, kolikokrat je nasprotnika usmerila navzven.",
+  ],
+  pravila: [
+    "Gol samo s kontrolirano podajo skozi vratca (soigralec za vratci jo sprejme ali žoga zaustavljena 2 m za črto).",
+    "Jokerja največ 2 dotika (2. serija 1 dotik), ne smeta zaključiti skozi vratca.",
+    "Drsni start samo od strani; brez stika od zadaj.",
+  ],
+  poudarki: [
+    "Pritisk z zunanje strani – sredina zaprta s telesom, ne samo z nogo.",
+    "Kritje diagonalno za pritiskom (pritisk šele, ko ima kritje).",
+    "Razdalja med igralci 6–10 m, sredina vedno zaprta.",
+  ],
+  napake: [
+    { napaka: "Pritiska naravnost na žogo in odpre podajo v sredino.", popravek: "»Lok z zunanje strani – pokaži mu rob.«" },
+    { napaka: "Za pritiskom ni kritja, igralec ga preigra navznoter.", popravek: "»Najprej kritje, potem pritisk – drugi za ramo.«" },
+    { napaka: "Ostali gledajo žogo, sredina se odpre.", popravek: "»Strnjeni – kdor ne pritiska, zapira sredino.«" },
+  ],
+  merila: ["≥ 50 % napadov konča ob robu (osvojitev ali avt)", "≤ 1 podaja skozi sredino na serijo", "Brez prekrška od zadaj"],
+  principi: ["O3", "O4", "O2"],
+  progresija: ["Polje 32 × 20 m (manj prostora za obrambo) ali jokerja na 1 dotik že od začetka."],
+  regresija: ["Brez jokerjev (5v5) ali polje 32 × 30 m."],
+  abc: { A: "Jokerja na 1 dotik, polje 32 × 20 m.", B: "Kot zapisano.", C: "Brez jokerjev, polje 32 × 30 m, trener ustavi in pokaže položaj telesa." },
+  povezavaSTekmo: "Tekma 3. 4.: v srednjem bloku nasprotnika usmerjamo na bok, kjer ga zapremo s stransko črto; sredina ostane zaprta.",
+  diagram: {
+    naslov: "Usmerjanje navzven – eno od 2 polj (32 × 25 m)",
+    sirina: 32,
+    visina: 25,
+    cone: [{ x: 0, y: 0, s: 32, v: 7, oznaka: "Rob" }, { x: 0, y: 18, s: 32, v: 7, oznaka: "Rob" }],
+    goli: [{ x: 31.5, y: 4.5, navpicen: true, velikost: 3 }, { x: 31.5, y: 20.5, navpicen: true, velikost: 3 }, { x: 0.5, y: 4.5, navpicen: true, velikost: 3 }, { x: 0.5, y: 20.5, navpicen: true, velikost: 3 }],
+    igralci: [
+      ig(8, 6, "A"), ig(8, 19, "A"), ig(12, 12.5, "A"), ig(16, 5, "A"), ig(17, 18, "A"),
+      ig(14, 7, "B", "P"), ig(18, 10, "B", "K"), ig(20, 14, "B"), ig(24, 8, "B"), ig(24, 17, "B"),
+      ig(16, 0.5, "N", "J"), ig(16, 24.5, "N", "J"),
+    ],
+    zoge: [{ x: 12.5, y: 12 }],
+    puscice: [
+      { od: { x: 12, y: 12.5 }, do: { x: 16, y: 5.5 }, vrsta: "podaja", oznaka: "1" },
+      { od: { x: 18, y: 12 }, do: { x: 15, y: 7.5 }, vrsta: "tek", oznaka: "pritisk: zapre sredino" },
+      { od: { x: 20, y: 14 }, do: { x: 18.5, y: 11 }, vrsta: "tek", oznaka: "kritje" },
+    ],
+    legenda: ["Modri (A) napadajo vratca desno, rdeči (B) branijo", "P pritiska tako, da zapre sredino in pokaže rob, K krije diagonalno", "J jokerja igrata z ekipo v posesti; vratca 3 m ob robu, sredina končne črte brez vratc"],
+  },
+};
+
 const VSTAVKI: { id: string; st: number; prej: string; vaja: Nova }[] = [
   { id: "2027-04-20", st: 5, prej: "Prehodi v valovih 4v3", vaja: DVOBOJ_ZAOSTANEK },
+  { id: "2027-03-30", st: 5, prej: "Valovi 3v2", vaja: USMERJANJE_NAVZVEN },
 ];
 
 export function vstaviVajePaket4(treningi: Trening[]) {
