@@ -18,10 +18,10 @@ const skripta = `(function () {
     "VU": { ime: "VU – velika umetna trava (108 × 70 m)", s: 108, v: 70 },
     "VU12": { ime: "VU 1/2 – polovica velike umetne trave (54 × 70 m)", s: 54, v: 70 },
     "MU": { ime: "MU – mala umetna trava (53 × 33 m)", s: 53, v: 33 },
-    "ODBOJ": { ime: "ODBOJ – igrišče z odbojnimi deskami (mere izmeri)", s: 40, v: 20, oceni: true },
+    "ODBOJ": { ime: "ODBOJ – igrišče z odbojnimi deskami (45 × 25 m)", s: 45, v: 25 },
     "ZUNAJ": { ime: "Zunaj – Holmerjeva steza 677 m, žagovina", s: 100, v: 6, proga: true }
   };
-  try { var shr = JSON.parse(localStorage.getItem("pt-mere-sp") || "{}"); Object.keys(shr).forEach(function (k) { if (PROSTORI[k]) { PROSTORI[k].s = shr[k].s; PROSTORI[k].v = shr[k].v; } }); } catch (e) {}
+  try { var shr = JSON.parse(localStorage.getItem("pt-mere-sp2") || "{}"); Object.keys(shr).forEach(function (k) { if (PROSTORI[k]) { PROSTORI[k].s = shr[k].s; PROSTORI[k].v = shr[k].v; } }); } catch (e) {}
   var BARVA = { kondicija: "#dc2626", tehnika: "#d97706", taktika: "#15803d", uvod: "#64748b" };
   var CILJ = { kondicija: "Kondicija", tehnika: "Tehnika", taktika: "Taktika", uvod: "Ogrevanje/obnova" };
   var OBD = { pr1: "Pripravljalno obdobje 1", pr2: "Pripravljalno obdobje 2", tek: "Tekmovalna sezona" };
@@ -34,7 +34,7 @@ const skripta = `(function () {
   D.tr.forEach(function (t) { var o = el("option", "", t.dan + (t.teden ? " · " + t.teden : "") + " · " + t.tema.slice(0, 60)); o.value = t.id; selT.appendChild(o); });
   var danes = new Date().toISOString().slice(0, 10), prvi = D.tr.find(function (t) { return t.id.slice(0, 10) >= danes; }) || D.tr[0]; selT.value = prvi.id;
   var selP = $("#pt-prostor"); Object.keys(PROSTORI).forEach(function (k) { var o = el("option", "", PROSTORI[k].ime); o.value = k; selP.appendChild(o); }); selP.value = "VU12";
-  function naloziMere() { var p = PROSTORI[selP.value]; $("#pt-s").value = p.s; $("#pt-v").value = p.v; $("#pt-mere").hidden = !!p.proga; $("#pt-ocena").hidden = !p.oceni; }
+  function naloziMere() { var p = PROSTORI[selP.value]; $("#pt-s").value = p.s; $("#pt-v").value = p.v; $("#pt-mere").hidden = !!p.proga; }
   function naloziTrening() { var t = D.tr.find(function (x) { return x.id === selT.value; }); $("#pt-trajanje").value = t.trajanje; $("#pt-plan").textContent = "V načrtu: " + t.trajanje + " min · " + t.ura + " · " + t.lokacija; }
   selP.onchange = naloziMere; selT.onchange = naloziTrening; naloziMere(); naloziTrening();
 
@@ -60,7 +60,7 @@ const skripta = `(function () {
     var t = D.tr.find(function (x) { return x.id === selT.value; });
     var pk = selP.value, P = PROSTORI[pk];
     var s = +$("#pt-s").value || P.s, v = +$("#pt-v").value || P.v;
-    if (!P.proga) { P.s = s; P.v = v; var sh = {}; Object.keys(PROSTORI).forEach(function (x) { sh[x] = { s: PROSTORI[x].s, v: PROSTORI[x].v }; }); try { localStorage.setItem("pt-mere-sp", JSON.stringify(sh)); } catch (e) {} }
+    if (!P.proga) { P.s = s; P.v = v; var sh = {}; Object.keys(PROSTORI).forEach(function (x) { sh[x] = { s: PROSTORI[x].s, v: PROSTORI[x].v }; }); try { localStorage.setItem("pt-mere-sp2", JSON.stringify(sh)); } catch (e) {} }
     var avail = s * v, dmax = Math.max(s, v), N = +$("#pt-igralci").value || 28, k = Math.min(1.5, Math.max(0.3, N / 28));
     var T = +$("#pt-trajanje").value || t.trajanje;
     var vaje = t.vaje.map(function (x) { return { o: x, m: x.m, opomba: "", znak: "✓", nova: null, kbz: null }; });
@@ -205,7 +205,7 @@ export default function PrilagodiTreningPage() {
           <div id="pt-mere" className="grid grid-cols-2 gap-3 sm:col-span-2">
             <label className="text-sm text-slate-300">Dolžina (m)<input id="pt-s" type="number" min="10" max="120" className={polje} /></label>
             <label className="text-sm text-slate-300">Širina (m)<input id="pt-v" type="number" min="8" max="80" className={polje} /></label>
-            <p id="pt-ocena" className="col-span-2 text-xs text-amber-300">Mere igrišča z odbojnimi deskami niso objavljene – 40 × 20 m je ocena. Enkrat izmeri in vpiši, orodje si jih zapomni.</p>
+            <p className="col-span-2 text-xs text-slate-400">Mere po prostoru: VU 108 × 70, VU 1/2 54 × 70, MU 53 × 33, ODBOJ 45 × 25 m. Če jih popraviš, si jih orodje zapomni.</p>
           </div>
           <label className="text-sm text-slate-300">Trajanje (min)<input id="pt-trajanje" type="number" min="30" max="120" className={polje} /></label>
           <label className="text-sm text-slate-300">Igralci (brez vratarjev)<input id="pt-igralci" type="number" min="8" max="40" defaultValue={28} className={polje} /></label>
