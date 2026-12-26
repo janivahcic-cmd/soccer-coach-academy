@@ -54,7 +54,7 @@ export const NOVO: { id: string; datum: string; opis: string }[] = [
   { id: "pv-2027-06-04-2", datum: "2026-12-25", opis: "Raznolikost sezone: Rondo tri barve 4 + 4 " },
   { id: "pv-2027-06-04-3", datum: "2026-12-25", opis: "Raznolikost sezone: Reakcijski šprinti" },
   { id: "pv-2027-04-20-5", datum: "2026-12-26", opis: "Nova vaja: dvoboj iz zaostanka na boku (vračanje na notranjo stran, 1v1 → 2v2)" },
-  { id: "prilagodi-app", datum: "2026-12-25", opis: "Prilagodi trening prostoru po urniku (VU, VU 1/2, MU, ODBOJ, proga)" },
+  { id: "prilagodi-app", datum: "2026-12-26", opis: "Prilagodi trening prostoru po urniku (VU, VU 1/2, MU, ODBOJ, proga)" },
   { id: "pomocnik-app", datum: "2026-12-25", opis: "AI pomočnik: teden treningov iz banke vaj" },
   { id: "pv-2027-03-23-4", datum: "2026-12-25", opis: "Nova vaja: 3 + 3 : 3 med linijama" },
   { id: "pv-2027-03-31-3", datum: "2026-12-25", opis: "Nova vaja: 10 : 8 faza branjenja" },

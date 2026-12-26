@@ -17,6 +17,7 @@ export type PrKbz = { id: string; n: string; blok: string; tedni: string[]; m: n
 /** Potreben prostor vaje (m²) in najdaljša stranica enega polja (m) iz opisa prostora; sicer iz diagrama. */
 export function potreba(prostor: string, s = 30, v = 30): { pl: number; dol: number } {
   const t = prostor.toLowerCase().replace(/,(\d)/g, ".$1");
+  if (/^rob igrišča|ob robu igrišča/.test(t)) return { pl: 0, dol: 0 };
   const st = t.match(/(\d+)\s+(?:vzporedn\w+\s+)?(?:polj|kvadrat|kanal|mrež|igrišč|polovic|prog|postaj|koridor|peterokotnik)\w*\s+(?:po\s+)?(\d+(?:\.\d+)?)\s*×\s*(\d+(?:\.\d+)?)/);
   if (st) return { pl: Math.round(+st[1] * +st[2] * +st[3]), dol: Math.max(+st[2], +st[3]) };
   const ab = t.match(/(\d+(?:\.\d+)?)\s*×\s*(\d+(?:\.\d+)?)/);
