@@ -73,7 +73,7 @@ const skripta = `(function () {
     var nedavne = {}; D.tr.forEach(function (x) { if (x.id < t.id && x.id.slice(0, 10) >= od7) x.vaje.forEach(function (v) { nedavne[v.n] = 1; }); });
     var bazen = []; var videne = {};
     D.tr.forEach(function (x) { if (x.o !== t.o || dan(x.id) !== dt) return; x.vaje.forEach(function (v) { if (v.d === "glavni" && !videne[v.n]) { videne[v.n] = 1; bazen.push(Object.assign({ src: x.id }, v)); } }); });
-    var mul = izid === "poraz" ? 1.5 : izid === "remi" ? 1.2 : 1;
+    var mul = (izid === "poraz" ? 1.5 : izid === "remi" ? 1.2 : 1) * (skupina === "A" ? 1.3 : 1);
     var imaSibke = Object.keys(sibke).some(function (x) { return sibke[x]; });
     var vNacrtu = {}; t.vaje.forEach(function (v) { vNacrtu[v.n] = 1; });
     function ocena(c, plan) {
@@ -147,6 +147,7 @@ const skripta = `(function () {
       }
       if (x.d === "uvodni" && ra < 1) { w.znak = "↘"; w.opomba = "Ogrevanje izvedi v manjšem krogu: segrevanje in mobilnost na mestu ali v vrstah, " + (ra < 0.5 ? "z žogo samo v parih." : "polja za vaje z žogo pomanjšaj na ~" + Math.round(Math.sqrt(ra) * 100) + " %."); return; }
       if (ra >= 1 && (hitrost || x.d === "uvodni")) { w.znak = "✓"; w.opomba = "Kot v načrtu" + (hitrost ? " – razdalje šprintov ostanejo, več prostora ne pomeni daljših šprintov." : "."); }
+      else if (ra >= 1.3 && skupina === "A") { w.znak = "✓"; w.opomba = "Prostora je dovolj: polja ostanejo na merah načrta (raven A – ne povečuj, manj časa za odločitev); postavi jih vnaprej, brez prestavljanja."; }
       else if (ra >= 1.3) { w.znak = "↗"; w.opomba = "Prostora je dovolj: postavi polje vnaprej ob ostalih (brez prestavljanja). Po želji ga povečaj do ~" + Math.min(30, Math.round((Math.sqrt(ra) - 1) * 100)) + " % (" + (x.c === "kondicija" ? "več teka, višja obremenitev" : "več časa za odločitev – lažje; za težje ostani pri merah načrta") + ") ali dodaj vzporedno polje za manj čakanja."; }
       else if (ra >= 0.85) { w.znak = "✓"; w.opomba = "Kot v načrtu."; }
       else if (ra >= 0.5) { var f = Math.round(Math.sqrt(ra) * 100); w.znak = "↘"; w.opomba = "Pomanjšaj polja na ~" + f + " % dolžine in širine" + (x.c === "kondicija" ? "; intenzivnost naraste – serije skrajšaj za ~20 %, odmor ostane." : x.c === "taktika" ? "; manj časa za odločitev – omeji dotike šele v drugi seriji." : "."); }
@@ -184,15 +185,21 @@ const skripta = `(function () {
       var cilj = (igre.length ? igre : vaje.filter(function (w) { return w.o.d === "glavni"; })).slice(-1)[0];
       if (cilj) { cilj.m += T - P0; cilj.opomba = (cilj.opomba && cilj.opomba !== "Kot v načrtu." ? cilj.opomba + " " : "") + "+" + (T - P0) + "′ (podaljšana zadnja igralna vaja – prenos v igro)."; }
     }
-    if (skupina === "B") vaje.forEach(function (w) { if (w.znak === "✕" || w.kbz) return; var c = w.nova ? w.nova.c : w.o.c; if (c === "kondicija" && w.o.d === "glavni") w.opomba = (w.opomba && w.opomba !== "Kot v načrtu." ? w.opomba + " " : "") + "Skupina B: ena serija manj (−20 % volumna), odmor ostane."; else if (w.o.d === "glavni") w.opomba = (w.opomba && w.opomba !== "Kot v načrtu." ? w.opomba + " " : "") + "Skupina B: skupine po 3–5, žoga za vsakega para, raven C/B."; });
+    vaje.forEach(function (w) {
+      if (!skupina || w.znak === "✕" || w.kbz || w.o.d !== "glavni") return;
+      var x = w.o, dod = "", bp = function (t) { return String(t || "").replace(/[.\s]+$/, ""); };
+      if (skupina === "A") dod = "Skupina A – najvišja raven: " + bp(x.rA || x.prog || "manjši prostor, omejitev dotikov, tekmovalno točkovanje") + (x.c === "kondicija" ? " (volumen po načrtu dneva, intenzivnost največja)." : "; tempo tekme, točkovanje za napake, ki se kažejo na tekmah.");
+      else dod = "Skupina B – homogene podskupine po ravni: najšibkejši " + bp(x.rC || "lažja različica") + "; srednji po zapisu; najboljši " + bp(x.rA || "težja različica") + "." + (x.c === "kondicija" ? " Ena serija manj (−20 %)." : " Vsak igralec popravlja eno svojo pomanjkljivost.");
+      w.opomba = (w.opomba && w.opomba !== "Kot v načrtu." ? w.opomba + " " : "") + dod;
+    });
     if (auto) { var zam = vaje.filter(function (w) { return w.plan; }).length; splosno.push("Samodejni izbor: " + (zam ? (zam === 1 ? "1 vaja zamenjana z boljšo" : zam === 2 ? "2 vaji zamenjani z boljšima" : zam + " vaje zamenjane z boljšimi") + " za ta dan" : "vaje iz načrta so najboljša izbira za ta dan") + " (isto obdobje, isti dan v tednu – enaka obremenitev, isti cilj vaje)."); }
     if (razmere === "sneg") splosno.push("Sneg ali zmrznjena podlaga: brez največjih šprintov in drsnih startov, daljše ogrevanje, manj stoječih pavz.");
     if (razmere === "dez") splosno.push("Dež: mokra žoga je hitrejša – manj udarcev z glavo, previdno pri spremembah smeri, rezervna oblačila.");
     if (razmere === "vroce") splosno.push("Vročina: odmor za pitje na 15 min, krajše serije kondicije, trening v senci, če je možno.");
     if (izid === "poraz" || izid === "remi") splosno.push("Po " + (izid === "poraz" ? "porazu" : "remiju") + " več poudarka na šibkih točkah zadnje tekme, okvir obremenitve ostane.");
     if (izid === "zmaga") splosno.push("Po zmagi ostane načrt dneva čim bolj nespremenjen – ponovi, kar deluje.");
-    if (skupina === "A") splosno.push("Skupina A (tekmovalna): tema tedna in model igre v polni intenzivnosti, igralne oblike po pozicijah v 1-4-3-3, priprava na tekmo; šibke točke zadnje tekme imajo prednost.");
-    if (skupina === "B") splosno.push("Skupina B (razvojna): več dotikov z žogo (manjše skupine, več žog), taktična naloga ena naenkrat, kondicija −20 % volumna (pozni in hitro rastoči igralci), raven C/B v vajah; vsak igralec ima svoj individualni cilj dneva in na koncu oceni, ali mu je uspel.");
+    if (skupina === "A") splosno.push("Skupina A (tekmovalna): vse vaje na najvišji ravni (različica A – manj prostora, manj dotikov, več pritiska), tempo in točkovanje tekme. Fokus: vrhunska priprava na tekmo in odpravljanje pomanjkljivosti, ki se kažejo v igri – označi jih zgoraj, dobijo dodatno prednost pri izboru. Obremenitev ostane po dnevu (MD), več je kakovosti, ne obsega.");
+    if (skupina === "B") splosno.push("Skupina B (razvojna): razdeli v homogene podskupine po ravni (npr. 3 × 4–5 igralcev), vsaka igra svojo različico vaje (C / B / A) – igralci se merijo z enako močnimi. Fokus: razvoj in odpravljanje pomanjkljivosti posameznika (vsak ima en cilj dneva in ga na koncu oceni), več dotikov, ena taktična naloga naenkrat, kondicija −20 % volumna za pozne in hitro rastoče. Kdor dvakrat zapored obvlada raven, napreduje v višjo podskupino.");
     if (N !== 28) splosno.push("Igralcev " + N + " (načrt za 28): število skupin in polj prilagodi sorazmerno (≈ " + Math.round(k * 100) + " %), velikost polja na skupino ostane.");
     if (P.proga) splosno.push("Steza 677 m, žagovina: šprinti in poskoki na ravnem delu (označi 30–40 m s stožci), ostre spremembe smeri samo pri suhi podlagi; žogo vzemi za 10′ tehnike v parih ob stezi, če je prostor.");
     if (P.proga) splosno.push("Na progi taktični cilj dneva ostane za naslednji trening na igrišču; kondicija brez žoge ohrani obremenitev obdobja.");

@@ -9,7 +9,7 @@ const minute = (s: string) => { const m = String(s).match(/(\d+):(\d+)/); return
 const kratko = (s: string | undefined, n: number) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length <= n ? t : t.slice(0, n).replace(/\s\S*$/, "") + " …"; };
 const DNI = ["ned", "pon", "tor", "sre", "čet", "pet", "sob"];
 
-export type PrVaja = { st: number; n: string; d: string; m: number; c: string; p: string; pl: number; dol: number; prostor: string; igralci: string; cilj: string };
+export type PrVaja = { st: number; n: string; d: string; m: number; c: string; p: string; pl: number; dol: number; prostor: string; igralci: string; cilj: string; rA: string; rC: string; prog: string };
 export type PrTrening = { id: string; dan: string; o: string; teden: string; tema: string; cilj: string; trajanje: number; ura: string; lokacija: string; ogr: string; ogrDeli: string[]; vaje: PrVaja[] };
 export type PrBanka = { id: string; o: string; c: string; p: string; m: number; n: string; pl: number; dol: number; cilj: string };
 export type PrKbz = { id: string; n: string; blok: string; tedni: string[]; m: number; namen: string; prostor: string };
@@ -53,7 +53,7 @@ export const PR_TRENINGI: PrTrening[] = tr.map((t) => {
       const pm = poNaslovu.get(n);
       const mera = potreba(v.prostor ?? "", v.diagram?.sirina, v.diagram?.visina);
       if (!meraVaje.has(n)) meraVaje.set(n, mera);
-      return { st: v.st, n, d: v.del ?? "glavni", m: Math.max(0, minute(v.konec) - minute(v.zacetek)), c: pm?.c ?? (v.del === "uvodni" || v.del === "zakljucni" ? "uvod" : "taktika"), p: pm?.p ?? "", ...mera, prostor: kratko(v.prostor, 120), igralci: kratko(v.igralci, 100), cilj: kratko(v.cilj, 150) };
+      return { st: v.st, n, d: v.del ?? "glavni", m: Math.max(0, minute(v.konec) - minute(v.zacetek)), c: pm?.c ?? (v.del === "uvodni" || v.del === "zakljucni" ? "uvod" : "taktika"), p: pm?.p ?? "", ...mera, prostor: kratko(v.prostor, 120), igralci: kratko(v.igralci, 100), cilj: kratko(v.cilj, 150), rA: kratko(v.abc?.A, 110), rC: kratko(v.abc?.C, 110), prog: kratko(v.progresija?.[0], 110) };
     }),
   };
 });
