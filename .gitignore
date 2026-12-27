@@ -47,3 +47,7 @@ next-env.d.ts
 # Osebni podatki igralcev (mladoletni) – samo lokalno, nikoli v javni repozitorij
 /podatki/
 dokumenti/kartice/
+
+# Gemini skill: ključ in izhodi (nikoli v repozitorij)
+.env
+/gemini-out/
