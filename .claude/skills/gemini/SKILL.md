@@ -21,7 +21,7 @@ Skripta: `.claude/skills/gemini/gemini.py` (samo standardna knjižnica Pythona).
 ## Ukazi (iz korena repozitorija)
 ```
 python3 .claude/skills/gemini/gemini.py youtube "https://www.youtube.com/watch?v=..." --out gemini-out/breakdown.md [--confirm]
-python3 .claude/skills/gemini/gemini.py image "opis slike" [--n 4] --out gemini-out/slika.png [--confirm]
+python3 .claude/skills/gemini/gemini.py image "opis slike" [--n 4] [--aspect 4:5] --out gemini-out/slika.png [--confirm]
 python3 .claude/skills/gemini/gemini.py voice scenarij.txt --out gemini-out/voiceover.wav [--voice Kore] [--confirm]
 python3 .claude/skills/gemini/gemini.py models
 ```

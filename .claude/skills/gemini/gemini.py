@@ -3,7 +3,7 @@
 
 Ukazi:
   youtube URL [--out breakdown.md] [--confirm]   breakdown videa (hook, tempo, scenarij, zakaj deluje)
-  image "opis" [--n 1|4] [--out slika.png] [--confirm]
+  image "opis" [--n 1|4] [--aspect 4:5] [--out slika.png] [--confirm]
   voice scenarij.txt [--out voiceover.wav] [--voice Kore] [--confirm]
   models                                          seznam modelov (brezplačno)
 
@@ -136,7 +136,7 @@ def cmd_image(a):
     for i in range(n):
         r = call(f"models/{model}:generateContent", {
             "contents": [{"parts": [{"text": a.prompt}]}],
-            "generationConfig": {"responseModalities": ["IMAGE"]},
+            "generationConfig": {"responseModalities": ["IMAGE"], **({"imageConfig": {"aspectRatio": a.aspect}} if a.aspect else {})},
         })
         for p in r.get("candidates", [{}])[0].get("content", {}).get("parts", []):
             d = p.get("inlineData") or p.get("inline_data")
@@ -185,7 +185,7 @@ def main():
     p = argparse.ArgumentParser(description="Gemini skill")
     s = p.add_subparsers(dest="cmd", required=True)
     y = s.add_parser("youtube"); y.add_argument("url"); y.add_argument("--out", default="gemini-out/breakdown.md"); y.add_argument("--confirm", action="store_true"); y.set_defaults(f=cmd_youtube)
-    i = s.add_parser("image"); i.add_argument("prompt"); i.add_argument("--n", type=int, default=1); i.add_argument("--out", default="gemini-out/slika.png"); i.add_argument("--confirm", action="store_true"); i.set_defaults(f=cmd_image)
+    i = s.add_parser("image"); i.add_argument("prompt"); i.add_argument("--n", type=int, default=1); i.add_argument("--out", default="gemini-out/slika.png"); i.add_argument("--aspect", default="", help="npr. 1:1, 4:5, 9:16, 16:9"); i.add_argument("--confirm", action="store_true"); i.set_defaults(f=cmd_image)
     v = s.add_parser("voice"); v.add_argument("script"); v.add_argument("--out", default="gemini-out/voiceover.wav"); v.add_argument("--voice", default="Kore"); v.add_argument("--confirm", action="store_true"); v.set_defaults(f=cmd_voice)
     m = s.add_parser("models"); m.set_defaults(f=cmd_models)
     a = p.parse_args()
