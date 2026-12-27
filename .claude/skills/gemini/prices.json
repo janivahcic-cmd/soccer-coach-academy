@@ -1,11 +1,12 @@
 {
   "_opomba": "Ocene cen v USD (preveri na https://ai.google.dev/gemini-api/docs/pricing). Uredi po potrebi.",
-  "text_in_per_m": 0.30,
-  "text_out_per_m": 2.50,
+  "text_in_per_m": 0.3,
+  "text_out_per_m": 2.5,
   "video_tokens_per_s": 300,
   "image_per_image": 0.039,
-  "tts_in_per_m": 0.50,
-  "tts_out_per_m": 10.00,
+  "tts_in_per_m": 0.5,
+  "tts_out_per_m": 10.0,
   "tts_tokens_per_s": 25,
-  "free_tier_note": "Na brezplačni ravni API ključa so klici do omejitve brezplačni; ocena velja za plačljivo raven."
+  "free_tier_note": "Na brezplačni ravni API ključa so klici do omejitve brezplačni; ocena velja za plačljivo raven.",
+  "image_pro_per_image": 0.134
 }
