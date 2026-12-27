@@ -19,7 +19,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 HERE = Path(__file__).resolve().parent
 PRICES = json.loads((HERE / "prices.json").read_text())
 MODELS = {
-    "youtube": os.environ.get("GEMINI_MODEL_TEXT", "gemini-2.5-flash"),
+    "youtube": os.environ.get("GEMINI_MODEL_TEXT", "gemini-3.5-flash-lite"),
     "image": os.environ.get("GEMINI_MODEL_IMAGE", "gemini-2.5-flash-image"),
     "voice": os.environ.get("GEMINI_MODEL_TTS", "gemini-2.5-flash-preview-tts"),
 }
