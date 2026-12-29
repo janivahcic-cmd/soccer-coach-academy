@@ -1,0 +1,107 @@
+<style>
+.novo-znacka,.novo-meni::after{display:none!important}
+.novo-rdece,.novo-povezava{outline:0!important}
+.pk{border:1px solid #1f3350;border-radius:14px;background:#0e1c30;margin:10px 0}
+.pk>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 12px}
+.pk>summary::-webkit-details-marker{display:none}
+.pk>summary img{width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none;background:#fff}
+.pk>summary b{display:block;line-height:1.3}
+.pk>summary small{display:block;font-size:13px;color:#9fb0c8}
+.pk>summary>span:last-child{margin-left:auto;color:#7cc4ff}
+.pk[open]>summary>span:last-child{transform:rotate(90deg)}
+.pk-v{padding:0 8px 10px;min-width:0}
+.pk-v section{margin-top:10px!important;padding:12px!important}
+.pk-v [id*="-vaja-"]{border-left:0!important;padding-left:0!important}
+.pk-g{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center}
+.pk-g>*{margin:0!important}
+.pk-g [data-pdf-prenos],.pk-g [data-ig-odpri]{font-size:13px!important;padding:8px 10px!important}
+section[id^="trening-"] h1{font-size:1.5rem!important;line-height:1.25!important}
+</style>
+<script>(function () {
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; }
+  function kartica(naslov, podnaslov, slika) {
+    var d = el("details", "pk"), s = el("summary");
+    if (slika) { var i = el("img"); i.src = slika; i.alt = ""; i.loading = "lazy"; s.appendChild(i); }
+    var t = el("span"); var b = el("b"); b.textContent = naslov; t.appendChild(b);
+    if (podnaslov) { var m = el("small"); m.textContent = podnaslov; t.appendChild(m); }
+    s.appendChild(t); s.appendChild(el("span", "", "›"));
+    d.appendChild(s); d.appendChild(el("div", "pk-v"));
+    return d;
+  }
+  function telo(d) { return d.lastElementChild; }
+  function besedilo(e) { return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+
+  function trening(sec) {
+    var main = sec.querySelector(":scope > main"); if (!main) return;
+    var vaje = Array.prototype.slice.call(main.querySelectorAll('[id*="-vaja-"]'))
+      .filter(function (v) { return /-vaja-\d+$/.test(v.id); });
+    if (!vaje.length) return;
+    vaje.sort(function (a, b) { return a.id.split("-vaja-")[1] - b.id.split("-vaja-")[1]; });
+    var h1 = main.querySelector(":scope > h1"), pred = h1 && h1.previousElementSibling;
+    var opis = h1 && h1.nextElementSibling;
+    var gumbi = main.querySelector("[data-pdf-prenos]");
+    while (gumbi && gumbi.parentElement !== main) gumbi = gumbi.parentElement;
+    var sosed = Array.prototype.slice.call(main.querySelectorAll(":scope > nav")).pop();
+    var kartice = vaje.map(function (v, n) {
+      var h3 = v.querySelector("h3"), naslov = besedilo(h3).replace(/^\d+\.\s*/, "");
+      var cas = besedilo(h3 && h3.nextElementSibling).replace(/^[^\d]*/, "");
+      var c = cas.match(/(\d+)\D+(\d+)/);
+      var vse = besedilo(v), rpe = vse.match(/RPE\s*\d+(?:\s*–\s*\d+)?/);
+      var utrip = vse.match(/utrip\s*(?:pod\s*|<\s*)?\d+(?:\s*–\s*\d+)?/i);
+      var img = v.querySelector('img[src*="vaja"], img[src^="img/"]');
+      var k = kartica((n + 1) + ". " + naslov.split(/ – | \(|: /)[0],
+        [c ? c[1] + "′ · " + (c[2] - c[1]) + " min" : cas, utrip && utrip[0].toLowerCase(), rpe && rpe[0]].filter(Boolean).join(" · "),
+        img && img.getAttribute("src"));
+      var svg = !img && v.querySelector('svg[viewBox]');
+      if (svg) { var z = svg.cloneNode(true); z.removeAttribute("class"); z.style.cssText = "width:96px;height:72px;flex:none;border-radius:8px"; k.firstChild.insertBefore(z, k.firstChild.firstChild); }
+      var ovoj = v;
+      while (ovoj.parentElement !== main) ovoj = ovoj.parentElement;
+      telo(k).appendChild(v);
+      /* ogrevanje ostane pri 1. vaji */
+      if (ovoj !== v && ovoj.querySelector('[id^="ogr-"]') && !ovoj.querySelector('[id*="-vaja-"]')) telo(k).appendChild(ovoj);
+      return k;
+    });
+    var ostalo = kartica("Ostalo", "cilj, 5 min pred treningom, vratarji, evalvacija");
+    var obdrzi = [pred, h1, opis, gumbi, sosed];
+    Array.prototype.slice.call(main.children).forEach(function (o) {
+      if (obdrzi.indexOf(o) >= 0) return;
+      if (o.tagName === "NAV" || (o.tagName === "H2" && besedilo(o) === "Vaje")) { o.style.display = "none"; return; }
+      telo(ostalo).appendChild(o);
+    });
+    if (gumbi) gumbi.classList.add("pk-g");
+    if (opis) opis.className = "mt-2 text-sm text-slate-300";
+    var mesto = sosed || null;
+    kartice.concat(ostalo).forEach(function (k) { main.insertBefore(k, mesto); });
+  }
+
+  function domov() {
+    var vsa = document.getElementById("vsa-orodja"), isk = document.getElementById("domov-iskanje");
+    if (!vsa || !isk) return;
+    var main = vsa.parentElement, prvi = vsa.querySelector("summary");
+    var novo = document.getElementById("novo"), gumbi = novo && novo.previousElementSibling;
+    var urnik = [];
+    for (var e = vsa.nextElementSibling; e; e = e.nextElementSibling) urnik.push(e);
+    [isk, gumbi, novo].concat(urnik).reverse().forEach(function (x) { if (x) vsa.insertBefore(x, prvi.nextSibling); });
+    prvi.firstChild && (prvi.style.cursor = "pointer");
+  }
+
+  /* povezava na vajo ali razdelek v zaprti kartici jo odpre */
+  function odpri() {
+    var id = decodeURIComponent(location.hash.slice(1)), e = id && document.getElementById(id);
+    if (!e) return;
+    var skrit = false;
+    for (var p = e; p; p = p.parentElement) if (p.tagName === "DETAILS" && !p.open) { p.open = true; skrit = true; }
+    if (skrit) e.scrollIntoView();
+  }
+
+  function zazeni() {
+    document.querySelectorAll('section[id^="trening-"]').forEach(function (s) {
+      try { trening(s); } catch (e) { console.error(s.id, e); }
+    });
+    domov();
+    addEventListener("hashchange", function () { setTimeout(odpri, 50); });
+    setTimeout(odpri, 100);
+    addEventListener("beforeprint", function () { document.querySelectorAll("details.pk").forEach(function (d) { d.open = true; }); });
+  }
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", zazeni); else zazeni();
+})();</script>

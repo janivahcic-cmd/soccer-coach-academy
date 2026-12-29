@@ -1093,4 +1093,5 @@ if(!a||a.dataset.pdfZagnano||!/\.pdf$/i.test(a.getAttribute("href"))||!window.U1
 e.preventDefault();var st=a.parentNode.querySelector("[data-pdf-stanje]");
 if(!st){st=document.createElement("span");st.setAttribute("data-pdf-stanje","");st.style.cssText="display:block;width:100%;font-size:13px;color:#fde68a";a.parentNode.appendChild(st)}
 st.textContent="Pripravljam …";var ime=a.dataset.pdfPrenos||a.getAttribute("href").split("/").pop();
-fetch(a.href).then(function(r){if(!r.ok)throw new Error();return r.blob()}).then(function(b){return window.U15Shramba.prenesi(ime,new Blob([b],{type:"application/pdf"}))}).then(function(s){st.textContent=s}).catch(function(){st.textContent="Prenos ni uspel – odpri stran v brskalniku."})},true)})();</script></body></html>
+fetch(a.href).then(function(r){if(!r.ok)throw new Error();return r.blob()}).then(function(b){return window.U15Shramba.prenesi(ime,new Blob([b],{type:"application/pdf"}))}).then(function(s){st.textContent=s}).catch(function(){st.textContent="Prenos ni uspel – odpri stran v brskalniku."})},true)})();</script><!--@del:_skupno/pregledno.html-->
+</body></html>
