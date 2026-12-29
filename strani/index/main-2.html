@@ -1,0 +1,36 @@
+<main class="mx-auto max-w-5xl px-6 py-12"><p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">AI Trener Jani · pomočniki</p><h1 class="mt-2 text-4xl font-bold">AI agenti</h1><p class="mt-4 max-w-3xl text-lg text-slate-300">Šest pomočnikov za trenerja. Delujejo po pravilih metodike v tem brskalniku: nič se ne pošilja drugam, vsak predlog ima razlago, odločitev ostane trenerju.</p><a href="#pomocnik" class="mt-6 block rounded-xl border border-blue-700 bg-blue-950/30 p-4 hover:border-blue-500"><span class="font-bold text-blue-100">Novo: AI pomočnik – teden treningov →</span><span class="block text-sm text-slate-300">Vpiši urnik tedna, pomočnik sestavi treninge iz banke vaj po periodizaciji (deluje v aplikaciji na claude.ai).</span></a><!--@del:index/ag-prompt.html--><p class="mt-8 rounded-xl border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-100">Pomočniki ne nadomestijo opazovanja. Predlog je hipoteza – preveri ga na treningu in z merilom na naslednjih tekmah. »Kopiraj prompt za AI« sestavi besedilo iz trenutnih treningov, tekem in tvoje analize – brez imen igralcev; prilepiš ga v AI orodje po izbiri.</p><script>(function () {
+  var koren = document.getElementById("ag-prompt"); if (!koren || koren.dataset.zagnano) return; koren.dataset.zagnano = "1";
+  var S = window.U15Shramba, TR = JSON.parse(koren.dataset.treningi), TK = JSON.parse(koren.dataset.tekme);
+  var d = new Date(), danes = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  function sestavi(naloga) {
+    function sveze(k) { return S ? S.nalozi(k).then(function () { return S.dobi(k); }) : Promise.resolve(null); }
+    var p = [sveze("analize-tekem"), sveze("tekme")];
+    return Promise.all(p).then(function (r) {
+      var A = r[0] || {}, T = (r[1] && r[1].seznam) || [];
+      var nasl = TR.filter(function (t) { return t.id >= danes; }).slice(0, 3);
+      var zad = TK.filter(function (t) { return t.rezultat && t.datum <= danes; }).pop();
+      var prih = TK.filter(function (t) { return t.datum >= danes; })[0];
+      var an = Object.keys(A).map(function (k) { return A[k]; }).sort(function (a, b) { return String(b.datum).localeCompare(String(a.datum)); })[0];
+      var rocne = T.filter(function (t) { return t.v; }).slice(-3).map(function (t) {
+        var kaz = Object.keys(t.v).filter(function (k) { return t.v[k]; }).map(function (k) { return k + " = " + t.v[k]; }).join(", ");
+        return "- " + (t.datum || "?") + " proti " + (t.nasprotnik || "?") + (t.rezultat ? " " + t.rezultat : "") + (kaz ? ": " + kaz : "");
+      });
+      var L = [naloga, "", "KONTEKST: NK Ljubljana U-15, sistem 1-4-3-3, 28 igralcev + 3 vratarji, zimsko igrišče 65 × 30 m. Starost 14–15 let: glava največ ~16 skokov na igralca na trening, drsni start samo s strani. Igralci samo s številkami, brez imen.", ""];
+      if (zad) L.push("ZADNJA TEKMA: " + zad.datum + " " + zad.domaci + " " + zad.rezultat + " " + zad.gostje);
+      if (an) { L.push("MOJA ANALIZA (" + an.datum + "): goli – " + (an.goli || "–")); (an.opazanja || []).filter(Boolean).forEach(function (o) { L.push("- opažanje: " + o); }); (an.kazalniki || []).filter(function (k) { return k.naziv; }).forEach(function (k) { L.push("- kazalnik: " + k.naziv + " = " + (k.vrednost || "?")); }); }
+      if (rocne.length) { L.push("KAZALNIKI ZADNJIH TEKEM (vnos na strani Tekme):"); L = L.concat(rocne); }
+      if (prih) L.push("NASLEDNJA TEKMA: " + prih.dan + " – " + prih.tekmovanje + (prih.potrdi ? " (termin še ni potrjen)" : ""));
+      if (nasl.length) { L.push("NASLEDNJI TRENINGI:"); nasl.forEach(function (t) { L.push("- " + t.datum + " (" + t.trajanje + " min): " + t.tema); t.vaje.forEach(function (v) { L.push("    " + v); }); }); }
+      L.push("", "Odgovori v slovenščini, konkretno in po točkah.");
+      return L.join("\n");
+    });
+  }
+  koren.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-prompt]"); if (!b) return;
+    var st = b.parentNode.querySelector("[data-prompt-stanje]");
+    sestavi(b.getAttribute("data-prompt")).then(function (txt) {
+      function rocno() { var t = document.createElement("textarea"); t.value = txt; t.rows = 12; t.className = "mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-xs text-slate-200"; b.parentNode.parentNode.appendChild(t); t.select(); st.textContent = "Označeno – kopiraj z Ctrl+C / Kopiraj."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { st.textContent = "✓ Prompt kopiran – prilepi ga v AI orodje."; }, rocno); else rocno();
+    });
+  });
+})();</script></main>

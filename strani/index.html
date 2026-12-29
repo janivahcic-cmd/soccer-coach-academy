@@ -4,31 +4,1093 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>U-15 Jani Vahčič</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<!--@del:_skupno/style-1.html-->
-</head><body>
-<nav class="stranska print:hidden" aria-label="Glavni meni"><a class="znamka" href="#domov"><span class="znak">NKL</span><span><strong>AI Trener Jani</strong><small>NK Ljubljana · U-15</small></span></a><div class="skupine"><div class="skupina" data-ena=""><a class="glavna" href="#domov"><span class="ikona" aria-hidden="true">◆</span><span class="dolgo">Nadzorna plošča</span><span class="kratko">Plošča</span></a><div class="pod-strani"><a href="#domov">Nadzorna plošča</a></div></div><div class="skupina"><a class="glavna" href="#urnik"><span class="ikona" aria-hidden="true">▤</span><span class="dolgo">Tedenski načrt</span><span class="kratko">Teden</span></a><div class="pod-strani"><a href="#urnik">Urnik tedna</a><a href="nacrt.html#trening-periodizacija">Periodizacija</a><a href="nacrt.html#priprave">Priprave</a><a href="nacrt.html#prioritete">Prioritete</a></div></div><div class="skupina"><a class="glavna" href="#treningi"><span class="ikona" aria-hidden="true">▦</span><span class="dolgo">Treningi</span><span class="kratko">Treningi</span></a><div class="pod-strani"><a href="#treningi">Vsi treningi</a><a href="metodika.html#nov-trening">Nov trening</a></div></div><div class="skupina" data-ena=""><a class="glavna" href="metodika.html#trening-arhiv"><span class="ikona" aria-hidden="true">▣</span><span class="dolgo">Arhiv vaj</span><span class="kratko">Vaje</span></a><div class="pod-strani"><a href="metodika.html#trening-arhiv">Arhiv vaj</a></div></div><div class="skupina"><a class="glavna" href="#tekme"><span class="ikona" aria-hidden="true">◎</span><span class="dolgo">Analiza tekem</span><span class="kratko">Tekme</span></a><div class="pod-strani"><a href="#tekme">Tekme in rezultati</a><a href="#analiza-tekme">Analiza tekme</a><a href="#video">Video studio</a></div></div><div class="skupina" data-ena=""><a class="glavna" href="metodika.html#analiziraj"><span class="ikona" aria-hidden="true">✚</span><span class="dolgo">Diagnostika problemov</span><span class="kratko">Diagnoza</span></a><div class="pod-strani"><a href="metodika.html#analiziraj">Diagnostika problemov</a></div></div><div class="skupina"><a class="glavna" href="#razvoj"><span class="ikona" aria-hidden="true">♟</span><span class="dolgo">Razvoj igralcev</span><span class="kratko">Igralci</span></a><div class="pod-strani"><a href="#razvoj">Razvoj igralcev</a><a href="#obremenitev">Obremenitev</a><a href="#ekipe">Ekipe</a></div></div><div class="skupina" data-ena=""><a class="glavna" href="#komunikacija"><span class="ikona" aria-hidden="true">✉</span><span class="dolgo">Komunikacija</span><span class="kratko">Sporočila</span></a><div class="pod-strani"><a href="#komunikacija">Komunikacija</a></div></div><div class="skupina"><a class="glavna" href="metodika.html#metodika"><span class="ikona" aria-hidden="true">★</span><span class="dolgo">Soccer Coach Academy</span><span class="kratko">Akademija</span></a><div class="pod-strani"><a href="metodika.html#metodika">Metodika</a><a href="metodika.html#game-model">Model igre</a><a href="metodika.html#moduli">Razvojni moduli</a></div></div><div class="skupina" data-odprta="" data-ena=""><a class="glavna" aria-current="page" href="#agenti"><span class="ikona" aria-hidden="true">⚙</span><span class="dolgo">AI agenti</span><span class="kratko">Agenti</span></a><div class="pod-strani"><a aria-current="page" href="#agenti">AI agenti</a></div></div><div class="skupina"><a class="glavna" href="#gradivo"><span class="ikona" aria-hidden="true">▥</span><span class="dolgo">Dokumenti in podatki</span><span class="kratko">Dokumenti</span></a><div class="pod-strani"><a href="#gradivo">Dokumenti in gradivo</a><a href="#kakovost">Center kakovosti</a></div></div></div><div class="zgornja"><div><p class="obrv">Delovno okolje <span aria-hidden="true">/</span> <span class="stran" data-naslov-strani="">AI agenti</span></p></div><div class="dejanja"><span class="cip lokalni" title="Vaši zapisi (RPE, preizkusi, opombe) so shranjeni samo v tem brskalniku – nič se ne pošilja drugam."><span class="pika" aria-hidden="true">●</span> LOKALNI NAČIN</span><span class="avatar" title="Trener">JV</span></div></div></nav>
+<!--@del:index/style-1.html-->
+<style>@media(max-width:430px){.u15-home-hero nav a{gap:6px;padding-left:8px;padding-right:18px}.u15-home-hero nav a .font-semibold{font-size:13.5px}.u15-home-hero nav a .text-2xl{font-size:19px}}</style></head><body>
+<script>
+window.U15Shramba = window.U15Shramba || (function () {
+  var cache = {}, obljube = {}, cakalnica = {}, stanje = "nalagam", povP = null, izOblaka = {};
+  var BESEDILA = {
+    nalagam: "⏳ Nalagam podatke …",
+    oblak: "☁️ Shranjeno v tvoji zasebni shrambi (enako na vseh napravah)",
+    shranjujem: "⏳ Shranjujem …",
+    lokalno: "📱 Shranjeno samo v tej napravi – občasno naredi varnostno kopijo",
+    napaka: "⚠️ Shranjevanje v oblak ni uspelo – podatki so zaenkrat v tej napravi",
+    ponavljam: "⏳ Oblak se ne odziva – podatki so v tej napravi, poskušam znova …",
+    konflikt: "⚠️ V oblaku so podatki, ki jih ta stran ni naložila – osveži stran (tvoji vnosi ostanejo v tej napravi)",
+  };
+  function obvesti(s) {
+    stanje = s;
+    document.querySelectorAll("[data-shramba-stanje]").forEach(function (el) {
+      el.textContent = BESEDILA[s] || s;
+      el.className = "text-sm " + (s === "oblak" ? "text-green-300" : s === "napaka" || s === "konflikt" ? "text-red-300" : s === "lokalno" || s === "ponavljam" ? "text-amber-300" : "text-slate-400");
+    });
+  }
+  function povezi() {
+    if (povP) return povP;
+    // Če okolje še ni pripravljeno ali je poskus potekel, se povezava ne zapomni kot trajno neuspešna:
+    // naslednji klic poskusi znova. Brez okolja claude.ai ostane lokalni način.
+    povP = new Promise(function (res) {
+      if (!(window.claude && typeof window.claude.use === "function")) return res(null);
+      var konec = false;
+      function zakljuci(v) { if (konec) return; konec = true; clearTimeout(t); if (!v) povP = null; res(v); }
+      var t = setTimeout(function () { zakljuci(null); }, 10000);
+      Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+        var db = r[0], user = r[1];
+        if (!db || !user) return zakljuci(null);
+        return Promise.resolve(user.id()).then(function (id) { zakljuci(id ? { db: db, id: String(id) } : null); });
+      }).catch(function () { zakljuci(null); });
+    });
+    return povP;
+  }
+  function lok(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function lokPisi(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function kopija(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+
+  // Podatki iz prejšnjih različic orodij (samo lokalno).
+  function staro(k) {
+    var e = lok("u15-ekipe-v1");
+    if (k === "ekipe") return e ? { igralci: e.igralci || [], skupin: e.skupin || 3, nacin: e.nacin || "mesano", verzija: e.verzija } : null;
+    if (k === "tekme") {
+      var seznam = [], vr = lok("u15-vrednotenje-v1");
+      function najdi(datum, ekipa) { return seznam.find(function (t) { return t.datum === datum && (t.ekipa || "") === (ekipa || ""); }); }
+      ((e && e.tekme) || []).forEach(function (t) { seznam.push({ id: t.id, datum: t.datum, nasprotnik: t.nasprotnik, ekipa: t.ekipa, rezultat: t.rezultat, moc: "", opombe: "", v: {}, ocene: t.ocene || {} }); });
+      if (vr) ((vr.zgodovina || []).concat(vr.trenutna && vr.trenutna.meta && vr.trenutna.meta.datum ? [vr.trenutna] : [])).forEach(function (m) {
+        var mm = m.meta || {}, t = najdi(mm.datum, mm.ekipa);
+        if (!t) { t = { id: "m" + Math.random().toString(36).slice(2, 9), datum: mm.datum, nasprotnik: mm.nasprotnik, ekipa: mm.ekipa || "", rezultat: mm.rezultat, moc: mm.moc || "", opombe: mm.opombe || "", v: {}, ocene: {} }; seznam.push(t); }
+        Object.keys(m.v || {}).forEach(function (x) { t.v[x] = m.v[x]; });
+      });
+      return seznam.length ? { seznam: seznam, izbrana: (e && e.izbranaTekma) || null } : null;
+    }
+    return null;
+  }
+
+  function nalozi(k) {
+    if (obljube[k]) return obljube[k];
+    obljube[k] = povezi().then(function (c) {
+      if (!c) { obvesti("lokalno"); return lok("u15:" + k) || staro(k); }
+      return c.db.doc("data/users/" + c.id + "/" + k).get().then(function (s) {
+        if (stanje === "nalagam") obvesti("oblak");
+        izOblaka[k] = true;
+        if (s.exists) { var b = s.data() || {}; return kopija(b.v); }
+        // Prvič v oblaku: prenesi, kar je bilo shranjeno v tej napravi.
+        var l = lok("u15:" + k) || staro(k);
+        if (l) setTimeout(function () { shrani(k); }, 0);
+        return l;
+      }, function () { obvesti("lokalno"); return lok("u15:" + k) || staro(k); });
+    }).then(function (v) { if (cache[k] === undefined) cache[k] = v == null ? null : v; return cache[k]; });
+    return obljube[k];
+  }
+  function dobi(k) { return cache[k]; }
+  function nastavi(k, v) { cache[k] = v; shrani(k); }
+  function shrani(k) {
+    var v = cache[k];
+    lokPisi("u15:" + k, v);
+    document.dispatchEvent(new CustomEvent("u15-spremembe", { detail: { kljuc: k } }));
+    var q = cakalnica[k] || (cakalnica[k] = { tece: false, caka: false, timer: null });
+    q.caka = true;
+    clearTimeout(q.timer);
+    q.timer = setTimeout(function () { izvedi(k); }, 700);
+  }
+  var PREMORI = [2000, 5000, 12000];
+  function izvedi(k) {
+    var q = cakalnica[k];
+    if (q.tece || !q.caka) return;
+    povezi().then(function (c) {
+      if (!c) { q.caka = false; obvesti("lokalno"); return; }
+      q.caka = false; q.tece = true; obvesti("shranjujem");
+      var ref = c.db.doc("data/users/" + c.id + "/" + k);
+      // Varovalo: ključa, ki ga ta stran ni naložila iz oblaka (npr. prvo nalaganje je poteklo), ne prepišemo,
+      // če v oblaku že obstaja – sicer bi lokalna kopija lahko izbrisala novejše podatke z druge naprave.
+      var preveri = izOblaka[k] ? Promise.resolve(true) : ref.get().then(function (s) { if (!s.exists) izOblaka[k] = true; return !s.exists; });
+      preveri.then(function (lahko) {
+        if (!lahko) { q.tece = false; obvesti("konflikt"); return; }
+        return ref.set({ v: kopija(cache[k]), posodobljeno: new Date().toISOString() }).then(function () {
+          q.tece = false; q.poskus = 0;
+          if (q.caka) izvedi(k); else obvesti("oblak");
+        });
+      }).catch(function () {
+        // Lokalna kopija je že zapisana; ob katerikoli napaki poskusi znova (največ 3-krat), nato ob vrnitvi omrežja.
+        q.tece = false; q.caka = true;
+        var i = q.poskus || 0;
+        if (i < PREMORI.length) { q.poskus = i + 1; obvesti("ponavljam"); setTimeout(function () { izvedi(k); }, PREMORI[i] + Math.random() * 1000); }
+        else { q.poskus = 0; obvesti("napaka"); }
+      });
+    });
+  }
+  // Ob vrnitvi omrežja pošlji vse, kar še čaka.
+  window.addEventListener("online", function () { Object.keys(cakalnica).forEach(function (k) { if (cakalnica[k].caka) izvedi(k); }); });
+  function naSpremembo(k, f) { document.addEventListener("u15-spremembe", function (ev) { if (ev.detail.kljuc === k) f(); }); }
+
+  // Seznam igralcev: privzeti/začetni seznam in dodajanje novih iz začetnega seznama (Z).
+  function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function izZacetnih(Z) { return (Z.igralci || []).map(function (x) { var o = { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; if (x.liga) o.liga = x.liga; return o; }); }
+  function ekipe(Z) {
+    if (obljube["ekipe+"]) return obljube["ekipe+"];
+    Z = Z || {};
+    obljube["ekipe+"] = nalozi("ekipe").then(function (d) {
+      var spremenjeno = false;
+      if (!d) { d = { igralci: izZacetnih(Z), skupin: 3, nacin: "mesano", verzija: Z.verzija }; spremenjeno = true; }
+      else if (Z.verzija && d.verzija !== Z.verzija) {
+        d.igralci = (d.igralci || []).filter(function (x) { return !(/^(Igralec|Vratar) \d+$/.test(x.ime) && !x.ekipa); });
+        var pre = Z.preimenovanja || {};
+        d.igralci.forEach(function (x) { if (pre[x.ime]) x.ime = pre[x.ime]; });
+        var poImenu = {}; d.igralci.forEach(function (x) { poImenu[x.ime.toLowerCase()] = x; });
+        izZacetnih(Z).forEach(function (x) {
+          var obst = poImenu[x.ime.toLowerCase()];
+          if (!obst) { d.igralci.push(x); return; }
+          if (x.pol && !obst.pol) obst.pol = x.pol; // dopolni prazen položaj (npr. vratarji)
+          if (x.liga && !obst.liga) obst.liga = x.liga; // za katero ligaško ekipo igra
+        });
+        d.verzija = Z.verzija; spremenjeno = true;
+      }
+      d.igralci = d.igralci || [];
+      cache.ekipe = d;
+      if (spremenjeno) shrani("ekipe");
+      return d;
+    });
+    return obljube["ekipe+"];
+  }
+
+  // Prenos datoteke: v artifaktu prek zmožnosti »downloads« (gledalec potrdi), drugje navadna povezava.
+  function prenesi(ime, besedilo) {
+    if (window.claude && typeof window.claude.use === "function") {
+      return window.claude.use("downloads").then(function (dl) {
+        if (!dl) return "Prenos tukaj ni na voljo – uporabi »Kopiraj«.";
+        return dl.save({ filename: ime, data: besedilo }).then(function () { return "Preneseno."; }, function (e) {
+          var c = e && e.code;
+          return c === "declined" ? "Prenos preklican." : c === "rate_limited" ? "Počakaj trenutek in poskusi znova." : c === "host_unavailable" ? "V tej aplikaciji prenos ni mogoč – odpri v brskalniku." : "Prenos ni uspel – uporabi »Kopiraj«.";
+        });
+      });
+    }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([besedilo], { type: "text/plain;charset=utf-8" }));
+    a.download = ime; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    return Promise.resolve("Preneseno.");
+  }
+
+  // Varnostna kopija vseh podatkov (ekipe, prisotnost in RPE, tekme, hitre in polne analize, razvoj/IDP, kakovost …).
+  var KLJUCI = ["ekipe", "tekme", "dnevnik", "lastni-treningi", "razvoj-zapisi", "vzroki", "kakovost", "video", "razvojni-kartoni", "analize-tekem", "enajstmetrovke", "hitri-zapisi", "prisotnost-treningov", "rast", "ocene-treningov", "ocene-cikel", "profil-mesec", "tekma-proti-golu", "sestavi-teden"];
+  // Samo v tej napravi (brez oblaka): shranjeni vnosi orodij, ki ne uporabljajo shrambe.
+  var LOKALNI = ["u15-individualizacija-v1"];
+  function izvozi() {
+    return Promise.all(KLJUCI.map(nalozi)).then(function (r) {
+      var o = { verzija: 3, ustvarjeno: new Date().toISOString() };
+      KLJUCI.forEach(function (k, i) { o[k] = r[i]; });
+      var l = {}; LOKALNI.forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) l[k] = v; } catch (e) {} });
+      o._lokalno = l;
+      return o;
+    });
+  }
+  function uvozi(o) {
+    if (o && Array.isArray(o.igralci)) o = { ekipe: o }; // kopija iz prve različice
+    KLJUCI.forEach(function (k) { if (o[k] !== undefined) nastavi(k, o[k]); });
+    if (o._lokalno) Object.keys(o._lokalno).forEach(function (k) { if (LOKALNI.indexOf(k) >= 0) try { localStorage.setItem(k, o._lokalno[k]); } catch (e) {} });
+  }
+  return { nalozi: nalozi, dobi: dobi, nastavi: nastavi, shrani: shrani, naSpremembo: naSpremembo, ekipe: ekipe, izvozi: izvozi, uvozi: uvozi, kljuci: KLJUCI, prenesi: prenesi, nid: nid, osvezi: function () { obvesti(stanje); } };
+})();
+
+window.U15Semafor = window.U15Semafor || (function () {
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function plus(s, n) { var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + n); return iso(d); }
+  function dni(a, b) { var x = a.split("-"), y = b.split("-"); return Math.round((new Date(+y[0], +y[1] - 1, +y[2]) - new Date(+x[0], +x[1] - 1, +x[2])) / 864e5); }
+  function hitrost(r) {
+    if (!r) return { hitra: false, cmLeto: null };
+    var m = (r.m || []).filter(function (x) { return x.d && Number(x.cm) > 0; }).sort(function (a, b) { return a.d.localeCompare(b.d); });
+    var cm = null;
+    if (m.length >= 2) {
+      var z = m[m.length - 1], p = m.filter(function (x) { return dni(x.d, z.d) >= 60; }).pop();
+      if (p) cm = Math.round(10 * (z.cm - p.cm) / dni(p.d, z.d) * 365) / 10;
+    }
+    return { hitra: !!r.hitra || (cm !== null && cm >= 7), cmLeto: cm, rocno: !!r.hitra };
+  }
+  function aktivnosti(pid, D, T, trajanje) {
+    var a = [];
+    ((D && D.seznam) || []).forEach(function (t) {
+      var z = (t.ig || {})[pid]; if (!z || z.p !== "ok" || !t.datum) return;
+      var min = Number(z.min) || Number(t.trajanje) || 90, rpe = z.rpe === "" || z.rpe == null ? null : Number(z.rpe);
+      a.push({ d: t.datum, vrsta: "trening", min: min, rpe: rpe, au: rpe == null ? 0 : rpe * min });
+    });
+    ((T && T.seznam) || []).forEach(function (t) {
+      var z = (t.ocene || {})[pid]; if (!z || !Number(z.min) || !t.datum) return;
+      var rpe = z.rpe === "" || z.rpe == null ? null : Number(z.rpe);
+      a.push({ d: t.datum, vrsta: "tekma", min: Number(z.min), rpe: rpe, au: rpe == null ? 0 : rpe * Number(z.min) });
+    });
+    return a.sort(function (x, y) { return x.d.localeCompare(y.d); });
+  }
+  function oceni(x, D, T, R, danes) {
+    var h = hitrost(R[x.id]), a = aktivnosti(x.id, D, T).filter(function (y) { return y.d <= danes; });
+    var zadnjih7 = a.filter(function (y) { return y.d > plus(danes, -7); });
+    var prejsnje = a.filter(function (y) { return y.d <= plus(danes, -7) && y.d > plus(danes, -28); });
+    var ak = zadnjih7.reduce(function (s, y) { return s + y.au; }, 0), kr = prejsnje.reduce(function (s, y) { return s + y.au; }, 0) / 3;
+    var acwr = kr > 0 ? Math.round(100 * ak / kr) / 100 : null;
+    var zadnji2 = zadnjih7.filter(function (y) { return y.rpe != null; }).slice(-2);
+    var zaporedne = zadnji2.length === 2 && zadnji2.every(function (y) { return y.rpe >= 7; });
+    var tekma = a.filter(function (y) { return y.vrsta === "tekma" && (y.d === danes || y.d === plus(danes, -1)); }).pop();
+    var polna = !!(tekma && tekma.min >= 65);
+    var visokRpe3 = a.some(function (y) { return y.d > plus(danes, -3) && y.rpe != null && y.rpe >= 7; });
+    var razlogi = [];
+    if (h.hitra) razlogi.push("faza hitre rasti" + (h.cmLeto != null ? " (" + String(h.cmLeto).replace(".", ",") + " cm/leto)" : ""));
+    if (zaporedne) razlogi.push("2 zaporedni visoki obremenitvi (RPE " + zadnji2.map(function (y) { return y.rpe; }).join(", ") + ")");
+    if (polna) razlogi.push("polna minutaža (" + tekma.min + " min) – " + (tekma.d === danes ? "jutri MD+1" : "danes MD+1"));
+    if (acwr !== null && acwr > 1.5) razlogi.push("teden " + String(acwr).replace(".", ",") + "× povprečja");
+    var dejavniki = (zaporedne ? 1 : 0) + (polna ? 1 : 0) + (acwr !== null && acwr > 1.5 ? 1 : 0);
+    var barva = (h.hitra && dejavniki >= 1) || dejavniki >= 2 ? "rdeca" : dejavniki === 1 || (h.hitra && visokRpe3) || (acwr !== null && acwr > 1.3) ? "rumena" : "zelena";
+    var predlog = [];
+    if (barva !== "zelena") {
+      if (polna) predlog.push("MD+1: regeneracija (iztek, mobilnost) namesto igralnih oblik");
+      predlog.push(barva === "rdeca" ? "krajše serije (−30 % volumna, 2 namesto 3–4 serij)" : "krajše serije (−20 %)");
+      predlog.push("v igralnih oblikah vloga jokerja (manj duelov, brez pritiska)");
+      if (h.hitra || barva === "rdeca") predlog.push("brez maksimalnih šprintov in skokov – submaksimalno (≈ 80 %)");
+      if (h.hitra) predlog.push("brez dodatne moči z obremenitvijo; poudarek na tehniki");
+    }
+    return { x: x, barva: barva, razlogi: razlogi, predlog: predlog, acwr: acwr, ak: ak, hitra: h, zadnja: a[a.length - 1] || null };
+  }
+  function izracunaj(danes) {
+    var S = window.U15Shramba;
+    danes = danes || iso(new Date());
+    if (!S) return Promise.resolve({ danes: danes, rezultati: [] });
+    return Promise.all([S.nalozi("ekipe"), S.nalozi("dnevnik"), S.nalozi("tekme"), S.nalozi("rast")]).then(function () {
+      var E = S.dobi("ekipe") || {}, D = S.dobi("dnevnik"), T = S.dobi("tekme"), R = S.dobi("rast") || {};
+      var rez = (E.igralci || []).filter(function (x) { return x.status !== "neaktiven"; }).map(function (x) { return oceni(x, D, T, R, danes); });
+      var red = { rdeca: 0, rumena: 1, zelena: 2 };
+      rez.sort(function (a, b) { return red[a.barva] - red[b.barva]; });
+      return { danes: danes, rezultati: rez };
+    });
+  }
+  return { izracunaj: izracunaj, hitrost: hitrost, plus: plus, iso: iso };
+})();
+
+(function () {
+  if (window.__u15Kopija) return; window.__u15Kopija = 1;
+  var IMENA = { ekipe: "ekipe in igralci", tekme: "tekme (minute, RPE, ocene)", dnevnik: "prisotnost in RPE treningov", "lastni-treningi": "lastni treningi", "razvoj-zapisi": "razvojni zapisi (IDP)", vzroki: "diagnostika", kakovost: "kljukice Centra kakovosti", video: "video studio", "razvojni-kartoni": "razvojni kartoni (IDP)", "analize-tekem": "analize tekem", enajstmetrovke: "enajstmetrovke", "hitri-zapisi": "hitri zapisi po tekmi", "prisotnost-treningov": "prisotnost na treningih (število)", rast: "meritve rasti", "ocene-treningov": "ocene treningov", "ocene-cikel": "ocene učnega cikla", "profil-mesec": "mesečni profili", "tekma-proti-golu": "štetje na tekmi (modul)" };
+  function koliko(v) {
+    if (v == null) return 0;
+    if (Array.isArray(v)) return v.length;
+    if (typeof v === "object") { if (Array.isArray(v.seznam)) return v.seznam.length; if (Array.isArray(v.igralci)) return v.igralci.length; return Object.keys(v).length; }
+    return 1;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function odpri() {
+    var S = window.U15Shramba; if (!S) return;
+    var o = document.createElement("div");
+    o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Varnostna kopija");
+    o.style.cssText = "position:fixed;inset:0;z-index:80;background:#020617e6;overflow:auto;padding:16px";
+    o.innerHTML = '<div class="mx-auto max-w-lg rounded-2xl border border-slate-600 bg-slate-900 p-5 text-slate-100">' +
+      '<div class="flex items-start justify-between gap-3"><h2 class="text-xl font-bold">💾 Varnostna kopija vseh podatkov</h2><button type="button" data-k-zapri class="rounded-lg border border-slate-600 px-3 py-1 text-lg" aria-label="Zapri">✕</button></div>' +
+      '<p class="mt-2 text-sm text-slate-300">Ena datoteka .json z vsemi tvojimi vnosi: ekipe, prisotnost in RPE, tekme, hitre in polne analize, IDP in razvojni kartoni, meritve rasti, kljukice Centra kakovosti. Datoteka vsebuje imena igralcev – hrani jo samo zase.</p>' +
+      '<button type="button" data-k-izvozi class="mt-4 w-full rounded-xl bg-blue-600 px-4 py-3 text-base font-bold text-white">⬇ Izvozi celotno kopijo (.json)</button>' +
+      '<label class="mt-3 block w-full cursor-pointer rounded-xl border border-slate-500 px-4 py-3 text-center text-base font-bold">⬆ Uvozi kopijo (.json)<input data-k-datoteka type="file" accept=".json,application/json" class="sr-only"></label>' +
+      '<div data-k-sporocilo class="mt-3 text-sm text-slate-300" aria-live="polite"></div></div>';
+    document.body.appendChild(o);
+    var sp = o.querySelector("[data-k-sporocilo]");
+    function zapri() { o.remove(); document.removeEventListener("keydown", tipka); }
+    function tipka(e) { if (e.key === "Escape") zapri(); }
+    document.addEventListener("keydown", tipka);
+    o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-k-zapri]")) zapri(); });
+    o.querySelector("[data-k-izvozi]").addEventListener("click", function () {
+      sp.textContent = "Pripravljam …";
+      S.izvozi().then(function (k) {
+        var n = S.kljuci.filter(function (x) { return koliko(k[x]); }).length;
+        return S.prenesi("u15-kopija-" + k.ustvarjeno.slice(0, 10) + ".json", JSON.stringify(k, null, 1)).then(function (m) { sp.textContent = m + " Zajetih področij s podatki: " + n + " od " + S.kljuci.length + "."; });
+      });
+    });
+    o.querySelector("[data-k-datoteka]").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      f.text().then(function (t) {
+        var n; try { n = JSON.parse(t); } catch (x) { sp.innerHTML = '<span class="text-red-300">Datoteka ni veljaven JSON.</span>'; return; }
+        if (n && Array.isArray(n.igralci)) n = { ekipe: n };
+        var vNovi = S.kljuci.filter(function (k) { return n && n[k] !== undefined; });
+        if (!vNovi.length) { sp.innerHTML = '<span class="text-red-300">To ni varnostna kopija te aplikacije.</span>'; return; }
+        return S.izvozi().then(function (zdaj) {
+          var prepis = vNovi.filter(function (k) { return koliko(zdaj[k]); });
+          sp.innerHTML = '<div class="rounded-xl border-2 border-red-600 bg-red-950/40 p-3"><p class="font-bold text-red-200">⚠️ Pozor: uvoz PREPIŠE trenutne podatke</p>' +
+            '<p class="mt-1 text-red-100">Kopija' + (n.ustvarjeno ? " z dne " + esc(n.ustvarjeno.slice(0, 10)) : "") + ' vsebuje ' + vNovi.length + ' področij. ' + (prepis.length ? "Zamenjala bo tvoje trenutne vnose v " + prepis.length + " področjih:" : "Trenutno v teh področjih nimaš vnosov.") + '</p>' +
+            '<ul class="mt-1 list-disc pl-5 text-xs text-red-100">' + vNovi.map(function (k) { return "<li>" + esc(IMENA[k] || k) + ": zdaj " + koliko(zdaj[k]) + " → iz kopije " + koliko(n[k]) + "</li>"; }).join("") + '</ul>' +
+            '<p class="mt-2 text-xs text-red-100">Tega ni mogoče razveljaviti. Najprej izvozi trenutno kopijo (gumb zgoraj).</p>' +
+            '<label class="mt-2 flex items-center gap-2"><input type="checkbox" data-k-razumem> Razumem, prepiši trenutne podatke</label>' +
+            '<button type="button" data-k-uvozi disabled class="mt-2 w-full rounded-xl bg-red-700 px-4 py-3 font-bold text-white disabled:opacity-40">Prepiši in uvozi</button></div>';
+          sp.querySelector("[data-k-razumem]").addEventListener("change", function (ev) { sp.querySelector("[data-k-uvozi]").disabled = !ev.target.checked; });
+          sp.querySelector("[data-k-uvozi]").addEventListener("click", function () {
+            S.uvozi(n);
+            sp.innerHTML = '<p class="font-bold text-green-300">✔ Uvoženo (' + vNovi.length + ' področij). Osveži stran, da se prikažejo vsi podatki.</p>';
+          });
+        });
+      });
+    });
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-kopija-odpri]")) { e.preventDefault(); odpri(); } });
+})();
+</script>
+<nav class="stranska print:hidden" aria-label="Glavni meni"><a class="znamka" href="#domov"><span class="znak">NKL</span><span><strong>AI Trener Jani</strong><small>NK Ljubljana · U-15</small></span></a><div class="skupine"><div class="skupina" data-ena=""><a class="glavna" href="#domov"><span class="ikona" aria-hidden="true">◆</span><span class="dolgo">Domov</span><span class="kratko">Domov</span></a><div class="pod-strani"><a href="#domov">Domov – ta teden</a></div></div><div class="skupina"><a class="glavna" href="nacrt.html#trening-periodizacija"><span class="ikona" aria-hidden="true">▦</span><span class="dolgo">Treningi</span><span class="kratko">Treningi</span></a><div class="pod-strani"><a href="nacrt.html#trening-periodizacija">Periodizacija</a><a href="zima.html#zimske-priprave">Zimske priprave</a><a href="pomlad.html#tekmovalna-sezona">Tekmovalna sezona</a><a href="#treningi">Vsi treningi</a><a href="#vaje-3d">Vaje v 3D</a><a href="#urnik">Urnik tedna</a><a href="nacrt.html#priprave">Program priprav (podrobno)</a><a href="nacrt.html#master-program">Master program 2027</a><a href="nacrt.html#revidiran-program">Revidiran program 2027</a><a href="#sestavi-teden">Sestavi teden</a><a href="metodika.html#vaje-po-periodizaciji">Vaje po periodizaciji</a><a href="metodika.html#trening-arhiv">Arhiv vaj</a><a href="metodika.html#nov-trening">Nov trening</a></div></div><div class="skupina"><a class="glavna" href="#tekme"><span class="ikona" aria-hidden="true">◎</span><span class="dolgo">Tekme</span><span class="kratko">Tekme</span></a><div class="pod-strani"><a href="#tekme">Tekme in rezultati</a><a href="#analiza-tekme">Analiza tekme</a><a href="#video">Video studio</a><a href="metodika.html#analiziraj">Diagnostika problemov</a></div></div><div class="skupina"><a class="glavna" href="#razvoj"><span class="ikona" aria-hidden="true">♟</span><span class="dolgo">Igralci</span><span class="kratko">Igralci</span></a><div class="pod-strani"><a href="#razvoj">Razvoj igralcev</a><a href="#obremenitev">Obremenitev</a><a href="#ekipe">Ekipe</a><a href="#komunikacija">Komunikacija</a></div></div><div class="skupina" data-odprta=""><a class="glavna" aria-current="page" href="metodika.html#metodika"><span class="ikona" aria-hidden="true">★</span><span class="dolgo">Znanje in gradivo</span><span class="kratko">Znanje</span></a><div class="pod-strani"><a href="metodika.html#metodika">Metodika</a><a href="metodika.html#viri">Sodobni standardi in viri U-15</a><a href="metodika.html#game-model">Model igre</a><a href="metodika.html#moduli">Razvojni moduli</a><a href="metodika.html#ball-mastery">Ball Mastery</a><a href="metodika.html#razvojna-baza">Baza vaj po pozicijah</a><a href="tabla.html">Taktična tabla</a><a href="nacrt.html#prioritete">Prioritete</a><a href="#gradivo">Dokumenti in gradivo</a><a href="#prilagodi-trening">Prilagodi trening prostoru (urnik)</a><a href="#pomocnik">AI pomočnik (teden treningov)</a><a aria-current="page" href="#agenti">AI agenti</a><a href="#kakovost">Center kakovosti</a></div></div></div><button type="button" data-kopija-odpri="" class="kopija-mobilno" aria-label="Varnostna kopija (izvoz in uvoz .json)" title="Varnostna kopija">💾</button><div class="zgornja"><div><p class="obrv">Delovno okolje <span aria-hidden="true">/</span> <span class="stran" data-naslov-strani="">AI agenti</span></p></div><div class="dejanja"><button type="button" data-kopija-odpri="" class="gumb" title="Izvozi ali uvozi celotno varnostno kopijo (.json)">💾 Varnostna kopija</button><span class="cip" title="Delovno okolje NK Ljubljana U-15. Kje so shranjeni tvoji zapisi, pove stanje shrambe v posameznem orodju (oblak ali ta naprava).">NK LJUBLJANA · U-15</span><span class="avatar" title="Trener">JV</span></div></div></nav>
 <!--@del:index/domov.html-->
 <!--@del:index/agenti.html-->
-<!--@del:index/analiza-tekme.html-->
-<!--@del:index/ekipe.html-->
+<section class="pg" id="analiza-tekme" data-naslov="Analiza tekme 4.1 – U-15 Jani Vahčič" hidden><main class="mx-auto max-w-5xl px-6 py-12"><h1 class="mt-2 text-4xl font-bold">ANALIZA TEKME <!-- -->4.1</h1><p class="mt-4 max-w-3xl text-lg text-slate-300">Analiza nogometne tekme za <!-- -->NK Ljubljana U-15<!-- -->. Igro ocenjujemo glede na model igre in igralno identiteto, ki ju določa glavni sistem.</p><div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><div class="rounded-lg border border-blue-800 bg-blue-950/30 px-4 py-3"><p class="text-sm font-bold tracking-wide text-blue-300">OPAŽANJE</p><p class="mt-1 text-sm">Kaj se je dejansko zgodilo.</p><p class="mt-1 text-xs text-slate-400">koraki 1–4</p></div><div class="rounded-lg border border-blue-800 bg-blue-950/30 px-4 py-3"><p class="text-sm font-bold tracking-wide text-blue-300">ANALIZA / RAZLAGA</p><p class="mt-1 text-sm">Zakaj se je zgodilo – kaj bi lahko pomenilo.</p><p class="mt-1 text-xs text-slate-400">korak 6 (+ 7)</p></div><div class="rounded-lg border border-blue-800 bg-blue-950/30 px-4 py-3"><p class="text-sm font-bold tracking-wide text-blue-300">DIAGNOZA</p><p class="mt-1 text-sm">Kaj je glavni problem.</p><p class="mt-1 text-xs text-slate-400">korak 5</p></div><div class="rounded-lg border border-blue-800 bg-blue-950/30 px-4 py-3"><p class="text-sm font-bold tracking-wide text-blue-300">PRIPOROČILO</p><p class="mt-1 text-sm">Kaj bomo naredili.</p><p class="mt-1 text-xs text-slate-400">koraki 8–9</p></div></div><p class="mt-3 text-sm text-slate-400">MASTER PROMPT <!-- -->8.3<!-- -->, pogl. 10 in 11: ravni ne mešamo – opažanje ni diagnoza. Ne izmišljamo si statistike ali dogodkov, ki niso bili posredovani ali preverjeni.</p><section class="mt-10"><h2 class="text-2xl font-semibold">A. Štiri faze igre</h2><div class="mt-4 grid gap-4 md:grid-cols-2"><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">1<!-- -->.</span>Igra v posesti</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Kako gradimo napad iz prve tretjine in ali premagamo prvo linijo pritiska?</li><li>Ali ustvarjamo širino, globino in igralce med linijami?</li><li>Kako pridemo v zadnjo tretjino in koliko kakovostnih priložnosti ustvarimo?</li></ul><div class="mt-4 flex flex-wrap gap-2"><a title="Številčna prednost pri gradnji" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N1">N1</a><a title="Privabi in preigraj" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N2">N2</a><a title="Scanning in orientacija telesa pred sprejemom" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N3">N3</a><a title="Igralec med linijami" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N4">N4</a><a title="Širina in globina (pozicijska pravila)" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N5">N5</a><a title="Najdi prostega igralca" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N6">N6</a><a title="Ustvarjanje 1v1 in 2v1 na krilu" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N7">N7</a><a title="Napad kazenskega prostora" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#N8">N8</a></div></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">2<!-- -->.</span>Igra brez posesti</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Kje in kdaj sprožimo pritisk ter ali je ekipa pri tem povezana?</li><li>Kako zapiramo sredino, prostor za obrambno linijo in strani?</li><li>Kako branimo kazenski prostor in predložke?</li></ul><div class="mt-4 flex flex-wrap gap-2"><a title="Skupni sprožilci pritiska" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#O1">O1</a><a title="Usmerjanje pritiska" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#O2">O2</a><a title="Kompaktnost" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#O3">O3</a><a title="Pritisk – kritje – ravnotežje" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#O4">O4</a><a title="Odprta in zaprta žoga" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#O5">O5</a><a title="Obramba predložkov" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#O6">O6</a></div></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">3<!-- -->.</span>Prehod iz obrambe v napad</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Ali po osvojeni žogi prvi pogled usmerimo naprej?</li><li>Kdaj izberemo hiter protinapad in kdaj zavarovanje posesti?</li><li>Koliko igralcev se vključi v napad v prvih sekundah?</li></ul><div class="mt-4 flex flex-wrap gap-2"><a title="Prvi pogled naprej" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PN1">PN1</a><a title="Protinapad ali varovanje posesti" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PN2">PN2</a><a title="Izhod iz cone pritiska" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PN3">PN3</a><a title="Vključevanje v protinapad" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PN4">PN4</a></div></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">4<!-- -->.</span>Prehod iz napada v obrambo</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Kako hitro reagiramo po izgubi žoge (protipritisk ali umik)?</li><li>Ali imamo pred izgubo žoge pripravljeno zavarovanje?</li><li>Kje nasprotnik najpogosteje pride v nevarne protinapade?</li></ul><div class="mt-4 flex flex-wrap gap-2"><a title="Zavarovanje med napadom 3 + 1 (Zavarovanje)" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PO1">PO1</a><a title="Protipritisk 5 sekund blizu mesta izgube" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PO2">PO2</a><a title="Preklop na umik in zaščito sredine" class="rounded-full border border-blue-700 px-2 py-0.5 text-xs text-blue-300 hover:bg-blue-900" href="metodika.html#PO3">PO3</a></div></article></div></section><section class="mt-10"><h2 class="text-2xl font-semibold">B. Diagnoza</h2><div class="mt-4 grid gap-4 md:grid-cols-2"><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">5<!-- -->.</span>Identifikacija ključnih problemov</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Kateri 2–3 problemi so najbolj vplivali na igro in katere principe modela igre kršijo (koda)?</li><li>V kateri fazi in v katerem prostoru se ponavljajo?</li><li>Ali gre za vzorec ali za posamezen dogodek?</li></ul></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">6<!-- -->.</span>Analiza možnih vzrokov</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Je vzrok taktični, tehnični, fizični, psihološki ali komunikacijski?</li><li>Ali je problem individualen, skupinski ali ekipni?</li><li>Ali je vzrok v našem treningu ali v nasprotnikovi prilagoditvi?</li></ul></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">7<!-- -->.</span>Prepoznavanje pozitivnih elementov</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Kateri principi modela igre so delovali (koda)?</li><li>Kateri igralci so pokazali napredek glede na svoj IDP?</li><li>Kaj želimo ohraniti in okrepiti?</li></ul></article></div></section><section class="mt-10"><h2 class="text-2xl font-semibold">C. Od diagnoze do treninga</h2><div class="mt-4 grid gap-4 md:grid-cols-2"><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">8<!-- -->.</span>Določitev razvojnih prioritet</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Katera 1–2 prioriteti obdelamo v naslednjem mikrociklu?</li><li>Na kateri princip modela igre se nanašata in kateri kazalnik principa uporabimo?</li><li>Kateri kazalnik bo pokazal, da smo napredovali?</li></ul></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">9<!-- -->.</span>Pretvorba ugotovitev v konkretne treninge</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Katera oblika vaje (rondo, pozicijska igra, igra z usmeritvijo) najbolje reproducira problem?</li><li>Kakšna so pravila, prostor, število igralcev in coaching točke?</li><li>Kam v mikrociklu umestimo vsebino glede na obremenitev?</li></ul></article><article class="rounded-xl border border-slate-700 bg-slate-900 p-5"><h3 class="font-semibold"><span class="mr-2 text-blue-400">10<!-- -->.</span>Evalvacija prenosa na tekmo</h3><ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400"><li>Ali se je izbrani kazalnik na naslednji tekmi izboljšal?</li><li>Ali se je vedenje pojavilo v pravem kontekstu igre?</li><li>Ali prioriteto zaključimo, nadaljujemo ali prilagodimo?</li></ul></article></div></section><p class="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5 text-sm text-slate-300">↻ Povratna zanka: rezultati koraka 10 se vrnejo v MASTER PROMPT <!-- -->8.3<!-- --> – nadgradnja modela igre, IDP igralcev in periodizacije.</p></main></section>
+<section class="pg" id="ekipe" data-naslov="Ekipe A, B, C – U-15 Jani Vahčič" hidden><main class="mx-auto max-w-6xl px-6 py-12"><p class="text-sm text-slate-400">Organizacija treningov in analiza tekem</p><h1 class="mt-2 text-4xl font-bold">Ekipe A, B, C</h1><p data-shramba-stanje="" class="mt-2 text-sm text-slate-400 print:hidden"></p><div id="ek-orodje" data-polozaji="[{&quot;koda&quot;:&quot;GK&quot;,&quot;naziv&quot;:&quot;Vratar (1)&quot;,&quot;linija&quot;:&quot;GK&quot;},{&quot;koda&quot;:&quot;DB&quot;,&quot;naziv&quot;:&quot;Desni bočni branilec (2)&quot;,&quot;linija&quot;:&quot;FB&quot;},{&quot;koda&quot;:&quot;LB&quot;,&quot;naziv&quot;:&quot;Levi bočni branilec (3)&quot;,&quot;linija&quot;:&quot;FB&quot;},{&quot;koda&quot;:&quot;CB&quot;,&quot;naziv&quot;:&quot;Centralni branilec (4/5)&quot;,&quot;linija&quot;:&quot;CB&quot;},{&quot;koda&quot;:&quot;6&quot;,&quot;naziv&quot;:&quot;Zadnji vezni (6)&quot;,&quot;linija&quot;:&quot;6&quot;},{&quot;koda&quot;:&quot;8&quot;,&quot;naziv&quot;:&quot;Notranji vezni (8)&quot;,&quot;linija&quot;:&quot;8&quot;},{&quot;koda&quot;:&quot;10&quot;,&quot;naziv&quot;:&quot;Ofenzivni vezni (10)&quot;,&quot;linija&quot;:&quot;8&quot;},{&quot;koda&quot;:&quot;DK&quot;,&quot;naziv&quot;:&quot;Desno krilo (7)&quot;,&quot;linija&quot;:&quot;W&quot;},{&quot;koda&quot;:&quot;LK&quot;,&quot;naziv&quot;:&quot;Levo krilo (11)&quot;,&quot;linija&quot;:&quot;W&quot;},{&quot;koda&quot;:&quot;9&quot;,&quot;naziv&quot;:&quot;Napadalec (9)&quot;,&quot;linija&quot;:&quot;9&quot;}]" data-barve="[{&quot;ime&quot;:&quot;Modri&quot;,&quot;razred&quot;:&quot;border-blue-500 bg-blue-950/40&quot;},{&quot;ime&quot;:&quot;Rdeči&quot;,&quot;razred&quot;:&quot;border-red-500 bg-red-950/40&quot;},{&quot;ime&quot;:&quot;Rumeni&quot;,&quot;razred&quot;:&quot;border-yellow-400 bg-yellow-950/30&quot;},{&quot;ime&quot;:&quot;Zeleni&quot;,&quot;razred&quot;:&quot;border-green-500 bg-green-950/40&quot;}]" data-liga="{&quot;A&quot;:&quot;Modri&quot;,&quot;B&quot;:&quot;Beli&quot;,&quot;C&quot;:&quot;Beli&quot;}" data-zacetni="{&quot;verzija&quot;:&quot;&quot;,&quot;igralci&quot;:[]}"><section class="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-5"><h2 class="text-xl font-semibold">Dodaj igralce</h2><form id="ek-dodaj" class="mt-3 flex flex-wrap gap-2"><input placeholder="Ime Priimek" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100 min-w-48 flex-1" autoComplete="off" name="ime"/><select name="pol" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100" aria-label="Položaj"><option value="GK">GK<!-- --> – <!-- -->Vratar (1)</option><option value="DB">DB<!-- --> – <!-- -->Desni bočni branilec (2)</option><option value="LB">LB<!-- --> – <!-- -->Levi bočni branilec (3)</option><option value="CB">CB<!-- --> – <!-- -->Centralni branilec (4/5)</option><option value="6">6<!-- --> – <!-- -->Zadnji vezni (6)</option><option value="8" selected="">8<!-- --> – <!-- -->Notranji vezni (8)</option><option value="10">10<!-- --> – <!-- -->Ofenzivni vezni (10)</option><option value="DK">DK<!-- --> – <!-- -->Desno krilo (7)</option><option value="LK">LK<!-- --> – <!-- -->Levo krilo (11)</option><option value="9">9<!-- --> – <!-- -->Napadalec (9)</option></select><select name="ekipa" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100" aria-label="Ekipa"><option value="A">A<!-- --> ekipa</option><option value="B">B<!-- --> ekipa</option><option value="C">C<!-- --> ekipa</option></select><button type="submit" class="rounded-lg px-4 py-2 font-semibold bg-blue-600 text-white hover:bg-blue-500">Dodaj</button></form><details class="mt-4"><summary class="cursor-pointer text-sm text-blue-300">Prilepi cel seznam naenkrat</summary><p class="mt-2 text-xs text-slate-400">Ena vrstica na igralca: <code>Ime Priimek; položaj</code>. Naslov <code>A ekipa</code> / <code>B ekipa</code> /<!-- --> <code>C ekipa</code> določi ekipo za vrstice pod njim. Pozicije: GK, DB, LB, CB, 6, 8, 10, DK, LK, 9 (ali številke 1–11).</p><textarea id="ek-prilepi" rows="8" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100 mt-2 w-full font-mono text-sm" placeholder="A ekipa
+Jan Novak; GK
+Miha Kos; CB
+B ekipa
+Luka Zupan; 8"></textarea><button type="button" id="ek-uvozi" class="rounded-lg px-4 py-2 font-semibold mt-2 bg-slate-700 hover:bg-slate-600">Uvozi seznam</button></details></section><p id="ek-prazno" hidden="" class="mt-6 rounded-xl border border-amber-600 bg-amber-950/30 p-4 text-amber-100">Seznam igralcev je prazen. Javna različica imen ne vsebuje (mladoletni igralci) – naloži svojo datoteko s seznamom:<!-- --> <a href="#kopija" class="font-semibold text-amber-300 underline">Varnostna kopija → 📂 Naloži datoteko</a>. Po nalaganju je seznam v tvoji zasebni shrambi, enak na vseh napravah.</p><section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><div class="ploscica rounded-2xl border border-slate-700 bg-slate-900 p-5"><p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Ekipa A</p><p class="mt-2 text-4xl font-extrabold tracking-tight" data-ek-stevec="A">–</p><p class="mt-1 text-xs text-slate-400"><span data-ek-prisotni="A">–</span> prisotnih · <!-- -->Modri – zimska liga</p></div><div class="ploscica rounded-2xl border border-slate-700 bg-slate-900 p-5"><p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Ekipa B</p><p class="mt-2 text-4xl font-extrabold tracking-tight" data-ek-stevec="B">–</p><p class="mt-1 text-xs text-slate-400"><span data-ek-prisotni="B">–</span> prisotnih · <!-- -->Beli – zimska liga</p></div><div class="ploscica rounded-2xl border border-slate-700 bg-slate-900 p-5"><p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Ekipa C</p><p class="mt-2 text-4xl font-extrabold tracking-tight" data-ek-stevec="C">–</p><p class="mt-1 text-xs text-slate-400"><span data-ek-prisotni="C">–</span> prisotnih · <!-- -->Beli – zimska liga</p></div><div class="ploscica rounded-2xl border border-slate-700 bg-slate-900 p-5"><p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Vratarji</p><p class="mt-2 text-4xl font-extrabold tracking-tight" data-ek-stevec="GK">–</p><p class="mt-1 text-xs text-slate-400"><span data-ek-prisotni="GK">–</span> prisotnih · <!-- -->trener vratarjev</p></div></section><section class="mt-8"><div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="text-2xl font-semibold">Seznam in prisotnost</h2><span id="ek-povzetek" class="text-sm text-slate-400"></span></div><div class="mt-2 flex flex-wrap gap-4"><button type="button" id="ek-vsi-prisotni" class="text-sm text-blue-400 hover:underline">Vsi odsotni → prisotni (nov trening)</button><button type="button" id="ek-predloga" class="text-sm text-slate-400 hover:underline">Ponastavi na začetni seznam</button></div><p class="mt-2 text-sm text-slate-400">Klikni na ime in ga prepiši (shrani se, ko klikneš drugam), nato izberi položaj in ekipo – igralec se premakne v svojo ekipo.</p><div id="ek-seznam" class="mt-3 grid gap-4 lg:grid-cols-3"></div></section><a class="mt-10 block rounded-xl border border-blue-800 bg-slate-900 p-5 hover:border-blue-500 print:hidden" href="#tekme"><span class="text-sm uppercase tracking-wide text-blue-300">Ocene na tekmi</span><span class="mt-1 block text-lg font-semibold">Tekme: pozicija, minute, ocena in kazalniki prioritet v enem vnosu →</span></a><a class="mt-4 block rounded-xl border border-blue-800 bg-slate-900 p-5 hover:border-blue-500 print:hidden" href="#obremenitev"><span class="text-sm uppercase tracking-wide text-blue-300">Po vsakem treningu</span><span class="mt-1 block text-lg font-semibold">Prisotnost in obremenitev (RPE): tedenski pregled in opozorila →</span></a><section class="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5"><h2 class="text-2xl font-semibold">Delitev v skupine za trening</h2><div class="mt-3 flex flex-wrap items-end gap-3"><label class="text-xs text-slate-400">Število skupin<select id="ek-st-skupin" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100 mt-1 block"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label class="text-xs text-slate-400">Način<select id="ek-nacin" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100 mt-1 block"><option value="mesano">mešano – uravnoteženo po položajih</option><option value="ekipe">po ekipah A, B, C</option></select></label><button type="button" id="ek-razdeli" class="rounded-lg px-4 py-2 font-semibold bg-blue-600 text-white hover:bg-blue-500">🎲 Razdeli</button><button type="button" id="ek-kopiraj" class="rounded-lg px-4 py-2 font-semibold bg-slate-700 hover:bg-slate-600">📋 Kopiraj</button></div><textarea id="ek-izpis" hidden="" readOnly="" rows="5" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100 mt-3 w-full font-mono text-sm"></textarea><div id="ek-skupine" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div><p class="mt-3 text-xs text-slate-500">Vsak klik na »Razdeli« premeša igralce znotraj položaja – ob nepravični delitvi klikni znova.</p></section><section id="kopija" class="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-5"><h2 class="text-xl font-semibold">Varnostna kopija</h2><p class="mt-1 text-sm text-slate-400">Vse v enem: ekipe, tekme, obremenitev, moji treningi in razvojni zapisi. Kopija vsebuje imena – hrani jo zasebno.</p><div class="mt-3 flex flex-wrap gap-2"><button type="button" id="ek-izvozi" class="rounded-lg px-4 py-2 font-semibold bg-slate-700 hover:bg-slate-600">💾 Izvozi</button><button type="button" id="ek-obnovi" class="rounded-lg px-4 py-2 font-semibold border border-slate-600 hover:bg-slate-800">Obnovi (prilepi)</button><label class="rounded-lg px-4 py-2 font-semibold cursor-pointer bg-blue-600 text-white hover:bg-blue-500">📂 Naloži datoteko<input id="ek-datoteka" type="file" accept=".json,application/json" class="sr-only"/></label><span id="ek-sporocilo" class="self-center text-sm text-green-300"></span></div><textarea id="ek-kopija" hidden="" rows="4" class="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100 mt-3 w-full font-mono text-xs"></textarea></section></div><section class="mt-10 rounded-xl border border-amber-700 bg-amber-950/30 p-5"><h2 class="text-lg font-semibold text-amber-300">Kako deluje</h2><ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300"><li>Seznam je že naložen (A, B, C). Za vsakega igralca izberi pozicijo v ekipi (in po želji 2. pozicijo); ime popraviš s klikom nanj.</li><li>Ocene na tekmi vpisuješ na strani Tekme (skupaj s kazalniki prioritet). Povprečje se pokaže pri igralcu tukaj.</li><li>Igralca lahko dodaš tudi posamezno ali prilepiš seznam (ena vrstica na igralca: Ime Priimek; položaj; ekipa A/B/C).</li><li>Vratarji imajo polje »Liga«: za katero ekipo v zimski ligi branijo (Modri ali Beli), ne glede na skupino A/B/C. Tako se na strani Tekme pokažejo pri pravi ekipi.</li><li>Pred treningom označi odsotne in poškodovane – delitev v skupine upošteva samo prisotne.</li><li>Delitev »mešano« sestavi uravnotežene skupine po položajih (vratarji najprej, nato branilci, vezni, napadalci) in meša ekipe A, B, C.</li><li>Delitev »po ekipah« ohrani ekipe A, B, C – za tekmovalne igre med ekipami.</li><li>V artifaktu na claude.ai se podatki shranijo v tvojo zasebno shrambo (vidiš jih samo ti, enaki na telefonu in računalniku). Varnostno kopijo vseeno naredi po vsakem večjem vnosu.</li></ul></section><script>
+(function () {
+  var koren = document.getElementById("ek-orodje");
+  if (!koren || koren.dataset.zagnano) return;
+  koren.dataset.zagnano = "1";
+  var POL = JSON.parse(koren.dataset.polozaji);
+  var BARVE = JSON.parse(koren.dataset.barve);
+  var LIGA = JSON.parse(koren.dataset.liga || "{}");
+  var EKIPE = ["A", "B", "C"];
+  var S = window.U15Shramba;
+  var d;
+  function predloga() {
+    // Prazna mesta (samo brez začetnega seznama): 3 vratarji + 28 igralcev; trener vpiše imena, ekipo in položaj.
+    var ig = [];
+    for (var i = 1; i <= 3; i++) ig.push({ id: nid(), ime: "Vratar " + i, pol: "GK", ekipa: "", status: "ok" });
+    for (var j = 1; j <= 28; j++) ig.push({ id: nid(), ime: "Igralec " + j, pol: "", ekipa: "", status: "ok" });
+    return ig;
+  }
+  var Z = JSON.parse(koren.dataset.zacetni || "{}");
+  Z.igralci = Z.igralci || [];
+  function izZacetnih() {
+    return Z.igralci.map(function (x) { var o = { id: nid(), ime: x.ime, pol: x.pol || "", ekipa: x.ekipa || "", status: "ok" }; if (x.liga) o.liga = x.liga; return o; });
+  }
+  function selLiga(v) {
+    return [["", "po ekipi"], ["A", "Modri"], ["BC", "Beli"]].map(function (o) { return '<option value="' + o[0] + '"' + ((v || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
+  }
+  function zacetni() { return Z.igralci.length ? izZacetnih() : predloga(); }
+  function shrani() { S.nastavi("ekipe", d); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var nid = S.nid;
+  var redPol = {}, linija = {}; POL.forEach(function (p, i) { redPol[p.koda] = i; linija[p.koda] = p.linija; }); redPol[""] = POL.length;
+  // Starejše splošne oznake (FB, W) ostanejo veljavne.
+  redPol.FB = redPol.DB + 0.5; linija.FB = "FB"; redPol.W = redPol.DK + 0.5; linija.W = "W";
+  function lin(x) { return linija[x.pol || ""] || ""; }
+  function tekme() { var t = S.dobi("tekme"); return (t && t.seznam) || []; }
+  function normPol(x) {
+    x = String(x || "").trim().toUpperCase();
+    var alias = { VRATAR: "GK", V: "GK", "1": "GK", GOLMAN: "GK", STOPER: "CB", BRANILEC: "CB", "4": "CB", "5": "CB", RB: "DB", "2": "DB", "3": "LB", BOK: "FB", "7": "DK", "11": "LK", KRILO: "W", LW: "LK", RW: "DK", NAPADALEC: "9", ST: "9", CF: "9", CM: "8", DM: "6", AM: "10" };
+    if (redPol[x] !== undefined) return x;
+    return alias[x] || "";
+  }
+  function rp(x) { var r = redPol[x || ""]; return r === undefined ? POL.length : r; }
+  function poPol(a, b) { return (rp(a.pol) - rp(b.pol)) || a.ime.localeCompare(b.ime, "sl"); }
+  var selPol = function (v, prazno, dolgo) {
+    var zn = POL.some(function (p) { return p.koda === v; });
+    return '<option value=""' + (v ? "" : " selected") + ">" + (prazno || "?") + "</option>" +
+      (v && !zn ? '<option selected value="' + esc(v) + '">' + esc(v) + "</option>" : "") +
+      POL.map(function (p) { return '<option value="' + p.koda + '"' + (p.koda === v ? " selected" : "") + ">" + (dolgo ? p.naziv : p.koda) + "</option>"; }).join("");
+  };
+  function povprecje(pid) {
+    var o = [], m = 0;
+    tekme().forEach(function (t) { var z = (t.ocene || {})[pid]; if (!z) return; if (z.ocena) o.push(Number(z.ocena)); m += Number(z.min) || 0; });
+    return { n: o.length, avg: o.length ? o.reduce(function (a, b) { return a + b; }, 0) / o.length : null, min: m, zadnja: o.length ? o[o.length - 1] : null };
+  }
+  function barvaOcene(x) { return x === null ? "text-slate-500" : x >= 8 ? "text-green-400" : x >= 7 ? "text-lime-300" : x >= 6 ? "text-amber-300" : "text-red-400"; }
+  var selEk = function (v) { return '<option value=""' + (v ? "" : " selected") + ">–</option>" + EKIPE.map(function (e) { return '<option' + (e === v ? " selected" : "") + ">" + e + "</option>"; }).join(""); };
+  var STATUS = { ok: "prisoten", odsoten: "odsoten", poskodovan: "poškodovan" };
+  var selSt = function (v) { return Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (k === v ? " selected" : "") + ">" + STATUS[k] + "</option>"; }).join(""); };
+  var inp = "rounded-md border border-slate-600 bg-slate-950 px-1.5 py-1 text-sm text-slate-100";
+
+  function izrisiSeznam() {
+    var h = "";
+    var nerazp = d.igralci.some(function (x) { return !x.ekipa; });
+    (nerazp ? [""] : []).concat(EKIPE).forEach(function (e) {
+      var ig = d.igralci.filter(function (x) { return (x.ekipa || "") === e; }).sort(e ? poPol : function () { return 0; });
+      var pris = ig.filter(function (x) { return x.status === "ok"; }).length;
+      var okvir = e ? "border-slate-700 bg-slate-900" : "border-amber-600 bg-amber-950/20 lg:col-span-3";
+      var naslov = e ? e + " ekipa" + (LIGA[e] ? ' <span class="text-sm font-normal text-blue-300">· v ligi ' + LIGA[e] + "</span>" : "") : "Nerazporejeni – vpiši ime, izberi ekipo in položaj";
+      h += '<div class="rounded-xl border p-4 ' + okvir + '"><h3 class="text-lg font-semibold">' + naslov + ' <span class="text-sm font-normal text-slate-400">' + pris + " / " + ig.length + " prisotnih</span></h3>";
+      if (!ig.length) h += '<p class="mt-2 text-sm text-slate-500">Še ni igralcev.</p>';
+      h += '<ul class="mt-2 ' + (e ? "space-y-2" : "grid gap-2 lg:grid-cols-2") + '">';
+      ig.forEach(function (x) {
+        var zat = x.status === "ok" ? "" : " opacity-50";
+        var pv = povprecje(x.id);
+        h += '<li class="rounded-lg border border-slate-800 bg-slate-950/50 p-2' + zat + '" data-id="' + x.id + '">' +
+          '<div class="flex items-center gap-1.5">' +
+          '<input data-f="ime" value="' + esc(x.ime) + '" class="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-slate-100 hover:border-slate-600 focus:border-blue-500 focus:outline-none" aria-label="Ime in priimek">' +
+          '<span class="shrink-0 text-xs ' + barvaOcene(pv.avg) + '" title="Povprečna ocena na tekmah">' + (pv.avg === null ? "brez ocen" : "Ø " + pv.avg.toFixed(1) + " · " + pv.n + (pv.n === 1 ? " tekma" : " tekem")) + "</span>" +
+          '<button type="button" data-brisi class="shrink-0 px-1 text-red-400 hover:text-red-300" aria-label="Odstrani">✕</button></div>' +
+          '<div class="mt-1 flex flex-wrap items-center gap-1.5 pl-1.5 text-xs text-slate-400">' +
+          '<label>Pozicija <select data-f="pol" class="' + inp + '">' + selPol(x.pol, "?", true) + "</select></label>" +
+          '<label>2. <select data-f="pol2" class="' + inp + '">' + selPol(x.pol2, "–") + "</select></label>" +
+          '<label>Ekipa <select data-f="ekipa" class="' + inp + '">' + selEk(x.ekipa) + "</select></label>" +
+          (x.pol === "GK" || x.liga ? '<label title="Za katero ekipo v zimski ligi igra (npr. vratar iz B brani za Modre)">Liga <select data-f="liga" class="' + inp + '">' + selLiga(x.liga) + "</select></label>" : "") +
+          '<select data-f="status" class="' + inp + '" aria-label="Status">' + selSt(x.status) + "</select>" +
+          "</div></li>";
+      });
+      h += "</ul></div>";
+    });
+    document.getElementById("ek-seznam").innerHTML = h;
+    var pr = document.getElementById("ek-prazno"); if (pr) pr.hidden = d.igralci.length > 0;
+    var vsi = d.igralci.length, pris = d.igralci.filter(function (x) { return x.status === "ok"; }).length;
+    ["A", "B", "C", "GK"].forEach(function (k) {
+      var v = d.igralci.filter(function (x) { return k === "GK" ? x.pol === "GK" : x.ekipa === k; });
+      var a = document.querySelector('[data-ek-stevec="' + k + '"]'), b = document.querySelector('[data-ek-prisotni="' + k + '"]');
+      if (a) a.textContent = v.length;
+      if (b) b.textContent = v.filter(function (x) { return x.status === "ok"; }).length;
+    });
+    document.getElementById("ek-povzetek").textContent = "Skupaj " + vsi + " igralcev · prisotnih " + pris + " (vratarjev " + d.igralci.filter(function (x) { return x.status === "ok" && x.pol === "GK"; }).length + ")" +
+      (function (n) { return n ? " · nerazporejenih " + n : ""; })(d.igralci.filter(function (x) { return !x.ekipa; }).length);
+  }
+
+  document.getElementById("ek-seznam").addEventListener("change", function (ev) {
+    var li = ev.target.closest("[data-id]"); if (!li) return;
+    var x = d.igralci.find(function (y) { return y.id === li.dataset.id; }); if (!x) return;
+    var v = ev.target.value; if (ev.target.dataset.f === "ime") { v = v.trim(); if (!v) { izrisiSeznam(); return; } }
+    x[ev.target.dataset.f] = v; shrani(); izrisiSeznam();
+  });
+  document.getElementById("ek-seznam").addEventListener("click", function (ev) {
+    if (!ev.target.hasAttribute("data-brisi")) return;
+    var li = ev.target.closest("[data-id]");
+    var x = d.igralci.find(function (y) { return y.id === li.dataset.id; });
+    if (!x || !confirm("Odstranim igralca " + x.ime + "?")) return;
+    d.igralci = d.igralci.filter(function (y) { return y !== x; }); shrani(); izrisiSeznam();
+  });
+
+  document.getElementById("ek-dodaj").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = ev.target, ime = f.ime.value.trim(); if (!ime) return;
+    d.igralci.push({ id: nid(), ime: ime, pol: f.pol.value, ekipa: f.ekipa.value, status: "ok" });
+    f.ime.value = ""; f.ime.focus(); shrani(); izrisiSeznam();
+  });
+  document.getElementById("ek-uvozi").addEventListener("click", function () {
+    var ta = document.getElementById("ek-prilepi"), ekipa = "", n = 0;
+    ta.value.split(/\r?\n/).forEach(function (l) {
+      l = l.trim(); if (!l) return;
+      var m = l.match(/^([ABC])\s*ekipa:?$/i) || l.match(/^ekipa\s*([ABC]):?$/i);
+      if (m) { ekipa = m[1].toUpperCase(); return; }
+      var p = l.split(/\t|;/).map(function (s) { return s.trim(); });
+      if (!p[0] || /^ime$/i.test(p[0])) return;
+      var ek = (p[2] || "").toUpperCase(); if (EKIPE.indexOf(ek) < 0) ek = ekipa;
+      d.igralci.push({ id: nid(), ime: p[0], pol: normPol(p[1]), ekipa: ek, status: "ok" }); n++;
+    });
+    ta.value = ""; shrani(); izrisiSeznam();
+    document.getElementById("ek-sporocilo").textContent = "Dodanih " + n + " igralcev.";
+  });
+  document.getElementById("ek-predloga").addEventListener("click", function () {
+    if (d.igralci.length && !confirm("Zamenjam trenutni seznam (" + d.igralci.length + " igralcev) z začetnim seznamom? Vnesene spremembe se izgubijo.")) return;
+    d.igralci = zacetni(); shrani(); izrisiSeznam();
+  });
+  document.getElementById("ek-vsi-prisotni").addEventListener("click", function () {
+    d.igralci.forEach(function (x) { if (x.status === "odsoten") x.status = "ok"; }); shrani(); izrisiSeznam();
+  });
+
+  // --- Delitev v skupine ---
+  function premesaj(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var zadnjeSkupine = [];
+  function razdeli() {
+    var pris = d.igralci.filter(function (x) { return x.status === "ok"; });
+    var n = Number(d.skupin) || 3, sk = [];
+    if (d.nacin === "ekipe") {
+      sk = EKIPE.concat([""]).map(function (e) { return { ime: e ? e + " ekipa" : "Brez ekipe", ig: pris.filter(function (x) { return (x.ekipa || "") === e; }).sort(poPol) }; }).filter(function (s) { return s.ig.length; });
+    } else {
+      for (var i = 0; i < n; i++) sk.push({ ime: BARVE[i % BARVE.length].ime, ig: [] });
+      ["GK", "CB", "FB", "6", "8", "W", "9", ""].forEach(function (l) {
+        premesaj(pris.filter(function (x) { return lin(x) === l; })).forEach(function (x) {
+          // Skupina z najmanj igralci tega položaja, nato z najmanj igralci, nato z najmanj iz iste ekipe.
+          var c = sk.slice().sort(function (a, b) {
+            var pa = a.ig.filter(function (y) { return lin(y) === lin(x); }).length, pb = b.ig.filter(function (y) { return lin(y) === lin(x); }).length;
+            var ea = a.ig.filter(function (y) { return y.ekipa === x.ekipa; }).length, eb = b.ig.filter(function (y) { return y.ekipa === x.ekipa; }).length;
+            return (pa - pb) || (a.ig.length - b.ig.length) || (ea - eb) || (Math.random() - 0.5);
+          })[0];
+          c.ig.push(x);
+        });
+      });
+    }
+    zadnjeSkupine = sk;
+    var h = "";
+    sk.forEach(function (s, i) {
+      var b = d.nacin === "ekipe" ? { razred: "border-slate-500 bg-slate-900" } : BARVE[i % BARVE.length];
+      var gk = s.ig.filter(function (x) { return x.pol === "GK"; }).length;
+      h += '<div class="rounded-xl border-2 p-4 ' + b.razred + '"><h3 class="font-semibold">' + esc(s.ime) + ' <span class="text-sm font-normal text-slate-300">' + s.ig.length + " igralcev" + (gk ? " · " + gk + " GK" : "") + "</span></h3><ol class=\"mt-2 space-y-0.5 text-sm\">";
+      s.ig.forEach(function (x) { h += '<li><span class="inline-block w-8 font-mono text-xs text-slate-400">' + (x.pol || "?") + "</span>" + esc(x.ime) + ' <span class="text-xs text-slate-500">(' + (x.ekipa || "–") + ")</span></li>"; });
+      h += "</ol></div>";
+    });
+    document.getElementById("ek-skupine").innerHTML = h || '<p class="text-sm text-slate-400">Ni prisotnih igralcev.</p>';
+  }
+  var selN = document.getElementById("ek-st-skupin"), selN2 = document.getElementById("ek-nacin");
+  selN.addEventListener("change", function () { d.skupin = Number(selN.value); shrani(); });
+  selN2.addEventListener("change", function () { d.nacin = selN2.value; shrani(); });
+  document.getElementById("ek-razdeli").addEventListener("click", razdeli);
+  document.getElementById("ek-kopiraj").addEventListener("click", function () {
+    if (!zadnjeSkupine.length) razdeli();
+    var t = zadnjeSkupine.map(function (s) { return s.ime + " (" + s.ig.length + "): " + s.ig.map(function (x) { return x.ime + " (" + x.pol + ")"; }).join(", "); }).join("\n");
+    var ta = document.getElementById("ek-izpis"); ta.value = t; ta.hidden = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () { ta.select(); }); else ta.select();
+  });
+
+  // --- Varnostna kopija ---
+  document.getElementById("ek-izvozi").addEventListener("click", function () {
+    S.izvozi().then(function (o) {
+      var ta = document.getElementById("ek-kopija"); ta.hidden = false; ta.value = JSON.stringify(o); ta.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(function () {});
+      document.getElementById("ek-sporocilo").textContent = "Kopija (igralci + tekme) je v polju spodaj in v odložišču. Shrani jo ali pošlji sebi.";
+    });
+  });
+  function obnoviIz(besedilo) {
+    try {
+      var n = JSON.parse(besedilo), ek = n && (Array.isArray(n.igralci) ? n : n.ekipe);
+      if (!ek || !Array.isArray(ek.igralci)) throw 0;
+      if (Array.isArray(n.igralci) && n.tekme) n = { ekipe: n, tekme: { seznam: n.tekme.map(function (t) { t.v = t.v || {}; return t; }), izbrana: n.izbranaTekma || null } };
+      else if (Array.isArray(n.igralci)) n = { ekipe: n };
+      ek.igralci.forEach(function (x) { if (!x.id) x.id = S.nid(); if (!x.status) x.status = "ok"; });
+      if (d.igralci.length && !confirm("Zamenjam trenutne podatke (" + d.igralci.length + " igralcev) s kopijo (" + ek.igralci.length + " igralcev)?")) return;
+      S.uvozi(n); d = S.dobi("ekipe"); izrisiSeznam(); document.getElementById("ek-sporocilo").textContent = "Obnovljeno ✔ – " + ek.igralci.length + " igralcev.";
+    } catch (e) { document.getElementById("ek-sporocilo").textContent = "Kopija ni veljavna."; }
+  }
+  document.getElementById("ek-obnovi").addEventListener("click", function () {
+    var ta = document.getElementById("ek-kopija");
+    if (ta.hidden || !ta.value.trim()) { ta.hidden = false; ta.value = ""; ta.focus(); document.getElementById("ek-sporocilo").textContent = "Prilepi kopijo v polje in znova pritisni »Obnovi«."; return; }
+    obnoviIz(ta.value);
+  });
+  document.getElementById("ek-datoteka").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { obnoviIz(String(r.result)); e.target.value = ""; };
+    r.readAsText(f);
+  });
+
+
+  S.osvezi();
+  Promise.all([S.ekipe(Z), S.nalozi("tekme")]).then(function (r) {
+    d = r[0];
+    selN.value = String(d.skupin || 3); selN2.value = d.nacin || "mesano";
+    izrisiSeznam();
+    S.naSpremembo("tekme", izrisiSeznam);
+  });
+})();
+</script></main></section>
 <!--@del:index/gradivo.html-->
-<!--@del:index/kakovost.html-->
-<!--@del:index/komunikacija.html-->
+<section class="pg" id="kakovost" data-naslov="Center kakovosti – U-15 Jani Vahčič" hidden><main class="mx-auto max-w-5xl px-6 py-12"><p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Dokumenti in podatki · kakovost</p><h1 class="mt-2 text-4xl font-bold">Center kakovosti</h1><p class="mt-4 max-w-3xl text-lg text-slate-300">Kakovost se dokaže, ne odkljuka. Kar lahko preveri aplikacija, preveri sama ob vsaki objavi na vseh <!-- -->99<!-- --> treningih. Kar zahteva igrišče in trenerjevo presojo, potrdiš z dokazom – brez dokaza kljukice ni.</p><div class="mt-8 grid gap-3 sm:grid-cols-3"><div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4"><p class="text-3xl font-extrabold text-white">100<!-- --> %</p><p class="text-sm text-slate-400">samodejnih preverb izpolnjenih (<!-- -->1088<!-- --> / <!-- -->1089<!-- -->)</p></div><div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4"><p id="kk-rocno-st" class="text-3xl font-extrabold text-white">–</p><p class="text-sm text-slate-400">ročnih meril potrjenih z dokazom</p></div><div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4"><p id="kk-krog-st" class="text-3xl font-extrabold text-white">–</p><p class="text-sm text-slate-400">korakov preizkusa celotnega kroga</p></div></div><section id="kk-samodejno" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold">1 · Samodejna preverba treningov</h2><p class="mt-2 text-slate-400">Izračunano ob zadnji objavi. Klikni merilo, da vidiš treninge, kjer ne drži – to je seznam za dopolnitev.</p><div class="mt-4 space-y-2"><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Organizacija</span>Časovnica: vaje si sledijo brez lukenj in se seštejejo v trajanje treninga.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Vsebina</span>Trening ima en glavni cilj in temo.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Vsebina</span>Trening ima učne izide (kaj, odločitev, prenos).</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Vsebina</span>Glavne vaje imajo cilj, potek, pravila in poudarke.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Vsebina</span>Glavne vaje imajo progresijo in regresijo.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Vsebina</span>Glavne vaje imajo tipične napake s popravki in ravni A/B/C.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Organizacija</span>Glavne vaje imajo prostor, organizacijo igralcev, odmerek in rotacije.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Organizacija</span>Igralne glavne vaje imajo diagram postavitve (kondicijske vaje izvzete).</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-amber-800 bg-amber-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Model igre</span>Igralne glavne vaje so povezane s principi modela igre.</span><span class="font-bold text-amber-300">98<!-- --> / <!-- -->99</span></summary><ul class="mt-2 space-y-1 text-sm"><li><a href="zima.html#trening-2027-01-19" class="text-sky-300 underline">Torek, 19. 1. 2027</a> <span class="text-slate-400">– <!-- -->vaja 2: ni principov</span></li></ul></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Model igre</span>Glavne vaje imajo merilo uspeha in povezavo s tekmo.</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details><details class="rounded-xl border p-3 border-emerald-800 bg-emerald-950/10"><summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2"><span><span class="mr-2 text-xs font-bold uppercase tracking-wide text-slate-400">Evalvacija</span>Trening ima kontrolo kakovosti (kriterij → cilj).</span><span class="font-bold text-emerald-300">✓ <!-- -->99<!-- --> / <!-- -->99</span></summary><p class="mt-2 text-sm text-emerald-200">Vsi treningi izpolnjujejo to merilo.</p></details></div></section><section id="kk-rocno" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold">2 · Merila, ki jih potrdi trener</h2><p class="mt-2 text-slate-400">Odkljukaj merilo ali vpiši dokaz (datum, kje, kaj) – oboje se shrani v tvojo zasebno shrambo. Brez imen igralcev.</p><p data-shramba-stanje="" class="mt-1 text-sm text-slate-400"></p><div class="mt-5"><h3 class="font-semibold text-emerald-300">Vsebina in metodika</h3><ul class="mt-2 space-y-2"><li data-merilo="0-0" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Glavne vaje sem preizkusil na igrišču in zapisal, kaj sem spremenil.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="0-1" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Obremenitev tedna je usklajena s tekmo (MD-oznake, minute × gostota).<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="0-2" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Število glav in drsnih startov je v mejah za U-15.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="0-3" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Model igre je pregledan na začetku obdobja (datum, kaj je novo).<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li></ul></div><div class="mt-5"><h3 class="font-semibold text-emerald-300">Podatki in zasebnost</h3><ul class="mt-2 space-y-2"><li data-merilo="1-0" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Varnostna kopija je izvožena in preizkušeno uvožena v drug brskalnik.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="1-1" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">V objavljeni aplikaciji, PDF-jih in skupinskih sporočilih ni imen igralcev.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="1-2" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Vsak igralec je na seznamu ekipe enkrat (brez podvojenih).<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="1-3" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Razvojni zapisi imajo datum ponovne ocene in isto merilo kot izhodišče.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li></ul></div><div class="mt-5"><h3 class="font-semibold text-emerald-300">Diagnostika in učni krog</h3><ul class="mt-2 space-y-2"><li data-merilo="2-0" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Za problem sem preveril vsaj dve hipotezi, ne samo prve.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="2-1" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Preizkus spremeni eno spremenljivko; ostalo je zapisano kot »enako«.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="2-2" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Sklep je narejen šele po 3 ponovitvah in preverjen na tekmi.<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li><li data-merilo="2-3" class="rounded-lg border border-slate-800 bg-slate-900/40 p-3"><label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1" aria-label="potrjeno z dokazom"/><span class="flex-1">Odločitev po preizkusu je zapisana (nadaljuj, spremeni, prenesi, opusti).<input data-dokaz="" type="text" maxLength="200" placeholder="Dokaz: npr. 12. 1., trening T1-2, zapis v Diagnostiki" class="mt-2 block w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5"/><span data-datum="" class="mt-1 block text-xs text-emerald-300"></span></span></label></li></ul></div></section><section id="kk-krog" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold">3 · Preizkus celotnega kroga</h2><p class="mt-2 text-slate-400">Enkrat na obdobje: en problem od tekme do ponovne ocene, po korakih v aplikaciji. Če kateri korak ne gre, ga zapiši v opombo.</p><ol class="mt-4 space-y-2"><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="0" class="mt-1"/><span class="flex-1">1<!-- -->. <!-- -->Vnesi tekmo in opažanje (vir, dogodek, kdaj se ponavlja).<!-- --> <a href="metodika.html#analiziraj" class="text-sky-300 underline">Analiza tekem → Diagnostika<!-- --> →</a></span></label></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="1" class="mt-1"/><span class="flex-1">2<!-- -->. <!-- -->Preveri dve hipotezi – s seznama ali lastno.<!-- --> <a href="metodika.html#analiziraj" class="text-sky-300 underline">Diagnostika problemov<!-- --> →</a></span></label></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="2" class="mt-1"/><span class="flex-1">3<!-- -->. <!-- -->Ustvari vajo in pripravi osnutek prenosa v trening.<!-- --> <a href="metodika.html#analiziraj" class="text-sky-300 underline">Diagnostika → Ustvari vajo<!-- --> →</a></span></label></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="3" class="mt-1"/><span class="flex-1">4<!-- -->. <!-- -->Zapiši preizkus: pred, po, vzorec, spremenljivka, odločitev.<!-- --> <a href="metodika.html#analiziraj" class="text-sky-300 underline">Diagnostika → Preizkusi<!-- --> →</a></span></label></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="4" class="mt-1"/><span class="flex-1">5<!-- -->. <!-- -->Igralcu z istim problemom zapiši razvojni cilj z datumom ponovne ocene.<!-- --> <a href="#rz-zapisi" class="text-sky-300 underline">Razvoj igralcev → Razvojni zapisi<!-- --> →</a></span></label></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="5" class="mt-1"/><span class="flex-1">6<!-- -->. <!-- -->Ob ponovni oceni vpiši stanje in rezultat z istim merilom.<!-- --> <a href="#rz-zapisi" class="text-sky-300 underline">Razvoj igralcev → Razvojni zapisi<!-- --> →</a></span></label></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><label class="flex items-start gap-3"><input type="checkbox" data-krog="6" class="mt-1"/><span class="flex-1">7<!-- -->. <!-- -->Izvozi varnostno kopijo, jo uvozi v drugem brskalniku in preveri, da je vse tam.<!-- --> <a href="#ekipe" class="text-sky-300 underline">Razvoj igralcev → Ekipe<!-- --> →</a></span></label></li></ol><label class="mt-4 block text-sm">Opomba preizkusa (datum, kaj je šlo narobe)<textarea id="kk-opomba" rows="3" maxLength="600" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2"></textarea></label></section><script>
+(function () {
+  var koren = document.getElementById("kk-rocno");
+  if (!koren || koren.dataset.zagnano) return;
+  koren.dataset.zagnano = "1";
+  var S = window.U15Shramba, D = { potrjeno: {}, krog: {}, opomba: "" }, cas = null;
+  function danes() { return new Date().toISOString().slice(0, 10); }
+  function shrani() { clearTimeout(cas); cas = setTimeout(function () { S.nastavi("kakovost", D); }, 400); stevci(); }
+  function stevci() {
+    var vsa = koren.querySelectorAll("[data-merilo]"), n = 0;
+    vsa.forEach(function (el) {
+      var id = el.dataset.merilo, p = D.potrjeno[id], ok = !!(p && p.dokaz && p.dokaz.trim());
+      el.querySelector("input[type=checkbox]").checked = ok;
+      el.classList.toggle("border-emerald-700", ok); el.classList.toggle("border-slate-800", !ok);
+      if (ok) n++;
+    });
+    document.getElementById("kk-rocno-st").textContent = n + " / " + vsa.length;
+    var kr = document.querySelectorAll("[data-krog]"), k = 0;
+    kr.forEach(function (c) { c.checked = !!D.krog[c.dataset.krog]; if (c.checked) k++; });
+    document.getElementById("kk-krog-st").textContent = k + " / " + kr.length;
+  }
+  function napolni() {
+    koren.querySelectorAll("[data-merilo]").forEach(function (el) {
+      var p = D.potrjeno[el.dataset.merilo] || {};
+      el.querySelector("input[data-dokaz]").value = p.dokaz || "";
+      el.querySelector("[data-datum]").textContent = p.datum ? "potrjeno " + p.datum.split("-").reverse().join(". ") : "";
+    });
+    document.getElementById("kk-opomba").value = D.opomba || "";
+    stevci();
+  }
+  koren.addEventListener("input", function (e) {
+    var el = e.target.closest("[data-merilo]"); if (!el || !e.target.hasAttribute("data-dokaz")) return;
+    var v = e.target.value; if (v.trim()) D.potrjeno[el.dataset.merilo] = { dokaz: v, datum: (D.potrjeno[el.dataset.merilo] || {}).datum || danes() }; else delete D.potrjeno[el.dataset.merilo];
+    el.querySelector("[data-datum]").textContent = v.trim() ? "potrjeno " + D.potrjeno[el.dataset.merilo].datum.split("-").reverse().join(". ") : "";
+    shrani();
+  });
+  koren.addEventListener("change", function (e) {
+    var c = e.target; if (c.type !== "checkbox" || c.hasAttribute("data-krog")) return;
+    var el = c.closest("[data-merilo]"), id = el.dataset.merilo, inp = el.querySelector("input[data-dokaz]");
+    if (c.checked) {
+      var dok = inp.value.trim() || "odkljukano ročno";
+      D.potrjeno[id] = { dokaz: dok, datum: (D.potrjeno[id] || {}).datum || danes() };
+      inp.value = dok; inp.focus(); inp.select();
+    } else { delete D.potrjeno[id]; inp.value = ""; }
+    el.querySelector("[data-datum]").textContent = c.checked ? "potrjeno " + D.potrjeno[id].datum.split("-").reverse().join(". ") + " – dokaz lahko dopišeš" : "";
+    shrani();
+  });
+  document.getElementById("kk-krog").addEventListener("change", function (e) {
+    var c = e.target.closest("[data-krog]"); if (!c) return; if (c.checked) D.krog[c.dataset.krog] = true; else delete D.krog[c.dataset.krog]; shrani();
+  });
+  document.getElementById("kk-opomba").addEventListener("input", function (e) { D.opomba = e.target.value; shrani(); });
+  S.nalozi("kakovost").then(function (d) { if (d && d.potrjeno) D = { potrjeno: d.potrjeno, krog: d.krog || {}, opomba: d.opomba || "" }; napolni(); });
+  S.naSpremembo("kakovost", function () { var d = S.dobi("kakovost"); if (d && d !== D && d.potrjeno) { D = d; napolni(); } });
+})();
+</script></main></section>
+<section class="pg" id="komunikacija" data-naslov="Komunikacija – U-15 Jani Vahčič" hidden><main class="mx-auto max-w-5xl px-6 py-12"><p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">AI Trener Jani · komunikacija</p><h1 class="mt-2 text-4xl font-bold">Komunikacija</h1><p class="mt-4 max-w-3xl text-lg text-slate-300">Ena beseda na igrišču, en jasen stavek v sporočilu, eno vprašanje po treningu. Ekipa sliši iste besede na treningu in na tekmi – zato so klici skupni za vse vaje.</p><nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Na tej strani"><a href="#kom-klici" class="rounded-full border border-slate-700 px-3 py-1 text-slate-300 hover:text-white">Klici na igrišču</a><a href="#kom-predloge" class="rounded-full border border-slate-700 px-3 py-1 text-slate-300 hover:text-white">Predloge sporočil</a><a href="#kom-vprasanja" class="rounded-full border border-slate-700 px-3 py-1 text-slate-300 hover:text-white">Vprašanja po treningu</a><a href="#kom-pogovor" class="rounded-full border border-slate-700 px-3 py-1 text-slate-300 hover:text-white">Pogovor z igralcem</a></nav><section id="kom-klici" class="mt-10 scroll-mt-24"><h2 class="text-2xl font-bold">Klici na igrišču</h2><p class="mt-2 text-slate-400">Skupni besednjak ekipe – isti na treningu in na tekmi.</p><div class="mt-4 grid gap-4 md:grid-cols-2"><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><h3 class="font-semibold text-emerald-300">Odločanje in podaje</h3><ul class="mt-2 space-y-2 text-sm"><li><strong class="text-white">»Poglej!«</strong> <span class="text-slate-400">– <!-- -->pogled pred sprejemom</span></li><li><strong class="text-white">»Odpri!«</strong> <span class="text-slate-400">– <!-- -->odprta orientacija telesa</span></li><li><strong class="text-white">»Pripravi!«</strong> <span class="text-slate-400">– <!-- -->prvi dotik v smer podaje</span></li><li><strong class="text-white">»Nazaj / Čez / Skozi / Ena-dve!«</strong> <span class="text-slate-400">– <!-- -->povratna / v širino ali sprememba strani / v globino / dvojna</span></li><li><strong class="text-white">»Okrog!«</strong> <span class="text-slate-400">– <!-- -->zamenjava smeri prek zadnje linije: centralni – centralni (ali vratar) – na drugo stran</span></li><li><strong class="text-white">»Sredina!«</strong> <span class="text-slate-400">– <!-- -->zamenjava smeri prek vezne linije: prek šestice ali osmice na drugo stran</span></li><li><strong class="text-white">»Ekipa!«</strong> <span class="text-slate-400">– <!-- -->najboljša rešitev za ekipo, ne zame</span></li></ul></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><h3 class="font-semibold text-emerald-300">Krila in bočni branilci</h3><ul class="mt-2 space-y-2 text-sm"><li><strong class="text-white">»Za hrbet!«</strong> <span class="text-slate-400">– <!-- -->krilo steče za branilca v trenutku povratne podaje</span></li><li><strong class="text-white">»V tek!«</strong> <span class="text-slate-400">– <!-- -->podajalec poda v prostor pred tekača</span></li><li><strong class="text-white">»Široko!«</strong> <span class="text-slate-400">– <!-- -->krilo ostane v bočnem pasu, dokler žoga ne pride</span></li><li><strong class="text-white">»Grem čez!«</strong> <span class="text-slate-400">– <!-- -->bočni branilec prekriva po zunanji strani</span></li><li><strong class="text-white">»Noter!«</strong> <span class="text-slate-400">– <!-- -->bočni vteče v polprostor, krilo ostane zunaj</span></li></ul></div></div><h3 class="mt-6 font-semibold">Kako trener uporablja glas</h3><ul class="mt-2 grid gap-2 md:grid-cols-2"><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><strong>Klic pred dejanjem, ne po njem.</strong> <span class="text-slate-400">»Poglej!« pride, ko žoga potuje k igralcu – ne ko je že izgubljena.</span></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><strong>Ena beseda, vedno ista.</strong> <span class="text-slate-400">Ista beseda na treningu in tekmi; nove besede uvedi samo z novo temo.</span></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><strong>Vprašanje v odmoru, ukaz v igri.</strong> <span class="text-slate-400">Med igro kratki klici, v odmoru vprašanje: »Kdo je bil prost?«</span></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><strong>Pohvali odločitev, ne samo izid.</strong> <span class="text-slate-400">»Dobra odločitev za globino« šteje tudi, ko podaja ne uspe.</span></li><li class="rounded-lg border border-slate-800 px-3 py-2 text-sm"><strong>Igralci kličejo drug drugega.</strong> <span class="text-slate-400">Cilj je, da klic pride od soigralca – trener utihne, ko ekipa govori sama.</span></li></ul></section><section id="kom-predloge" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold">Predloge sporočil</h2><p class="mt-2 text-slate-400">Za skupino ekipe ali starše. Prazna mesta [ … ] izpolni sam; imen igralcev v skupinska sporočila ne piši.</p><div class="mt-4 grid gap-4 md:grid-cols-2"><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><div class="flex items-baseline justify-between gap-2"><h3 class="font-semibold">Trening – obvestilo</h3><span class="text-xs text-slate-500">dan prej do 18. ure</span></div><p class="mt-2 rounded-lg bg-slate-950/60 p-3 text-sm text-slate-300">Trening jutri, [dan] [datum], ob [ura] na [igrišče]. Zbor 15 minut prej, oprema: [oprema]. Tema: [tema]. Odsotnost sporoči do [ura] danes.</p></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><div class="flex items-baseline justify-between gap-2"><h3 class="font-semibold">Tekma – vabilo</h3><span class="text-xs text-slate-500">dva dni pred tekmo</span></div><p class="mt-2 rounded-lg bg-slate-950/60 p-3 text-sm text-slate-300">Tekma [domači] – [gostje], [dan] [datum], začetek ob [ura]. Zbor ob [ura] na [kraj]. S seboj: obe garnituri dresov, ščitniki, steklenica. Prevoz: [prevoz].</p></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><div class="flex items-baseline justify-between gap-2"><h3 class="font-semibold">Odpoved ali sprememba</h3><span class="text-xs text-slate-500">takoj, ko je znano</span></div><p class="mt-2 rounded-lg bg-slate-950/60 p-3 text-sm text-slate-300">Sprememba: trening [dan] [datum] je [odpovedan / prestavljen na ura, igrišče] zaradi [razlog]. Nadomestni termin: [termin]. Hvala za razumevanje.</p></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><div class="flex items-baseline justify-between gap-2"><h3 class="font-semibold">Po tekmi – kratko</h3><span class="text-xs text-slate-500">isti večer</span></div><p class="mt-2 rounded-lg bg-slate-950/60 p-3 text-sm text-slate-300">Hvala za tekmo. Dobro: [ena stvar]. Naslednji korak: [ena stvar]. Jutri [regeneracija / prosto]. Prvi trening tedna: [dan] ob [ura].</p></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><div class="flex items-baseline justify-between gap-2"><h3 class="font-semibold">Starši – teden</h3><span class="text-xs text-slate-500">ponedeljek</span></div><p class="mt-2 rounded-lg bg-slate-950/60 p-3 text-sm text-slate-300">Teden [datum–datum]: treningi [dnevi], tekma [dan]. Poudarek tedna: [tema]. Prosimo za spanje vsaj 9 ur in obrok 2–3 ure pred treningom.</p></div></div></section><section id="kom-vprasanja" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold">Vprašanja po treningu</h2><p class="mt-2 text-slate-400">2–3 minute v krogu: izberi eno vprašanje iz dveh skupin, ne vseh.</p><div class="mt-4 grid gap-4 md:grid-cols-4"><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><h3 class="font-semibold text-emerald-300">Odločitev</h3><ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-300"><li>Kdaj si danes izbral globino namesto varne podaje?</li><li>Kdo je bil prost, ko si dobil žogo?</li></ul></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><h3 class="font-semibold text-emerald-300">Ekipa</h3><ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-300"><li>Kateri klic smo danes največ uporabljali?</li><li>Kje smo si najbolj pomagali v protipritisku?</li></ul></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><h3 class="font-semibold text-emerald-300">Prenos na tekmo</h3><ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-300"><li>Kje na tekmi boš to uporabil?</li><li>Kaj boš v soboto naredil drugače kot zadnjič?</li></ul></div><div class="rounded-xl border border-slate-800 bg-slate-900/40 p-4"><h3 class="font-semibold text-emerald-300">Počutje</h3><ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-300"><li>Kako težak je bil trening od 1 do 10?</li><li>Te kaj boli ali te je kaj presenetilo?</li></ul></div></div></section><section id="kom-pogovor" class="mt-12 scroll-mt-24"><h2 class="text-2xl font-bold">Pogovor z igralcem</h2><p class="mt-2 text-slate-400">5–10 minut, ločeno od ekipe. Zapis cilja hrani pri sebi, ne v skupnih dokumentih.</p><ol class="mt-4 space-y-2"><li class="grid gap-1 rounded-lg border border-slate-800 px-4 py-3 md:grid-cols-[140px_1fr_1fr] md:gap-4"><strong class="text-emerald-300">1. Odpri</strong><span class="text-sm text-slate-300">Začni z vprašanjem, ne z oceno.</span><em class="text-sm text-slate-400">»Kako se ti zdi, da ti gre zadnja dva tedna?«</em></li><li class="grid gap-1 rounded-lg border border-slate-800 px-4 py-3 md:grid-cols-[140px_1fr_1fr] md:gap-4"><strong class="text-emerald-300">2. Poslušaj</strong><span class="text-sm text-slate-300">Igralec pove svoje; ti povzameš z njegovimi besedami.</span><em class="text-sm text-slate-400">»Torej misliš, da dobiš premalo žog v polprostoru.«</em></li><li class="grid gap-1 rounded-lg border border-slate-800 px-4 py-3 md:grid-cols-[140px_1fr_1fr] md:gap-4"><strong class="text-emerald-300">3. Eno opažanje</strong><span class="text-sm text-slate-300">Eno konkretno opažanje s tekme ali treninga – brez primerjave s soigralci.</span><em class="text-sm text-slate-400">»V soboto si štirikrat sprejel s hrbtom proti golu.«</em></li><li class="grid gap-1 rounded-lg border border-slate-800 px-4 py-3 md:grid-cols-[140px_1fr_1fr] md:gap-4"><strong class="text-emerald-300">4. En cilj</strong><span class="text-sm text-slate-300">En merljiv cilj za 2–3 tedne.</span><em class="text-sm text-slate-400">»Pred sprejemom pogledaš čez ramo – štejemo na tekmi.«</em></li><li class="grid gap-1 rounded-lg border border-slate-800 px-4 py-3 md:grid-cols-[140px_1fr_1fr] md:gap-4"><strong class="text-emerald-300">5. Dogovor</strong><span class="text-sm text-slate-300">Kdaj preverita skupaj in kako mu pomagaš.</span><em class="text-sm text-slate-400">»Čez dva tedna pogledava posnetek, na treningu te opomnim s klicem.«</em></li></ol></section></main></section>
 <!--@del:index/obremenitev.html-->
+<!--@del:index/pomocnik.html-->
+<!--@del:index/prilagodi-trening.html-->
 <!--@del:index/razvoj.html-->
+<!--@del:index/sestavi-teden.html-->
 <!--@del:index/tekme.html-->
 <!--@del:index/treningi.html-->
 <!--@del:index/urnik.html-->
+<!--@del:index/vaje-3d.html-->
 <!--@del:index/video.html-->
-<!--@del:index/stran-script-1.html-->
+<script>
+{
+  const strani = [...document.querySelectorAll(".pg")];
+  const sidroMenija = (a) => (a.getAttribute("href") || "").replace(/^[a-z]+\.html/, "");
+  function pokazi() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let cilj = h ? document.getElementById(h) : null;
+    let stran = cilj ? (cilj.classList.contains("pg") ? cilj : cilj.closest(".pg")) : null;
+    if (!stran) { stran = document.getElementById("domov") || strani[0]; cilj = null; }
+    for (const s of strani) s.hidden = s !== stran;
+    document.title = stran.dataset.naslov || "U-15 Jani Vahčič";
+    const kljuc = "#" + (stran.id.startsWith("trening-") && stran.id !== "trening-periodizacija" && stran.id !== "trening-arhiv" ? "treningi" : stran.id);
+    let akt = null;
+    for (const sk of document.querySelectorAll(".stranska .skupina")) {
+      let ima = false;
+      for (const a of sk.querySelectorAll(".pod-strani a")) {
+        if (sidroMenija(a) === kljuc) { a.setAttribute("aria-current", "page"); ima = true; akt = a; } else a.removeAttribute("aria-current");
+      }
+      if (ima) sk.setAttribute("data-odprta", ""); else sk.removeAttribute("data-odprta");
+      const g = sk.querySelector("a.glavna");
+      if (g) { if (ima) g.setAttribute("aria-current", "page"); else g.removeAttribute("aria-current"); }
+    }
+    // Telefon: aktivni razdelek pomakni v vidni del vrstice menija.
+    const ag = document.querySelector(".stranska a.glavna[aria-current]"), vr = ag && ag.closest(".skupine");
+    if (vr && vr.scrollWidth > vr.clientWidth) vr.scrollLeft = Math.max(0, ag.getBoundingClientRect().left - vr.getBoundingClientRect().left + vr.scrollLeft - 12);
+    for (const ns of document.querySelectorAll("[data-naslov-strani]")) ns.textContent = stran.id.startsWith("trening-2") || stran.id.startsWith("trening-p") && !stran.id.startsWith("trening-periodizacija") ? "Trening" : akt ? akt.textContent.trim() : (stran.dataset.naslov || "").split(" – ")[0];
+    // Cilj v zaprtem razdelku (details): odpri njega in vse nadrejene.
+    for (let d = cilj; d && d !== stran; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (cilj && cilj !== stran) cilj.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", pokazi);
+  pokazi();
+  // Brskalnik ob nalaganju sam skoči na sidro – položaj popravimo po nalaganju.
+  window.addEventListener("load", pokazi);
+}
+</script>
+<script>
+{
+  const NOVO = [{"id":"poz-sestica","datum":"2026-12-26","stran":"razvoj"},{"id":"poz-osmica","datum":"2026-12-26","stran":"razvoj"},{"id":"pv-2027-03-30-5","datum":"2026-12-26","stran":"tekmovalna-sezona"},{"id":"kondicija-faza1","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pdf-trening-2027-01-11","datum":"2026-12-25","stran":"trening-2027-01-11"},{"id":"pdf-trening-2027-01-15-b","datum":"2026-12-25","stran":"trening-2027-01-15-b"},{"id":"pv-2027-01-28-5","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-02-11-5","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-02-16-2","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-02-18-4","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-02-22-4","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-02-23-2","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-03-01-4","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-03-03-3","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-03-12-4","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-01-28-5","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-02-25-3","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"ogr-2027-01-11","datum":"2026-12-25","stran":"trening-2027-01-11"},{"id":"ogr-2027-03-16","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pdf-ogrevanje-abc","datum":"2026-12-25","stran":"vaje-po-periodizaciji"},{"id":"pdf-ogrevanja","datum":"2026-12-25","stran":"vaje-po-periodizaciji"},{"id":"pdf-treningi-1-stran","datum":"2026-12-25","stran":"vaje-po-periodizaciji"},{"id":"pdf-program-2027","datum":"2026-12-25","stran":"vaje-po-periodizaciji"},{"id":"pv-2027-01-12-1","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-01-12-2","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-03-04-3","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"pv-2027-04-06-5","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-14-1","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-11-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-18-4","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-03-23-2","datum":"2026-12-26","stran":"tekmovalna-sezona"},{"id":"pv-2027-03-26-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-03-26-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-02-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-02-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-06-2","datum":"2026-12-26","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-09-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-09-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-16-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-23-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-23-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-07-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-07-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-18-2","datum":"2026-12-26","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-21-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-21-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-28-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-28-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-06-01-2","datum":"2026-12-26","stran":"tekmovalna-sezona"},{"id":"pv-2027-06-04-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-06-04-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-20-5","datum":"2026-12-26","stran":"tekmovalna-sezona"},{"id":"prilagodi-app","datum":"2026-12-26","stran":"prilagodi-trening"},{"id":"pomocnik-app","datum":"2026-12-25","stran":"pomocnik"},{"id":"pv-2027-03-23-4","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-03-31-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-13-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-20-4","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-04-28-2","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-18-5","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-19-3","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pv-2027-05-25-5","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"pdf-periodizacija-barve","datum":"2026-12-25","stran":"vaje-po-periodizaciji"},{"id":"pv-01-t1","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"obdobja-barve","datum":"2026-12-25","stran":"treningi"},{"id":"zimske-priprave","datum":"2026-12-25","stran":"zimske-priprave"},{"id":"tekmovalna-sezona","datum":"2026-12-25","stran":"tekmovalna-sezona"},{"id":"lestvica-vaj","datum":"2026-12-25","stran":"vaje-po-periodizaciji"},{"id":"2027-01-21-vaja-5","datum":"2026-12-25","stran":"trening-2027-01-21"},{"id":"2027-01-25-vaja-5","datum":"2026-12-25","stran":"trening-2027-01-25"},{"id":"2027-01-28-vaja-5","datum":"2026-12-25","stran":"trening-2027-01-28"},{"id":"2027-02-01-vaja-2","datum":"2026-12-25","stran":"trening-2027-02-01"},{"id":"2027-02-01-vaja-4","datum":"2026-12-25","stran":"trening-2027-02-01"},{"id":"2027-02-01-vaja-5","datum":"2026-12-25","stran":"trening-2027-02-01"},{"id":"2027-02-04-vaja-5","datum":"2026-12-25","stran":"trening-2027-02-04"},{"id":"2027-02-08-vaja-5","datum":"2026-12-25","stran":"trening-2027-02-08"},{"id":"2027-02-11-vaja-4","datum":"2026-12-25","stran":"trening-2027-02-11"},{"id":"2027-02-11-vaja-5","datum":"2026-12-25","stran":"trening-2027-02-11"},{"id":"2027-02-16-vaja-3","datum":"2026-12-25","stran":"trening-2027-02-16"},{"id":"2027-03-01-vaja-3","datum":"2026-12-25","stran":"trening-2027-03-01"},{"id":"2027-03-03-vaja-2","datum":"2026-12-25","stran":"trening-2027-03-03"},{"id":"master-program","datum":"2026-12-25","stran":"master-program"},{"id":"revidiran-program","datum":"2026-12-24","stran":"revidiran-program"},{"id":"banka-vaj","datum":"2026-12-24","stran":"vaje-po-periodizaciji"},{"id":"priprave-kondicija-brez-zoge","datum":"2026-12-24","stran":"priprave"},{"id":"sestavi-teden-orodje","datum":"2026-12-24","stran":"sestavi-teden"},{"id":"vaje-po-periodizaciji-iskalnik","datum":"2026-12-24","stran":"vaje-po-periodizaciji"},{"id":"svetovalec","datum":"2026-12-24","stran":"priprave"},{"id":"priprave-kondicija-zoga","datum":"2026-12-24","stran":"priprave"},{"id":"priprave-kalkulator","datum":"2026-12-24","stran":"priprave"},{"id":"priprave-po-dnevih","datum":"2026-12-24","stran":"priprave"},{"id":"domov-iskanje","datum":"2026-12-24","stran":"domov"},{"id":"priprave-moc-obnova","datum":"2026-12-24","stran":"priprave"},{"id":"viri-top10","datum":"2026-12-24","stran":"viri"},{"id":"viri-stebri","datum":"2026-12-24","stran":"viri"},{"id":"viri-metodike","datum":"2026-12-24","stran":"viri"},{"id":"viri-knjiznica","datum":"2026-12-24","stran":"viri"},{"id":"pravila-obnove","datum":"2026-12-24","stran":"trening-periodizacija"},{"id":"domov-opravila","datum":"2026-12-24","stran":"domov"},{"id":"hitri-zapis","datum":"2026-12-24","stran":"tekme"},{"id":"semafor","datum":"2026-12-24","stran":"obremenitev"},{"id":"hitro-2027-01-11","datum":"2026-12-24","stran":"trening-2027-01-11"},{"id":"hitro-rezerva-2027-01-13","datum":"2026-12-24","stran":"trening-rezerva-2027-01-13"},{"id":"matchpack","datum":"2026-12-24","stran":"metodika"},{"id":"sklop-12","datum":"2026-12-24","stran":"metodika"},{"id":"enajstmetrovke","datum":"2026-12-24","stran":"metodika"},{"id":"analiza-2026-12-16","datum":"2026-12-24","stran":"tekme"},{"id":"rz-analize","datum":"2026-12-24","stran":"razvoj"},{"id":"domov-tekma","datum":"2026-12-24","stran":"domov"},{"id":"kk-samodejno","datum":"2026-12-24","stran":"kakovost"},{"id":"kk-rocno","datum":"2026-12-24","stran":"kakovost"},{"id":"kk-krog","datum":"2026-12-24","stran":"kakovost"},{"id":"ag-prompt","datum":"2026-12-24","stran":"agenti"},{"id":"rz-90","datum":"2026-12-21","stran":"razvoj"},{"id":"rz-pasti","datum":"2026-12-21","stran":"razvoj"},{"id":"rz-5-vprasanj","datum":"2026-12-21","stran":"razvoj"},{"id":"rz-profil","datum":"2026-12-21","stran":"razvoj"},{"id":"prenos-ucni-cikel-6-1","datum":"2026-12-21","stran":"moduli"},{"id":"manjsa-ucni-cikel-6-1","datum":"2026-12-21","stran":"moduli"},{"id":"prenos-ucni-cikel-6-2","datum":"2026-12-21","stran":"moduli"},{"id":"manjsa-ucni-cikel-6-2","datum":"2026-12-21","stran":"moduli"},{"id":"prenos-ucni-cikel-6-3","datum":"2026-12-21","stran":"moduli"},{"id":"manjsa-ucni-cikel-6-3","datum":"2026-12-21","stran":"moduli"},{"id":"prenos-ucni-cikel-6-4","datum":"2026-12-21","stran":"moduli"},{"id":"manjsa-ucni-cikel-6-4","datum":"2026-12-21","stran":"moduli"},{"id":"prenos-ucni-cikel-6-5","datum":"2026-12-21","stran":"moduli"},{"id":"manjsa-ucni-cikel-6-5","datum":"2026-12-21","stran":"moduli"},{"id":"prenos-ucni-cikel-6-6","datum":"2026-12-21","stran":"moduli"},{"id":"manjsa-ucni-cikel-6-6","datum":"2026-12-21","stran":"moduli"},{"id":"2027-02-23-vaja-3","datum":"2026-12-21","stran":"trening-2027-02-23"},{"id":"rezerva-2027-02-26-vaja-5","datum":"2026-12-21","stran":"trening-rezerva-2027-02-26"},{"id":"2027-03-03-vaja-4","datum":"2026-12-21","stran":"trening-2027-03-03"},{"id":"rezerva-2027-03-05-vaja-5","datum":"2026-12-21","stran":"trening-rezerva-2027-03-05"},{"id":"2027-03-08-vaja-3","datum":"2026-12-21","stran":"trening-2027-03-08"},{"id":"2027-03-09-vaja-4","datum":"2026-12-21","stran":"trening-2027-03-09"},{"id":"ucni-cikel-6","datum":"2026-12-21","stran":"moduli"},{"id":"cikel-ucni-cikel-6","datum":"2026-12-21","stran":"moduli"},{"id":"ocena-ucni-cikel-6","datum":"2026-12-21","stran":"moduli"},{"id":"pdf-ucni-cikel-6","datum":"2026-12-21","stran":"moduli"},{"id":"t2b-evidenca","datum":"2026-12-21","stran":"priprave"},{"id":"pdf-prirocnik-t2b","datum":"2026-12-21","stran":"priprave"},{"id":"t2-razlicica-b","datum":"2026-12-21","stran":"priprave"},{"id":"t1-razlicica-b","datum":"2026-12-21","stran":"priprave"},{"id":"primerjava-36","datum":"2026-12-21","stran":"priprave"},{"id":"2027-02-01-ocena","datum":"2026-12-21","stran":"trening-2027-02-01"},{"id":"rb-taktika","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"pdf-taktika","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-taktika-model","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-taktika-teden","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-taktika-opazovanje","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-KO-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-KO-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-kondicija-enota","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-kondicija-priprave","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-kondicija-obremenitev","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-kondicija-kontrola","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-tehnika","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"pdf-tehnika","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-tehnika-polozaji","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-tehnika-napredek","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-kondicija","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"pdf-kondicija","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-kondicija-teden","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"priprave-31","datum":"2026-12-21","stran":"priprave"},{"id":"t1-mikrocikel","datum":"2026-12-21","stran":"priprave"},{"id":"2027-01-14-vaja-5","datum":"2026-12-21","stran":"trening-2027-01-14"},{"id":"rezerva-2027-01-15-vaja-4","datum":"2026-12-21","stran":"trening-rezerva-2027-01-15"},{"id":"rezerva-2027-01-15-vaja-5","datum":"2026-12-21","stran":"trening-rezerva-2027-01-15"},{"id":"rb-W-2","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-11","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-KI-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"pdf-razvojna-baza","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-GK-teden","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"2027-01-11-vaja-3","datum":"2026-12-21","stran":"trening-2027-01-11"},{"id":"rb-GK","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-GK-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-GK-9","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-GK-10","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-FB-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-FB-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-FB-9","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-FB-10","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-11","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-12","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-13","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-14","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-15","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-9","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-10","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-11","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-W-12","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-ST-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-ST-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-ST-9","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-ST-10","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-KI","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CB-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CB-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CB-9","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CB-10","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CB-11","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CB-12","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-postaje","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-karton","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-cilj","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-8","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-9","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-CM-10","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-GK-7","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-vrh","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-skeniranje","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-blok","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"rb-profil","datum":"2026-12-21","stran":"razvojna-baza"},{"id":"pdf-ball-mastery","datum":"2026-12-21","stran":"ball-mastery"},{"id":"bm-predvajalnik","datum":"2026-12-21","stran":"ball-mastery"},{"id":"bm-vrh","datum":"2026-12-21","stran":"ball-mastery"},{"id":"pdf-med-linijami","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-pozicijska-igra-vertikalno","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-Protipritisk-obramba","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-smerni-rondo","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-lazna-9","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-zadnja-linija","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-vezna-trojka","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-zakljucek","datum":"2026-12-20","stran":"moduli"},{"id":"pdf-trening-2027-01-11","datum":"2026-12-20","stran":"trening-2027-01-11"},{"id":"vr-sled-auto","datum":"2026-12-20","stran":"video"},{"id":"vr-sledenje","datum":"2026-12-20","stran":"video"},{"id":"vr-casovnica","datum":"2026-12-20","stran":"video"},{"id":"vr-zanesljivost-blok","datum":"2026-12-20","stran":"video"},{"id":"vr-korektivno","datum":"2026-12-20","stran":"video"},{"id":"visok-pritisk","datum":"2026-12-20","stran":"moduli"},{"id":"gradnja-napada","datum":"2026-12-20","stran":"moduli"},{"id":"vz-preizkusi","datum":"2026-12-20","stran":"analiziraj"},{"id":"2027-02-08-vaja-4","datum":"2026-12-19","stran":"trening-2027-02-08"},{"id":"2027-02-23-vaja-4","datum":"2026-12-19","stran":"trening-2027-02-23"},{"id":"vr-porocilo-tisk","datum":"2026-12-19","stran":"video"},{"id":"trening-2027-01-11","datum":"2026-12-21","stran":"trening-2027-01-11"},{"id":"trening-2027-01-12","datum":"2026-12-21","stran":"trening-2027-01-12"},{"id":"trening-2027-01-18","datum":"2026-12-21","stran":"trening-2027-01-18"},{"id":"trening-rezerva-2027-01-18-b","datum":"2026-12-21","stran":"trening-rezerva-2027-01-18-b"},{"id":"trening-2027-01-25","datum":"2026-12-21","stran":"trening-2027-01-25"},{"id":"trening-2027-02-01","datum":"2026-12-21","stran":"trening-2027-02-01"},{"id":"trening-2027-02-08","datum":"2026-12-21","stran":"trening-2027-02-08"},{"id":"trening-2027-02-15","datum":"2026-12-21","stran":"trening-2027-02-15"},{"id":"trening-2027-02-22","datum":"2026-12-21","stran":"trening-2027-02-22"},{"id":"trening-2027-03-01","datum":"2026-12-21","stran":"trening-2027-03-01"},{"id":"trening-2027-03-08","datum":"2026-12-21","stran":"trening-2027-03-08"},{"id":"trening-2027-03-16","datum":"2026-12-21","stran":"trening-2027-03-16"},{"id":"igrisce-2027-01-11","datum":"2026-12-21","stran":"trening-2027-01-11"},{"id":"per-teden","datum":"2026-12-21","stran":"trening-periodizacija"},{"id":"proti-golu","datum":"2026-12-21","stran":"moduli"},{"id":"pdf-proti-golu","datum":"2026-12-21","stran":"moduli"},{"id":"veriga-2027-01-11","datum":"2026-12-21","stran":"trening-2027-01-11"},{"id":"proti-golu-2027-01-11","datum":"2026-12-21","stran":"trening-2027-01-11"},{"id":"cikel-proti-golu","datum":"2026-12-21","stran":"moduli"},{"id":"tekma-proti-golu","datum":"2026-12-21","stran":"moduli"},{"id":"m-proti-golu-vaja-5","datum":"2026-12-21","stran":"moduli"},{"id":"m-proti-golu-vaja-6","datum":"2026-12-21","stran":"moduli"},{"id":"m-proti-golu-vaja-7","datum":"2026-12-21","stran":"moduli"},{"id":"m-proti-golu-vaja-8","datum":"2026-12-21","stran":"moduli"},{"id":"pdf-trening-2027-03-17","datum":"2026-12-21","stran":"trening-2027-03-17"},{"id":"trening-2027-03-17","datum":"2026-12-22","stran":"trening-2027-03-17"},{"id":"m-proti-golu-vaja-9","datum":"2026-12-22","stran":"moduli"},{"id":"obramba-1v1","datum":"2026-12-22","stran":"moduli"},{"id":"standardne","datum":"2026-12-22","stran":"moduli"},{"id":"vratarji","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-obramba-1v1","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-standardne","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-vratarji","datum":"2026-12-22","stran":"moduli"},{"id":"krogi","datum":"2026-12-22","stran":"moduli"},{"id":"rondi","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-krogi","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-rondi","datum":"2026-12-22","stran":"moduli"},{"id":"skeniranje","datum":"2026-12-22","stran":"moduli"},{"id":"blok","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-skeniranje","datum":"2026-12-22","stran":"moduli"},{"id":"pdf-blok","datum":"2026-12-22","stran":"moduli"},{"id":"proti-532-video","datum":"2026-12-24","stran":"metodika"},{"id":"proti-romb-video","datum":"2026-12-24","stran":"metodika"},{"id":"proti-3421-video","datum":"2026-12-24","stran":"metodika"},{"id":"pdf-proti-sistemi","datum":"2026-12-24","stran":"metodika"},{"id":"proti-532","datum":"2026-12-24","stran":"metodika"},{"id":"proti-romb","datum":"2026-12-24","stran":"metodika"},{"id":"proti-3421","datum":"2026-12-24","stran":"metodika"},{"id":"2027-01-21-vaja-4","datum":"2026-12-22","stran":"trening-2027-01-21"},{"id":"2027-01-26-vaja-4","datum":"2026-12-22","stran":"trening-2027-01-26"},{"id":"2027-02-18-vaja-3","datum":"2026-12-22","stran":"trening-2027-02-18"},{"id":"2027-02-22-vaja-5","datum":"2026-12-22","stran":"trening-2027-02-22"},{"id":"m-skeniranje-vaja-6","datum":"2026-12-22","stran":"moduli"},{"id":"m-blok-vaja-5","datum":"2026-12-22","stran":"moduli"},{"id":"m-rondi-vaja-10","datum":"2026-12-22","stran":"moduli"},{"id":"m-rondi-vaja-9","datum":"2026-12-22","stran":"moduli"},{"id":"m-proti-golu-vaja-10","datum":"2026-12-22","stran":"moduli"}], DNI = 7;
+  const sveze = NOVO.filter((n) => (Date.now() - new Date(n.datum + "T00:00:00").getTime()) / 864e5 < DNI);
+  const fmt = (d) => d.split("-").slice(1).reverse().map(Number).join(". ") + ".";
+  const cilj = (a) => (a.getAttribute("href") || "").replace(/^[a-z]+\.html/, "");
+  for (const n of sveze) {
+    const el = document.getElementById(n.id);
+    if (el) {
+      el.classList.add("novo-rdece");
+      if (!el.querySelector(":scope > .novo-znacka")) el.insertAdjacentHTML("afterbegin", '<span class="novo-znacka" title="Novo – dodano ' + fmt(n.datum) + '">NOVO · ' + fmt(n.datum) + '</span>');
+    }
+    for (const a of document.querySelectorAll(".stranska a, nav a")) {
+      const h = cilj(a);
+      if (h === "#" + n.stran || (n.stran.startsWith("trening-2") && h === "#treningi")) a.classList.add("novo-meni");
+    }
+    for (const a of document.querySelectorAll(".pg a")) if (cilj(a) === "#" + n.id) a.classList.add("novo-povezava");
+    for (const a of document.querySelectorAll("#novo a")) if (cilj(a) === "#" + n.id || cilj(a) === "#" + n.stran && n.stran.startsWith("trening-")) a.classList.add("novo-povezava");
+  }
+  for (const g of document.querySelectorAll(".stranska .skupina")) if (g.querySelector(".novo-meni")) g.querySelector("a.glavna")?.classList.add("novo-meni");
+}
+</script>
+<script>
+(function () {
+  var figure = [].slice.call(document.querySelectorAll("figure[data-anim]")).filter(function (f) { return !f.dataset.animZagnano; });
+  if (!figure.length) return;
+  var TIP = { p: "Podaja", t: "Tek brez žoge", v: "Vodenje" };
+  function razd(a, b, c, d) { return Math.hypot(a - c, b - d); }
+  function ss(u) { return u * u * (3 - 2 * u); }
 
-<style>
-#fcis51-launch{position:fixed;right:18px;bottom:18px;z-index:99999;background:#0d3156;color:#fff;
-border:1px solid #61b7ff;border-radius:12px;padding:12px 16px;font:700 13px/1.2 system-ui,sans-serif;
-box-shadow:0 8px 26px #00152b55;text-decoration:none}
-#fcis51-launch:hover{background:#14518a}
-@media(max-width:600px){#fcis51-launch{right:10px;bottom:10px;padding:11px 13px}}
-</style>
-<a id="fcis51-launch" href="fcis-51.html" target="_blank" rel="noopener">FCIS 5.1 · Diagnostika ↗</a>
+  function Anim(fig) {
+    fig.dataset.animZagnano = "1";
+    var D = JSON.parse(fig.dataset.anim), k = D.k || 1;
+    var skupine = fig.querySelectorAll("[data-ig]"), zoga = fig.querySelector("[data-anim-zoga]"), txt = fig.querySelector("[data-anim-korak]");
+    var puscice = fig.querySelector("[data-anim-puscice]"), gumb = fig.querySelector("[data-anim-igraj]");
+    var izhod = D.i.map(function (p) { return [p[0], p[1]]; });
+    var P = D.p.map(function (a) { return { ox: a[0], oy: a[1], dx: a[2], dy: a[3], v: a[4], o: a[5] }; });
+    var meja = 3 * Math.max(1, k * 0.9);
 
-</body></html>
+    // koraki: tek, ki se konča pri cilju podaje v istem koraku, teče hkrati
+    var koraki = [];
+    P.forEach(function (a) {
+      var z = koraki[koraki.length - 1];
+      if (z && a.v === "t" && z.some(function (b) { return b.v === "p" && razd(b.dx, b.dy, a.dx, a.dy) < meja; })) { z.push(a); return; }
+      if (z && a.v === "p" && z.length === 1 && z[0].v === "t" && razd(z[0].dx, z[0].dy, a.dx, a.dy) < meja) { z.push(a); return; }
+      koraki.push([a]);
+    });
+    function najblizji(poz, x, y, izkljuci) {
+      var n = -1, m = 1e9;
+      poz.forEach(function (p, i) { if (izkljuci.indexOf(i) >= 0) return; var d = razd(p[0], p[1], x, y); if (d < m) { m = d; n = i; } });
+      return n;
+    }
+    // simulacija: začetna in končna stanja za vsak korak
+    var poz = izhod.map(function (p) { return p.slice(); });
+    var prva = P.filter(function (a) { return a.v !== "t"; })[0] || P[0];
+    var zoga0 = D.z ? D.z.slice() : [prva.ox, prva.oy];
+    var nosilec = najblizji(poz, zoga0[0], zoga0[1], []);
+    if (nosilec >= 0 && razd(poz[nosilec][0], poz[nosilec][1], zoga0[0], zoga0[1]) > meja) nosilec = -1;
+    var zogaPoz = zoga0.slice(), S = [];
+    koraki.forEach(function (kor) {
+      var od = poz.map(function (p) { return p.slice(); }), gibi = [], cas = 600, podaja = null, vodi = -1, upor = [];
+      kor.forEach(function (a) {
+        var d = razd(a.ox, a.oy, a.dx, a.dy);
+        if (a.v === "p") { podaja = { x0: zogaPoz[0], y0: zogaPoz[1], x1: a.dx, y1: a.dy }; cas = Math.max(cas, d * 75 + 300); return; }
+        var kdo = najblizji(od, a.ox, a.oy, upor); if (kdo < 0) return; upor.push(kdo);
+        gibi.push({ i: kdo, x0: od[kdo][0], y0: od[kdo][1], x1: a.dx, y1: a.dy });
+        poz[kdo] = [a.dx, a.dy];
+        cas = Math.max(cas, d * (a.v === "v" ? 210 : 170) + 200);
+        if (a.v === "v") vodi = kdo;
+      });
+      var stZoga = zogaPoz.slice(), stNos = nosilec;
+      if (podaja) { zogaPoz = [podaja.x1, podaja.y1]; nosilec = najblizji(poz, podaja.x1, podaja.y1, []); if (nosilec >= 0 && razd(poz[nosilec][0], poz[nosilec][1], podaja.x1, podaja.y1) > meja) nosilec = -1; }
+      else if (vodi >= 0) { nosilec = vodi; zogaPoz = poz[vodi].slice(); }
+      else if (nosilec >= 0) zogaPoz = poz[nosilec].slice();
+      var opis = kor.map(function (a) { return TIP[a.v] + (a.o ? " (" + a.o + ")" : ""); }).join(" + ");
+      S.push({ od: od, gibi: gibi, cas: cas, podaja: podaja, vodi: vodi, zoga0: stZoga, nos0: stNos, opis: opis });
+    });
+
+    var st = { j: 0, t: 0, igra: false, vidna: false, cakaj: 0, rocno: null };
+    function postavi(i, x, y) { var g = skupine[i]; if (g) g.setAttribute("transform", "translate(" + (x - izhod[i][0]).toFixed(2) + " " + (y - izhod[i][1]).toFixed(2) + ")"); }
+    function zogaNa(x, y) { if (!zoga) return; zoga.style.display = ""; zoga.setAttribute("cx", x.toFixed(2)); zoga.setAttribute("cy", (y - 0.9 * k).toFixed(2)); }
+    function izrisi() {
+      if (st.j >= S.length) { var z = S[S.length - 1]; return; }
+      var s = S[st.j], u = ss(Math.min(1, st.t / s.cas)), mest = s.od.map(function (p) { return p.slice(); });
+      s.gibi.forEach(function (g) { mest[g.i] = [g.x0 + (g.x1 - g.x0) * u, g.y0 + (g.y1 - g.y0) * u]; });
+      mest.forEach(function (p, i) { postavi(i, p[0], p[1]); });
+      if (s.podaja) zogaNa(s.podaja.x0 + (s.podaja.x1 - s.podaja.x0) * Math.min(1, st.t / s.cas), s.podaja.y0 + (s.podaja.y1 - s.podaja.y0) * Math.min(1, st.t / s.cas));
+      else if (s.vodi >= 0) zogaNa(mest[s.vodi][0] + 0.6 * k, mest[s.vodi][1]);
+      else if (s.nos0 >= 0) zogaNa(mest[s.nos0][0] + 0.6 * k, mest[s.nos0][1]);
+      else zogaNa(s.zoga0[0], s.zoga0[1]);
+      if (txt) txt.textContent = "Korak " + (st.j + 1) + "/" + S.length + " · " + s.opis;
+    }
+    function zacetek() { st.j = 0; st.t = 0; st.cakaj = 0; izrisi(); }
+    function konec() {
+      var z = S[S.length - 1];
+      z.gibi.forEach(function (g) { postavi(g.i, g.x1, g.y1); });
+      if (txt) txt.textContent = "Konec – ponovitev čez trenutek.";
+    }
+    function korak(dt) {
+      if (st.cakaj > 0) { st.cakaj -= dt; if (st.cakaj <= 0) { if (st.j >= S.length) zacetek(); else izrisi(); } return; }
+      st.t += dt;
+      var s = S[st.j];
+      if (st.t >= s.cas) {
+        st.t = s.cas; izrisi(); st.j++; st.t = 0;
+        if (st.j >= S.length) { konec(); st.cakaj = 1400; } else st.cakaj = 250;
+        return;
+      }
+      izrisi();
+    }
+    function nastavi(igra) {
+      st.igra = igra;
+      if (gumb) gumb.textContent = igra ? "❚❚ Ustavi" : "▶ Animacija";
+      if (puscice) puscice.setAttribute("opacity", igra || st.j || st.t ? "0.35" : "1");
+      if (igra && !zoga.style.display) { /* že vidna */ }
+      if (igra) izrisi();
+    }
+    fig.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-anim-igraj")) { st.rocno = !st.igra; nastavi(!st.igra); }
+      else if (b.hasAttribute("data-anim-znova")) { zacetek(); st.rocno = true; nastavi(true); }
+    });
+    return { fig: fig, st: st, korak: korak, nastavi: nastavi };
+  }
+
+  var A = figure.map(Anim);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (v) { v.forEach(function (e) { var a = A.filter(function (x) { return x.fig === e.target; })[0]; if (!a) return; a.st.vidna = e.isIntersecting; if (a.st.rocno == null) a.nastavi(e.isIntersecting); else if (!e.isIntersecting && a.st.igra) a.nastavi(false); }); }, { threshold: 0.5 });
+    A.forEach(function (a) { io.observe(a.fig); });
+  }
+  var prej = 0;
+  function zanka(t) { var dt = prej ? Math.min(60, t - prej) : 16; prej = t; A.forEach(function (a) { if (a.st.igra) a.korak(dt); }); requestAnimationFrame(zanka); }
+  requestAnimationFrame(zanka);
+})();
+</script>
+<script>(function () {
+  "use strict";
+
+  var path = "index.html"; // ime trenutne datoteke vstavi build
+  var isIndex = path === "" || path === "index.html";
+  function u(file, hash) {
+    if (file === path || (isIndex && file === "index.html")) return "#" + hash;
+    return file + "#" + hash;
+  }
+
+  // Katalog vstavi build iz lib/katalog-domov.ts (poti so že pretvorjene v datoteka + oznaka).
+  var CATALOG = [{"id":"treningi","title":"Treningi in sezona","icon":"▦","items":[{"name":"Program priprav T1–T9","desc":"9 tednov do 13. 3.: faze, obremenitev, moč, hitrost, testi","kw":"program priprav priprave nacrt zimske faze osnovna specialna situacijska 30-15 testi tedni t1 t9","file":"nacrt.html","hash":"priprave"},{"name":"Program priprav po dnevih","desc":"Vsak trening in tekma od 11. 1. do 13. 3.","kw":"program po dnevih koledar dnevi razpored priprave datum","file":"nacrt.html","hash":"priprave-po-dnevih"},{"name":"Sestavi teden","desc":"Urnik → MD-oznake → treningi po periodizaciji","kw":"sestavi teden urnik mikrocikel md trening dan periodizacija predlog","file":"index.html","hash":"sestavi-teden"},{"name":"Zimske priprave","desc":"Vsi treningi T1–T9 po datumih (teden → dan → vaje) ali po namenu vaj","kw":"zimske priprave t1 t9 po datumih po namenu vaje treningi januar februar marec","file":"zima.html","hash":"zimske-priprave"},{"name":"Tekmovalna sezona","desc":"Vsi treningi P1–P13 po datumih ali po namenu vaj","kw":"tekmovalna sezona pomlad p1 p13 po datumih po namenu vaje treningi","file":"pomlad.html","hash":"tekmovalna-sezona"},{"name":"Master program 2027","desc":"22 tednov in 89 enot po datumih s 5 bloki, 6 načel 1-4-3-3, pravila, testi, sRPE in semafor","kw":"master program 2027 koledar po datumih enote bloki t1 t9 p1 p13 nacela pravila testni dan vift srpe semafor vratarji organizacija 65 x 30","file":"nacrt.html","hash":"master-program"},{"name":"Revidiran program 2027","desc":"Priprave in pomlad po datumih: 4 enote na teden, naš trening ob vsakem datumu","kw":"revidiran program 2027 koledar datumi periodizacija enote ponedeljek torek cetrtek sobota md-4 md-3 md-1 popravki 31 igralcev nadzor obremenitve srpe","file":"nacrt.html","hash":"revidiran-program"},{"name":"Banka vaj z opisom","desc":"26 vaj z diagrami: rondi, gradnja, pritisk, prehodi, zaključek, male igre, 1v1","kw":"banka vaj rondo sestkotnik gradnja vratar pritisk past sprozilec preventivna obramba prehod protinapad globinska podaja turnir 3v3 1v1 kotna vrata","file":"metodika.html","hash":"banka-vaj"},{"name":"Vaje po periodizaciji","desc":"Vse vaje po stebrih, obdobjih in tednih","kw":"vaje po periodizaciji kazalo stebri kondicija tehnika taktika vratarji md teden","file":"metodika.html","hash":"vaje-po-periodizaciji"},{"name":"Svetovalec priprav","desc":"Teden + cilj → kaj narediti in najboljše vaje","kw":"svetovalec priporocilo cilj teden periodizacija forma 13.3","file":"nacrt.html","hash":"svetovalec"},{"name":"Kondicija z žogo","desc":"15 vaj z diagrami in tedenski načrt T1–T9","kw":"kondicija z zogo vzdrzljivost ssg rsa intervali vaje","file":"nacrt.html","hash":"priprave-kondicija-zoga"},{"name":"Kondicija brez žoge","desc":"Hitrost, moč, šprinti, preventiva – odmerki T1–T9","kw":"kondicija brez zoge hitrost pospesek moc pliometrija nordijski kopenhagenska preventiva sprinti test 5-10-5","file":"nacrt.html","hash":"priprave-kondicija-brez-zoge"},{"name":"Kalkulator 30-15 IFT · sRPE · PHV","desc":"Razdalje 15/15, cone utripa, obremenitev tedna","kw":"kalkulator vift 30-15 ift cone utrip srpe phv razdalje","file":"nacrt.html","hash":"priprave-kalkulator"},{"name":"Vsi treningi","desc":"Seznam vseh terminov in načrtov","kw":"treningi sezona termin seznam","file":"index.html","hash":"treningi"},{"name":"Treningi priprav T1–T9","desc":"Posamezni treningi od 11. 1. do 12. 3. 2027","kw":"zima priprave t1 t2 t3 t4 t5 t6 t7 t8 t9","file":"zima.html","hash":"trening-2027-01-11"},{"name":"Pomlad P1–P13","desc":"Spomladanski treningi do junija 2027","kw":"pomlad p1 p13 sezona prvenstvo","file":"pomlad.html","hash":"trening-2027-03-16"},{"name":"December in predloge","desc":"Decembrski treningi, predloge in programi","kw":"december predloge program","file":"december.html","hash":"trening-2026-12-04"},{"name":"Urnik tedna","desc":"Tedenski razpored in obremenitve","kw":"urnik teden koledar razpored","file":"index.html","hash":"urnik"},{"name":"Moč, pliometrija in obnova","desc":"Struktura moči, kontakti, PHV in časi obnove","kw":"moc pliometrija obnova regeneracija phv kontakti","file":"nacrt.html","hash":"priprave-moc-obnova"},{"name":"Periodizacija","desc":"MD-5 do MD-1 in pravila obnove","kw":"periodizacija md-4 md-3 md-2 md-1 obnova mikrocikel","file":"nacrt.html","hash":"trening-periodizacija"},{"name":"Program med odmorom","desc":"3-tedenski individualni program","kw":"odmor pocitnice moc doma individualni","file":"nacrt.html","hash":"odmor"},{"name":"Nov trening","desc":"Sestavi nov trening iz vaj","kw":"nov trening sestavi kreator","file":"metodika.html","hash":"nov-trening"}]},{"id":"vaje","title":"Vaje in metodika","icon":"★","items":[{"name":"Igra in metodika","desc":"Temelji 1-4-3-3 in sklopi","kw":"metodika 1-4-3-3 sklopi principi","file":"metodika.html","hash":"metodika"},{"name":"Sodobni standardi in viri U-15","desc":"60 virov, 6 stebrov, 5 metodik","kw":"viri standardi stebri metodike knjiznica","file":"metodika.html","hash":"viri"},{"name":"Vaje v 3D","desc":"Interaktivno 3D igrišče z animacijami","kw":"3d vaje animacije igrisce","file":"index.html","hash":"vaje-3d"},{"name":"Ball Mastery","desc":"Animacije vseh sklopov A–H","kw":"ball mastery tehnika podplat finte","file":"metodika.html","hash":"ball-mastery"},{"name":"Baza vaj po pozicijah","desc":"Vaje za vsa igralna mesta","kw":"baza vaj pozicije vratar branilec vezist napadalec","file":"metodika.html","hash":"razvojna-baza"},{"name":"Model igre","desc":"Napad, obramba in prehodi","kw":"model igre faze napad obramba prehod","file":"metodika.html","hash":"game-model"},{"name":"Razvojni moduli","desc":"Učni cikli, rondoji, gradnja, pritisk","kw":"moduli rondo gradnja pritisk zakljucek","file":"metodika.html","hash":"moduli"},{"name":"Arhiv vaj","desc":"Knjižnica vseh preteklih vaj","kw":"arhiv knjiznica vaj","file":"metodika.html","hash":"trening-arhiv"},{"name":"Dokumenti in PDF gradivo","desc":"PDF načrti, priročniki in videi","kw":"gradivo pdf dokumenti prirocnik video","file":"index.html","hash":"gradivo"}]},{"id":"tekme","title":"Tekme in analiza","icon":"◎","items":[{"name":"Tekme in rezultati","desc":"Razpored, zapisniki in hitri zapis","kw":"tekme rezultati zimska liga zapisnik","file":"index.html","hash":"tekme"},{"name":"Analiza tekme","desc":"4 faze igre, diagnoza in prenos v trening","kw":"analiza tekme diagnoza ocena","file":"index.html","hash":"analiza-tekme"},{"name":"Video studio","desc":"Taktični posnetki in označevanje","kw":"video studio posnetki oznake","file":"index.html","hash":"video"},{"name":"Diagnostika problemov","desc":"Od težave na tekmi do vaje","kw":"diagnostika problemi analiza vzroki","file":"metodika.html","hash":"analiziraj"}]},{"id":"ekipa","title":"Ekipa in obremenitev","icon":"♟","items":[{"name":"Prisotnost in obremenitev","desc":"sRPE, ACWR semafor in kalkulator","kw":"obremenitev prisotnost rpe srpe acwr semafor","file":"index.html","hash":"obremenitev"},{"name":"Razvoj igralcev (IDP)","desc":"Profili, 90-dnevni načrti in analize","kw":"razvoj igralci idp profili","file":"index.html","hash":"razvoj"},{"name":"Ekipe","desc":"Razporeditev kadra 28 + 3 po skupinah","kw":"ekipe skupine kader 28+3","file":"index.html","hash":"ekipe"},{"name":"Individualizacija po testih","desc":"30-15 IFT, PHV in prilagoditve","kw":"individualizacija testi 30-15 phv","file":"nacrt.html","hash":"priprave-individualizacija"},{"name":"Razvojne prioritete","desc":"Matrika blokov in ključni poudarki","kw":"prioritete matrika bloki","file":"nacrt.html","hash":"prioritete"},{"name":"Komunikacija","desc":"Klici na igrišču, predloge in vprašanja","kw":"komunikacija klici starsi igralci","file":"index.html","hash":"komunikacija"},{"name":"AI pomočniki","desc":"Diagnostik, generator vaj in prompti","kw":"ai agenti pomocniki prompti generator","file":"index.html","hash":"agenti"},{"name":"Center kakovosti","desc":"Samodejna in ročna kontrola kakovosti","kw":"kakovost kontrola standardi","file":"index.html","hash":"kakovost"}]}];
+
+  function allItems() {
+    var out = [];
+    CATALOG.forEach(function (cat) {
+      cat.items.forEach(function (it) {
+        out.push({
+          catId: cat.id,
+          catTitle: cat.title,
+          name: it.name,
+          desc: it.desc,
+          href: u(it.file, it.hash),
+          hay: (it.name + " " + it.desc + " " + it.kw + " " + cat.title).toLowerCase()
+        });
+      });
+    });
+    return out;
+  }
+
+  function norm(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/[čć]/g, "c")
+      .replace(/š/g, "s")
+      .replace(/ž/g, "z");
+  }
+
+  function renderLinkCard(it) {
+    return (
+      '<a class="u15-drawer-link" href="' + it.href + '">' +
+      "<strong>" + it.name + "</strong>" +
+      "<span>" + it.desc + "</span>" +
+      "</a>"
+    );
+  }
+
+  function buildOverlay() {
+    if (document.getElementById("u15-overlay")) return;
+    var ov = document.createElement("div");
+    ov.id = "u15-overlay";
+    ov.className = "u15-overlay";
+    ov.hidden = true;
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", "Vsa orodja in iskanje");
+    ov.innerHTML =
+      '<div class="u15-sheet">' +
+      '  <div class="u15-sheet-head">' +
+      '    <input id="u15-drawer-search" class="u15-sheet-input" type="search" placeholder="Išči modul, trening, 3D vajo, PDF, sRPE …" aria-label="Iskanje modulov" autocomplete="off" />' +
+      '    <button type="button" id="u15-drawer-close" class="u15-sheet-close" aria-label="Zapri">✕</button>' +
+      "  </div>" +
+      '  <div id="u15-drawer-body" class="u15-sheet-body"></div>' +
+      "</div>";
+    document.body.appendChild(ov);
+
+    var input = document.getElementById("u15-drawer-search");
+    var body = document.getElementById("u15-drawer-body");
+    var closeBtn = document.getElementById("u15-drawer-close");
+
+    function renderDrawer(q) {
+      var nq = norm(q).trim();
+      var html = "";
+      var count = 0;
+      CATALOG.forEach(function (cat) {
+        var matched = cat.items.filter(function (it) {
+          if (!nq) return true;
+          return norm(it.name + " " + it.desc + " " + it.kw + " " + cat.title).indexOf(nq) !== -1;
+        });
+        if (!matched.length) return;
+        count += matched.length;
+        html +=
+          '<div><h3 class="u15-cat-title">' + cat.icon + " " + cat.title + "</h3>" +
+          '<div class="u15-link-grid">' +
+          matched.map(function (it) {
+            return renderLinkCard({ name: it.name, desc: it.desc, href: u(it.file, it.hash) });
+          }).join("") +
+          "</div></div>";
+      });
+      if (!count) {
+        html = '<p style="color:#9fb3ca;font-size:14px;padding:12px 4px;">Ni zadetkov za "' + q.replace(/</g, "&lt;") + '".</p>';
+      }
+      body.innerHTML = html;
+      body.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closeOverlay);
+      });
+    }
+
+    function openOverlay(focusSearch) {
+      renderDrawer("");
+      input.value = "";
+      ov.hidden = false;
+      if (focusSearch) setTimeout(function () { input.focus(); }, 40);
+    }
+
+    function closeOverlay() {
+      ov.hidden = true;
+    }
+
+    window.u15OpenMenu = openOverlay;
+    input.addEventListener("input", function () { renderDrawer(input.value); });
+    closeBtn.addEventListener("click", closeOverlay);
+    ov.addEventListener("click", function (e) { if (e.target === ov) closeOverlay(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !ov.hidden) closeOverlay();
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || ""))) {
+        e.preventDefault();
+        openOverlay(true);
+      }
+    });
+  }
+
+  function enhanceHeaderAndBottomNav() {
+    var nav = document.querySelector("nav.stranska");
+    if (!nav) return;
+
+    // 1. Desktop zgornja vrstica: dodaj gumb "← Domov" na podstraneh in "🔍 Hitro iskanje"
+    var zg = nav.querySelector(".zgornja");
+    if (zg) {
+      var left = zg.firstElementChild;
+      if (left && !zg.querySelector(".u15-back-home")) {
+        var back = document.createElement("a");
+        back.className = "u15-back-home";
+        back.href = u("index.html", "domov");
+        back.textContent = "← Domov";
+        back.id = "u15-desktop-back";
+        left.style.display = "flex";
+        left.style.alignItems = "center";
+        left.insertBefore(back, left.firstChild);
+      }
+      var dej = zg.querySelector(".dejanja");
+      if (dej && !dej.querySelector(".u15-search-trigger")) {
+        var sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "u15-search-trigger";
+        sb.innerHTML = '<span>🔍 Hitro iskanje</span><kbd>/</kbd>';
+        sb.addEventListener("click", function () { window.u15OpenMenu && window.u15OpenMenu(true); });
+        dej.insertBefore(sb, dej.firstChild);
+      }
+    }
+
+    // 2. Mobilni desni gumbi (🔍 + 💾)
+    var mobKop = nav.querySelector(".kopija-mobilno");
+    if (mobKop && !nav.querySelector(".u15-mob-actions")) {
+      var wrap = document.createElement("div");
+      wrap.className = "u15-mob-actions lg:hidden";
+      var sBtn = document.createElement("button");
+      sBtn.type = "button";
+      sBtn.className = "u15-mob-icon-btn";
+      sBtn.setAttribute("aria-label", "Iskanje in vsa orodja");
+      sBtn.textContent = "🔍";
+      sBtn.addEventListener("click", function () { window.u15OpenMenu && window.u15OpenMenu(true); });
+      wrap.appendChild(sBtn);
+      mobKop.parentNode.insertBefore(wrap, mobKop);
+      wrap.appendChild(mobKop);
+    }
+
+    // 3. Mobilna podstranska vrstica (← Domov + naslov)
+    if (!document.getElementById("u15-subpage-bar")) {
+      var subBar = document.createElement("div");
+      subBar.id = "u15-subpage-bar";
+      subBar.className = "u15-subpage-bar";
+      subBar.innerHTML =
+        '<a class="u15-back-home" style="margin:0" href="' + u("index.html", "domov") + '">← Domov</a>' +
+        '<span class="u15-sub-title" id="u15-mob-sub-title"></span>';
+      nav.insertAdjacentElement("afterend", subBar);
+    }
+
+    // 4. Mobilna spodnja vrstica (Bottom Tab Bar)
+    if (!document.getElementById("u15-bottom-nav")) {
+      var bn = document.createElement("nav");
+      bn.id = "u15-bottom-nav";
+      bn.className = "u15-bottom-nav print:hidden";
+      bn.setAttribute("aria-label", "Hitra mobilna navigacija");
+      bn.innerHTML =
+        '<a data-tab="domov" href="' + u("index.html", "domov") + '"><span class="u15-bn-ic">◆</span><span>Domov</span></a>' +
+        '<a data-tab="periodizacija" href="' + u("nacrt.html", "trening-periodizacija") + '"><span class="u15-bn-ic">▤</span><span>Periodizacija</span></a>' +
+        '<a data-tab="priprave" href="' + u("zima.html", "zimske-priprave") + '"><span class="u15-bn-ic">❄</span><span>Priprave</span></a>' +
+        '<a data-tab="sezona" href="' + u("pomlad.html", "tekmovalna-sezona") + '"><span class="u15-bn-ic">🏆</span><span>Sezona</span></a>' +
+        '<button type="button" data-tab="meni" id="u15-bn-menu"><span class="u15-bn-ic">☰</span><span>Vsa orodja</span></button>';
+      document.body.appendChild(bn);
+      document.getElementById("u15-bn-menu").addEventListener("click", function () {
+        window.u15OpenMenu && window.u15OpenMenu(false);
+      });
+    }
+  }
+
+  function syncActiveState() {
+    var activePg = document.querySelector(".pg:not([hidden])");
+    var id = activePg ? activePg.id : "";
+    var isHome = isIndex && (id === "domov" || !id);
+
+    // Desktop "← Domov" skrit na #domov, viden na podstraneh
+    var dBack = document.getElementById("u15-desktop-back");
+    if (dBack) dBack.style.display = isHome ? "none" : "inline-flex";
+
+    // Mobilna podstranska vrstica
+    var subBar = document.getElementById("u15-subpage-bar");
+    var subTitle = document.getElementById("u15-mob-sub-title");
+    if (subBar) {
+      subBar.classList.toggle("is-visible", !isHome);
+      if (subTitle && activePg) {
+        var ns = document.querySelector("[data-naslov-strani]");
+        subTitle.textContent = (ns && ns.textContent.trim()) || (activePg.dataset.naslov || "").split(" – ")[0];
+      }
+    }
+
+    // Aktivni zavihek v spodnji vrstici
+    var tab = "domov";
+    if (!isHome) {
+      if (id === "trening-periodizacija" || id === "master-program" || id === "revidiran-program" || id === "odmor") tab = "periodizacija";
+      else if (id === "zimske-priprave" || id === "priprave" || path === "zima.html") tab = "priprave";
+      else if (id === "tekmovalna-sezona" || path === "pomlad.html") tab = "sezona";
+      else tab = "meni";
+    }
+    document.querySelectorAll("#u15-bottom-nav [data-tab]").forEach(function (el) {
+      el.classList.toggle("is-active", el.getAttribute("data-tab") === tab);
+    });
+  }
+
+  function wireHomeWidgets() {
+    var searchInput = document.getElementById("u15-home-search");
+    var searchResults = document.getElementById("u15-home-search-results");
+    if (searchInput && searchResults) {
+      var flat = allItems();
+      searchInput.addEventListener("input", function () {
+        var q = norm(searchInput.value).trim();
+        if (!q) {
+          searchResults.hidden = true;
+          searchResults.innerHTML = "";
+          return;
+        }
+        var hits = flat.filter(function (it) { return norm(it.hay).indexOf(q) !== -1; }).slice(0, 12);
+        searchResults.hidden = false;
+        searchResults.innerHTML = hits.length
+          ? hits.map(renderLinkCard).join("")
+          : '<p style="color:#9fb3ca;font-size:13px;padding:6px 2px;">Ni zadetkov. Poskusi npr. "3D", "viri", "zima", "sRPE", "video" …</p>';
+      });
+    }
+
+    // Zavihki "Vsi moduli" na #domov
+    var tabsWrap = document.getElementById("u15-mod-tabs");
+    if (tabsWrap) {
+      var tabs = tabsWrap.querySelectorAll("[data-mod-tab]");
+      var panels = document.querySelectorAll("[data-mod-panel]");
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-mod-tab");
+          tabs.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          panels.forEach(function (p) { p.hidden = p.getAttribute("data-mod-panel") !== target; });
+        });
+      });
+    }
+  }
+
+  function wrapWideTables() {
+    document.querySelectorAll("table").forEach(function (tbl) {
+      if (tbl.parentElement && (tbl.parentElement.classList.contains("u15-table-wrap") || tbl.parentElement.classList.contains("overflow-x-auto"))) return;
+      var w = document.createElement("div");
+      w.className = "u15-table-wrap";
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    });
+  }
+
+  function init() {
+    buildOverlay();
+    enhanceHeaderAndBottomNav();
+    wireHomeWidgets();
+    wrapWideTables();
+    syncActiveState();
+    window.addEventListener("hashchange", function () { setTimeout(syncActiveState, 20); });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<script data-pdf-vsi="">(function(){if(window.__pdfVsi)return;window.__pdfVsi=1;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href]');
+if(!a||a.dataset.pdfZagnano||!/\.pdf$/i.test(a.getAttribute("href"))||!window.U15Shramba||!window.claude)return;
+e.preventDefault();var st=a.parentNode.querySelector("[data-pdf-stanje]");
+if(!st){st=document.createElement("span");st.setAttribute("data-pdf-stanje","");st.style.cssText="display:block;width:100%;font-size:13px;color:#fde68a";a.parentNode.appendChild(st)}
+st.textContent="Pripravljam …";var ime=a.dataset.pdfPrenos||a.getAttribute("href").split("/").pop();
+fetch(a.href).then(function(r){if(!r.ok)throw new Error();return r.blob()}).then(function(b){return window.U15Shramba.prenesi(ime,new Blob([b],{type:"application/pdf"}))}).then(function(s){st.textContent=s}).catch(function(){st.textContent="Prenos ni uspel – odpri stran v brskalniku."})},true)})();</script></body></html>

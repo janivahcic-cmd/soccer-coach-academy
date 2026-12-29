@@ -1,0 +1,29 @@
+<section id="svetovalec" class="scroll-mt-20 rounded-2xl border border-emerald-600 bg-gradient-to-br from-emerald-950/40 to-slate-900 p-4 sm:p-6"><p class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Svetovalec priprav</p><h2 class="mt-1 text-2xl font-bold sm:text-3xl">Kaj moram ta teden narediti, da bo forma 13. 3. vrhunska?</h2><p class="mt-1 max-w-3xl text-sm text-slate-300">Izberi teden in cilj. Svetovalec pove, kaj periodizacija v tem tednu zahteva, ali je tvoj cilj zdaj pravi, kakšen je odmerek in katere vaje so zanj najboljše.</p><div class="mt-4 grid gap-3 sm:grid-cols-[1fr_2fr_auto] sm:items-end"><label class="block text-sm font-semibold">Teden<select id="sv-teden" class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-base font-normal"><option value="0" selected="">T1<!-- --> · <!-- -->11. – 17. 1.</option><option value="1">T2<!-- --> · <!-- -->18. – 24. 1.</option><option value="2">T3<!-- --> · <!-- -->25. – 31. 1.</option><option value="3">T4<!-- --> · <!-- -->1. – 7. 2.</option><option value="4">T5<!-- --> · <!-- -->8. – 14. 2.</option><option value="5">T6<!-- --> · <!-- -->15. – 21. 2.</option><option value="6">T7<!-- --> · <!-- -->22. – 28. 2.</option><option value="7">T8<!-- --> · <!-- -->1. – 7. 3.</option><option value="8">T9<!-- --> · <!-- -->8. – 13. 3.</option></select></label><label class="block text-sm font-semibold">Moj cilj<select id="sv-cilj" class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-base font-normal"><option value="aerobna" selected="">Aerobna moč (osnova za ponavljajoče napore)</option><option value="specialna">Specialna vzdržljivost (male igre)</option><option value="hitrost">Hitrost in pospešek</option><option value="rsa">Ponavljajoči šprinti in hitrostna vzdržljivost</option><option value="moc">Moč, pliometrija in preventiva</option><option value="pritisk">Visok pritisk in protipritisk</option><option value="prehodi">Prehodi: protinapad in prehod v obrambo</option><option value="gradnja">Gradnja igre od vratarja</option><option value="zakljucek">Zaključevanje in igra 1v1</option><option value="standardne">Standardne situacije</option><option value="obnova">Obnova in razbremenitev</option></select></label><button id="sv-danes-gumb" type="button" class="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-500">Danes</button></div><p id="sv-danes" class="mt-2 text-xs text-emerald-200"></p><!--@del:nacrt/div-4.html--><script>(function () {
+  var r = document.getElementById("svetovalec"); if (!r || r.dataset.ok) return; r.dataset.ok = "1";
+  var st = r.querySelector("#sv-teden"), sc = r.querySelector("#sv-cilj"), Z = ["2027-01-11","2027-01-18","2027-01-25","2027-02-01","2027-02-08","2027-02-15","2027-02-22","2027-03-01","2027-03-08","2027-03-15"], F = ["osnovna","osnovna","osnovna","specialna","specialna","specialna","situacijska","situacijska","situacijska"];
+  function danes() { var d = new Date(), id = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), i = 0;
+    for (var k = 0; k < 9; k++) if (id >= Z[k]) i = k; var p = r.querySelector("#sv-danes");
+    var dni = Math.ceil((new Date(Z[0] + "T00:00:00") - d) / 864e5);
+    p.textContent = id < Z[0] ? "Do začetka priprav (11. 1.) še " + dni + " dni – prikazan je T1." : id >= "2027-03-14" ? "Priprave so končane – prikazan je T9." : "Danes je teden T" + (i + 1) + ".";
+    return i; }
+  function pokazi() {
+    var t = +st.value, c = sc.value, f = F[t];
+    r.querySelectorAll("[data-sv-teden]").forEach(function (e) { e.hidden = +e.dataset.svTeden !== t; });
+    r.querySelectorAll("[data-sv-cilj]").forEach(function (e) {
+      var ta = e.dataset.svCilj === c; e.hidden = !ta; if (!ta) return;
+      var s = e.dataset.status[t];
+      e.querySelectorAll("[data-st]").forEach(function (b) { b.hidden = b.dataset.st !== s; });
+      e.querySelectorAll("[data-faza]").forEach(function (b) { b.hidden = b.dataset.faza !== f; });
+      var ime = "T" + (t + 1), n = 0;
+      e.querySelectorAll("[data-kt]").forEach(function (li) { var da = li.dataset.kt.split(",").indexOf(ime) >= 0; li.hidden = !da; if (da) n++; });
+      var kp = e.querySelector("[data-kprazno]"); if (kp) kp.hidden = n > 0;
+      var m = 0, izbrane = [], vse = [].slice.call(e.querySelectorAll("[data-tt]"));
+      vse.forEach(function (li) { li.hidden = true; });
+      for (var d = 0; d < 9 && m < 5; d++) [t - d, t + d].filter(function (x, i) { return x >= 0 && x < 9 && (i === 0 || d > 0); }).forEach(function (x) { vse.forEach(function (li) { if (m < 5 && li.hidden && li.dataset.tt === "T" + (x + 1)) { li.hidden = false; m++; izbrane.push(li); } }); });
+      var tp = e.querySelector("[data-tprazno]"); if (tp) { tp.hidden = m > 0; izbrane.forEach(function (li) { tp.parentNode.insertBefore(li, tp); }); }
+    });
+  }
+  st.value = String(danes()); st.addEventListener("change", pokazi); sc.addEventListener("change", pokazi);
+  r.querySelector("#sv-danes-gumb").addEventListener("click", function () { st.value = String(danes()); pokazi(); });
+  pokazi();
+})();</script></section>
