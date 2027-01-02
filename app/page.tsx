@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- /index.html je statična datoteka iz public/, ne Next stran */
 import Navbar from "./components/Navbar";
 
 const modules = [
@@ -55,7 +56,8 @@ export default function Home() {
           treningi, video analizo in umetno inteligenco.
         </p>
 
-        <button
+        <a
+          href="/index.html"
           style={{
             marginTop: "40px",
             padding: "16px 40px",
@@ -64,11 +66,12 @@ export default function Home() {
             color: "white",
             border: "none",
             borderRadius: "12px",
-            cursor: "pointer",
+            display: "inline-block",
+            textDecoration: "none",
           }}
         >
           Začni brezplačno
-        </button>
+        </a>
 
         {/* Statične strani iz public/ – navadni <a>, ne next/link */}
         <nav

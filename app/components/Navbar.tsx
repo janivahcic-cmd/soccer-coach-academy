@@ -1,3 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- /index.html je statična datoteka iz public/, ne Next stran */
+import Link from "next/link";
+
 export default function Navbar() {
   return (
     <nav
@@ -11,11 +14,11 @@ export default function Navbar() {
       <h2 className="m-0 text-lg sm:text-2xl">⚽ Soccer Coach Academy</h2>
 
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-base sm:gap-x-8 sm:text-lg">
-        <span>Domov</span>
-        <span>Treningi</span>
-        <span>Video</span>
-        <span>AI Trener</span>
-        <span>Kontakt</span>
+        {/* Samo povezave na strani, ki obstajajo; /index.html je statična, zato <a> */}
+        <Link href="/">Domov</Link>
+        <a href="/index.html">Treningi</a>
+        <a href="/metodika.html">Metodika</a>
+        <a href="/nacrt.html">Načrt</a>
       </div>
     </nav>
   );

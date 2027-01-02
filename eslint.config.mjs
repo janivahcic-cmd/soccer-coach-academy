@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Minificirane in sestavljene datoteke za statične strani.
+    "public/**",
   ]),
 ]);
 
